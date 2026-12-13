@@ -97,7 +97,7 @@
         }).join('');
     }
 
-    function renderStackScore(count, conflicts, synergies, t, highConf, insights) {
+    function renderStackScore(count, flags, pairings, t) {
         const element = document.getElementById('stack-score-widget');
         if (!element) return;
         if (!count) {
@@ -106,44 +106,17 @@
             return;
         }
         element.classList.remove('hidden');
-        highConf = highConf || 0;
-        insights = insights || [];
-        let score = 38;
-        score += Math.min(highConf * 8, 32);
-        score += Math.min(synergies * 6, 24);
-        score -= Math.min(conflicts * 12, 36);
-        score += insights.some(function (item) { return item.type === 'strong'; }) ? 4 : 0;
-        score = SG.helpers.clamp(Math.round(score), 0, 100);
-
-        let label;
-        let color;
-        let ring;
-        if (score >= 80) { label = t.scoreExcellent; color = 'text-green-600 dark:text-green-400'; ring = '#22c55e'; }
-        else if (score >= 62) { label = t.scoreGood; color = 'text-brand-600 dark:text-brand-400'; ring = '#3b82f6'; }
-        else if (score >= 42) { label = t.scoreFair; color = 'text-yellow-600 dark:text-yellow-400'; ring = '#f59e0b'; }
-        else { label = t.scoreWeak; color = 'text-red-500 dark:text-red-400'; ring = '#ef4444'; }
-
-        const circumference = 2 * Math.PI * 20;
-        const dash = ((score / 100) * circumference).toFixed(1);
         element.innerHTML = '' +
-            '<div class="flex items-center gap-4">' +
-                '<div class="relative w-14 h-14 shrink-0">' +
-                    '<svg class="w-14 h-14 -rotate-90" viewBox="0 0 48 48">' +
-                        '<circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4" class="text-slate-100 dark:text-white/10"></circle>' +
-                        '<circle cx="24" cy="24" r="20" fill="none" stroke="' + ring + '" stroke-width="4" stroke-dasharray="' + dash + ' ' + circumference.toFixed(1) + '" stroke-linecap="round" style="transition:stroke-dasharray .7s ease"></circle>' +
-                    '</svg>' +
-                    '<span class="absolute inset-0 flex items-center justify-center text-sm font-black ' + color + '">' + score + '</span>' +
+            '<div class="space-y-2">' +
+                '<div class="flex items-center justify-between gap-3">' +
+                    '<p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">' + SG.helpers.esc(t.stackOverviewTitle) + '</p>' +
+                    '<strong class="text-sm font-black text-slate-900 dark:text-white">' + count + ' ' + SG.helpers.esc(t.stackOverviewItems) + '</strong>' +
                 '</div>' +
-                '<div class="min-w-0">' +
-                    '<p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">' + SG.helpers.esc(t.stackScore) + '</p>' +
-                    '<p class="text-sm font-black ' + color + '">' + SG.helpers.esc(label) + '</p>' +
-                    '<p class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">' +
-                        (synergies > 0 ? ('✅ ' + synergies + ' ' + SG.helpers.esc(t.scoreSynergy)) : '') +
-                        (synergies > 0 && conflicts > 0 ? ' · ' : '') +
-                        (conflicts > 0 ? ('⚠️ ' + conflicts + ' ' + SG.helpers.esc(t.scoreConflicts)) : '') +
-                        (!synergies && !conflicts ? '—' : '') +
-                    '</p>' +
+                '<div class="flex flex-wrap gap-2 text-[10px] font-bold">' +
+                    '<span class="px-2.5 py-1 rounded-lg bg-yellow-500/10 text-yellow-700 dark:text-yellow-300">' + flags + ' ' + SG.helpers.esc(t.stackOverviewFlags) + '</span>' +
+                    '<span class="px-2.5 py-1 rounded-lg bg-brand-500/10 text-brand-700 dark:text-brand-300">' + pairings + ' ' + SG.helpers.esc(t.stackOverviewPairings) + '</span>' +
                 '</div>' +
+                '<p class="text-[10px] leading-relaxed text-slate-400 dark:text-slate-500">' + SG.helpers.esc(t.stackOverviewNote) + '</p>' +
             '</div>';
     }
 
