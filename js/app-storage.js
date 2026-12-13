@@ -29,15 +29,24 @@
     }
 
     function initSavedStacks() {
+        const fallback = SG.state.savedStacks;
         try {
             const keys = [SG.constants.SAVED_KEY].concat(SG.constants.LEGACY_SAVED_KEYS);
             const raw = keys.map(function (key) { return SG.safeStorage.get(key); }).find(Boolean);
-            const parsed = raw ? JSON.parse(raw) : SG.state.savedStacks;
-            SG.state.savedStacks = parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-                ? Object.assign(Object.create(null), parsed)
-                : Object.create(null);
+            if (raw && raw.length > 256 * 1024) throw new Error('Saved profiles exceed the storage limit.');
+            const parsed = raw ? JSON.parse(raw) : fallback;
+            const safe = Object.create(null);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                Object.keys(parsed).slice(0, 50).forEach(function (name) {
+                    if (['__proto__', 'prototype', 'constructor'].includes(name.toLowerCase())) return;
+                    safe[name.slice(0, 48)] = parsed[name];
+                });
+            }
+            SG.state.savedStacks = safe;
         } catch (error) {
-            SG.state.savedStacks = Object.create(null);
+            SG.state.savedStacks = fallback && typeof fallback === 'object' && !Array.isArray(fallback)
+                ? Object.assign(Object.create(null), fallback)
+                : Object.create(null);
         }
         cleanupSavedStacks();
     }
