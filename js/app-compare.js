@@ -3,6 +3,7 @@
 
     function toggleCompare(id) {
         id = Number(id);
+        if (!Number.isSafeInteger(id) || !(window.supplements || []).some(function (item) { return Number(item.id) === id; })) return;
         const t = window.uiTranslations[SG.state.lang];
         const idx = SG.state.compareList.indexOf(id);
         if (idx > -1) {
