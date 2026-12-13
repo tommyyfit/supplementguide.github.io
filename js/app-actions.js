@@ -11,6 +11,7 @@
 
     function toggleItem(id) {
         id = Number(id);
+        if (!Number.isSafeInteger(id) || !(window.supplements || []).some(function (item) { return Number(item.id) === id; })) return;
         if (!Array.isArray(SG.state.stack)) SG.state.stack = [];
         const t = window.uiTranslations[SG.state.lang];
         const idx = SG.state.stack.indexOf(id);
@@ -98,7 +99,8 @@
         const sortSelect = document.getElementById('sort-select');
         if (sortSelect) {
             sortSelect.addEventListener('change', function (event) {
-                SG.state.sort = event.target.value;
+                SG.state.sort = ['recommended', 'evidence', 'az'].includes(event.target.value) ? event.target.value : 'recommended';
+                event.target.value = SG.state.sort;
                 SG.saveState();
                 if (SG.renderCatalog) SG.renderCatalog();
             });
