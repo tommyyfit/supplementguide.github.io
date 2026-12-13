@@ -57,13 +57,14 @@
         const studiesContainer = document.getElementById('m-studies-container');
         const studiesList = document.getElementById('m-studies');
         if (studiesContainer && studiesList) {
-            if ((item.studies || []).length) {
+            const safeStudies = (item.studies || []).map(SG.helpers.safeExternalUrl).filter(Boolean);
+            if (safeStudies.length) {
                 studiesContainer.classList.remove('hidden');
-                studiesList.innerHTML = (item.studies || []).map(function (link, index) {
+                studiesList.innerHTML = safeStudies.map(function (link, index) {
                     return '' +
-                        '<a href="' + link + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between group/study bg-white dark:bg-white/5 p-3 rounded-xl border border-slate-100 dark:border-white/5 hover:border-brand-500 transition-all">' +
+                        '<a href="' + SG.helpers.esc(link) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between group/study bg-white dark:bg-white/5 p-3 rounded-xl border border-slate-100 dark:border-white/5 hover:border-brand-500 transition-all">' +
                             '<span class="text-xs font-bold text-slate-700 dark:text-slate-300">' + SG.helpers.esc(t.studyLabel) + ' #' + (index + 1) + '</span>' +
-                            '<svg class="w-3 h-3 text-slate-400 group-hover/study:text-brand-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-width="2.5"/></svg>' +
+                            '<svg class="w-3 h-3 text-slate-400 group-hover/study:text-brand-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10v-4M14 4h6m0 0v6m0-6L10 14" stroke-width="2.5"/></svg>' +
                         '</a>';
                 }).join('');
             } else {
