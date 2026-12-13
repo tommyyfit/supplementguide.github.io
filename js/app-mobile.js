@@ -3,46 +3,89 @@
 
     function initMobileStack() {
         if (SG.mobileInitialized) return;
-        SG.mobileInitialized = true;
         const BREAKPOINT = 1024;
         const fab = document.getElementById('mobile-stack-fab');
         const sidebar = document.getElementById('stack-sidebar');
         const stackCount = document.getElementById('stack-count');
         const badge = document.getElementById('fab-count');
-        if (!fab || !sidebar) return;
+        if (!fab || !sidebar || !sidebar.firstElementChild) return;
+        SG.mobileInitialized = true;
+
+        const content = sidebar.firstElementChild;
+        const placeholder = document.createComment('mobile-stack-content');
+        sidebar.insertBefore(placeholder, content);
 
         const overlay = document.createElement('div');
         overlay.id = 'mobile-stack-overlay';
-        overlay.innerHTML = '<div class="stack-inner relative"><button type="button" class="stack-close-btn" aria-label="Close">✕</button></div>';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', 'Supplement stack');
+        overlay.innerHTML = '<div class="stack-inner relative"><button type="button" class="stack-close-btn" aria-label="Close stack">✕</button></div>';
         document.body.appendChild(overlay);
         SG.mobileOverlay = overlay;
 
         const inner = overlay.querySelector('.stack-inner');
         const closeBtn = overlay.querySelector('.stack-close-btn');
+        let previousFocus = null;
 
         function openStack() {
-            if (window.innerWidth >= BREAKPOINT) return;
-            inner.querySelectorAll(':scope > *:not(.stack-close-btn)').forEach(function (node) { node.remove(); });
-            const clone = sidebar.firstElementChild ? sidebar.firstElementChild.cloneNode(true) : null;
-            if (clone) inner.appendChild(clone);
+            if (window.innerWidth >= BREAKPOINT || overlay.classList.contains('active')) return;
+            previousFocus = document.activeElement;
+            inner.appendChild(content);
             overlay.classList.add('active');
             document.body.classList.add('stack-open');
             fab.setAttribute('aria-expanded', 'true');
+            closeBtn.focus();
         }
 
         function closeStack() {
+            if (!overlay.classList.contains('active')) return;
             overlay.classList.remove('active');
             document.body.classList.remove('stack-open');
             fab.setAttribute('aria-expanded', 'false');
-            setTimeout(function () {
-                inner.querySelectorAll(':scope > *:not(.stack-close-btn)').forEach(function (node) { node.remove(); });
-            }, 180);
+            if (placeholder.parentNode) placeholder.parentNode.insertBefore(content, placeholder);
+            else sidebar.appendChild(content);
+            if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+            else fab.focus();
+            previousFocus = null;
         }
 
-        fab.addEventListener('click', function () { overlay.classList.contains('active') ? closeStack() : openStack(); });
+        function onKeydown(event) {
+            if (!overlay.classList.contains('active')) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeStack();
+                return;
+            }
+            if (event.key !== 'Tab') return;
+            const focusable = Array.from(inner.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+            if (!focusable.length) {
+                event.preventDefault();
+                closeBtn.focus();
+                return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+
+        fab.addEventListener('click', function () {
+            overlay.classList.contains('active') ? closeStack() : openStack();
+        });
         closeBtn.addEventListener('click', closeStack);
-        overlay.addEventListener('click', function (event) { if (event.target === overlay) closeStack(); });
-        window.addEventListener('resize', function () { if (window.innerWidth >= BREAKPOINT) closeStack(); });
+        overlay.addEventListener('click', function (event) {
+            if (event.target === overlay) closeStack();
+        });
+        document.addEventListener('keydown', onKeydown);
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= BREAKPOINT) closeStack();
+        });
 
         if (stackCount && badge) {
             const updateBadge = function () {
