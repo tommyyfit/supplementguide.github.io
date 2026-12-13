@@ -4,44 +4,77 @@
     function buildWarnings(items, lang) {
         const warnings = [];
         const helpers = SG.helpers;
-        function hasToken(token) {
-            return items.some(function (item) { return helpers.itemHasToken(item, token); });
+
+        function name(item) {
+            return (item.name && (item.name[lang] || item.name.cs)) || '';
         }
-        function names(list) {
-            return list.map(function (item) { return (item.name && (item.name[lang] || item.name.cs)) || ''; }).join(', ');
+
+        for (let i = 0; i < items.length; i += 1) {
+            for (let j = i + 1; j < items.length; j += 1) {
+                if (!helpers.hasConflict(items[i], items[j])) continue;
+                warnings.push(lang === 'cs'
+                    ? 'Katalog označuje možnou kolizi mezi ' + name(items[i]) + ' a ' + name(items[j]) + '. Ověř konkrétní kombinaci; katalog není úplným přehledem interakcí.'
+                    : 'The catalogue flags a possible conflict between ' + name(items[i]) + ' and ' + name(items[j]) + '. Verify the combination; this catalogue is not a complete interaction checker.');
+            }
         }
-        if (hasToken('zinek') && hasToken('vápník')) warnings.push(lang === 'cs' ? 'Vápník blokuje vstřebávání zinku — ber je odděleně.' : 'Calcium blocks zinc absorption — separate them.');
-        if (hasToken('železo') && hasToken('vápník')) warnings.push(lang === 'cs' ? 'Vápník snižuje vstřebávání železa — dej mezi ně odstup.' : 'Calcium reduces iron absorption — space them apart.');
-        if ((hasToken('kofein') || hasToken('caffeine')) && (hasToken('melatonin') || items.some(function (item) { return Number(item.id) === 41; }))) {
-            warnings.push(lang === 'cs' ? 'Kofein a melatonin jdou proti sobě — nepatří do stejné večerní rutiny.' : 'Caffeine and melatonin work against each other — do not use them in the same evening routine.');
-        }
-        const caffeineItems = items.filter(function (item) { return helpers.itemHasToken(item, 'kofein') || helpers.itemHasToken(item, 'caffeine'); });
-        if (caffeineItems.length >= 2) warnings.push(lang === 'cs' ? ('Více zdrojů kofeinu: ' + names(caffeineItems) + ' — hlídej celkový denní příjem.') : ('Multiple caffeine sources: ' + names(caffeineItems) + ' — watch total daily intake.'));
-        const sleepItems = items.filter(function (item) { return helpers.inferTimingSlot(item) === 'evening'; });
-        const stimItems = items.filter(function (item) {
-            return helpers.inferTimingSlot(item) === 'pre' && (helpers.itemHasToken(item, 'kofein') || helpers.itemHasToken(item, 'tyrosine') || helpers.itemHasToken(item, 'citrulin') || helpers.itemHasToken(item, 'caffeine'));
+
+        const caffeineItems = items.filter(function (item) {
+            return helpers.itemHasToken(item, 'kofein') || helpers.itemHasToken(item, 'caffeine');
         });
-        if (sleepItems.length && stimItems.length) warnings.push(lang === 'cs' ? 'Máš mix stimulačních a sleep doplňků. Drž je časově oddělené, jinak stack ztrácí čistotu.' : 'You have both stimulants and sleep items. Keep them well separated to avoid a messy routine.');
-        const proteinLike = items.filter(function (item) { return ['protein', 'bílkoviny', 'aminokyseliny'].some(function (token) { return helpers.itemHasToken(item, token); }); });
-        if (proteinLike.length >= 3) warnings.push(lang === 'cs' ? 'Více proteinových/aminokyselinových produktů najednou může být zbytečný overlap.' : 'Several protein/amino products together may be unnecessary overlap.');
-        if (items.some(function (item) { return Number(item.id) === 52; })) warnings.push(lang === 'cs' ? 'Berberin: při lécích na cukr nebo citlivém trávení je lepší opatrnost.' : 'Berberine: be careful with diabetes medication or sensitive digestion.');
-        if (hasToken('tryptofan') && items.some(function (item) { return (item.conflict || []).some(function (value) { return helpers.normalizeText(value).indexOf('ssri') > -1; }); })) warnings.push(lang === 'cs' ? 'L-Tryptofan + SSRI: tohle už je kombinace na konzultaci s lékařem.' : 'L-Tryptophan + SSRI: that combination should be checked with a clinician.');
+        if (caffeineItems.length >= 2) {
+            warnings.push(lang === 'cs'
+                ? 'Ve stacku máš více katalogových zdrojů kofeinu. Sečti také kávu, čaj, energetické nápoje a další zdroje.'
+                : 'Your stack contains multiple catalogue entries with caffeine. Also count coffee, tea, energy drinks and other sources.');
+        }
+
+        const sleepItems = items.filter(function (item) {
+            return helpers.inferTimingSlot(item) === 'evening';
+        });
+        if (caffeineItems.length && sleepItems.length) {
+            warnings.push(lang === 'cs'
+                ? 'Kombinuješ kofein a položky zařazené do večerního režimu. Kofein může ovlivnit spánek podle dávky, citlivosti a času užití.'
+                : 'You combine caffeine with items assigned to the evening routine. Caffeine can affect sleep depending on dose, sensitivity and timing.');
+        }
+
+        const proteinLike = items.filter(function (item) {
+            return ['protein', 'bílkoviny', 'aminokyseliny'].some(function (token) {
+                return helpers.itemHasToken(item, token);
+            });
+        });
+        if (proteinLike.length >= 3) {
+            warnings.push(lang === 'cs'
+                ? 'Více proteinových nebo aminokyselinových produktů může plnit podobnou roli. Zkontroluj celkový příjem, nejen počet produktů.'
+                : 'Several protein or amino-acid products may serve a similar role. Check total intake, not just the number of products.');
+        }
+
+        if (items.some(function (item) {
+            return helpers.itemHasToken(item, 'berberin') || helpers.itemHasToken(item, 'berberine');
+        })) {
+            warnings.push(lang === 'cs'
+                ? 'Berberin může ovlivňovat hladinu krevního cukru a interagovat s léky. Při užívání léků ověř kombinaci s lékařem nebo lékárníkem.'
+                : 'Berberine may affect blood glucose and interact with medicines. If you take medication, check the combination with a clinician or pharmacist.');
+        }
+
         return Array.from(new Set(warnings));
     }
 
     function buildInsights(items, warnings, lang) {
         const t = window.uiTranslations[lang];
         const insights = [];
-        const synergyCount = SG.helpers.countSynergies(items);
-        const highConf = items.filter(function (item) { return item.confidence === 'high'; }).length;
+        const pairings = SG.helpers.countSynergies(items);
         const overlapPairs = SG.helpers.countLikelyOverlaps(items);
+
         if (warnings.length) insights.push({ type: 'caution', text: t.insightConflict });
-        if (highConf >= Math.max(2, Math.ceil(items.length / 2))) insights.push({ type: 'strong', text: t.insightCore });
-        if (synergyCount >= 1) insights.push({ type: 'balanced', text: t.insightSynergy });
-        if (!warnings.length && overlapPairs === 0 && items.length >= 2) insights.push({ type: 'balanced', text: t.insightTiming });
-        if (items.length <= 2) insights.push({ type: 'balanced', text: t.insightMinimal });
+        if (pairings > 0) insights.push({ type: 'balanced', text: t.insightSynergy });
         if (overlapPairs > 0) insights.push({ type: 'caution', text: t.insightValue });
-        return insights.slice(0, 2);
+        if (items.length <= 2) insights.push({ type: 'balanced', text: t.insightMinimal });
+
+        const seen = new Set();
+        return insights.filter(function (insight) {
+            if (seen.has(insight.text)) return false;
+            seen.add(insight.text);
+            return true;
+        }).slice(0, 2);
     }
 
     function renderWarnings(warnings) {
@@ -71,17 +104,12 @@
         }
         wrap.classList.remove('hidden');
         list.innerHTML = insights.map(function (insight) {
-            const icon = insight.type === 'strong' ? '✅' : insight.type === 'caution' ? '⚠️' : '💡';
+            const icon = insight.type === 'caution' ? '⚠️' : '💡';
             return '<li class="flex gap-2 items-start"><span class="shrink-0 mt-0.5">' + icon + '</span><span>' + SG.helpers.esc(insight.text) + '</span></li>';
         }).join('');
         if (insights.some(function (item) { return item.type === 'caution'; })) {
-            pill.className = 'text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20';
+            pill.className = 'text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-yellow-500/10 text-yellow-700 dark:text-yellow-300 border border-yellow-500/20';
             pill.innerText = t.insightCaution;
-            return;
-        }
-        if (insights.some(function (item) { return item.type === 'strong'; })) {
-            pill.className = 'text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20';
-            pill.innerText = t.insightStrong;
             return;
         }
         pill.className = 'text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20';
@@ -98,19 +126,23 @@
         if (profile) profile.innerText = (SG.state.gender === 'male' ? t.man : t.woman) + ', ' + SG.state.weight + ' kg';
         const emptyEl = document.getElementById('stack-empty');
         const analysisEl = document.getElementById('stack-analysis');
+
         if (!items.length) {
             if (emptyEl) emptyEl.classList.remove('hidden');
             if (analysisEl) analysisEl.classList.add('hidden');
-            if (SG.renderStackScore) SG.renderStackScore(0, 0, 0, t, 0, []);
+            if (SG.renderStackScore) SG.renderStackScore(0, 0, 0, t);
+            renderWarnings([]);
             renderInsights([], t);
             return;
         }
+
         if (emptyEl) emptyEl.classList.add('hidden');
         if (analysisEl) analysisEl.classList.remove('hidden');
 
         const slots = { morning: [], pre: [], intra: [], post: [], evening: [] };
         items.forEach(function (item) {
-            slots[SG.helpers.inferTimingSlot(item)].push(SG.helpers.buildScheduleBadge(item, lang));
+            const slot = SG.helpers.inferTimingSlot(item);
+            if (slots[slot]) slots[slot].push(SG.helpers.buildScheduleBadge(item, lang));
         });
         const empty = '<span class="text-[10px] text-slate-400 italic pl-1">—</span>';
         ['morning', 'pre', 'intra', 'post', 'evening'].forEach(function (slot) {
@@ -127,11 +159,10 @@
 
         const warnings = buildWarnings(items, lang);
         const insights = buildInsights(items, warnings, lang);
-        const synergies = SG.helpers.countSynergies(items);
-        const highConf = items.filter(function (item) { return item.confidence === 'high'; }).length;
+        const pairings = SG.helpers.countSynergies(items);
         renderWarnings(warnings);
         renderInsights(insights, t);
-        if (SG.renderStackScore) SG.renderStackScore(items.length, warnings.length, synergies, t, highConf, insights);
+        if (SG.renderStackScore) SG.renderStackScore(items.length, warnings.length, pairings, t);
     }
 
     SG.buildWarnings = buildWarnings;
