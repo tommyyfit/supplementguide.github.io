@@ -19,13 +19,21 @@
         overlay.id = 'mobile-stack-overlay';
         overlay.setAttribute('role', 'dialog');
         overlay.setAttribute('aria-modal', 'true');
-        overlay.setAttribute('aria-label', 'Supplement stack');
-        overlay.innerHTML = '<div class="stack-inner relative"><button type="button" class="stack-close-btn" aria-label="Close stack">✕</button></div>';
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.setAttribute('aria-label', SG.state.lang === 'cs' ? 'Zásobník doplňků' : 'Supplement stack');
+        const inner = document.createElement('div');
+        inner.className = 'stack-inner relative';
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'stack-close-btn';
+        closeBtn.setAttribute('aria-label', SG.state.lang === 'cs' ? 'Zavřít zásobník' : 'Close stack');
+        closeBtn.textContent = '✕';
+        inner.appendChild(closeBtn);
+        overlay.appendChild(inner);
         document.body.appendChild(overlay);
         SG.mobileOverlay = overlay;
-
-        const inner = overlay.querySelector('.stack-inner');
-        const closeBtn = overlay.querySelector('.stack-close-btn');
+        fab.setAttribute('aria-controls', overlay.id);
+        fab.setAttribute('aria-expanded', 'false');
         let previousFocus = null;
 
         function openStack() {
@@ -33,6 +41,7 @@
             previousFocus = document.activeElement;
             inner.appendChild(content);
             overlay.classList.add('active');
+            overlay.setAttribute('aria-hidden', 'false');
             document.body.classList.add('stack-open');
             fab.setAttribute('aria-expanded', 'true');
             closeBtn.focus();
@@ -41,6 +50,7 @@
         function closeStack() {
             if (!overlay.classList.contains('active')) return;
             overlay.classList.remove('active');
+            overlay.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('stack-open');
             fab.setAttribute('aria-expanded', 'false');
             if (placeholder.parentNode) placeholder.parentNode.insertBefore(content, placeholder);
