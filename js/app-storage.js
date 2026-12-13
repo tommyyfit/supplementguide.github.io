@@ -31,8 +31,8 @@
     function initSavedStacks() {
         try {
             const keys = [SG.constants.SAVED_KEY].concat(SG.constants.LEGACY_SAVED_KEYS);
-            const raw = keys.map(function (key) { return SG.safeStorage.get(key); }).find(Boolean) || '{}';
-            const parsed = JSON.parse(raw);
+            const raw = keys.map(function (key) { return SG.safeStorage.get(key); }).find(Boolean);
+            const parsed = raw ? JSON.parse(raw) : SG.state.savedStacks;
             SG.state.savedStacks = parsed && typeof parsed === 'object' && !Array.isArray(parsed)
                 ? Object.assign(Object.create(null), parsed)
                 : Object.create(null);
@@ -143,8 +143,13 @@
             confirmText: t.dialogConfirm
         });
         if (!ok) return;
+        const previous = SG.state.savedStacks[name];
         delete SG.state.savedStacks[name];
-        persistSavedStacks();
+        if (!persistSavedStacks()) {
+            SG.state.savedStacks[name] = previous;
+            SG.helpers.showToast(SG.state.lang === 'cs' ? 'Změnu se nepodařilo uložit.' : 'Could not save this change.', 'warn');
+            return;
+        }
         renderSavedStacks();
         SG.helpers.showToast(t.stackDeleted);
     }
