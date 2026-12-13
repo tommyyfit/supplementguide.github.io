@@ -27,7 +27,8 @@
 
     function toggleDarkMode() {
         SG.state.darkMode = !SG.state.darkMode;
-        localStorage.setItem('darkMode', String(SG.state.darkMode));
+        SG.safeStorage.set('darkMode', String(SG.state.darkMode));
+        SG.saveState();
         applyTheme(true);
     }
 
