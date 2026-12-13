@@ -106,15 +106,23 @@
             return;
         }
         element.classList.remove('hidden');
+        const lang = SG.state.lang;
+        const itemLabel = lang === 'cs'
+            ? (count === 1 ? 'položka' : count >= 2 && count <= 4 ? 'položky' : 'položek')
+            : (count === 1 ? 'item' : 'items');
+        const flagLabel = lang === 'cs' ? 'upozornění k ověření' : (flags === 1 ? 'note to review' : 'notes to review');
+        const pairingLabel = lang === 'cs'
+            ? (pairings === 1 ? 'katalogová vazba' : 'katalogových vazeb')
+            : (pairings === 1 ? 'catalogue pairing' : 'catalogue pairings');
         element.innerHTML = '' +
             '<div class="space-y-2">' +
                 '<div class="flex items-center justify-between gap-3">' +
                     '<p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">' + SG.helpers.esc(t.stackOverviewTitle) + '</p>' +
-                    '<strong class="text-sm font-black text-slate-900 dark:text-white">' + count + ' ' + SG.helpers.esc(t.stackOverviewItems) + '</strong>' +
+                    '<strong class="text-sm font-black text-slate-900 dark:text-white">' + count + ' ' + itemLabel + '</strong>' +
                 '</div>' +
                 '<div class="flex flex-wrap gap-2 text-[10px] font-bold">' +
-                    '<span class="px-2.5 py-1 rounded-lg bg-yellow-500/10 text-yellow-700 dark:text-yellow-300">' + flags + ' ' + SG.helpers.esc(t.stackOverviewFlags) + '</span>' +
-                    '<span class="px-2.5 py-1 rounded-lg bg-brand-500/10 text-brand-700 dark:text-brand-300">' + pairings + ' ' + SG.helpers.esc(t.stackOverviewPairings) + '</span>' +
+                    '<span class="px-2.5 py-1 rounded-lg bg-yellow-500/10 text-yellow-700 dark:text-yellow-300">' + flags + ' ' + SG.helpers.esc(flagLabel) + '</span>' +
+                    '<span class="px-2.5 py-1 rounded-lg bg-brand-500/10 text-brand-700 dark:text-brand-300">' + pairings + ' ' + SG.helpers.esc(pairingLabel) + '</span>' +
                 '</div>' +
                 '<p class="text-[10px] leading-relaxed text-slate-400 dark:text-slate-500">' + SG.helpers.esc(t.stackOverviewNote) + '</p>' +
             '</div>';
