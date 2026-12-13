@@ -1,5 +1,5 @@
 // =================================================================
-// --- SUPPLEMENTS DATABASE (57 ITEMS - V4.2.3 - BILINGUAL - RESEARCHED) ---
+// --- SUPPLEMENTS DATABASE (57 ITEMS - CATALOGUE SNAPSHOT - BILINGUAL) ---
 // =================================================================
 
 const supplements = [
