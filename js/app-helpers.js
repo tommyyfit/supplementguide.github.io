@@ -32,8 +32,6 @@
     }
 
     function getDosage(item, lang) {
-        if (Number(item.id) === 2) return Math.round((SG.state.weight || 80) * 0.35) + ' g';
-        if (Number(item.id) === 13) return 'max 400 mg';
         return (item.dosage && item.dosage[lang]) || item.dosage || '';
     }
 
@@ -68,7 +66,7 @@
         document.body.appendChild(anchor);
         anchor.click();
         anchor.remove();
-        URL.revokeObjectURL(url);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
     }
 
     function fallbackCopy(text, onSuccess) {
@@ -76,27 +74,34 @@
         area.value = text;
         area.style.position = 'fixed';
         area.style.opacity = '0';
+        area.setAttribute('readonly', '');
         document.body.appendChild(area);
         area.select();
+        let copied = false;
         try {
-            document.execCommand('copy');
-            if (onSuccess) onSuccess();
+            copied = document.execCommand('copy') === true;
         } catch (error) {
-            console.error(error);
+            console.warn('Clipboard fallback failed.', error);
         }
         area.remove();
+        if (copied) {
+            if (onSuccess) onSuccess();
+            return true;
+        }
+        showToast(SG.state.lang === 'cs' ? 'Kopírování se nepodařilo.' : 'Copying failed.', 'warn');
+        return false;
     }
 
     function copyToClipboard(text, onSuccess) {
         if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(function () {
+            return navigator.clipboard.writeText(text).then(function () {
                 if (onSuccess) onSuccess();
+                return true;
             }).catch(function () {
-                fallbackCopy(text, onSuccess);
+                return fallbackCopy(text, onSuccess);
             });
-            return;
         }
-        fallbackCopy(text, onSuccess);
+        return fallbackCopy(text, onSuccess);
     }
 
     function showToast(message, type) {
@@ -105,7 +110,11 @@
         const toast = document.createElement('div');
         const kind = type === 'warn' ? 'warn' : 'success';
         toast.className = 'toast flex items-center gap-2 border ' + (kind === 'warn' ? 'border-yellow-500/50' : 'border-brand-500/50');
-        toast.innerHTML = '<span>' + (kind === 'warn' ? '⚠️' : '✅') + '</span><span>' + esc(message) + '</span>';
+        const icon = document.createElement('span');
+        icon.textContent = kind === 'warn' ? '⚠️' : '✅';
+        const copy = document.createElement('span');
+        copy.textContent = String(message == null ? '' : message);
+        toast.append(icon, copy);
         container.appendChild(toast);
         setTimeout(function () {
             toast.style.opacity = '0';
@@ -115,14 +124,13 @@
 
     function itemHasToken(item, token) {
         const query = normalizeText(token);
-        const hay = []
+        if (!query || !item) return false;
+        const fields = []
             .concat(item.contains || [])
-            .concat([item.name && item.name.cs, item.name && item.name.en, item.description && item.description.cs, item.description && item.description.en])
-            .concat(item.conflict || [])
-            .concat(item.synergy || [])
+            .concat([item.name && item.name.cs, item.name && item.name.en])
             .filter(Boolean)
             .map(normalizeText);
-        return hay.some(function (part) { return part.indexOf(query) > -1; });
+        return fields.some(function (part) { return part === query || part.indexOf(query) > -1; });
     }
 
     function hasSynergy(a, b) {
@@ -137,12 +145,12 @@
         const tokensA = [a.name && a.name.cs, a.name && a.name.en].concat(a.contains || []).filter(Boolean).map(normalizeText).join(' ');
         const tokensB = [b.name && b.name.cs, b.name && b.name.en].concat(b.contains || []).filter(Boolean).map(normalizeText).join(' ');
         const groups = [
-            ['protein', 'whey', 'casein', 'eaa', 'amino'],
-            ['kofein', 'caffeine', 'pre-workout', 'tyrosine'],
-            ['magnesium'],
+            ['protein', 'whey', 'casein', 'eaa', 'amino acid', 'aminokyseliny', 'bílkoviny'],
+            ['kofein', 'caffeine'],
+            ['magnesium', 'hořčík'],
             ['zinek', 'zinc'],
-            ['omega', 'fish oil'],
-            ['probiotic', 'probiotics']
+            ['omega-3', 'omega 3', 'fish oil', 'rybí olej'],
+            ['probiotic', 'probiotics', 'probiotika']
         ];
         return groups.some(function (group) {
             const inA = group.some(function (token) { return tokensA.indexOf(token) > -1; });
@@ -219,41 +227,68 @@
         const stackItems = getStackItems().filter(function (other) { return Number(other.id) !== Number(item.id); });
         if (!stackItems.length) {
             return lang === 'cs'
-                ? 'Čistý kandidát do stacku. Bez zjevného překryvu a dobře se hodí jako základ.'
-                : 'A clean candidate for your stack. No obvious overlap and a solid foundational fit.';
-        }
-        const synergyMatch = stackItems.find(function (other) { return hasSynergy(item, other); });
-        if (synergyMatch) {
-            const partner = (synergyMatch.name && (synergyMatch.name[lang] || synergyMatch.name.cs)) || '';
-            return lang === 'cs'
-                ? 'Dobře zapadá k ' + partner + ' a dává v tomto stacku smysl.'
-                : 'Pairs well with ' + partner + ' and makes sense in this stack.';
+                ? 'Katalog zatím nemá s čím tuto položku porovnat. Nejde o potvrzení bezpečnosti ani vhodnosti.'
+                : 'There are no selected items to compare against. This does not confirm safety or suitability.';
         }
         const conflictMatch = stackItems.find(function (other) { return hasConflict(item, other); });
         if (conflictMatch) {
             const partner = (conflictMatch.name && (conflictMatch.name[lang] || conflictMatch.name.cs)) || '';
             return lang === 'cs'
-                ? 'Pozor na kombinaci s ' + partner + '. Tady už je dobré hlídat časování nebo dávku.'
-                : 'Watch the combination with ' + partner + '. Timing or dose should be handled more carefully.';
+                ? 'Katalog označuje možnou kolizi s položkou ' + partner + '. Ověř konkrétní kombinaci a dávky; seznam není úplnou kontrolou interakcí.'
+                : 'The catalogue flags a possible conflict with ' + partner + '. Verify the specific combination and doses; this is not a complete interaction check.';
+        }
+        const synergyMatch = stackItems.find(function (other) { return hasSynergy(item, other); });
+        if (synergyMatch) {
+            const partner = (synergyMatch.name && (synergyMatch.name[lang] || synergyMatch.name.cs)) || '';
+            return lang === 'cs'
+                ? 'Katalog uvádí možnou kombinaci s položkou ' + partner + '. Neznamená to prokázanou synergii ani potvrzení bezpečnosti.'
+                : 'The catalogue lists a possible pairing with ' + partner + '. This does not prove synergy or confirm safety.';
         }
         const overlapMatch = stackItems.find(function (other) { return isLikelyOverlap(item, other); });
         if (overlapMatch) {
             const partner = (overlapMatch.name && (overlapMatch.name[lang] || overlapMatch.name.cs)) || '';
             return lang === 'cs'
-                ? 'Může se překrývat s ' + partner + '. Zvaž, jestli oba produkty řeší jinou roli.'
-                : 'May overlap with ' + partner + '. Consider whether both products really serve a different job.';
+                ? 'Může se překrývat s položkou ' + partner + '. Zkontroluj hlavně celkový příjem stejné látky.'
+                : 'It may overlap with ' + partner + '. Check the total intake of the shared ingredient.';
         }
         return lang === 'cs'
-            ? 'Do současného stacku zapadá bez větších varování a působí jako rozumné doplnění.'
-            : 'Fits into the current stack without major warnings and looks like a reasonable add-on.';
+            ? 'Katalog mezi vybranými položkami neoznačil přímou vazbu. Absence upozornění ale neznamená, že je kombinace bezpečná.'
+            : 'The catalogue did not flag a direct relationship between these items. The absence of a warning does not mean the combination is safe.';
     }
 
     function encodeSharePayload(payload) {
-        return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        const json = JSON.stringify(payload);
+        if (typeof TextEncoder === 'function') {
+            const bytes = new TextEncoder().encode(json);
+            let binary = '';
+            bytes.forEach(function (byte) { binary += String.fromCharCode(byte); });
+            return btoa(binary);
+        }
+        return btoa(unescape(encodeURIComponent(json)));
     }
 
     function decodeSharePayload(encoded) {
-        return JSON.parse(decodeURIComponent(escape(atob(encoded))));
+        if (typeof encoded !== 'string' || !encoded || encoded.length > 4096) {
+            throw new Error('Invalid shared stack payload.');
+        }
+        const binary = atob(encoded);
+        let json;
+        if (typeof TextDecoder === 'function') {
+            const bytes = Uint8Array.from(binary, function (character) { return character.charCodeAt(0); });
+            json = new TextDecoder().decode(bytes);
+        } else {
+            json = decodeURIComponent(escape(binary));
+        }
+        return JSON.parse(json);
+    }
+
+    function safeExternalUrl(value) {
+        try {
+            const url = new URL(String(value), window.location.href);
+            return url.protocol === 'https:' ? url.href : '';
+        } catch (error) {
+            return '';
+        }
     }
 
     SG.helpers = {
@@ -279,6 +314,7 @@
         buildScheduleBadge: buildScheduleBadge,
         buildFitNote: buildFitNote,
         encodeSharePayload: encodeSharePayload,
-        decodeSharePayload: decodeSharePayload
+        decodeSharePayload: decodeSharePayload,
+        safeExternalUrl: safeExternalUrl
     };
 })();
