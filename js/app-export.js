@@ -19,7 +19,8 @@
             t.exportProfile + ': ' + (SG.state.gender === 'male' ? t.exportMale : t.exportFemale) + ', ' + SG.state.weight + ' kg',
             t.exportGenerated + ': ' + SG.helpers.getFormattedDate(),
             t.exportAuthor + ': tommyy.fit',
-            ''
+            '',
+            t.disclaimer
         ].join('\n');
     }
 
@@ -144,7 +145,7 @@
                 '</div>' +
             '</div>' +
             ['morning', 'pre', 'intra', 'post', 'evening'].map(renderSection).join('') +
-            '<div style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:10px;color:#9ca3af;text-align:center;">' + SG.helpers.esc(t.disclaimer) + ' · Supplement Guide V4.2.1 · tommyy.fit</div>';
+            '<div style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:10px;color:#9ca3af;text-align:center;">' + SG.helpers.esc(t.disclaimer) + ' · Supplement Guide ' + SG.constants.VERSION + ' · tommyy.fit</div>';
 
         if (typeof window.html2pdf !== 'function') {
             SG.helpers.showToast(SG.state.lang === 'cs' ? 'PDF export není dostupný offline.' : 'PDF export is not available offline.', 'warn');
@@ -152,15 +153,23 @@
             return;
         }
 
-        window.html2pdf().set({
-            margin: 10,
-            filename: SG.helpers.getFileName('pdf'),
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        }).from(wrapper).save().then(function () {
-            SG.helpers.showToast(window.uiTranslations[lang].pdfExportReady);
-        });
+        try {
+            window.html2pdf().set({
+                margin: 10,
+                filename: SG.helpers.getFileName('pdf'),
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(wrapper).save().then(function () {
+                SG.helpers.showToast(window.uiTranslations[lang].pdfExportReady);
+            }).catch(function (error) {
+                console.warn('PDF export failed.', error);
+                SG.helpers.showToast(lang === 'cs' ? 'PDF export se nepodařil.' : 'PDF export failed.', 'warn');
+            });
+        } catch (error) {
+            console.warn('PDF export could not start.', error);
+            SG.helpers.showToast(lang === 'cs' ? 'PDF export se nepodařil.' : 'PDF export failed.', 'warn');
+        }
         closeExportModal();
     }
 
