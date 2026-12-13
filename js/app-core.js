@@ -71,7 +71,7 @@
             raw = SG.safeStorage.get(key);
             if (raw) break;
         }
-        if (!raw) return;
+        if (!raw || raw.length > 512 * 1024) return;
 
         try {
             const parsed = JSON.parse(raw);
