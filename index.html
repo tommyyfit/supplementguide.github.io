@@ -2,13 +2,13 @@
 <html lang="cs" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=no" />
-    <title>Supplement Guide V4.2.3 | Your personal biohacking stack</title>
-    <meta name="description" content="Build a smarter supplement stack with polished guidance, comparison, exports and local-first planning." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supplement Guide V4.3.0 | Personal supplement reference</title>
+    <meta name="description" content="Organize supplement references, compare entries and export a personal stack. Informational tool, not medical advice." />
     <meta name="author" content="tommyyfit" />
     <meta name="theme-color" content="#007AFF" />
     <meta name="color-scheme" content="light dark" />
-    <meta property="og:title" content="Supplement Guide V4.2.3" />
+    <meta property="og:title" content="Supplement Guide V4.3.0" />
     <meta property="og:description" content="Your personal biohacking stack with planning, exports and local-first guidance." />
     <meta property="og:type" content="website" />
 
@@ -30,7 +30,8 @@
 
     <script>
         (function () {
-            const isDark = localStorage.getItem('darkMode') === 'true';
+            let isDark = false;
+            try { isDark = window.localStorage.getItem('darkMode') === 'true'; } catch (error) {}
             document.documentElement.classList.toggle('dark', isDark);
             window.__SG_DARK__ = isDark;
             document.addEventListener('DOMContentLoaded', function () {
@@ -39,7 +40,7 @@
         })();
     </script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 
 <body class="antialiased min-h-screen flex flex-col bg-[#F2F2F7] dark:bg-black text-slate-900 dark:text-white transition-colors duration-300 selection:bg-brand-500 selection:text-white pb-20 lg:pb-0">
@@ -759,7 +760,7 @@
     
 <script src="translations.js"></script>
 <script src="supplements.js"></script>
-<script src="script.js"></script>
 <script src="updates.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
