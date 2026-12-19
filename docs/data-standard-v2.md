@@ -27,7 +27,14 @@ The catalogue is a source-aware reference dataset, not a medical recommendation 
 7. A contribution must reference an existing ingredient, a source belonging to the product, a positive amount, a supported basis and an allowed verification status.
 8. Source-conflicted products and products with ambiguous/family-only variants are not automatically included in verified totals.
 9. Contributions are grouped only when ingredient reference, component, unit and amount kind match. No silent unit conversion or cross-form summation.
-10. A manually selected ingredient and a product-derived contribution are kept separate until the standalone ingredient has a structured dose. The UI warns about overlap instead of guessing.
+10. A manually selected ingredient and a product-derived contribution are kept separate until the standalone ingredient has a structured dose. The UI warns only when canonical ingredient references match; name/token similarity is never treated as an ingredient overlap or interaction.
+11. Legacy confidence labels and free-text synergy/conflict lists are not evidence grades or clinical relations. They are retained only as unverified historical metadata and are never used by the decision logic.
+
+## Evidence review and interactions
+
+The default state for legacy ingredient records is needs_review. A record may become reviewed only when the reviewed claims are scoped, the supporting sources are attached, and the review date and reviewer role are recorded. The old high/medium/low fields have no published scoring method and must not be interpreted as evidence certainty.
+
+Pairings and interactions are separate structured records. A reviewed relation must include exact target item IDs, source IDs, review date and reviewer role. A name match, free-text label or legacy synergy/conflict string never creates an interaction. Missing records do not establish safety.
 
 ## Source and verification statuses
 
@@ -70,8 +77,8 @@ Store claim text only when needed for review, together with the exact authorised
 
 ## Compatibility and migration
 
-The existing ingredient-only stack remains unchanged. Product selections are stored separately as productStack: [{ productId, servings }]. Older backups without productStack remain valid and load as an empty product selection. New backups and share links include both arrays.
+The existing ingredient-only stack remains unchanged. Product selections are stored separately as productStack: [{ productId, servings }]. Older backups without productStack remain valid and load as an empty product selection. New backups and share links include only ingredient IDs and product IDs with serving counts. Demographic fields are ignored during legacy import and are no longer stored, exported or shared.
 
 ## Validation
 
-Run npm run verify. The checks validate JavaScript syntax, source provenance, product/ingredient references, variant statuses, contribution eligibility, the 20-entry Czech screening dataset and the v2 schema structure.
+Run npm run verify. The checks validate JavaScript syntax, dynamic module paths, source provenance, product/ingredient references, variant statuses, contribution eligibility, evidence-review metadata, privacy migration, timing defaults, reviewed-only relations, the 20-entry Czech screening dataset and the v2 schema structure.
