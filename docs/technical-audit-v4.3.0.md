@@ -33,6 +33,7 @@ This repository is the authoritative working project. TOMMYY-STORAGE archives ar
 12. Limited interaction warnings and pairings to structured, reviewed, sourced relations; token/name similarity no longer produces health warnings.
 13. Kept unknown timing in the anytime group.
 14. Removed weight and sex from application state, UI, local profiles, backups, exports and share links. Legacy local keys are migrated and removed after successful persistence; legacy imports ignore these fields.
+15. Added source-field provenance to every product serving, numeric fact and contribution, and validated the complete 8-product catalogue against the JSON Schema rather than checking only that the schema file exists.
 
 ## Product evidence status at audit time
 
