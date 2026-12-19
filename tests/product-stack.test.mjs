@@ -55,7 +55,7 @@ test('only source-backed, non-conflicted and precisely identified variants contr
   assert.equal(byComponent.get('dha').amount, 480);
   assert.equal(byComponent.get('elemental_magnesium').amount, 112.5);
   assert.equal(byComponent.get('protein').amount, 22);
-  assert.equal(byComponent.has('creatine_monohydrate'), false);
+  assert.equal(byComponent.get('creatine_monohydrate').amount, 5);
   assert.equal(totals.some((item) => item.productIds.includes('gb-magnesium-90')), false);
 });
 test('conflicts and ingredient/product overlap are surfaced instead of silently combined', () => {
