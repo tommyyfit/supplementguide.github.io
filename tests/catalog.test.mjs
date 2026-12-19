@@ -59,3 +59,11 @@ test('legacy confidence and text-only relations remain unverified metadata', () 
     if (item.legacyConfidenceUncalibrated != null) assert.ok(['high', 'medium', 'low'].includes(item.legacyConfidenceUncalibrated));
   }
 });
+
+test('Vilgain whey classification conflict stays separate from its nutrition fact', () => {
+  const product = products.find((item) => item.id === 'vilgain-whey-unflavoured-1kg');
+  assert.equal(product.productType, 'unknown');
+  assert.equal(product.classificationStatus, 'conflicting_manufacturer_fields');
+  assert.equal(product.verification.status, 'manufacturer_page_checked');
+  assert.ok(product.contributions.every((item) => item.contributionType === 'nutrition'));
+});
