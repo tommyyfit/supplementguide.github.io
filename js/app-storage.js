@@ -172,8 +172,6 @@
             createdAt: new Date().toISOString(),
             stack: SG.state.stack,
             productStack: SG.products.normalizeProductStack(SG.state.productStack),
-            weight: SG.state.weight,
-            gender: SG.state.gender,
             lang: SG.state.lang
         };
         SG.helpers.downloadFile(SG.helpers.getFileName('json'), JSON.stringify(payload, null, 2), 'application/json');
@@ -224,8 +222,6 @@
             const payload = {
                 stack: SG.state.stack,
                 productStack: SG.products.normalizeProductStack(SG.state.productStack),
-                weight: SG.state.weight,
-                gender: SG.state.gender
             };
             const url = new URL(location.href);
             url.searchParams.set('stack', SG.helpers.encodeSharePayload(payload));
