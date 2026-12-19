@@ -17,7 +17,8 @@
         setText('m-desc', needsReview ? t.legacyPendingDescription : ((item.description && (item.description[lang] || item.description.cs)) || ''));
         setText('m-category', (t.cats && t.cats[item.category]) || item.category);
         setText('m-dosage', SG.helpers.getDosage(item, lang));
-        setText('m-dose-note', needsReview ? t.legacyDoseNote : t.manufacturerDoseNote);\n        const reviewNote = document.getElementById('m-review-note'); if (reviewNote) { reviewNote.classList.toggle('hidden', !needsReview); reviewNote.innerText = needsReview ? t.reviewPending : ''; }
+        setText('m-dose-note', needsReview ? t.legacyDoseNote : t.manufacturerDoseNote);
+        const reviewNote = document.getElementById('m-review-note'); if (reviewNote) { reviewNote.classList.toggle('hidden', !needsReview); reviewNote.innerText = needsReview ? t.reviewPending : ''; }
         setText('m-timing', (item.timing && (item.timing[lang] || item.timing.cs)) || '');
 
         const fitNote = document.getElementById('m-fit-note');

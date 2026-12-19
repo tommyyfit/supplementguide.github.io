@@ -32,7 +32,7 @@
         }
     };
 
-    SG.state = { catalogView: 'ingredients', brandFilter: 'all', stack: [],
+    SG.state = { catalogView: 'ingredients', brandFilter: 'all', stack: [], productStack: [],
         weight: 80,
         gender: 'male',
         search: '',
@@ -76,7 +76,7 @@
         try {
             const parsed = JSON.parse(raw);
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
-            ['stack','weight','gender','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter'].forEach(function (key) {
+            ['stack','productStack','weight','gender','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter'].forEach(function (key) {
                 if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
             });
         } catch (error) {
@@ -102,6 +102,7 @@
         }
 
         SG.state.stack = cleanIds(SG.state.stack, validIds.size);
+        SG.state.productStack = SG.products ? SG.products.normalizeProductStack(SG.state.productStack) : [];
         SG.state.compareList = cleanIds(SG.state.compareList, 3);
 
         const saved = SG.state.savedStacks;

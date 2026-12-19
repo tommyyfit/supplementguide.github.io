@@ -16,6 +16,9 @@
     window.shareStack = function () { return SG.storage.shareStack(); };
     window.exportStackJSON = function () { return SG.storage.exportStackJSON(); };
     window.triggerImportJSON = function () { return SG.storage.triggerImportJSON(); };
+    window.addProductToStack = function (id) { return SG.products.addToStack(id); };
+    window.changeProductServings = function (id, delta) { return SG.products.changeServings(id, delta); };
+    window.removeProductFromStack = function (id) { return SG.products.removeFromStack(id); };
 
     function boot() {
         if (!window.supplements && typeof supplements !== 'undefined') window.supplements = supplements;

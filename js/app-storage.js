@@ -9,14 +9,15 @@
         const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
         Object.keys(SG.state.savedStacks || {}).forEach(function (name) {
             const entry = SG.state.savedStacks[name];
-            if (!entry || !Array.isArray(entry.stack)) {
+            if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
                 delete SG.state.savedStacks[name];
                 return;
             }
-            entry.stack = Array.from(new Set(entry.stack.map(Number).filter(function (id) {
+            entry.stack = Array.from(new Set((Array.isArray(entry.stack) ? entry.stack : []).map(Number).filter(function (id) {
                 return Number.isSafeInteger(id) && valid.has(id);
             })));
-            if (!entry.stack.length) {
+            entry.productStack = SG.products.normalizeProductStack(entry.productStack);
+            if (!entry.stack.length && !entry.productStack.length) {
                 delete SG.state.savedStacks[name];
                 return;
             }
@@ -83,7 +84,7 @@
 
     async function saveStackProfile() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length) {
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
             return;
         }
@@ -108,6 +109,7 @@
         const previous = SG.state.savedStacks[name];
         SG.state.savedStacks[name] = {
             stack: (SG.state.stack || []).slice(),
+            productStack: SG.products.normalizeProductStack(SG.state.productStack),
             weight: SG.state.weight,
             gender: SG.state.gender,
             date: new Date().toISOString()
@@ -125,7 +127,7 @@
     async function loadSavedStack(name) {
         const t = window.uiTranslations[SG.state.lang];
         const data = SG.state.savedStacks[name];
-        if (!data || !Array.isArray(data.stack)) return;
+        if (!data || (!Array.isArray(data.stack) && !Array.isArray(data.productStack))) return;
         const ok = await SG.dialogs.showConfirm({
             title: t.confirmLoadTitle,
             message: t.loadConfirm.replace('{name}', name),
@@ -133,9 +135,10 @@
         });
         if (!ok) return;
         const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
-        SG.state.stack = Array.from(new Set(data.stack.map(Number).filter(function (id) {
+        SG.state.stack = Array.from(new Set((Array.isArray(data.stack) ? data.stack : []).map(Number).filter(function (id) {
             return Number.isSafeInteger(id) && valid.has(id);
         })));
+        SG.state.productStack = SG.products.normalizeProductStack(data.productStack);
         const weight = Number(data.weight);
         SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : SG.state.weight;
         SG.state.gender = data.gender === 'female' ? 'female' : 'male';
@@ -165,7 +168,7 @@
 
     function exportStackJSON() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length) {
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
             return;
         }
@@ -173,6 +176,7 @@
             app: 'Supplement Guide ' + SG.constants.VERSION,
             createdAt: new Date().toISOString(),
             stack: SG.state.stack,
+            productStack: SG.products.normalizeProductStack(SG.state.productStack),
             weight: SG.state.weight,
             gender: SG.state.gender,
             lang: SG.state.lang
@@ -194,16 +198,18 @@
             if (file.size > 256 * 1024) throw new Error('Import file is too large.');
             const text = await file.text();
             const parsed = JSON.parse(text);
-            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !Array.isArray(parsed.stack) || parsed.stack.length > 100) {
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || (parsed.stack != null && !Array.isArray(parsed.stack)) || (parsed.productStack != null && !Array.isArray(parsed.productStack)) || (parsed.stack || []).length > 100 || (parsed.productStack || []).length > 40) {
                 throw new Error('Invalid stack backup.');
             }
             const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
-            const stack = Array.from(new Set(parsed.stack.map(Number).filter(function (id) {
+            const stack = Array.from(new Set((parsed.stack || []).map(Number).filter(function (id) {
                 return Number.isSafeInteger(id) && valid.has(id);
             })));
-            if (!stack.length) throw new Error('No valid supplement IDs in backup.');
+            const productStack = SG.products.normalizeProductStack(parsed.productStack);
+            if (!stack.length && !productStack.length) throw new Error('No valid items in backup.');
             const weight = Number(parsed.weight);
             SG.state.stack = stack;
+            SG.state.productStack = productStack;
             SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : SG.state.weight;
             SG.state.gender = parsed.gender === 'female' ? 'female' : 'male';
             SG.syncProfileInputs();
@@ -219,13 +225,14 @@
 
     function shareStack() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length) {
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
             return;
         }
         try {
             const payload = {
                 stack: SG.state.stack,
+                productStack: SG.products.normalizeProductStack(SG.state.productStack),
                 weight: SG.state.weight,
                 gender: SG.state.gender
             };
@@ -247,16 +254,18 @@
         try {
             if (encoded.length > 4096) throw new Error('Shared stack URL is too long.');
             const data = SG.helpers.decodeSharePayload(encoded);
-            if (!data || typeof data !== 'object' || !Array.isArray(data.stack) || data.stack.length > 100) {
+            if (!data || typeof data !== 'object' || (data.stack != null && !Array.isArray(data.stack)) || (data.productStack != null && !Array.isArray(data.productStack)) || (data.stack || []).length > 100 || (data.productStack || []).length > 40) {
                 throw new Error('Invalid shared stack.');
             }
             const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
-            const stack = Array.from(new Set(data.stack.map(Number).filter(function (id) {
+            const stack = Array.from(new Set((data.stack || []).map(Number).filter(function (id) {
                 return Number.isSafeInteger(id) && valid.has(id);
             })));
-            if (!stack.length) throw new Error('Shared stack contains no valid items.');
+            const productStack = SG.products.normalizeProductStack(data.productStack);
+            if (!stack.length && !productStack.length) throw new Error('Shared stack contains no valid items.');
             const weight = Number(data.weight);
             SG.state.stack = stack;
+            SG.state.productStack = productStack;
             SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : SG.state.weight;
             SG.state.gender = data.gender === 'female' ? 'female' : 'male';
             SG.syncProfileInputs();

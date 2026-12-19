@@ -120,14 +120,21 @@
         const items = SG.helpers.getStackItems();
         const lang = SG.state.lang;
         const t = window.uiTranslations[lang];
+        const selectedProducts = SG.products ? SG.products.getSelectedProducts() : [];
+        if (SG.products) SG.products.renderProductStack();
+        const totalCount = items.length + selectedProducts.length;
         const countEl = document.getElementById('stack-count');
-        if (countEl) countEl.innerText = String(items.length);
+        if (countEl) countEl.innerText = String(totalCount);
         const profile = document.getElementById('profile-display');
         if (profile) profile.innerText = (SG.state.gender === 'male' ? t.man : t.woman) + ', ' + SG.state.weight + ' kg';
         const emptyEl = document.getElementById('stack-empty');
         const analysisEl = document.getElementById('stack-analysis');
 
-        if (!items.length) {
+        if (!totalCount) {
+            ['morning', 'pre', 'intra', 'post', 'evening', 'anytime'].forEach(function (slot) {
+                const target = document.getElementById('schedule-' + slot);
+                if (target) target.innerHTML = '<span class="text-[10px] text-slate-400 italic pl-1">—</span>';
+            });
             if (emptyEl) emptyEl.classList.remove('hidden');
             if (analysisEl) analysisEl.classList.add('hidden');
             if (SG.renderStackScore) SG.renderStackScore(0, 0, 0, t);
@@ -157,12 +164,12 @@
             }, { once: true });
         });
 
-        const warnings = buildWarnings(items, lang);
-        const insights = buildInsights(items, warnings, lang);
+        const warnings = buildWarnings(items, lang).concat(SG.products ? SG.products.buildWarnings(lang) : []);
+        const insights = items.length ? buildInsights(items, warnings, lang) : [];
         const pairings = SG.helpers.countSynergies(items);
         renderWarnings(warnings);
         renderInsights(insights, t);
-        if (SG.renderStackScore) SG.renderStackScore(items.length, warnings.length, pairings, t);
+        if (SG.renderStackScore) SG.renderStackScore(totalCount, warnings.length, pairings, t);
     }
 
     SG.buildWarnings = buildWarnings;

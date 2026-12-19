@@ -41,6 +41,7 @@
         });
         if (!ok) return;
         SG.state.stack = [];
+        SG.state.productStack = [];
         SG.syncUI();
     }
 
