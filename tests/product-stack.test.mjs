@@ -55,6 +55,8 @@ test('only source-backed, non-conflicted and precisely identified variants contr
   assert.equal(byComponent.get('dha').amount, 480);
   assert.equal(byComponent.get('elemental_magnesium').amount, 112.5);
   assert.equal(byComponent.get('protein').amount, 22);
+  assert.equal(byComponent.get('protein').contributionType, 'nutrition');
+  assert.equal(byComponent.get('epa').contributionType, 'supplement_active');
   assert.equal(byComponent.get('creatine_monohydrate').amount, 5);
   assert.equal(totals.some((item) => item.productIds.includes('gb-magnesium-90')), false);
 });
