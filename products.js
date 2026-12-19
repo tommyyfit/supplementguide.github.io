@@ -1,12 +1,735 @@
 window.supplementProducts=[
-{id:"gb-creatine-500g",brandId:"gymbeam",name:{cs:"100 % Kreatin monohydrát",en:"100% Creatine Monohydrate"},variant:{cs:"Bez příchuti · 500 g · sáček",en:"Unflavoured · 500 g · pouch"},variantVerificationStatus:"page_selected_variant",category:"Síla",productType:"food_supplement",manufacturerCategoryLabel:{cs:"Doplněk stravy",en:"Food supplement"},classificationStatus:"manufacturer_label",productUrl:"https://gymbeam.cz/100-kreatin-monohydrat-gymbeam.html",manufacturerServing:{sourceId:"gb-creatine",sourceField:"serving",amount:5,unit:"g",text:{cs:"5 g (1 odměrka) na porci.",en:"5 g (1 scoop) per serving."}},facts:[{label:{cs:"Kreatin monohydrát",en:"Creatine monohydrate"},amount:5,unit:"g",sourceId:"gb-creatine",sourceField:"active_amount",basis:"per_manufacturer_serving"}],contributions:[{ingredientRef:1,componentKey:"creatine_monohydrate",label:{cs:"Kreatin monohydrát",en:"Creatine monohydrate"},amount:5,unit:"g",amountKind:"compound_mass",contributionType:"supplement_active",basis:"per_manufacturer_serving",sourceId:"gb-creatine",sourceField:"active_amount",verificationStatus:"manufacturer_page_checked"}],ingredientRefs:[1],sources:[{id:"gb-creatine",type:"manufacturer_product_page",url:"https://gymbeam.cz/100-kreatin-monohydrat-gymbeam.html",publisher:"GymBeam",accessedAt:"2026-12-19",supports:["variant","serving","active_amount"]}],verification:{status:"manufacturer_page_checked",checkedAt:"2026-12-19",note:{cs:"Varianta bez příchuti 500 g. Ověřena stránka, nikoli fyzické balení nebo šarže.",en:"Unflavoured 500 g variant. Page checked, not the physical pack or batch."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
-{id:"gb-magnesium-90",brandId:"gymbeam",name:{cs:"Magnézium chelát (bisglycinát)",en:"Magnesium Chelate (Bisglycinate)"},variant:{cs:"90 kapslí",en:"90 capsules"},variantVerificationStatus:"family_page_only",category:"Zdraví",productType:"food_supplement",manufacturerCategoryLabel:{cs:"Doplněk stravy",en:"Food supplement"},classificationStatus:"manufacturer_label",productUrl:"https://gymbeam.cz/magnezium-chelat-bisglycinat-gymbeam.html",manufacturerServing:{sourceId:"gb-magnesium",sourceField:"serving",amount:3,unit:"capsules",text:{cs:"3 kapsle podle stránky výrobce.",en:"3 capsules per manufacturer page."}},facts:[{label:{cs:"Elementární hořčík",en:"Elemental magnesium"},amount:225,unit:"mg",sourceId:"gb-magnesium",sourceField:"elemental_amount",basis:"per_manufacturer_serving"},{label:{cs:"Bisglycinát hořečnatý",en:"Magnesium bisglycinate compound"},amount:1875,unit:"mg",sourceId:"gb-magnesium",sourceField:"compound_amount",basis:"per_manufacturer_serving"}],ingredientRefs:[24],sources:[{id:"gb-magnesium",type:"manufacturer_product_page",url:"https://gymbeam.cz/magnezium-chelat-bisglycinat-gymbeam.html",publisher:"GymBeam",accessedAt:"2026-12-19",supports:["serving","elemental_amount","compound_amount"]}],verification:{status:"source_conflict",checkedAt:"2026-12-19",note:{cs:"Aktuální stránka uvádí 225 mg elementárního hořčíku ve 3 kapslích. Starší zákaznická otázka zmiňuje rozdíl proti 375 mg na obalu. Ověř etiketu konkrétního balení.",en:"Current page lists 225 mg elemental magnesium in 3 capsules. An older customer question mentions 375 mg on a pack. Check the exact current label."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
-{id:"gb-omega3-240",brandId:"gymbeam",name:{cs:"Omega 3",en:"Omega 3"},variant:{cs:"240 kapslí · 120 dávek (varianta zobrazená při kontrole)",en:"240 capsules · 120 servings (variant shown when checked)"},variantVerificationStatus:"page_selected_variant",category:"Zdraví",productType:"food_supplement",manufacturerCategoryLabel:{cs:"Doplněk stravy",en:"Food supplement"},classificationStatus:"manufacturer_label",productUrl:"https://gymbeam.cz/omega-3-gym-beam.html",manufacturerServing:{sourceId:"gb-omega3",sourceField:"serving",amount:2,unit:"capsules",text:{cs:"2 kapsle jako denní dávka výrobce.",en:"2 capsules as manufacturer daily serving."}},facts:[{label:{cs:"EPA",en:"EPA"},amount:360,unit:"mg",sourceId:"gb-omega3",sourceField:"epa",basis:"per_manufacturer_serving"},{label:{cs:"DHA",en:"DHA"},amount:240,unit:"mg",sourceId:"gb-omega3",sourceField:"dha",basis:"per_manufacturer_serving"}],contributions:[{ingredientRef:26,componentKey:"epa",label:{cs:"EPA",en:"EPA"},amount:360,unit:"mg",amountKind:"fatty_acid_amount",contributionType:"supplement_active",basis:"per_manufacturer_serving",sourceId:"gb-omega3",sourceField:"epa",verificationStatus:"manufacturer_page_checked"},{ingredientRef:26,componentKey:"dha",label:{cs:"DHA",en:"DHA"},amount:240,unit:"mg",amountKind:"fatty_acid_amount",contributionType:"supplement_active",basis:"per_manufacturer_serving",sourceId:"gb-omega3",sourceField:"dha",verificationStatus:"manufacturer_page_checked"}],ingredientRefs:[26],sources:[{id:"gb-omega3",type:"manufacturer_product_page",url:"https://gymbeam.cz/omega-3-gym-beam.html",publisher:"GymBeam",accessedAt:"2026-12-19",supports:["page_selected_240_capsule_variant","serving","epa","dha"]}],verification:{status:"manufacturer_page_checked",checkedAt:"2026-12-19",note:{cs:"Stránka při kontrole zobrazovala variantu 240 kapslí. Denní porce jsou 2 kapsle a stránka uvádí 360 mg EPA + 240 mg DHA. Výběr varianty se může na stránce změnit; nejde o laboratorní kontrolu šarže.",en:"The page showed the 240-capsule variant when checked. The daily serving is 2 capsules and the page lists 360 mg EPA + 240 mg DHA. The selected variant may change; this is not a batch test."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
-{id:"gb-just-whey-choc-1kg",brandId:"gymbeam",name:{cs:"Just Whey Grass-Fed Protein",en:"Just Whey Grass-Fed Protein"},variant:{cs:"Čokoládový milkshake · 1 000 g (varianta zobrazená při kontrole)",en:"Chocolate milkshake · 1,000 g (variant shown when checked)"},variantVerificationStatus:"page_selected_variant",category:"Síla",productType:"unknown",manufacturerCategoryLabel:{cs:"Potraviny pro zvláštní výživu / výživový doplněk (rozpor na stránce)",en:"Food for special dietary use / food supplement (conflicting page fields)"},classificationStatus:"conflicting_manufacturer_fields",productUrl:"https://gymbeam.cz/just-whey-gymbeam.html",manufacturerServing:{sourceId:"gb-whey",sourceField:"serving",amount:30,unit:"g",text:{cs:"30 g porce podle nutriční tabulky.",en:"30 g serving according to nutrition table."}},facts:[{label:{cs:"Bílkoviny",en:"Protein"},amount:22,unit:"g",qualifier:"minimum",sourceId:"gb-whey",sourceField:"protein_minimum",basis:"per_manufacturer_serving"}],ingredientRefs:[2],sources:[{id:"gb-whey",type:"manufacturer_product_page",url:"https://gymbeam.cz/just-whey-gymbeam.html",publisher:"GymBeam",accessedAt:"2026-12-19",supports:["variant","serving","protein_minimum","manufacturer_category_text","warning_text"]}],verification:{status:"source_conflict",checkedAt:"2026-12-19",note:{cs:"Aktuální stránka zobrazuje variantu 1 000 g, čokoládový milkshake, porci 30 g a nejméně 22 g bílkovin. V detailech je právní kategorie „Potraviny pro zvláštní výživu“, ale upozornění současně říká „Výživový doplněk“. Klasifikace zůstává nevyřešená a hodnoty se nezapočítávají.",en:"The current page shows the 1,000 g chocolate milkshake variant, a 30 g serving and at least 22 g protein. Product details say 'food for special dietary use', while the warning says 'food supplement'. Classification remains unresolved and values are excluded from totals."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
-{id:"vilgain-creatine-300",brandId:"vilgain",name:{cs:"Kreatin",en:"Creatine"},variant:{cs:"Bez příchutě · 300 g",en:"Unflavoured · 300 g"},variantVerificationStatus:"ambiguous_variant",category:"Síla",productType:"food_supplement",manufacturerCategoryLabel:{cs:"Doplněk stravy",en:"Food supplement"},classificationStatus:"manufacturer_label",productUrl:"https://vilgain.cz/vilgain-kreatin/bez-prichute-300-g-46888",manufacturerServing:{sourceId:"vilgain-creatine",sourceField:"serving",amount:5,unit:"g",text:{cs:"5 g (1 odměrka), varianta bez příchuti 300 g.",en:"5 g (1 scoop), unflavoured 300 g variant."}},facts:[{label:{cs:"Kreatin monohydrát",en:"Creatine monohydrate"},amount:5,unit:"g",sourceId:"vilgain-creatine",sourceField:"creatine_amount",basis:"per_manufacturer_serving"}],ingredientRefs:[1],sources:[{id:"vilgain-creatine",type:"manufacturer_product_page",url:"https://vilgain.cz/vilgain-kreatin/bez-prichute-300-g-46888",publisher:"Vilgain",accessedAt:"2026-12-19",supports:["variant","serving","creatine_amount"]}],verification:{status:"source_conflict",checkedAt:"2026-12-19",note:{cs:"Stránka obsahuje několik variant kreatinu a tabulky s rozdílnými množstvími (5 g a 4,5 g monohydrátu na 5g porci). Bez jednoznačného propojení tabulky s vybranou variantou 300 g bez příchuti není množství započítáváno do součtů.",en:"The page contains several creatine variants and tables with different amounts (5 g and 4.5 g monohydrate per 5 g serving). Without an unambiguous mapping to the selected 300 g unflavoured variant, the amount is excluded from totals."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
-{id:"vilgain-magnesium-90",brandId:"vilgain",name:{cs:"Hořčík bisglycinát",en:"Magnesium Bisglycinate"},variant:{cs:"90 kapslí",en:"90 capsules"},variantVerificationStatus:"exact_variant_url",category:"Zdraví",productType:"food_supplement",manufacturerCategoryLabel:{cs:"Doplněk stravy",en:"Food supplement"},classificationStatus:"manufacturer_label",productUrl:"https://vilgain.cz/vilgain-horcik-bisglycinat/90-kapsli-42170",manufacturerServing:{sourceId:"vilgain-magnesium",sourceField:"serving",amount:3,unit:"capsules",text:{cs:"3 kapsle; 90 kapslí obsahuje 30 dávek.",en:"3 capsules; 90 capsules contain 30 servings."}},facts:[{label:{cs:"Elementární hořčík",en:"Elemental magnesium"},amount:225,unit:"mg",sourceId:"vilgain-magnesium",sourceField:"elemental_amount",basis:"per_manufacturer_serving"}],contributions:[{ingredientRef:24,componentKey:"elemental_magnesium",label:{cs:"Elementární hořčík",en:"Elemental magnesium"},amount:225,unit:"mg",amountKind:"elemental_mineral_amount",contributionType:"supplement_active",basis:"per_manufacturer_serving",sourceId:"vilgain-magnesium",sourceField:"elemental_amount",verificationStatus:"manufacturer_page_checked"}],ingredientRefs:[24],sources:[{id:"vilgain-magnesium",type:"manufacturer_product_page",url:"https://vilgain.cz/vilgain-horcik-bisglycinat/90-kapsli-42170",publisher:"Vilgain",accessedAt:"2026-12-19",supports:["variant","serving","elemental_amount"]}],verification:{status:"manufacturer_page_checked",checkedAt:"2026-12-19",note:{cs:"Stránka uvádí 225 mg hořčíku ve 3 kapslích. Ověřena stránka, nikoli fyzické balení nebo šarže.",en:"Page lists 225 mg magnesium in 3 capsules. Page checked, not physical pack or batch."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
-{id:"vilgain-d3k2-30ml",brandId:"vilgain",name:{cs:"Vitamin D3 + K2 MK-7",en:"Vitamin D3 + K2 MK-7"},variant:{cs:"30 ml · pumpička",en:"30 ml · pump dispenser"},variantVerificationStatus:"exact_variant_url",category:"Zdraví",productType:"food_supplement",manufacturerCategoryLabel:{cs:"Doplněk stravy",en:"Food supplement"},classificationStatus:"manufacturer_label",productUrl:"https://vilgain.cz/vilgain-vitamin-d3-k2/30-ml-42453",manufacturerServing:{sourceId:"vilgain-d3k2",sourceField:"serving",amount:0.2,unit:"ml",text:{cs:"2 stlačení pumpičky = 0,2 ml podle upřesnění podpory výrobce.",en:"2 pump presses = 0.2 ml per manufacturer support."}},facts:[{label:{cs:"Vitamin D3",en:"Vitamin D3"},amount:1000,unit:"IU",sourceId:"vilgain-d3k2",sourceField:"d3",basis:"per_manufacturer_serving"},{label:{cs:"Vitamin K2 MK-7",en:"Vitamin K2 MK-7"},amount:50,unit:"µg",sourceId:"vilgain-d3k2",sourceField:"k2",basis:"per_manufacturer_serving"}],ingredientRefs:[27,28],sources:[{id:"vilgain-d3k2",type:"manufacturer_product_page",url:"https://vilgain.cz/vilgain-vitamin-d3-k2/30-ml-42453",publisher:"Vilgain",accessedAt:"2026-12-19",supports:["serving","d3","k2"]},{id:"vilgain-d3k2-support",type:"manufacturer_product_discussion",url:"https://vilgain.cz/vilgain-vitamin-d3-k2/diskuze",publisher:"Vilgain",accessedAt:"2026-12-19",supports:["pump_clarification","label_discrepancy"]}],verification:{status:"source_conflict",checkedAt:"2026-12-19",note:{cs:"Podpora výrobce upřesňuje 2 stlačení pumpičky (0,2 ml), text na lahvičce zmiňuje 2 kapky. Ověř aktuální etiketu konkrétního balení.",en:"Manufacturer support clarifies 2 pump presses (0.2 ml), while the bottle says 2 drops. Check the exact current pack label."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
-{id:"vilgain-whey-unflavoured-1kg",brandId:"vilgain",name:{cs:"Whey Protein",en:"Whey Protein"},variant:{cs:"Bez příchutě · 1 000 g",en:"Unflavoured · 1,000 g"},variantVerificationStatus:"exact_variant_url",category:"Síla",productType:"unknown",manufacturerCategoryLabel:{cs:"Potravina / doplněk stravy (rozpor v textu stránky)",en:"Food / food supplement (conflicting page statements)"},classificationStatus:"conflicting_manufacturer_fields",productUrl:"https://vilgain.cz/vilgain-whey-protein-2/bez-prichute-1-000-g-44904",manufacturerServing:{sourceId:"vilgain-whey",sourceField:"serving",amount:30,unit:"g",text:{cs:"30 g porce podle nutriční tabulky.",en:"30 g serving according to nutrition table."}},facts:[{label:{cs:"Bílkoviny",en:"Protein"},amount:22,unit:"g",sourceId:"vilgain-whey",sourceField:"protein_table_value",basis:"per_manufacturer_serving"}],contributions:[{ingredientRef:2,componentKey:"protein",label:{cs:"Bílkoviny",en:"Protein"},amount:22,unit:"g",amountKind:"protein_nutrient_amount",contributionType:"nutrition",basis:"per_manufacturer_serving",sourceId:"vilgain-whey",sourceField:"protein_table_value",verificationStatus:"manufacturer_page_checked"}],ingredientRefs:[2],sources:[{id:"vilgain-whey",type:"manufacturer_product_page",url:"https://vilgain.cz/vilgain-whey-protein-2/bez-prichute-1-000-g-44904",publisher:"Vilgain",accessedAt:"2026-12-19",supports:["variant","serving","protein_table_value","manufacturer_category_text","faq_classification_text"]}],verification:{status:"manufacturer_page_checked",checkedAt:"2026-12-19",note:{cs:"Stránka uvádí 22 g bílkovin na 30 g porci. V upozornění ale označuje produkt jako potravinu, zatímco FAQ jej nazývá doplňkem stravy. Množství bílkovin je vedeno odděleně jako výživa; právní klasifikace zůstává nevyřešená.",en:"The page lists 22 g protein per 30 g serving. Its warning calls the product a food, while the FAQ calls it a food supplement. Protein is tracked separately as nutrition; legal classification remains unresolved."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
+  {
+    "id": "gb-creatine-500g",
+    "brandId": "gymbeam",
+    "name": {
+      "cs": "100 % Kreatin monohydrát",
+      "en": "100% Creatine Monohydrate"
+    },
+    "variant": {
+      "cs": "Bez příchuti · 500 g · sáček",
+      "en": "Unflavoured · 500 g · pouch"
+    },
+    "variantVerificationStatus": "page_selected_variant",
+    "category": "Síla",
+    "productType": "food_supplement",
+    "manufacturerCategoryLabel": {
+      "cs": "Doplněk stravy",
+      "en": "Food supplement"
+    },
+    "classificationStatus": "manufacturer_label",
+    "productUrl": "https://gymbeam.cz/100-kreatin-monohydrat-gymbeam.html",
+    "manufacturerServing": {
+      "sourceId": "gb-creatine",
+      "sourceField": "serving",
+      "amount": 5,
+      "unit": "g",
+      "text": {
+        "cs": "5 g (1 odměrka) na porci.",
+        "en": "5 g (1 scoop) per serving."
+      }
+    },
+    "facts": [
+      {
+        "label": {
+          "cs": "Kreatin monohydrát",
+          "en": "Creatine monohydrate"
+        },
+        "amount": 5,
+        "unit": "g",
+        "sourceId": "gb-creatine",
+        "sourceField": "active_amount",
+        "basis": "per_manufacturer_serving"
+      }
+    ],
+    "contributions": [
+      {
+        "ingredientRef": 1,
+        "componentKey": "creatine_monohydrate",
+        "label": {
+          "cs": "Kreatin monohydrát",
+          "en": "Creatine monohydrate"
+        },
+        "amount": 5,
+        "unit": "g",
+        "amountKind": "compound_mass",
+        "contributionType": "supplement_active",
+        "basis": "per_manufacturer_serving",
+        "sourceId": "gb-creatine",
+        "sourceField": "active_amount",
+        "verificationStatus": "manufacturer_page_checked"
+      }
+    ],
+    "ingredientRefs": [
+      1
+    ],
+    "sources": [
+      {
+        "id": "gb-creatine",
+        "type": "manufacturer_product_page",
+        "url": "https://gymbeam.cz/100-kreatin-monohydrat-gymbeam.html",
+        "publisher": "GymBeam",
+        "accessedAt": "2026-12-19",
+        "supports": [
+          "variant",
+          "serving",
+          "active_amount"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "manufacturer_page_checked",
+      "checkedAt": "2026-12-19",
+      "note": {
+        "cs": "Varianta bez příchuti 500 g. Ověřena stránka, nikoli fyzické balení nebo šarže.",
+        "en": "Unflavoured 500 g variant. Page checked, not the physical pack or batch."
+      }
+    },
+    "regulatoryReviewStatus": "not_independently_assessed",
+    "imagePolicy": {
+      "status": "not_used",
+      "note": "No manufacturer images or logos are copied."
+    }
+  },
+  {
+    "id": "gb-magnesium-90",
+    "brandId": "gymbeam",
+    "name": {
+      "cs": "Magnézium chelát (bisglycinát)",
+      "en": "Magnesium Chelate (Bisglycinate)"
+    },
+    "variant": {
+      "cs": "90 kapslí",
+      "en": "90 capsules"
+    },
+    "variantVerificationStatus": "family_page_only",
+    "category": "Zdraví",
+    "productType": "food_supplement",
+    "manufacturerCategoryLabel": {
+      "cs": "Doplněk stravy",
+      "en": "Food supplement"
+    },
+    "classificationStatus": "manufacturer_label",
+    "productUrl": "https://gymbeam.cz/magnezium-chelat-bisglycinat-gymbeam.html",
+    "manufacturerServing": {
+      "sourceId": "gb-magnesium",
+      "sourceField": "serving",
+      "amount": 3,
+      "unit": "capsules",
+      "text": {
+        "cs": "3 kapsle podle stránky výrobce.",
+        "en": "3 capsules per manufacturer page."
+      }
+    },
+    "facts": [
+      {
+        "label": {
+          "cs": "Elementární hořčík",
+          "en": "Elemental magnesium"
+        },
+        "amount": 225,
+        "unit": "mg",
+        "sourceId": "gb-magnesium",
+        "sourceField": "elemental_amount",
+        "basis": "per_manufacturer_serving"
+      },
+      {
+        "label": {
+          "cs": "Bisglycinát hořečnatý",
+          "en": "Magnesium bisglycinate compound"
+        },
+        "amount": 1875,
+        "unit": "mg",
+        "sourceId": "gb-magnesium",
+        "sourceField": "compound_amount",
+        "basis": "per_manufacturer_serving"
+      }
+    ],
+    "ingredientRefs": [
+      24
+    ],
+    "sources": [
+      {
+        "id": "gb-magnesium",
+        "type": "manufacturer_product_page",
+        "url": "https://gymbeam.cz/magnezium-chelat-bisglycinat-gymbeam.html",
+        "publisher": "GymBeam",
+        "accessedAt": "2026-12-19",
+        "supports": [
+          "serving",
+          "elemental_amount",
+          "compound_amount"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "source_conflict",
+      "checkedAt": "2026-12-19",
+      "note": {
+        "cs": "Aktuální stránka uvádí 225 mg elementárního hořčíku ve 3 kapslích. Starší zákaznická otázka zmiňuje rozdíl proti 375 mg na obalu. Ověř etiketu konkrétního balení.",
+        "en": "Current page lists 225 mg elemental magnesium in 3 capsules. An older customer question mentions 375 mg on a pack. Check the exact current label."
+      }
+    },
+    "regulatoryReviewStatus": "not_independently_assessed",
+    "imagePolicy": {
+      "status": "not_used",
+      "note": "No manufacturer images or logos are copied."
+    }
+  },
+  {
+    "id": "gb-omega3-240",
+    "brandId": "gymbeam",
+    "name": {
+      "cs": "Omega 3",
+      "en": "Omega 3"
+    },
+    "variant": {
+      "cs": "240 kapslí · 120 dávek (varianta zobrazená při kontrole)",
+      "en": "240 capsules · 120 servings (variant shown when checked)"
+    },
+    "variantVerificationStatus": "page_selected_variant",
+    "category": "Zdraví",
+    "productType": "food_supplement",
+    "manufacturerCategoryLabel": {
+      "cs": "Doplněk stravy",
+      "en": "Food supplement"
+    },
+    "classificationStatus": "manufacturer_label",
+    "productUrl": "https://gymbeam.cz/omega-3-gym-beam.html",
+    "manufacturerServing": {
+      "sourceId": "gb-omega3",
+      "sourceField": "serving",
+      "amount": 2,
+      "unit": "capsules",
+      "text": {
+        "cs": "2 kapsle jako denní dávka výrobce.",
+        "en": "2 capsules as manufacturer daily serving."
+      }
+    },
+    "facts": [
+      {
+        "label": {
+          "cs": "EPA",
+          "en": "EPA"
+        },
+        "amount": 360,
+        "unit": "mg",
+        "sourceId": "gb-omega3",
+        "sourceField": "epa",
+        "basis": "per_manufacturer_serving"
+      },
+      {
+        "label": {
+          "cs": "DHA",
+          "en": "DHA"
+        },
+        "amount": 240,
+        "unit": "mg",
+        "sourceId": "gb-omega3",
+        "sourceField": "dha",
+        "basis": "per_manufacturer_serving"
+      }
+    ],
+    "contributions": [
+      {
+        "ingredientRef": 26,
+        "componentKey": "epa",
+        "label": {
+          "cs": "EPA",
+          "en": "EPA"
+        },
+        "amount": 360,
+        "unit": "mg",
+        "amountKind": "fatty_acid_amount",
+        "contributionType": "supplement_active",
+        "basis": "per_manufacturer_serving",
+        "sourceId": "gb-omega3",
+        "sourceField": "epa",
+        "verificationStatus": "manufacturer_page_checked"
+      },
+      {
+        "ingredientRef": 26,
+        "componentKey": "dha",
+        "label": {
+          "cs": "DHA",
+          "en": "DHA"
+        },
+        "amount": 240,
+        "unit": "mg",
+        "amountKind": "fatty_acid_amount",
+        "contributionType": "supplement_active",
+        "basis": "per_manufacturer_serving",
+        "sourceId": "gb-omega3",
+        "sourceField": "dha",
+        "verificationStatus": "manufacturer_page_checked"
+      }
+    ],
+    "ingredientRefs": [
+      26
+    ],
+    "sources": [
+      {
+        "id": "gb-omega3",
+        "type": "manufacturer_product_page",
+        "url": "https://gymbeam.cz/omega-3-gym-beam.html",
+        "publisher": "GymBeam",
+        "accessedAt": "2026-12-19",
+        "supports": [
+          "page_selected_240_capsule_variant",
+          "serving",
+          "epa",
+          "dha"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "manufacturer_page_checked",
+      "checkedAt": "2026-12-19",
+      "note": {
+        "cs": "Stránka při kontrole zobrazovala variantu 240 kapslí. Denní porce jsou 2 kapsle a stránka uvádí 360 mg EPA + 240 mg DHA. Výběr varianty se může na stránce změnit; nejde o laboratorní kontrolu šarže.",
+        "en": "The page showed the 240-capsule variant when checked. The daily serving is 2 capsules and the page lists 360 mg EPA + 240 mg DHA. The selected variant may change; this is not a batch test."
+      }
+    },
+    "regulatoryReviewStatus": "not_independently_assessed",
+    "imagePolicy": {
+      "status": "not_used",
+      "note": "No manufacturer images or logos are copied."
+    }
+  },
+  {
+    "id": "gb-just-whey-choc-1kg",
+    "brandId": "gymbeam",
+    "name": {
+      "cs": "Just Whey Grass-Fed Protein",
+      "en": "Just Whey Grass-Fed Protein"
+    },
+    "variant": {
+      "cs": "Čokoládový milkshake · 1 000 g (varianta zobrazená při kontrole)",
+      "en": "Chocolate milkshake · 1,000 g (variant shown when checked)"
+    },
+    "variantVerificationStatus": "page_selected_variant",
+    "category": "Síla",
+    "productType": "unknown",
+    "manufacturerCategoryLabel": {
+      "cs": "Potraviny pro zvláštní výživu / výživový doplněk (rozpor na stránce)",
+      "en": "Food for special dietary use / food supplement (conflicting page fields)"
+    },
+    "classificationStatus": "conflicting_manufacturer_fields",
+    "productUrl": "https://gymbeam.cz/just-whey-gymbeam.html",
+    "manufacturerServing": {
+      "sourceId": "gb-whey",
+      "sourceField": "serving",
+      "amount": 30,
+      "unit": "g",
+      "text": {
+        "cs": "30 g porce podle nutriční tabulky.",
+        "en": "30 g serving according to nutrition table."
+      }
+    },
+    "facts": [
+      {
+        "label": {
+          "cs": "Bílkoviny",
+          "en": "Protein"
+        },
+        "amount": 22,
+        "unit": "g",
+        "qualifier": "minimum",
+        "sourceId": "gb-whey",
+        "sourceField": "protein_minimum",
+        "basis": "per_manufacturer_serving"
+      }
+    ],
+    "ingredientRefs": [
+      2
+    ],
+    "sources": [
+      {
+        "id": "gb-whey",
+        "type": "manufacturer_product_page",
+        "url": "https://gymbeam.cz/just-whey-gymbeam.html",
+        "publisher": "GymBeam",
+        "accessedAt": "2026-12-19",
+        "supports": [
+          "variant",
+          "serving",
+          "protein_minimum",
+          "manufacturer_category_text",
+          "warning_text"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "source_conflict",
+      "checkedAt": "2026-12-19",
+      "note": {
+        "cs": "Aktuální stránka zobrazuje variantu 1 000 g, čokoládový milkshake, porci 30 g a nejméně 22 g bílkovin. V detailech je právní kategorie „Potraviny pro zvláštní výživu“, ale upozornění současně říká „Výživový doplněk“. Klasifikace zůstává nevyřešená a hodnoty se nezapočítávají.",
+        "en": "The current page shows the 1,000 g chocolate milkshake variant, a 30 g serving and at least 22 g protein. Product details say 'food for special dietary use', while the warning says 'food supplement'. Classification remains unresolved and values are excluded from totals."
+      }
+    },
+    "regulatoryReviewStatus": "not_independently_assessed",
+    "imagePolicy": {
+      "status": "not_used",
+      "note": "No manufacturer images or logos are copied."
+    }
+  },
+  {
+    "id": "vilgain-creatine-300",
+    "brandId": "vilgain",
+    "name": {
+      "cs": "Kreatin",
+      "en": "Creatine"
+    },
+    "variant": {
+      "cs": "Bez příchutě · 300 g",
+      "en": "Unflavoured · 300 g"
+    },
+    "variantVerificationStatus": "ambiguous_variant",
+    "category": "Síla",
+    "productType": "food_supplement",
+    "manufacturerCategoryLabel": {
+      "cs": "Doplněk stravy",
+      "en": "Food supplement"
+    },
+    "classificationStatus": "manufacturer_label",
+    "productUrl": "https://vilgain.cz/vilgain-kreatin/bez-prichute-300-g-46888",
+    "manufacturerServing": {
+      "sourceId": "vilgain-creatine",
+      "sourceField": "serving",
+      "amount": 5,
+      "unit": "g",
+      "text": {
+        "cs": "5 g (1 odměrka), varianta bez příchuti 300 g.",
+        "en": "5 g (1 scoop), unflavoured 300 g variant."
+      }
+    },
+    "facts": [
+      {
+        "label": {
+          "cs": "Kreatin monohydrát",
+          "en": "Creatine monohydrate"
+        },
+        "amount": 5,
+        "unit": "g",
+        "sourceId": "vilgain-creatine",
+        "sourceField": "creatine_amount",
+        "basis": "per_manufacturer_serving"
+      }
+    ],
+    "ingredientRefs": [
+      1
+    ],
+    "sources": [
+      {
+        "id": "vilgain-creatine",
+        "type": "manufacturer_product_page",
+        "url": "https://vilgain.cz/vilgain-kreatin/bez-prichute-300-g-46888",
+        "publisher": "Vilgain",
+        "accessedAt": "2026-12-19",
+        "supports": [
+          "variant",
+          "serving",
+          "creatine_amount"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "source_conflict",
+      "checkedAt": "2026-12-19",
+      "note": {
+        "cs": "Stránka obsahuje několik variant kreatinu a tabulky s rozdílnými množstvími (5 g a 4,5 g monohydrátu na 5g porci). Bez jednoznačného propojení tabulky s vybranou variantou 300 g bez příchuti není množství započítáváno do součtů.",
+        "en": "The page contains several creatine variants and tables with different amounts (5 g and 4.5 g monohydrate per 5 g serving). Without an unambiguous mapping to the selected 300 g unflavoured variant, the amount is excluded from totals."
+      }
+    },
+    "regulatoryReviewStatus": "not_independently_assessed",
+    "imagePolicy": {
+      "status": "not_used",
+      "note": "No manufacturer images or logos are copied."
+    }
+  },
+  {
+    "id": "vilgain-magnesium-90",
+    "brandId": "vilgain",
+    "name": {
+      "cs": "Hořčík bisglycinát",
+      "en": "Magnesium Bisglycinate"
+    },
+    "variant": {
+      "cs": "90 kapslí",
+      "en": "90 capsules"
+    },
+    "variantVerificationStatus": "exact_variant_url",
+    "category": "Zdraví",
+    "productType": "food_supplement",
+    "manufacturerCategoryLabel": {
+      "cs": "Doplněk stravy",
+      "en": "Food supplement"
+    },
+    "classificationStatus": "manufacturer_label",
+    "productUrl": "https://vilgain.cz/vilgain-horcik-bisglycinat/90-kapsli-42170",
+    "manufacturerServing": {
+      "sourceId": "vilgain-magnesium",
+      "sourceField": "serving",
+      "amount": 3,
+      "unit": "capsules",
+      "text": {
+        "cs": "3 kapsle; 90 kapslí obsahuje 30 dávek.",
+        "en": "3 capsules; 90 capsules contain 30 servings."
+      }
+    },
+    "facts": [
+      {
+        "label": {
+          "cs": "Elementární hořčík",
+          "en": "Elemental magnesium"
+        },
+        "amount": 225,
+        "unit": "mg",
+        "sourceId": "vilgain-magnesium",
+        "sourceField": "elemental_amount",
+        "basis": "per_manufacturer_serving"
+      }
+    ],
+    "contributions": [
+      {
+        "ingredientRef": 24,
+        "componentKey": "elemental_magnesium",
+        "label": {
+          "cs": "Elementární hořčík",
+          "en": "Elemental magnesium"
+        },
+        "amount": 225,
+        "unit": "mg",
+        "amountKind": "elemental_mineral_amount",
+        "contributionType": "supplement_active",
+        "basis": "per_manufacturer_serving",
+        "sourceId": "vilgain-magnesium",
+        "sourceField": "elemental_amount",
+        "verificationStatus": "manufacturer_page_checked"
+      }
+    ],
+    "ingredientRefs": [
+      24
+    ],
+    "sources": [
+      {
+        "id": "vilgain-magnesium",
+        "type": "manufacturer_product_page",
+        "url": "https://vilgain.cz/vilgain-horcik-bisglycinat/90-kapsli-42170",
+        "publisher": "Vilgain",
+        "accessedAt": "2026-12-19",
+        "supports": [
+          "variant",
+          "serving",
+          "elemental_amount"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "manufacturer_page_checked",
+      "checkedAt": "2026-12-19",
+      "note": {
+        "cs": "Stránka uvádí 225 mg hořčíku ve 3 kapslích. Ověřena stránka, nikoli fyzické balení nebo šarže.",
+        "en": "Page lists 225 mg magnesium in 3 capsules. Page checked, not physical pack or batch."
+      }
+    },
+    "regulatoryReviewStatus": "not_independently_assessed",
+    "imagePolicy": {
+      "status": "not_used",
+      "note": "No manufacturer images or logos are copied."
+    }
+  },
+  {
+    "id": "vilgain-d3k2-30ml",
+    "brandId": "vilgain",
+    "name": {
+      "cs": "Vitamin D3 + K2 MK-7",
+      "en": "Vitamin D3 + K2 MK-7"
+    },
+    "variant": {
+      "cs": "30 ml · pumpička",
+      "en": "30 ml · pump dispenser"
+    },
+    "variantVerificationStatus": "exact_variant_url",
+    "category": "Zdraví",
+    "productType": "food_supplement",
+    "manufacturerCategoryLabel": {
+      "cs": "Doplněk stravy",
+      "en": "Food supplement"
+    },
+    "classificationStatus": "manufacturer_label",
+    "productUrl": "https://vilgain.cz/vilgain-vitamin-d3-k2/30-ml-42453",
+    "manufacturerServing": {
+      "sourceId": "vilgain-d3k2",
+      "sourceField": "serving",
+      "amount": 0.2,
+      "unit": "ml",
+      "text": {
+        "cs": "2 stlačení pumpičky = 0,2 ml podle upřesnění podpory výrobce.",
+        "en": "2 pump presses = 0.2 ml per manufacturer support."
+      }
+    },
+    "facts": [
+      {
+        "label": {
+          "cs": "Vitamin D3",
+          "en": "Vitamin D3"
+        },
+        "amount": 1000,
+        "unit": "IU",
+        "sourceId": "vilgain-d3k2",
+        "sourceField": "d3",
+        "basis": "per_manufacturer_serving"
+      },
+      {
+        "label": {
+          "cs": "Vitamin K2 MK-7",
+          "en": "Vitamin K2 MK-7"
+        },
+        "amount": 50,
+        "unit": "µg",
+        "sourceId": "vilgain-d3k2",
+        "sourceField": "k2",
+        "basis": "per_manufacturer_serving"
+      }
+    ],
+    "ingredientRefs": [
+      27,
+      28
+    ],
+    "sources": [
+      {
+        "id": "vilgain-d3k2",
+        "type": "manufacturer_product_page",
+        "url": "https://vilgain.cz/vilgain-vitamin-d3-k2/30-ml-42453",
+        "publisher": "Vilgain",
+        "accessedAt": "2026-12-19",
+        "supports": [
+          "serving",
+          "d3",
+          "k2"
+        ]
+      },
+      {
+        "id": "vilgain-d3k2-support",
+        "type": "manufacturer_product_discussion",
+        "url": "https://vilgain.cz/vilgain-vitamin-d3-k2/diskuze",
+        "publisher": "Vilgain",
+        "accessedAt": "2026-12-19",
+        "supports": [
+          "pump_clarification",
+          "label_discrepancy"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "source_conflict",
+      "checkedAt": "2026-12-19",
+      "note": {
+        "cs": "Podpora výrobce upřesňuje 2 stlačení pumpičky (0,2 ml), text na lahvičce zmiňuje 2 kapky. Ověř aktuální etiketu konkrétního balení.",
+        "en": "Manufacturer support clarifies 2 pump presses (0.2 ml), while the bottle says 2 drops. Check the exact current pack label."
+      }
+    },
+    "regulatoryReviewStatus": "not_independently_assessed",
+    "imagePolicy": {
+      "status": "not_used",
+      "note": "No manufacturer images or logos are copied."
+    }
+  },
+  {
+    "id": "vilgain-whey-unflavoured-1kg",
+    "brandId": "vilgain",
+    "name": {
+      "cs": "Whey Protein",
+      "en": "Whey Protein"
+    },
+    "variant": {
+      "cs": "Bez příchutě · 1 000 g",
+      "en": "Unflavoured · 1,000 g"
+    },
+    "variantVerificationStatus": "exact_variant_url",
+    "category": "Síla",
+    "productType": "unknown",
+    "manufacturerCategoryLabel": {
+      "cs": "Potravina / doplněk stravy (rozpor v textu stránky)",
+      "en": "Food / food supplement (conflicting page statements)"
+    },
+    "classificationStatus": "conflicting_manufacturer_fields",
+    "productUrl": "https://vilgain.cz/vilgain-whey-protein-2/bez-prichute-1-000-g-44904",
+    "manufacturerServing": {
+      "sourceId": "vilgain-whey",
+      "sourceField": "serving",
+      "amount": 30,
+      "unit": "g",
+      "text": {
+        "cs": "30 g porce podle nutriční tabulky.",
+        "en": "30 g serving according to nutrition table."
+      }
+    },
+    "facts": [
+      {
+        "label": {
+          "cs": "Bílkoviny",
+          "en": "Protein"
+        },
+        "amount": 22,
+        "unit": "g",
+        "sourceId": "vilgain-whey",
+        "sourceField": "protein_table_value",
+        "basis": "per_manufacturer_serving"
+      }
+    ],
+    "contributions": [
+      {
+        "ingredientRef": 2,
+        "componentKey": "protein",
+        "label": {
+          "cs": "Bílkoviny",
+          "en": "Protein"
+        },
+        "amount": 22,
+        "unit": "g",
+        "amountKind": "protein_nutrient_amount",
+        "contributionType": "nutrition",
+        "basis": "per_manufacturer_serving",
+        "sourceId": "vilgain-whey",
+        "sourceField": "protein_table_value",
+        "verificationStatus": "manufacturer_page_checked"
+      }
+    ],
+    "ingredientRefs": [
+      2
+    ],
+    "sources": [
+      {
+        "id": "vilgain-whey",
+        "type": "manufacturer_product_page",
+        "url": "https://vilgain.cz/vilgain-whey-protein-2/bez-prichute-1-000-g-44904",
+        "publisher": "Vilgain",
+        "accessedAt": "2026-12-19",
+        "supports": [
+          "variant",
+          "serving",
+          "protein_table_value",
+          "manufacturer_category_text",
+          "faq_classification_text"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "manufacturer_page_checked",
+      "checkedAt": "2026-12-19",
+      "note": {
+        "cs": "Stránka uvádí 22 g bílkovin na 30 g porci. V upozornění ale označuje produkt jako potravinu, zatímco FAQ jej nazývá doplňkem stravy. Množství bílkovin je vedeno odděleně jako výživa; právní klasifikace zůstává nevyřešená.",
+        "en": "The page lists 22 g protein per 30 g serving. Its warning calls the product a food, while the FAQ calls it a food supplement. Protein is tracked separately as nutrition; legal classification remains unresolved."
+      }
+    },
+    "regulatoryReviewStatus": "not_independently_assessed",
+    "imagePolicy": {
+      "status": "not_used",
+      "note": "No manufacturer images or logos are copied."
+    }
+  },
   {
     "id": "gb-vitamin-c-1000-90tabs",
     "brandId": "gymbeam",
@@ -55,8 +778,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
-
+        "componentKey": "vitamin_c",
+        "label": {
+          "cs": "Vitamín C",
+          "en": "Vitamin C"
+        },
         "amount": 1000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -148,8 +874,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 27,
-        "componentKey": "vitamin_d3","label": {"cs": "Vitamín D3", "en": "Vitamin D3"},
-
+        "componentKey": "vitamin_d3",
+        "label": {
+          "cs": "Vitamín D3",
+          "en": "Vitamin D3"
+        },
         "amount": 50,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -241,8 +970,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 25,
-        "componentKey": "zinc","label": {"cs": "Zinek", "en": "Zinc"},
-
+        "componentKey": "zinc",
+        "label": {
+          "cs": "Zinek",
+          "en": "Zinc"
+        },
         "amount": 15,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -334,8 +1066,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 5,
-        "componentKey": "beta_alanine","label": {"cs": "Beta-alanin", "en": "Beta-alanine"},
-
+        "componentKey": "beta_alanine",
+        "label": {
+          "cs": "Beta-alanin",
+          "en": "Beta-alanine"
+        },
         "amount": 1900,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -471,8 +1206,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 10,
-        "componentKey": "sodium","label": {"cs": "Sodík", "en": "Sodium"},
-
+        "componentKey": "sodium",
+        "label": {
+          "cs": "Sodík",
+          "en": "Sodium"
+        },
         "amount": 240,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -484,8 +1222,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "potassium","label": {"cs": "Draslík", "en": "Potassium"},
-
+        "componentKey": "potassium",
+        "label": {
+          "cs": "Draslík",
+          "en": "Potassium"
+        },
         "amount": 309,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -497,8 +1238,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "magnesium","label": {"cs": "Hořčík", "en": "Magnesium"},
-
+        "componentKey": "magnesium",
+        "label": {
+          "cs": "Hořčík",
+          "en": "Magnesium"
+        },
         "amount": 144,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -510,8 +1254,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "calcium","label": {"cs": "Vápník", "en": "Calcium"},
-
+        "componentKey": "calcium",
+        "label": {
+          "cs": "Vápník",
+          "en": "Calcium"
+        },
         "amount": 200,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -523,8 +1270,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "chloride","label": {"cs": "Chloridy", "en": "Chloride"},
-
+        "componentKey": "chloride",
+        "label": {
+          "cs": "Chloridy",
+          "en": "Chloride"
+        },
         "amount": 360,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -616,8 +1366,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 2,
-        "componentKey": "protein","label": {"cs": "Bílkoviny", "en": "Protein"},
-
+        "componentKey": "protein",
+        "label": {
+          "cs": "Bílkoviny",
+          "en": "Protein"
+        },
         "amount": 19,
         "unit": "g",
         "amountKind": "protein_nutrient_amount",
@@ -731,8 +1484,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 26,
-        "componentKey": "epa","label": {"cs": "EPA", "en": "EPA"},
-
+        "componentKey": "epa",
+        "label": {
+          "cs": "EPA",
+          "en": "EPA"
+        },
         "amount": 330,
         "unit": "mg",
         "amountKind": "fatty_acid_amount",
@@ -744,8 +1500,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 26,
-        "componentKey": "dha","label": {"cs": "DHA", "en": "DHA"},
-
+        "componentKey": "dha",
+        "label": {
+          "cs": "DHA",
+          "en": "DHA"
+        },
         "amount": 220,
         "unit": "mg",
         "amountKind": "fatty_acid_amount",
@@ -1004,8 +1763,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 4,
-        "componentKey": "citrulline_malate","label": {"cs": "Citrulin malát", "en": "Citrulline malate"},
-
+        "componentKey": "citrulline_malate",
+        "label": {
+          "cs": "Citrulin malát",
+          "en": "Citrulline malate"
+        },
         "amount": 6000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1097,8 +1859,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 2,
-        "componentKey": "protein","label": {"cs": "Bílkoviny", "en": "Protein"},
-
+        "componentKey": "protein",
+        "label": {
+          "cs": "Bílkoviny",
+          "en": "Protein"
+        },
         "amount": 22,
         "unit": "g",
         "amountKind": "protein_nutrient_amount",
@@ -1290,8 +2055,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 30,
-        "componentKey": "ashwagandha_extract","label": {"cs": "Extrakt ashwagandhy", "en": "Ashwagandha extract"},
-
+        "componentKey": "ashwagandha_extract",
+        "label": {
+          "cs": "Extrakt ashwagandhy",
+          "en": "Ashwagandha extract"
+        },
         "amount": 200,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1383,8 +2151,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 6,
-        "componentKey": "eaa_blend","label": {"cs": "Směs esenciálních aminokyselin", "en": "Essential amino acid blend"},
-
+        "componentKey": "eaa_blend",
+        "label": {
+          "cs": "Směs esenciálních aminokyselin",
+          "en": "Essential amino acid blend"
+        },
         "amount": 12,
         "unit": "g",
         "amountKind": "compound_mass",
@@ -1476,8 +2247,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 15,
-        "componentKey": "l_tyrosine","label": {"cs": "L-tyrosin", "en": "L-tyrosine"},
-
+        "componentKey": "l_tyrosine",
+        "label": {
+          "cs": "L-tyrosin",
+          "en": "L-tyrosine"
+        },
         "amount": 1000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1569,8 +2343,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 14,
-        "componentKey": "l_theanine","label": {"cs": "L-theanin", "en": "L-theanine"},
-
+        "componentKey": "l_theanine",
+        "label": {
+          "cs": "L-theanin",
+          "en": "L-theanine"
+        },
         "amount": 100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1729,8 +2506,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 50,
-        "componentKey": "psyllium_husk","label": {"cs": "Psyllium", "en": "Psyllium"},
-
+        "componentKey": "psyllium_husk",
+        "label": {
+          "cs": "Psyllium",
+          "en": "Psyllium"
+        },
         "amount": 2100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1834,8 +2614,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
-
+        "componentKey": "vitamin_c",
+        "label": {
+          "cs": "Vitamín C",
+          "en": "Vitamin C"
+        },
         "amount": 500,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1847,8 +2630,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 25,
-        "componentKey": "zinc","label": {"cs": "Zinek", "en": "Zinc"},
-
+        "componentKey": "zinc",
+        "label": {
+          "cs": "Zinek",
+          "en": "Zinc"
+        },
         "amount": 15,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -1940,8 +2726,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 49,
-        "componentKey": "l_glutamine","label": {"cs": "L-glutamin", "en": "L-glutamine"},
-
+        "componentKey": "l_glutamine",
+        "label": {
+          "cs": "L-glutamin",
+          "en": "L-glutamine"
+        },
         "amount": 6000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -2156,8 +2945,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 40,
-        "componentKey": "coq10_ubiquinol","label": {"cs": "Ubiquinol (CoQ10)", "en": "Ubiquinol (CoQ10)"},
-
+        "componentKey": "coq10_ubiquinol",
+        "label": {
+          "cs": "Ubiquinol (CoQ10)",
+          "en": "Ubiquinol (CoQ10)"
+        },
         "amount": 100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -2249,8 +3041,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 9,
-        "componentKey": "taurine","label": {"cs": "Taurin", "en": "Taurine"},
-
+        "componentKey": "taurine",
+        "label": {
+          "cs": "Taurin",
+          "en": "Taurine"
+        },
         "amount": 3000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -2452,8 +3247,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 28,
-        "componentKey": "vitamin_k2","label": {"cs": "Vitamín K2", "en": "Vitamin K2"},
-
+        "componentKey": "vitamin_k2",
+        "label": {
+          "cs": "Vitamín K2",
+          "en": "Vitamin K2"
+        },
         "amount": 100,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -2633,8 +3431,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 26,
-        "componentKey": "epa","label": {"cs": "EPA", "en": "EPA"},
-
+        "componentKey": "epa",
+        "label": {
+          "cs": "EPA",
+          "en": "EPA"
+        },
         "amount": 300,
         "unit": "mg",
         "amountKind": "fatty_acid_amount",
@@ -2646,8 +3447,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 26,
-        "componentKey": "dha","label": {"cs": "DHA", "en": "DHA"},
-
+        "componentKey": "dha",
+        "label": {
+          "cs": "DHA",
+          "en": "DHA"
+        },
         "amount": 200,
         "unit": "mg",
         "amountKind": "fatty_acid_amount",
@@ -2695,8 +3499,8 @@ window.supplementProducts=[
     "id": "vilgain-multivitamin-complex-90caps",
     "brandId": "vilgain",
     "name": {
-      "cs": "Multivitamin Complex s probiotiky",
-      "en": "Multivitamin Complex with Probiotics"
+      "cs": "Multivitamin Complex",
+      "en": "Multivitamin Complex"
     },
     "variant": {
       "cs": "90 kapslí · 3 kapsle na dávku",
@@ -2727,7 +3531,8 @@ window.supplementProducts=[
       28,
       31,
       36,
-      35
+      35,
+      24
     ],
     "facts": [
       {
@@ -3031,8 +3836,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 27,
-        "componentKey": "vitamin_d3","label": {"cs": "Vitamín D3", "en": "Vitamin D3"},
-
+        "componentKey": "vitamin_d3",
+        "label": {
+          "cs": "Vitamín D3",
+          "en": "Vitamin D3"
+        },
         "amount": 5,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -3044,8 +3852,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 28,
-        "componentKey": "vitamin_k2","label": {"cs": "Vitamín K2", "en": "Vitamin K2"},
-
+        "componentKey": "vitamin_k2",
+        "label": {
+          "cs": "Vitamín K2",
+          "en": "Vitamin K2"
+        },
         "amount": 75,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -3057,8 +3868,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
-
+        "componentKey": "vitamin_c",
+        "label": {
+          "cs": "Vitamín C",
+          "en": "Vitamin C"
+        },
         "amount": 120,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3070,8 +3884,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 25,
-        "componentKey": "zinc","label": {"cs": "Zinek", "en": "Zinc"},
-
+        "componentKey": "zinc",
+        "label": {
+          "cs": "Zinek",
+          "en": "Zinc"
+        },
         "amount": 10,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -3083,8 +3900,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b1","label": {"cs": "Vitamín B1", "en": "Vitamin B1"},
-
+        "componentKey": "vitamin_b1",
+        "label": {
+          "cs": "Vitamín B1",
+          "en": "Vitamin B1"
+        },
         "amount": 1.65,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3096,8 +3916,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b2","label": {"cs": "Vitamín B2", "en": "Vitamin B2"},
-
+        "componentKey": "vitamin_b2",
+        "label": {
+          "cs": "Vitamín B2",
+          "en": "Vitamin B2"
+        },
         "amount": 2.1,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3109,8 +3932,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b3","label": {"cs": "Vitamín B3", "en": "Vitamin B3"},
-
+        "componentKey": "vitamin_b3",
+        "label": {
+          "cs": "Vitamín B3",
+          "en": "Vitamin B3"
+        },
         "amount": 24,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3122,8 +3948,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b5","label": {"cs": "Vitamín B5", "en": "Vitamin B5"},
-
+        "componentKey": "vitamin_b5",
+        "label": {
+          "cs": "Vitamín B5",
+          "en": "Vitamin B5"
+        },
         "amount": 9,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3135,8 +3964,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b6","label": {"cs": "Vitamín B6", "en": "Vitamin B6"},
-
+        "componentKey": "vitamin_b6",
+        "label": {
+          "cs": "Vitamín B6",
+          "en": "Vitamin B6"
+        },
         "amount": 2.1,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3148,8 +3980,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b7","label": {"cs": "Biotin (B7)", "en": "Biotin (B7)"},
-
+        "componentKey": "vitamin_b7",
+        "label": {
+          "cs": "Biotin (B7)",
+          "en": "Biotin (B7)"
+        },
         "amount": 75,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -3161,8 +3996,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b9","label": {"cs": "Kyselina listová (B9)", "en": "Folate (B9)"},
-
+        "componentKey": "vitamin_b9",
+        "label": {
+          "cs": "Kyselina listová (B9)",
+          "en": "Folate (B9)"
+        },
         "amount": 300,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -3174,11 +4012,30 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b12","label": {"cs": "Vitamín B12", "en": "Vitamin B12"},
-
+        "componentKey": "vitamin_b12",
+        "label": {
+          "cs": "Vitamín B12",
+          "en": "Vitamin B12"
+        },
         "amount": 5,
         "unit": "µg",
         "amountKind": "compound_mass",
+        "contributionType": "supplement_active",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "verificationStatus": "manufacturer_page_checked",
+        "sourceId": "vilgain-multivitamin-complex-90caps-official-page"
+      },
+      {
+        "ingredientRef": 24,
+        "componentKey": "magnesium_bisglycinate",
+        "label": {
+          "cs": "Hořčík (bisglycinát)",
+          "en": "Magnesium (bisglycinate)"
+        },
+        "amount": 75,
+        "unit": "mg",
+        "amountKind": "elemental_mineral_amount",
         "contributionType": "supplement_active",
         "basis": "per_manufacturer_serving",
         "sourceField": "active_amount",
@@ -3300,8 +4157,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 10,
-        "componentKey": "sodium","label": {"cs": "Sodík", "en": "Sodium"},
-
+        "componentKey": "sodium",
+        "label": {
+          "cs": "Sodík",
+          "en": "Sodium"
+        },
         "amount": 1000,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -3313,8 +4173,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "potassium","label": {"cs": "Draslík", "en": "Potassium"},
-
+        "componentKey": "potassium",
+        "label": {
+          "cs": "Draslík",
+          "en": "Potassium"
+        },
         "amount": 300,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -3326,8 +4189,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "magnesium","label": {"cs": "Hořčík", "en": "Magnesium"},
-
+        "componentKey": "magnesium",
+        "label": {
+          "cs": "Hořčík",
+          "en": "Magnesium"
+        },
         "amount": 80,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -3389,7 +4255,7 @@ window.supplementProducts=[
       "en": "Food supplement"
     },
     "classificationStatus": "manufacturer_label",
-    "productUrl": "https://vilgain.cz/vilgain-kolagen-komplex",
+    "productUrl": "https://vilgain.cz/vilgain-kolagen-komplex/hruska-a-broskev-300-g-42353",
     "manufacturerServing": {
       "amount": 10,
       "unit": "g",
@@ -3481,13 +4347,27 @@ window.supplementProducts=[
         "basis": "per_manufacturer_serving",
         "sourceField": "active_amount",
         "sourceId": "vilgain-collagen-complex-pear-peach-300g-official-page"
+      },
+      {
+        "label": {
+          "cs": "Extrakt z camu-camu",
+          "en": "Camu-camu extract"
+        },
+        "amount": 320,
+        "unit": "mg",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-collagen-complex-pear-peach-300g-official-page"
       }
     ],
     "contributions": [
       {
         "ingredientRef": 32,
-        "componentKey": "peptinex_collagen_peptides","label": {"cs": "Kolagenní peptidy Peptinex", "en": "Peptinex collagen peptides"},
-
+        "componentKey": "peptinex_collagen_peptides",
+        "label": {
+          "cs": "Kolagenní peptidy Peptinex",
+          "en": "Peptinex collagen peptides"
+        },
         "amount": 5000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3499,8 +4379,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 32,
-        "componentKey": "naticol_collagen_peptides","label": {"cs": "Kolagenní peptidy Naticol", "en": "Naticol collagen peptides"},
-
+        "componentKey": "naticol_collagen_peptides",
+        "label": {
+          "cs": "Kolagenní peptidy Naticol",
+          "en": "Naticol collagen peptides"
+        },
         "amount": 1000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3512,8 +4395,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
-
+        "componentKey": "vitamin_c",
+        "label": {
+          "cs": "Vitamín C",
+          "en": "Vitamin C"
+        },
         "amount": 80,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3551,7 +4437,7 @@ window.supplementProducts=[
         "en": "Official manufacturer product page checked on 2026-12-19. Values match the selected variant and manufacturer-declared serving; catalogue inclusion does not establish clinical efficacy or individual suitability."
       }
     },
-    "variantVerificationStatus": "page_selected_variant",
+    "variantVerificationStatus": "exact_variant_url",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
       "status": "not_used"
@@ -3695,8 +4581,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 30,
-        "componentKey": "ashwagandha_extract","label": {"cs": "Extrakt ashwagandhy", "en": "Ashwagandha extract"},
-
+        "componentKey": "ashwagandha_extract",
+        "label": {
+          "cs": "Extrakt ashwagandhy",
+          "en": "Ashwagandha extract"
+        },
         "amount": 500,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3788,8 +4677,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 5,
-        "componentKey": "beta_alanine","label": {"cs": "Beta-alanin", "en": "Beta-alanine"},
-
+        "componentKey": "beta_alanine",
+        "label": {
+          "cs": "Beta-alanin",
+          "en": "Beta-alanine"
+        },
         "amount": 3200,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3834,15 +4726,15 @@ window.supplementProducts=[
     }
   },
   {
-    "id": "vilgain-citrulline-malate-300g",
+    "id": "vilgain-citrulline-malate-240g",
     "brandId": "vilgain",
     "name": {
       "cs": "Citrulin malát 2:1",
       "en": "Citrulline Malate 2:1"
     },
     "variant": {
-      "cs": "300 g · prášek",
-      "en": "300 g · powder"
+      "cs": "240 g · prášek",
+      "en": "240 g · powder"
     },
     "category": "Výkon",
     "productType": "food_supplement",
@@ -3851,7 +4743,7 @@ window.supplementProducts=[
       "en": "Food supplement"
     },
     "classificationStatus": "manufacturer_label",
-    "productUrl": "https://vilgain.cz/vilgain-citrulin-malat",
+    "productUrl": "https://vilgain.cz/vilgain-citrulin-malat/240-g-46797",
     "manufacturerServing": {
       "amount": 6,
       "unit": "g",
@@ -3892,8 +4784,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 4,
-        "componentKey": "citrulline_malate","label": {"cs": "Citrulin malát", "en": "Citrulline malate"},
-
+        "componentKey": "citrulline_malate",
+        "label": {
+          "cs": "Citrulin malát",
+          "en": "Citrulline malate"
+        },
         "amount": 6000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3931,7 +4826,7 @@ window.supplementProducts=[
         "en": "Official manufacturer product page checked on 2026-12-19. Values match the selected variant and manufacturer-declared serving; catalogue inclusion does not establish clinical efficacy or individual suitability."
       }
     },
-    "variantVerificationStatus": "page_selected_variant",
+    "variantVerificationStatus": "exact_variant_url",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
       "status": "not_used"
@@ -3985,8 +4880,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 25,
-        "componentKey": "zinc","label": {"cs": "Zinek", "en": "Zinc"},
-
+        "componentKey": "zinc",
+        "label": {
+          "cs": "Zinek",
+          "en": "Zinc"
+        },
         "amount": 10,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -4155,8 +5053,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 27,
-        "componentKey": "vitamin_d3","label": {"cs": "Vitamín D3", "en": "Vitamin D3"},
-
+        "componentKey": "vitamin_d3",
+        "label": {
+          "cs": "Vitamín D3",
+          "en": "Vitamin D3"
+        },
         "amount": 25,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -4307,8 +5208,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 44,
-        "componentKey": "valerian_extract","label": {"cs": "Extrakt z kozlíku", "en": "Valerian extract"},
-
+        "componentKey": "valerian_extract",
+        "label": {
+          "cs": "Extrakt z kozlíku",
+          "en": "Valerian extract"
+        },
         "amount": 450,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4320,8 +5224,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 46,
-        "componentKey": "l_tryptophan","label": {"cs": "L-tryptofan", "en": "L-tryptophan"},
-
+        "componentKey": "l_tryptophan",
+        "label": {
+          "cs": "L-tryptofan",
+          "en": "L-tryptophan"
+        },
         "amount": 400,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4333,8 +5240,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 48,
-        "componentKey": "tart_cherry_extract","label": {"cs": "Extrakt z višní", "en": "Tart cherry extract"},
-
+        "componentKey": "tart_cherry_extract",
+        "label": {
+          "cs": "Extrakt z višní",
+          "en": "Tart cherry extract"
+        },
         "amount": 400,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4346,8 +5256,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 43,
-        "componentKey": "lemon_balm_extract","label": {"cs": "Extrakt z meduňky", "en": "Lemon balm extract"},
-
+        "componentKey": "lemon_balm_extract",
+        "label": {
+          "cs": "Extrakt z meduňky",
+          "en": "Lemon balm extract"
+        },
         "amount": 200,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4359,8 +5272,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 45,
-        "componentKey": "gaba","label": {"cs": "GABA", "en": "GABA"},
-
+        "componentKey": "gaba",
+        "label": {
+          "cs": "GABA",
+          "en": "GABA"
+        },
         "amount": 100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4452,8 +5368,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
-
+        "componentKey": "vitamin_c",
+        "label": {
+          "cs": "Vitamín C",
+          "en": "Vitamin C"
+        },
         "amount": 500,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4622,8 +5541,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b1","label": {"cs": "Vitamín B1", "en": "Vitamin B1"},
-
+        "componentKey": "vitamin_b1",
+        "label": {
+          "cs": "Vitamín B1",
+          "en": "Vitamin B1"
+        },
         "amount": 10,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4635,8 +5557,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b2","label": {"cs": "Vitamín B2", "en": "Vitamin B2"},
-
+        "componentKey": "vitamin_b2",
+        "label": {
+          "cs": "Vitamín B2",
+          "en": "Vitamin B2"
+        },
         "amount": 10,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4648,8 +5573,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b3","label": {"cs": "Vitamín B3", "en": "Vitamin B3"},
-
+        "componentKey": "vitamin_b3",
+        "label": {
+          "cs": "Vitamín B3",
+          "en": "Vitamin B3"
+        },
         "amount": 50,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4661,8 +5589,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b5","label": {"cs": "Vitamín B5", "en": "Vitamin B5"},
-
+        "componentKey": "vitamin_b5",
+        "label": {
+          "cs": "Vitamín B5",
+          "en": "Vitamin B5"
+        },
         "amount": 20,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4674,8 +5605,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b6","label": {"cs": "Vitamín B6", "en": "Vitamin B6"},
-
+        "componentKey": "vitamin_b6",
+        "label": {
+          "cs": "Vitamín B6",
+          "en": "Vitamin B6"
+        },
         "amount": 10,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4687,8 +5621,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b7","label": {"cs": "Biotin (B7)", "en": "Biotin (B7)"},
-
+        "componentKey": "vitamin_b7",
+        "label": {
+          "cs": "Biotin (B7)",
+          "en": "Biotin (B7)"
+        },
         "amount": 50,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -4700,8 +5637,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b9","label": {"cs": "Kyselina listová (B9)", "en": "Folate (B9)"},
-
+        "componentKey": "vitamin_b9",
+        "label": {
+          "cs": "Kyselina listová (B9)",
+          "en": "Folate (B9)"
+        },
         "amount": 200,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -4713,8 +5653,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b12","label": {"cs": "Vitamín B12", "en": "Vitamin B12"},
-
+        "componentKey": "vitamin_b12",
+        "label": {
+          "cs": "Vitamín B12",
+          "en": "Vitamin B12"
+        },
         "amount": 2.5,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -4817,8 +5760,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 14,
-        "componentKey": "l_theanine","label": {"cs": "L-theanin", "en": "L-theanine"},
-
+        "componentKey": "l_theanine",
+        "label": {
+          "cs": "L-theanin",
+          "en": "L-theanine"
+        },
         "amount": 100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4910,8 +5856,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 28,
-        "componentKey": "vitamin_k2","label": {"cs": "Vitamín K2", "en": "Vitamin K2"},
-
+        "componentKey": "vitamin_k2",
+        "label": {
+          "cs": "Vitamín K2",
+          "en": "Vitamin K2"
+        },
         "amount": 200,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -5073,7 +6022,30 @@ window.supplementProducts=[
       "sourceField": "serving"
     },
     "ingredientRefs": [],
-    "facts": [],
+    "facts": [
+      {
+        "label": {
+          "cs": "Aktivita bromelainu",
+          "en": "Bromelain activity"
+        },
+        "amount": 1000,
+        "unit": "GDU",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-bromelain-papain-90caps-official-page"
+      },
+      {
+        "label": {
+          "cs": "Aktivita papainu",
+          "en": "Papain activity"
+        },
+        "amount": 1200000,
+        "unit": "USP",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-bromelain-papain-90caps-official-page"
+      }
+    ],
     "contributions": [],
     "sources": [
       {
@@ -5246,8 +6218,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 15,
-        "componentKey": "l_tyrosine","label": {"cs": "L-tyrosin", "en": "L-tyrosine"},
-
+        "componentKey": "l_tyrosine",
+        "label": {
+          "cs": "L-tyrosin",
+          "en": "L-tyrosine"
+        },
         "amount": 400,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -5259,8 +6234,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 14,
-        "componentKey": "l_theanine","label": {"cs": "L-theanin", "en": "L-theanine"},
-
+        "componentKey": "l_theanine",
+        "label": {
+          "cs": "L-theanin",
+          "en": "L-theanine"
+        },
         "amount": 100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -5272,8 +6250,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 13,
-        "componentKey": "caffeine","label": {"cs": "Kofein", "en": "Caffeine"},
-
+        "componentKey": "caffeine",
+        "label": {
+          "cs": "Kofein",
+          "en": "Caffeine"
+        },
         "amount": 120,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -5395,13 +6376,104 @@ window.supplementProducts=[
         "basis": "per_manufacturer_serving",
         "sourceField": "active_amount",
         "sourceId": "vilgain-immunity-booster-90caps-official-page"
+      },
+      {
+        "label": {
+          "cs": "Extrakt z černého bezu 10:1",
+          "en": "Elderberry extract 10:1"
+        },
+        "amount": 300,
+        "unit": "mg",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-immunity-booster-90caps-official-page"
+      },
+      {
+        "label": {
+          "cs": "Extrakt z hlívy ústřičné",
+          "en": "Oyster mushroom extract"
+        },
+        "amount": 300,
+        "unit": "mg",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-immunity-booster-90caps-official-page"
+      },
+      {
+        "label": {
+          "cs": "Extrakt z rakytníku 10:1",
+          "en": "Sea buckthorn extract 10:1"
+        },
+        "amount": 300,
+        "unit": "mg",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-immunity-booster-90caps-official-page"
+      },
+      {
+        "label": {
+          "cs": "Extrakt z česneku 10:1",
+          "en": "Garlic extract 10:1"
+        },
+        "amount": 240,
+        "unit": "mg",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-immunity-booster-90caps-official-page"
+      },
+      {
+        "label": {
+          "cs": "Extrakt ze zázvoru 10:1",
+          "en": "Ginger extract 10:1"
+        },
+        "amount": 180,
+        "unit": "mg",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-immunity-booster-90caps-official-page"
+      },
+      {
+        "label": {
+          "cs": "Extrakt z kurkumy (95 % kurkuminoidů)",
+          "en": "Turmeric extract (95% curcuminoids)"
+        },
+        "amount": 150,
+        "unit": "mg",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-immunity-booster-90caps-official-page"
+      },
+      {
+        "label": {
+          "cs": "Extrakt z echinacey",
+          "en": "Echinacea extract"
+        },
+        "amount": 120,
+        "unit": "mg",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-immunity-booster-90caps-official-page"
+      },
+      {
+        "label": {
+          "cs": "Extrakt z černého pepře (95 % piperinu)",
+          "en": "Black pepper extract (95% piperine)"
+        },
+        "amount": 7.5,
+        "unit": "mg",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-immunity-booster-90caps-official-page"
       }
     ],
     "contributions": [
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
-
+        "componentKey": "vitamin_c",
+        "label": {
+          "cs": "Vitamín C",
+          "en": "Vitamin C"
+        },
         "amount": 225,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -5413,8 +6485,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 27,
-        "componentKey": "vitamin_d3","label": {"cs": "Vitamín D3", "en": "Vitamin D3"},
-
+        "componentKey": "vitamin_d3",
+        "label": {
+          "cs": "Vitamín D3",
+          "en": "Vitamin D3"
+        },
         "amount": 15,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -5426,8 +6501,11 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 25,
-        "componentKey": "zinc","label": {"cs": "Zinek", "en": "Zinc"},
-
+        "componentKey": "zinc",
+        "label": {
+          "cs": "Zinek",
+          "en": "Zinc"
+        },
         "amount": 7.5,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -5454,17 +6532,6 @@ window.supplementProducts=[
           "nutrition_per_serving",
           "manufacturer_category",
           "lab_testing_claim"
-        ]
-      },
-      {
-        "id": "vilgain-immunity-booster-official-article",
-        "type": "other",
-        "publisher": "Vilgain",
-        "url": "https://vilgain.cz/nejlepsi-vitamin-c",
-        "accessedAt": "2026-12-19",
-        "supports": [
-          "active_amount",
-          "serving"
         ]
       }
     ],
@@ -5574,8 +6641,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 2,
-        "componentKey": "protein","label": {"cs": "Bílkoviny", "en": "Protein"},
-
+        "componentKey": "protein",
+        "label": {
+          "cs": "Bílkoviny",
+          "en": "Protein"
+        },
         "amount": 22,
         "unit": "g",
         "amountKind": "protein_nutrient_amount",
@@ -5711,8 +6781,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 3,
-        "componentKey": "protein","label": {"cs": "Bílkoviny", "en": "Protein"},
-
+        "componentKey": "protein",
+        "label": {
+          "cs": "Bílkoviny",
+          "en": "Protein"
+        },
         "amount": 25,
         "unit": "g",
         "amountKind": "protein_nutrient_amount",
@@ -5848,8 +6921,11 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 2,
-        "componentKey": "protein","label": {"cs": "Bílkoviny", "en": "Protein"},
-
+        "componentKey": "protein",
+        "label": {
+          "cs": "Bílkoviny",
+          "en": "Protein"
+        },
         "amount": 26,
         "unit": "g",
         "amountKind": "protein_nutrient_amount",
@@ -5875,7 +6951,8 @@ window.supplementProducts=[
           "nutrition_per_serving",
           "manufacturer_category",
           "lab_testing_claim"
-        ]
+        ],
+        "publisher": "Vilgain"
       }
     ],
     "verification": {
@@ -5991,11 +7068,11 @@ window.supplementProducts=[
     "classificationStatus": "manufacturer_label",
     "productUrl": "https://vilgain.cz/vilgain-cordyceps",
     "manufacturerServing": {
-      "amount": 4,
+      "amount": 2,
       "unit": "kapsle",
       "text": {
-        "cs": "4 kapsle denně (2 kapsle 2× denně)",
-        "en": "4 capsules daily (2 capsules twice daily)"
+        "cs": "2 kapsle na jednu dávku (výrobce doporučuje 2× denně)",
+        "en": "2 capsules per dose (manufacturer recommends twice daily)"
       },
       "sourceId": "vilgain-cordyceps-90caps-official-page",
       "sourceField": "serving"
@@ -6004,10 +7081,21 @@ window.supplementProducts=[
     "facts": [
       {
         "label": {
-          "cs": "Polysacharidy v denní dávce",
-          "en": "Polysaccharides per daily serving"
+          "cs": "Extrakt Cordyceps",
+          "en": "Cordyceps extract"
         },
-        "amount": 800,
+        "amount": 1000,
+        "unit": "mg",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "sourceId": "vilgain-cordyceps-90caps-official-page"
+      },
+      {
+        "label": {
+          "cs": "Polysacharidy",
+          "en": "Polysaccharides"
+        },
+        "amount": 400,
         "unit": "mg",
         "basis": "per_manufacturer_serving",
         "sourceField": "active_amount",
@@ -6068,11 +7156,11 @@ window.supplementProducts=[
     "classificationStatus": "manufacturer_label",
     "productUrl": "https://vilgain.cz/vilgain-black-maca",
     "manufacturerServing": {
-      "amount": 1,
+      "amount": 3,
       "unit": "kapsle",
       "text": {
-        "cs": "1 kapsle (údaj na kapsli; výrobce doporučuje 2–3 denně)",
-        "en": "1 capsule (per-capsule value; manufacturer recommends 2–3 daily)"
+        "cs": "3 kapsle (2 g extraktu podle tabulky výrobce)",
+        "en": "3 capsules (2 g extract according to the manufacturer's table)"
       },
       "sourceId": "vilgain-black-maca-90caps-official-page",
       "sourceField": "serving"
@@ -6086,14 +7174,31 @@ window.supplementProducts=[
           "cs": "Extrakt černé macy 25:1",
           "en": "Black maca extract 25:1"
         },
-        "amount": 665,
+        "amount": 2000,
         "unit": "mg",
         "basis": "per_manufacturer_serving",
         "sourceField": "active_amount",
         "sourceId": "vilgain-black-maca-90caps-official-page"
       }
     ],
-    "contributions": [],
+    "contributions": [
+      {
+        "ingredientRef": 39,
+        "componentKey": "black_maca_extract",
+        "label": {
+          "cs": "Extrakt černé macy",
+          "en": "Black maca extract"
+        },
+        "amount": 2000,
+        "unit": "mg",
+        "amountKind": "compound_mass",
+        "contributionType": "supplement_active",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "active_amount",
+        "verificationStatus": "manufacturer_page_checked",
+        "sourceId": "vilgain-black-maca-90caps-official-page"
+      }
+    ],
     "sources": [
       {
         "id": "vilgain-black-maca-90caps-official-page",
