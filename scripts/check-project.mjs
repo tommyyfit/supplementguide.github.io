@@ -110,7 +110,9 @@ for (const match of html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)) {
   if (!/^https?:/.test(match[1])) assert.ok(existsSync(join(root, match[1])), 'Missing local script ' + match[1]);
 }
 const loader = readFileSync(join(root, 'script.js'), 'utf8');
-for (const match of loader.matchAll(/["'](js\/[^"']+\.js)["']/g)) {
+const moduleBlock = loader.match(/const modules = \[([\s\S]*?)\];/);
+assert.ok(moduleBlock, 'Missing dynamic module manifest in script.js');
+for (const match of moduleBlock[1].matchAll(/["'](js\/[^"']+\.js)["']/g)) {
   assert.ok(existsSync(join(root, match[1])), 'Missing dynamically loaded module ' + match[1]);
 }
 console.log('Checks passed: ' + legacy.length + ' ingredient records, ' + products.length + ' product records, ' + rules.rules.length + ' Czech screening rules, ' + jsFiles.length + ' JS files.');
