@@ -13,46 +13,9 @@
             for (let j = i + 1; j < items.length; j += 1) {
                 if (!helpers.hasConflict(items[i], items[j])) continue;
                 warnings.push(lang === 'cs'
-                    ? 'Katalog označuje možnou kolizi mezi ' + name(items[i]) + ' a ' + name(items[j]) + '. Ověř konkrétní kombinaci; katalog není úplným přehledem interakcí.'
-                    : 'The catalogue flags a possible conflict between ' + name(items[i]) + ' and ' + name(items[j]) + '. Verify the combination; this catalogue is not a complete interaction checker.');
+                    ? 'Databáze obsahuje odborně posouzený záznam možné interakce mezi ' + name(items[i]) + ' a ' + name(items[j]) + '. Ověř konkrétní formu a dávky; seznam není úplný.'
+                    : 'The database contains an evidence-reviewed possible interaction between ' + name(items[i]) + ' and ' + name(items[j]) + '. Verify the exact forms and amounts; the list is not comprehensive.');
             }
-        }
-
-        const caffeineItems = items.filter(function (item) {
-            return helpers.itemHasToken(item, 'kofein') || helpers.itemHasToken(item, 'caffeine');
-        });
-        if (caffeineItems.length >= 2) {
-            warnings.push(lang === 'cs'
-                ? 'Ve stacku máš více katalogových zdrojů kofeinu. Sečti také kávu, čaj, energetické nápoje a další zdroje.'
-                : 'Your stack contains multiple catalogue entries with caffeine. Also count coffee, tea, energy drinks and other sources.');
-        }
-
-        const sleepItems = items.filter(function (item) {
-            return helpers.inferTimingSlot(item) === 'evening';
-        });
-        if (caffeineItems.length && sleepItems.length) {
-            warnings.push(lang === 'cs'
-                ? 'Kombinuješ kofein a položky zařazené do večerního režimu. Kofein může ovlivnit spánek podle dávky, citlivosti a času užití.'
-                : 'You combine caffeine with items assigned to the evening routine. Caffeine can affect sleep depending on dose, sensitivity and timing.');
-        }
-
-        const proteinLike = items.filter(function (item) {
-            return ['protein', 'bílkoviny', 'aminokyseliny'].some(function (token) {
-                return helpers.itemHasToken(item, token);
-            });
-        });
-        if (proteinLike.length >= 3) {
-            warnings.push(lang === 'cs'
-                ? 'Více proteinových nebo aminokyselinových produktů může plnit podobnou roli. Zkontroluj celkový příjem, nejen počet produktů.'
-                : 'Several protein or amino-acid products may serve a similar role. Check total intake, not just the number of products.');
-        }
-
-        if (items.some(function (item) {
-            return helpers.itemHasToken(item, 'berberin') || helpers.itemHasToken(item, 'berberine');
-        })) {
-            warnings.push(lang === 'cs'
-                ? 'Berberin může ovlivňovat hladinu krevního cukru a interagovat s léky. Při užívání léků ověř kombinaci s lékařem nebo lékárníkem.'
-                : 'Berberine may affect blood glucose and interact with medicines. If you take medication, check the combination with a clinician or pharmacist.');
         }
 
         return Array.from(new Set(warnings));
@@ -62,7 +25,7 @@
         const t = window.uiTranslations[lang];
         const insights = [];
         const pairings = SG.helpers.countSynergies(items);
-        const overlapPairs = SG.helpers.countLikelyOverlaps(items);
+        const overlapPairs = SG.helpers.countSharedIngredientReferences(items);
 
         if (warnings.length) insights.push({ type: 'caution', text: t.insightConflict });
         if (pairings > 0) insights.push({ type: 'balanced', text: t.insightSynergy });
@@ -125,8 +88,6 @@
         const totalCount = items.length + selectedProducts.length;
         const countEl = document.getElementById('stack-count');
         if (countEl) countEl.innerText = String(totalCount);
-        const profile = document.getElementById('profile-display');
-        if (profile) profile.innerText = (SG.state.gender === 'male' ? t.man : t.woman) + ', ' + SG.state.weight + ' kg';
         const emptyEl = document.getElementById('stack-empty');
         const analysisEl = document.getElementById('stack-analysis');
 
