@@ -2,34 +2,52 @@
     const SG = window.SG = window.SG || {};
 
     function persistSavedStacks() {
-        try {
-            localStorage.setItem(SG.constants.SAVED_KEY, JSON.stringify(SG.state.savedStacks));
-        } catch (error) {
-            console.error(error);
-        }
+        return SG.safeStorage.set(SG.constants.SAVED_KEY, JSON.stringify(SG.state.savedStacks));
     }
 
     function cleanupSavedStacks() {
         const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
         Object.keys(SG.state.savedStacks || {}).forEach(function (name) {
             const entry = SG.state.savedStacks[name];
-            if (!entry || !Array.isArray(entry.stack)) {
+            if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
                 delete SG.state.savedStacks[name];
                 return;
             }
-            entry.stack = entry.stack.map(Number).filter(function (id) { return valid.has(id); });
-            if (!entry.stack.length) delete SG.state.savedStacks[name];
+            entry.stack = Array.from(new Set((Array.isArray(entry.stack) ? entry.stack : []).map(Number).filter(function (id) {
+                return Number.isSafeInteger(id) && valid.has(id);
+            })));
+            entry.productStack = SG.products.normalizeProductStack(entry.productStack);
+            if (!entry.stack.length && !entry.productStack.length) {
+                delete SG.state.savedStacks[name];
+                return;
+            }
+            const weight = Number(entry.weight);
+            entry.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : 80;
+            entry.gender = entry.gender === 'female' ? 'female' : 'male';
+            entry.date = typeof entry.date === 'string' ? entry.date : '';
         });
         persistSavedStacks();
     }
 
     function initSavedStacks() {
+        const fallback = SG.state.savedStacks;
         try {
             const keys = [SG.constants.SAVED_KEY].concat(SG.constants.LEGACY_SAVED_KEYS);
-            const raw = keys.map(function (key) { return localStorage.getItem(key); }).find(Boolean) || '{}';
-            SG.state.savedStacks = JSON.parse(raw);
+            const raw = keys.map(function (key) { return SG.safeStorage.get(key); }).find(Boolean);
+            if (raw && raw.length > 256 * 1024) throw new Error('Saved profiles exceed the storage limit.');
+            const parsed = raw ? JSON.parse(raw) : fallback;
+            const safe = Object.create(null);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                Object.keys(parsed).slice(0, 50).forEach(function (name) {
+                    if (['__proto__', 'prototype', 'constructor'].includes(name.toLowerCase())) return;
+                    safe[name.slice(0, 48)] = parsed[name];
+                });
+            }
+            SG.state.savedStacks = safe;
         } catch (error) {
-            SG.state.savedStacks = {};
+            SG.state.savedStacks = fallback && typeof fallback === 'object' && !Array.isArray(fallback)
+                ? Object.assign(Object.create(null), fallback)
+                : Object.create(null);
         }
         cleanupSavedStacks();
     }
@@ -66,7 +84,7 @@
 
     async function saveStackProfile() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length) {
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
             return;
         }
@@ -77,7 +95,8 @@
             placeholder: t.dialogPlaceholder
         });
         if (!name || !name.trim()) return;
-        name = name.trim();
+        name = name.trim().slice(0, 48);
+        if (!name || ['__proto__', 'prototype', 'constructor'].includes(name.toLowerCase())) return;
         const exists = !!SG.state.savedStacks[name];
         if (exists) {
             const overwrite = await SG.dialogs.showConfirm({
@@ -87,13 +106,20 @@
             });
             if (!overwrite) return;
         }
+        const previous = SG.state.savedStacks[name];
         SG.state.savedStacks[name] = {
             stack: (SG.state.stack || []).slice(),
+            productStack: SG.products.normalizeProductStack(SG.state.productStack),
             weight: SG.state.weight,
             gender: SG.state.gender,
             date: new Date().toISOString()
         };
-        persistSavedStacks();
+        if (!persistSavedStacks()) {
+            if (previous) SG.state.savedStacks[name] = previous;
+            else delete SG.state.savedStacks[name];
+            SG.helpers.showToast(SG.state.lang === 'cs' ? 'Profil se nepodařilo uložit. Zkontroluj úložiště prohlížeče.' : 'Could not save this profile. Check browser storage.', 'warn');
+            return;
+        }
         renderSavedStacks();
         SG.helpers.showToast(exists ? t.stackOverwritten : t.stackSaved);
     }
@@ -101,7 +127,7 @@
     async function loadSavedStack(name) {
         const t = window.uiTranslations[SG.state.lang];
         const data = SG.state.savedStacks[name];
-        if (!data) return;
+        if (!data || (!Array.isArray(data.stack) && !Array.isArray(data.productStack))) return;
         const ok = await SG.dialogs.showConfirm({
             title: t.confirmLoadTitle,
             message: t.loadConfirm.replace('{name}', name),
@@ -109,8 +135,12 @@
         });
         if (!ok) return;
         const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
-        SG.state.stack = data.stack.map(Number).filter(function (id) { return valid.has(id); });
-        SG.state.weight = Number(data.weight) || SG.state.weight;
+        SG.state.stack = Array.from(new Set((Array.isArray(data.stack) ? data.stack : []).map(Number).filter(function (id) {
+            return Number.isSafeInteger(id) && valid.has(id);
+        })));
+        SG.state.productStack = SG.products.normalizeProductStack(data.productStack);
+        const weight = Number(data.weight);
+        SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : SG.state.weight;
         SG.state.gender = data.gender === 'female' ? 'female' : 'male';
         SG.syncProfileInputs();
         SG.syncUI();
@@ -125,22 +155,28 @@
             confirmText: t.dialogConfirm
         });
         if (!ok) return;
+        const previous = SG.state.savedStacks[name];
         delete SG.state.savedStacks[name];
-        persistSavedStacks();
+        if (!persistSavedStacks()) {
+            SG.state.savedStacks[name] = previous;
+            SG.helpers.showToast(SG.state.lang === 'cs' ? 'Změnu se nepodařilo uložit.' : 'Could not save this change.', 'warn');
+            return;
+        }
         renderSavedStacks();
         SG.helpers.showToast(t.stackDeleted);
     }
 
     function exportStackJSON() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length) {
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
             return;
         }
         const payload = {
-            app: 'Supplement Guide V4.2.1',
+            app: 'Supplement Guide ' + SG.constants.VERSION,
             createdAt: new Date().toISOString(),
             stack: SG.state.stack,
+            productStack: SG.products.normalizeProductStack(SG.state.productStack),
             weight: SG.state.weight,
             gender: SG.state.gender,
             lang: SG.state.lang
@@ -159,64 +195,89 @@
         const t = window.uiTranslations[SG.state.lang];
         if (!file) return;
         try {
+            if (file.size > 256 * 1024) throw new Error('Import file is too large.');
             const text = await file.text();
             const parsed = JSON.parse(text);
-            if (!Array.isArray(parsed.stack)) throw new Error('Invalid stack');
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || (parsed.stack != null && !Array.isArray(parsed.stack)) || (parsed.productStack != null && !Array.isArray(parsed.productStack)) || (parsed.stack || []).length > 100 || (parsed.productStack || []).length > 40) {
+                throw new Error('Invalid stack backup.');
+            }
             const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
-            SG.state.stack = parsed.stack.map(Number).filter(function (id) { return valid.has(id); });
-            SG.state.weight = SG.helpers.clamp(Number(parsed.weight) || SG.state.weight, 35, 250);
+            const stack = Array.from(new Set((parsed.stack || []).map(Number).filter(function (id) {
+                return Number.isSafeInteger(id) && valid.has(id);
+            })));
+            const productStack = SG.products.normalizeProductStack(parsed.productStack);
+            if (!stack.length && !productStack.length) throw new Error('No valid items in backup.');
+            const weight = Number(parsed.weight);
+            SG.state.stack = stack;
+            SG.state.productStack = productStack;
+            SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : SG.state.weight;
             SG.state.gender = parsed.gender === 'female' ? 'female' : 'male';
             SG.syncProfileInputs();
             SG.syncUI();
             SG.helpers.showToast(t.importReady);
         } catch (error) {
-            console.error(error);
+            console.warn('Supplement Guide import rejected.', error);
             SG.helpers.showToast(t.importInvalid, 'warn');
         } finally {
-            event.target.value = '';
+            if (event.target) event.target.value = '';
         }
     }
 
     function shareStack() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length) {
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
             return;
         }
         try {
             const payload = {
                 stack: SG.state.stack,
+                productStack: SG.products.normalizeProductStack(SG.state.productStack),
                 weight: SG.state.weight,
                 gender: SG.state.gender
             };
-            const encoded = encodeURIComponent(SG.helpers.encodeSharePayload(payload));
-            const base = location.protocol === 'file:'
-                ? location.pathname.split('?')[0] + '?stack=' + encoded
-                : location.origin + location.pathname + '?stack=' + encoded;
-            SG.helpers.copyToClipboard(base, function () {
+            const url = new URL(location.href);
+            url.searchParams.set('stack', SG.helpers.encodeSharePayload(payload));
+            SG.helpers.copyToClipboard(url.href, function () {
                 SG.helpers.showToast(t.linkCopied);
             });
         } catch (error) {
-            console.error(error);
+            console.warn('Supplement Guide sharing failed.', error);
             SG.helpers.showToast(SG.state.lang === 'cs' ? 'Sdílení se nepodařilo' : 'Share failed', 'warn');
         }
     }
 
     function loadSharedStack() {
-        const encoded = new URLSearchParams(location.search).get('stack');
+        const params = new URLSearchParams(location.search);
+        const encoded = params.get('stack');
         if (!encoded) return;
         try {
-            const data = SG.helpers.decodeSharePayload(decodeURIComponent(encoded));
-            if (!Array.isArray(data.stack)) return;
+            if (encoded.length > 4096) throw new Error('Shared stack URL is too long.');
+            const data = SG.helpers.decodeSharePayload(encoded);
+            if (!data || typeof data !== 'object' || (data.stack != null && !Array.isArray(data.stack)) || (data.productStack != null && !Array.isArray(data.productStack)) || (data.stack || []).length > 100 || (data.productStack || []).length > 40) {
+                throw new Error('Invalid shared stack.');
+            }
             const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
-            SG.state.stack = data.stack.map(Number).filter(function (id) { return valid.has(id); });
-            SG.state.weight = Number(data.weight) || SG.state.weight;
+            const stack = Array.from(new Set((data.stack || []).map(Number).filter(function (id) {
+                return Number.isSafeInteger(id) && valid.has(id);
+            })));
+            const productStack = SG.products.normalizeProductStack(data.productStack);
+            if (!stack.length && !productStack.length) throw new Error('Shared stack contains no valid items.');
+            const weight = Number(data.weight);
+            SG.state.stack = stack;
+            SG.state.productStack = productStack;
+            SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : SG.state.weight;
             SG.state.gender = data.gender === 'female' ? 'female' : 'male';
             SG.syncProfileInputs();
             SG.saveState();
-            if (location.protocol !== 'file:' && window.history && history.replaceState) history.replaceState(null, '', location.pathname);
+
+            if (location.protocol !== 'file:' && window.history && history.replaceState) {
+                params.delete('stack');
+                const query = params.toString();
+                history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+            }
         } catch (error) {
-            console.error(error);
+            console.warn('Shared Supplement Guide stack was rejected.', error);
             SG.helpers.showToast(window.uiTranslations[SG.state.lang].invalidLink, 'warn');
         }
     }

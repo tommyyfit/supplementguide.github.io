@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     function groupStackByTiming() {
-        const groups = { morning: [], pre: [], intra: [], post: [], evening: [] };
+        const groups = { morning: [], pre: [], intra: [], post: [], evening: [], anytime: [] };
         SG.helpers.getStackItems().forEach(function (item) {
             groups[SG.helpers.inferTimingSlot(item)].push(item);
         });
@@ -19,7 +19,8 @@
             t.exportProfile + ': ' + (SG.state.gender === 'male' ? t.exportMale : t.exportFemale) + ', ' + SG.state.weight + ' kg',
             t.exportGenerated + ': ' + SG.helpers.getFormattedDate(),
             t.exportAuthor + ': tommyy.fit',
-            ''
+            '',
+            t.disclaimer
         ].join('\n');
     }
 
@@ -31,7 +32,8 @@
             pre: t.preWorkout,
             intra: t.intraWorkout,
             post: t.postWorkout,
-            evening: t.evening
+            evening: t.evening,
+            anytime: t.anytime
         };
         const lines = [];
         Object.keys(groups).forEach(function (key) {
@@ -40,13 +42,77 @@
             lines.push('━━ ' + labels[key] + ' ━━');
             items.forEach(function (item) {
                 lines.push(item.icon + ' ' + ((item.name && (item.name[lang] || item.name.cs)) || ''));
+                if (item.reviewStatus !== 'reviewed') { lines.push('   ' + t.reviewPendingShort); lines.push('   ' + t.legacyDoseNote); lines.push(''); return; }
                 lines.push('   ' + t.compareDosage + ': ' + SG.helpers.getDosage(item, lang));
                 lines.push('   ' + t.exportTiming + ': ' + ((item.timing && (item.timing[lang] || item.timing.cs)) || ''));
                 lines.push('   ' + t.exportBenefits + ': ' + (((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(', ')));
                 lines.push('');
             });
         });
+        return lines.concat(buildProductExportLines(lang));
+    }
+
+    function buildProductExportLines(lang) {
+        const selected = SG.products ? SG.products.getSelectedProducts() : [];
+        if (!selected.length) return [];
+        const lines = ['━━ ' + (lang === 'cs' ? 'Produkty v plánu' : 'Products in plan') + ' ━━'];
+        selected.forEach(function (selection) {
+            const product = selection.product;
+            const brand = (window.supplementBrands || []).find(function (entry) { return entry.id === product.brandId; });
+            lines.push((brand ? brand.name : product.brandId) + ' · ' + ((product.name && (product.name[lang] || product.name.cs)) || ''));
+            lines.push('   ' + ((product.variant && (product.variant[lang] || product.variant.cs)) || ''));
+            lines.push('   ' + selection.servings + '× ' + ((product.manufacturerServing && product.manufacturerServing.text && (product.manufacturerServing.text[lang] || product.manufacturerServing.text.cs)) || ''));
+            if (product.verification && product.verification.status === 'source_conflict') {
+                lines.push('   ' + (lang === 'cs' ? 'Rozpor ve zdrojích · hodnoty nejsou započítány.' : 'Source conflict · values are not counted.'));
+            } else if (!['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus)) {
+                lines.push('   ' + (lang === 'cs' ? 'Varianta nepotvrzena · hodnoty nejsou započítány.' : 'Variant not confirmed · values are not counted.'));
+            }
+            if (product.regulatoryReviewStatus === 'not_independently_assessed') {
+                lines.push('   ' + (lang === 'cs' ? 'Právní posouzení: neprovedeno.' : 'Regulatory review: not assessed.'));
+            }
+            lines.push('');
+        });
+        const totals = SG.products.getContributionTotals();
+        if (totals.length) {
+            lines.push(lang === 'cs' ? 'Známá množství z vybraných produktů:' : 'Known amounts from selected products:');
+            totals.forEach(function (item) {
+                const label = item.label && (item.label[lang] || item.label.cs);
+                lines.push('   ' + (item.contributionType === 'nutrition' ? (lang === 'cs' ? '[Výživa] ' : '[Nutrition] ') : (lang === 'cs' ? '[Doplněk] ' : '[Supplement] ')) + (label || item.componentKey) + ': ' + item.amount + ' ' + item.unit);
+            });
+        }
         return lines;
+    }
+
+    function renderProductSection(lang) {
+        const selected = SG.products ? SG.products.getSelectedProducts() : [];
+        if (!selected.length) return '';
+        return '<div style="margin-top:20px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;">' +
+            '<div style="padding:12px 16px;background:#f8fafc;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;">' +
+                SG.helpers.esc(lang === 'cs' ? 'Produkty v plánu' : 'Products in plan') +
+            '</div>' +
+            selected.map(function (selection) {
+                const product = selection.product;
+                const brand = (window.supplementBrands || []).find(function (entry) { return entry.id === product.brandId; });
+                const name = product.name && (product.name[lang] || product.name.cs);
+                const variant = product.variant && (product.variant[lang] || product.variant.cs);
+                const serving = product.manufacturerServing && product.manufacturerServing.text && (product.manufacturerServing.text[lang] || product.manufacturerServing.text.cs);
+                const conflict = product.verification && product.verification.status === 'source_conflict';
+                const productType = product.productType === 'food' ? (lang === 'cs' ? 'Potravina' : 'Food') : product.productType === 'food_supplement' ? (lang === 'cs' ? 'Doplněk stravy' : 'Food supplement') : (lang === 'cs' ? 'Klasifikace neověřena' : 'Classification not verified');
+                return '<div style="padding:14px 16px;border-top:1px solid #eef2f7;">' +
+                    '<div style="font-size:13px;font-weight:800;color:#0f172a;">' + SG.helpers.esc((brand ? brand.name : product.brandId) + ' · ' + (name || '')) + '</div>' +
+                    '<div style="font-size:10px;color:#64748b;margin-top:3px;">' + SG.helpers.esc(productType) + '</div>' +
+                    '<div style="font-size:11px;color:#64748b;margin-top:3px;">' + SG.helpers.esc(variant || '') + ' · ' + SG.helpers.esc(selection.servings + '×') + '</div>' +
+                    '<div style="font-size:11px;color:#475569;margin-top:5px;">' + SG.helpers.esc(serving || '') + '</div>' +
+                    (conflict ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Rozpor ve zdrojích · nezapočítáno do ověřených součtů.' : 'Source conflict · excluded from verified totals.') + '</div>' : (!['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus) ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Varianta nepotvrzena · nezapočítáno.' : 'Variant not confirmed · excluded.') + '</div>' : '')) +
+                    '<div style="font-size:10px;color:#94a3b8;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Právní posouzení: neprovedeno.' : 'Regulatory review: not assessed.') + '</div>' +
+                '</div>';
+            }).join('') +
+            (SG.products.getContributionTotals().length ? '<div style="padding:14px 16px;border-top:1px solid #eef2f7;background:#f8fafc;"><div style="font-size:11px;font-weight:800;color:#475569;margin-bottom:8px;">' + SG.helpers.esc(lang === 'cs' ? 'Známá množství z vybraných produktů' : 'Known amounts from selected products') + '</div>' + SG.products.getContributionTotals().map(function (item) {
+                const label = item.label && (item.label[lang] || item.label.cs);
+                const kind = item.contributionType === 'nutrition' ? (lang === 'cs' ? 'Výživa' : 'Nutrition') : (lang === 'cs' ? 'Doplněk' : 'Supplement');
+                return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#334155;padding:3px 0;"><span>' + SG.helpers.esc(kind + ' · ' + (label || item.componentKey)) + '</span><b>' + SG.helpers.esc(item.amount + ' ' + item.unit) + '</b></div>';
+            }).join('') + '</div>' : '') +
+        '</div>';
     }
 
     function closeExportModal() {
@@ -84,7 +150,7 @@
 
     function exportStackText() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length) {
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.exportEmpty, 'warn');
             return;
         }
@@ -108,7 +174,7 @@
         wrapper.style.color = '#0f172a';
         wrapper.style.background = '#ffffff';
         const groups = groupStackByTiming();
-        const labels = { morning: t.morning, pre: t.preWorkout, intra: t.intraWorkout, post: t.postWorkout, evening: t.evening };
+        const labels = { morning: t.morning, pre: t.preWorkout, intra: t.intraWorkout, post: t.postWorkout, evening: t.evening, anytime: t.anytime };
         function renderSection(key) {
             const groupItems = groups[key];
             if (!groupItems.length) return '';
@@ -125,7 +191,7 @@
                                 '<div style="font-size:11px;color:#475569;line-height:1.7;">' +
                                     '<div><strong>' + SG.helpers.esc(t.compareDosage) + ':</strong> ' + SG.helpers.esc(SG.helpers.getDosage(item, lang)) + '</div>' +
                                     '<div><strong>' + SG.helpers.esc(t.exportTiming) + ':</strong> ' + SG.helpers.esc((item.timing && (item.timing[lang] || item.timing.cs)) || '') + '</div>' +
-                                    '<div><strong>' + SG.helpers.esc(t.exportBenefits) + ':</strong> ' + SG.helpers.esc((((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(' · '))) + '</div>' +
+                                    (item.reviewStatus === 'reviewed' ? '<div><strong>' + SG.helpers.esc(t.exportBenefits) + ':</strong> ' + SG.helpers.esc((((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(' · '))) + '</div>' : '<div>' + SG.helpers.esc(t.reviewPendingShort) + '</div>') +
                                 '</div>' +
                             '</div>';
                     }).join('') +
@@ -143,8 +209,9 @@
                     '<div><strong>' + SG.helpers.esc(t.exportAuthor) + ':</strong> tommyy.fit</div>' +
                 '</div>' +
             '</div>' +
-            ['morning', 'pre', 'intra', 'post', 'evening'].map(renderSection).join('') +
-            '<div style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:10px;color:#9ca3af;text-align:center;">' + SG.helpers.esc(t.disclaimer) + ' · Supplement Guide V4.2.1 · tommyy.fit</div>';
+            ['morning', 'pre', 'intra', 'post', 'evening', 'anytime'].map(renderSection).join('') +
+            renderProductSection(lang) +
+            '<div style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:10px;color:#9ca3af;text-align:center;">' + SG.helpers.esc(t.disclaimer) + ' · Supplement Guide ' + SG.constants.VERSION + ' · tommyy.fit</div>';
 
         if (typeof window.html2pdf !== 'function') {
             SG.helpers.showToast(SG.state.lang === 'cs' ? 'PDF export není dostupný offline.' : 'PDF export is not available offline.', 'warn');
@@ -152,21 +219,29 @@
             return;
         }
 
-        window.html2pdf().set({
-            margin: 10,
-            filename: SG.helpers.getFileName('pdf'),
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        }).from(wrapper).save().then(function () {
-            SG.helpers.showToast(window.uiTranslations[lang].pdfExportReady);
-        });
+        try {
+            window.html2pdf().set({
+                margin: 10,
+                filename: SG.helpers.getFileName('pdf'),
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(wrapper).save().then(function () {
+                SG.helpers.showToast(window.uiTranslations[lang].pdfExportReady);
+            }).catch(function (error) {
+                console.warn('PDF export failed.', error);
+                SG.helpers.showToast(lang === 'cs' ? 'PDF export se nepodařil.' : 'PDF export failed.', 'warn');
+            });
+        } catch (error) {
+            console.warn('PDF export could not start.', error);
+            SG.helpers.showToast(lang === 'cs' ? 'PDF export se nepodařil.' : 'PDF export failed.', 'warn');
+        }
         closeExportModal();
     }
 
     function copyStackToClipboard() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length) {
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
             return;
         }

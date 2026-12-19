@@ -19,17 +19,16 @@ const uiTranslations = {
     activeLabel:   "Aktivní",
     harmonogram:   "Harmonogram",
 
-    // Stack score
-    stackScore:     "Skóre stacku",
-    scoreExcellent: "Výborný",
-    scoreGood:      "Dobrý",
-    scoreFair:      "Průměrný",
-    scoreWeak:      "Slabý",
-    scoreConflicts: "konflikty",
-    scoreSynergy:   "synergie",
+    // Stack overview (descriptive counts, not a safety score)
+    stackScore:     "Přehled stacku",
+    stackOverviewTitle: "Přehled stacku",
+    stackOverviewItems: "položek",
+    stackOverviewFlags: "upozornění k ověření",
+    stackOverviewPairings: "katalogových vazeb",
+    stackOverviewNote: "Nejde o hodnocení bezpečnosti ani účinnosti.",
 
     // Warnings
-    warningTitle:  "⚠️ Kritické upozornění",
+    warningTitle:  "⚠️ Upozornění k ověření",
     warning:       "⚠️ Upozornění",
     tip:           "💡 Tip",
 
@@ -82,20 +81,20 @@ const uiTranslations = {
     // Modal detail
     benefits:    "✅ Přínosy",
     usage:       "ℹ️ Jak užívat",
-    dose:        "Dávkování:",
+    dose:        "Orientační dávkování:",
     timing:      "Kdy užívat:",
-    synergy:     "Synergie",
-    conflicts:   "Konflikty",
+    synergy:     "Možné kombinace",
+    conflicts:   "Možné kolize",
     studies:     "Studie",
     studyLabel:  "Vědecká studie",
     addStack:    "Přidat do stacku",
     removeStack: "Odebrat ze stacku",
     detail:      "Detail",
-    modalFooterNote: "Ověřeno vědeckými daty",
+    modalFooterNote: "Orientační přehled, ne osobní doporučení. Zdroje a interakce nemusí být úplné.",
 
     // Confidence
-    confidenceHigh:   "Ověřeno vědou",
-    confidenceMedium: "Slibné důkazy",
+    confidenceHigh:   "Silnější důkazy",
+    confidenceMedium: "Omezené důkazy",
     confidenceLow:    "Předběžné důkazy",
 
     // Profile
@@ -107,7 +106,7 @@ const uiTranslations = {
     toastRemoved: "Odebráno ze stacku",
 
     // Misc
-    disclaimer: "Nenahrazuje odbornou lékařskou péči.",
+    disclaimer: "Informativní přehled, ne lékařské doporučení. Dávkování a interakce ověř u aktuálních zdrojů a odborníka.",
 
     // Preset stacks
     presetTitle:    "Rychlý start",
@@ -128,9 +127,9 @@ const uiTranslations = {
     compareDosage: "Dávkování",
     compareTiming: "Časování",
     compareBenef:  "Přínosy",
-    compareSyn:    "Synergie",
-    compareCon:    "Konflikty",
-    compareEvid:   "Vědecká podpora",
+    compareSyn:    "Možné kombinace",
+    compareCon:    "Možné kolize",
+    compareEvid:   "Označení důkazů",
 
     // Saved stacks
     savedProfilesTitle: "Uložené profily",
@@ -149,17 +148,17 @@ const uiTranslations = {
     stackEmpty:         "Stack je prázdný",
     shareStack:         "Sdílet stack",
     copyOk:             "Kopírováno",
-    sortRecommended:    "Nejvhodnější",
+    sortRecommended:    "Katalogové pořadí",
     sortEvidence:       "Síla důkazů",
-    sortAZ:             "A–Z",
+    sortAZ:             "A–Z", viewIngredients:"Složky",viewProducts:"Produkty",brandAll:"Všechny značky",productCatalogNote:"Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.",productSourceChecked:"Stránka výrobce zkontrolována",productSourceConflict:"Rozpor v údajích · ověř etiketu",productOfficialPage:"Oficiální stránka",productIngredientDetail:"Detail složky",productManufacturerServing:"Porce uvedená výrobcem",productManufacturerCategory:"Kategorie uvedená výrobcem",reviewPending:"Položka čeká na odbornou a zdrojovou kontrolu.",legacyPendingDescription:"Původní popis čeká na odborné a zdrojové ověření; nejde o doporučení.",legacyDoseNote:"Původní údaj není ověřen pro konkrétní výrobek. Řiď se aktuální etiketou.",manufacturerDoseNote:"Údaj z etikety nebo stránky výrobce, nikoli osobní doporučení.",legalDisclaimer:"Informativní katalog, ne osobní doporučení. Ověř aktuální etiketu a zdravotní tvrzení.",reviewPendingShort:"Čeká na kontrolu",reviewedShort:"Zkontrolováno",legacyBenefitsHidden:"Přínosy čekají na odbornou a právní kontrolu.",legacySourceLabel:"Odkaz z původního katalogu · relevance neověřena",
     insightsTitle:      "Přehled stacku",
     insightStrong:      "Silný základ",
     insightBalanced:    "Vyvážené",
     insightCaution:     "Pozor",
     insightCore:        "Stack má dobrý základ z kvalitních doplňků.",
-    insightSynergy:     "Některé položky se navzájem dobře doplňují.",
-    insightConflict:    "Jsou tu překryvy nebo konflikty, které stojí za úpravu.",
-    insightTiming:      "Časování vypadá rozumně a dá se ještě jemně doladit.",
+    insightSynergy:     "Katalog uvádí možné kombinace; nejde o potvrzenou synergii.",
+    insightConflict:    "Katalog označil položky, jejichž kombinaci je vhodné ověřit.",
+    insightTiming:      "Časové zařazení je pouze orientační.",
     insightMinimal:     "Na začátek je to čisté a přehledné.",
     insightSleep:       "Večerní a stimulační položky drž časově odděleně.",
     insightValue:       "Když dvě věci řeší stejný cíl, nech si tu lepší nebo jednodušší.",
@@ -194,17 +193,16 @@ const uiTranslations = {
     activeLabel:   "Active",
     harmonogram:   "Schedule",
 
-    // Stack score
-    stackScore:     "Stack Score",
-    scoreExcellent: "Excellent",
-    scoreGood:      "Good",
-    scoreFair:      "Fair",
-    scoreWeak:      "Weak",
-    scoreConflicts: "conflicts",
-    scoreSynergy:   "synergies",
+    // Stack overview (descriptive counts, not a safety score)
+    stackScore:     "Stack overview",
+    stackOverviewTitle: "Stack overview",
+    stackOverviewItems: "items",
+    stackOverviewFlags: "notes to review",
+    stackOverviewPairings: "catalogue pairings",
+    stackOverviewNote: "This is not a safety or effectiveness rating.",
 
     // Warnings
-    warningTitle:  "⚠️ Critical Warnings",
+    warningTitle:  "⚠️ Notes to review",
     warning:       "⚠️ Notice",
     tip:           "💡 Tip",
 
@@ -257,20 +255,20 @@ const uiTranslations = {
     // Modal detail
     benefits:    "✅ Benefits",
     usage:       "ℹ️ How to use",
-    dose:        "Dosage:",
+    dose:        "Reference dosage:",
     timing:      "Timing:",
-    synergy:     "Synergy",
-    conflicts:   "Conflicts",
+    synergy:     "Listed pairings",
+    conflicts:   "Potential conflicts",
     studies:     "Studies",
     studyLabel:  "Study",
     addStack:    "Add to stack",
     removeStack: "Remove from stack",
     detail:      "Details",
-    modalFooterNote: "Science-backed data",
+    modalFooterNote: "Informational reference, not personal advice. Sources and interactions may be incomplete.",
 
     // Confidence
-    confidenceHigh:   "Science-backed",
-    confidenceMedium: "Promising evidence",
+    confidenceHigh:   "Stronger evidence",
+    confidenceMedium: "Limited evidence",
     confidenceLow:    "Preliminary evidence",
 
     // Profile
@@ -282,7 +280,7 @@ const uiTranslations = {
     toastRemoved: "Removed from stack",
 
     // Misc
-    disclaimer: "Not a substitute for medical advice.",
+    disclaimer: "Informational reference only, not medical advice. Verify current dosing and interactions with reliable sources and a qualified professional.",
 
     // Preset stacks
     presetTitle:    "Quick Start",
@@ -303,9 +301,9 @@ const uiTranslations = {
     compareDosage: "Dosage",
     compareTiming: "Timing",
     compareBenef:  "Benefits",
-    compareSyn:    "Synergy",
-    compareCon:    "Conflicts",
-    compareEvid:   "Evidence",
+    compareSyn:    "Listed pairings",
+    compareCon:    "Potential conflicts",
+    compareEvid:   "Evidence label",
 
     // Saved stacks
     savedProfilesTitle: "Saved profiles",
@@ -324,17 +322,28 @@ const uiTranslations = {
     stackEmpty:         "Stack is empty",
     shareStack:         "Share stack",
     copyOk:             "Copied",
-    sortRecommended:    "Best fit",
+    sortRecommended:    "Catalogue order",
     sortEvidence:       "Evidence",
-    sortAZ:             "A–Z",
+    sortAZ:             "A–Z", viewIngredients:"Složky",viewProducts:"Produkty",brandAll:"Všechny značky",productCatalogNote:"Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.",productSourceChecked:"Stránka výrobce zkontrolována",productSourceConflict:"Rozpor v údajích · ověř etiketu",productOfficialPage:"Oficiální stránka",productIngredientDetail:"Detail složky",productManufacturerServing:"Porce uvedená výrobcem",productManufacturerCategory:"Kategorie uvedená výrobcem",reviewPending:"Položka čeká na odbornou a zdrojovou kontrolu.",legacyPendingDescription:"Původní popis čeká na odborné a zdrojové ověření; nejde o doporučení.",legacyDoseNote:"Původní údaj není ověřen pro konkrétní výrobek. Řiď se aktuální etiketou.",manufacturerDoseNote:"Údaj z etikety nebo stránky výrobce, nikoli osobní doporučení.",legalDisclaimer:"Informativní katalog, ne osobní doporučení. Ověř aktuální etiketu a zdravotní tvrzení.",reviewPendingShort:"Čeká na kontrolu",reviewedShort:"Zkontrolováno",legacyBenefitsHidden:"Přínosy čekají na odbornou a právní kontrolu.",legacySourceLabel:"Odkaz z původního katalogu · relevance neověřena",
+    viewIngredients:"Ingredients", viewProducts:"Products", brandAll:"All brands",
+    productCatalogNote:"Starter set of exact variants from official product pages; not a full range or batch laboratory verification.",
+    productSourceChecked:"Manufacturer page checked", productSourceConflict:"Source conflict · check label",
+    productOfficialPage:"Official product page", productIngredientDetail:"Ingredient details",
+    productManufacturerServing:"Manufacturer serving", productManufacturerCategory:"Manufacturer category",
+    reviewPending:"Legacy entry pending evidence and source review.", legacyPendingDescription:"Legacy description pending evidence/source review; not a recommendation.",
+    legacyDoseNote:"Legacy catalogue value, not verified for a specific product. Follow the current label.",
+    manufacturerDoseNote:"Manufacturer page/label value, not an individual recommendation.",
+    legalDisclaimer:"Informational catalogue, not personal advice. Verify product labels, claims and interactions.",
+    reviewPendingShort:"Pending review", reviewedShort:"Reviewed", legacyBenefitsHidden:"Benefits hidden until scientific and legal review is complete.",
+    legacySourceLabel:"Legacy catalogue link · relevance unchecked", reviewStatusLabel:"Review status",
     insightsTitle:      "Stack overview",
     insightStrong:      "Strong base",
     insightBalanced:    "Balanced",
     insightCaution:     "Attention",
     insightCore:        "Your stack has a solid base of useful items.",
-    insightSynergy:     "Some items complement each other well.",
-    insightConflict:    "There are overlaps or conflicts worth cleaning up.",
-    insightTiming:      "Timing looks reasonable and can still be refined.",
+    insightSynergy:     "The catalogue lists possible pairings; these are not confirmed synergies.",
+    insightConflict:    "The catalogue flags combinations that are worth checking.",
+    insightTiming:      "Timing groups are approximate only.",
     insightMinimal:     "A clean start without unnecessary clutter.",
     insightSleep:       "Keep evening and stimulant items separated in time.",
     insightValue:       "If two items solve the same job, keep the better or simpler one.",

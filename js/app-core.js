@@ -2,22 +2,45 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        STATE_KEY: 'supplementGuideStateV42',
-        LEGACY_STATE_KEYS: ['supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
-        SAVED_KEY: 'supplement_saved_stacks_v42',
-        LEGACY_SAVED_KEYS: ['supplement_saved_stacks_v4', 'supplement_saved_stacks_v3', 'supplement_saved_stacks_v2']
+        VERSION: '4.3.0',
+        STATE_KEY: 'supplementGuideStateV43',
+        LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
+        SAVED_KEY: 'supplement_saved_stacks_v43',
+        LEGACY_SAVED_KEYS: ['supplement_saved_stacks_v42', 'supplement_saved_stacks_v4', 'supplement_saved_stacks_v3', 'supplement_saved_stacks_v2']
     };
 
-    SG.state = {
-        stack: [],
+    SG.safeStorage = {
+        get(key) {
+            try { return window.localStorage.getItem(key); }
+            catch (error) { return null; }
+        },
+        set(key, value) {
+            try {
+                window.localStorage.setItem(key, String(value));
+                return true;
+            } catch (error) {
+                return false;
+            }
+        },
+        remove(key) {
+            try {
+                window.localStorage.removeItem(key);
+                return true;
+            } catch (error) {
+                return false;
+            }
+        }
+    };
+
+    SG.state = { catalogView: 'ingredients', brandFilter: 'all', stack: [], productStack: [],
         weight: 80,
         gender: 'male',
         search: '',
         category: 'All',
         sort: 'recommended',
-        darkMode: localStorage.getItem('darkMode') === 'true',
+        darkMode: SG.safeStorage.get('darkMode') === 'true',
         lang: 'cs',
-        savedStacks: {},
+        savedStacks: Object.create(null),
         compareList: []
     };
 
@@ -28,9 +51,11 @@
     SG.mobileOverlay = null;
     SG.mobileInitialized = false;
     SG.eventsBound = false;
+    SG.storageWarningShown = false;
 
     SG.cacheDom = function cacheDom() {
         SG.dom.grid = document.getElementById('catalog-grid');
+        SG.dom.productGrid = document.getElementById('product-grid');
         SG.dom.weightInput = document.getElementById('user-weight');
         SG.dom.modal = document.getElementById('modal-backdrop');
         SG.dom.compareBar = document.getElementById('compare-bar');
@@ -41,29 +66,64 @@
 
     SG.hydrateState = function hydrateState() {
         const keys = [SG.constants.STATE_KEY].concat(SG.constants.LEGACY_STATE_KEYS);
-        const raw = keys.map(key => localStorage.getItem(key)).find(Boolean);
-        if (!raw) return;
+        let raw = null;
+        for (const key of keys) {
+            raw = SG.safeStorage.get(key);
+            if (raw) break;
+        }
+        if (!raw || raw.length > 512 * 1024) return;
+
         try {
             const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') Object.assign(SG.state, parsed);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
+            ['stack','productStack','weight','gender','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter'].forEach(function (key) {
+                if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
+            });
         } catch (error) {
-            console.error('State load error', error);
+            console.warn('Supplement Guide state could not be restored.', error);
         }
     };
 
     SG.sanitizeState = function sanitizeState() {
-        const helpers = SG.helpers || {};
-        const normalizeArray = Array.isArray;
-        const validIds = new Set((window.supplements || []).map(item => Number(item.id)));
-        SG.state.stack = (normalizeArray(SG.state.stack) ? SG.state.stack : []).map(Number).filter(id => validIds.has(id));
-        SG.state.compareList = (normalizeArray(SG.state.compareList) ? SG.state.compareList : []).map(Number).filter(id => validIds.has(id));
-        SG.state.savedStacks = SG.state.savedStacks && typeof SG.state.savedStacks === 'object' ? SG.state.savedStacks : {};
-        SG.state.weight = Number(SG.state.weight) || 80;
-        if (helpers.clamp) SG.state.weight = helpers.clamp(SG.state.weight, 35, 250);
+        const validIds = new Set((window.supplements || []).map(function (item) {
+            return Number(item.id);
+        }).filter(Number.isSafeInteger));
+
+        function cleanIds(value, limit) {
+            const seen = new Set();
+            const result = [];
+            (Array.isArray(value) ? value : []).forEach(function (raw) {
+                const id = Number(raw);
+                if (!Number.isSafeInteger(id) || !validIds.has(id) || seen.has(id)) return;
+                seen.add(id);
+                result.push(id);
+            });
+            return result.slice(0, limit);
+        }
+
+        SG.state.stack = cleanIds(SG.state.stack, validIds.size);
+        SG.state.productStack = SG.products ? SG.products.normalizeProductStack(SG.state.productStack) : [];
+        SG.state.compareList = cleanIds(SG.state.compareList, 3);
+
+        const saved = SG.state.savedStacks;
+        SG.state.savedStacks = Object.create(null);
+        if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+            Object.keys(saved).slice(0, 50).forEach(function (name) {
+                if (['__proto__', 'prototype', 'constructor'].includes(name.toLowerCase())) return;
+                SG.state.savedStacks[name.slice(0, 48)] = saved[name];
+            });
+        }
+
+        const weight = Number(SG.state.weight);
+        SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : 80;
         SG.state.gender = SG.state.gender === 'female' ? 'female' : 'male';
+        SG.state.lang = SG.state.lang === 'en' ? 'en' : 'cs';
+        SG.state.darkMode = SG.state.darkMode === true;
         SG.state.search = '';
         SG.state.category = 'All';
-        SG.state.sort = ['recommended', 'evidence', 'az'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
+        SG.state.sort = ['recommended','az'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
+        SG.state.catalogView = SG.state.catalogView === 'products' ? 'products' : 'ingredients';
+        SG.state.brandFilter = ['all','gymbeam','vilgain'].includes(SG.state.brandFilter) ? SG.state.brandFilter : 'all';
         SG.saveState();
     };
 
@@ -77,7 +137,15 @@
         const persisted = Object.assign({}, SG.state);
         delete persisted.search;
         delete persisted.category;
-        localStorage.setItem(SG.constants.STATE_KEY, JSON.stringify(persisted));
+        const saved = SG.safeStorage.set(SG.constants.STATE_KEY, JSON.stringify(persisted));
+        if (!saved && !SG.storageWarningShown && SG.helpers && SG.helpers.showToast) {
+            SG.storageWarningShown = true;
+            const message = SG.state.lang === 'cs'
+                ? 'Prohlížeč nedovolil uložit změny. Exportuj si zálohu.'
+                : 'Browser storage is unavailable. Export a backup to keep your changes.';
+            SG.helpers.showToast(message, 'warn');
+        }
+        return saved;
     };
 
     SG.syncUI = function syncUI() {
@@ -92,7 +160,7 @@
         SG.cacheDom();
         SG.hydrateState();
         SG.sanitizeState();
-        if (SG.loadSharedStack) SG.loadSharedStack();
+        if (SG.storage && SG.storage.loadSharedStack) SG.storage.loadSharedStack();
         SG.syncProfileInputs();
         if (SG.applyTheme) SG.applyTheme(false);
         if (SG.initSavedStacks) SG.initSavedStacks();
