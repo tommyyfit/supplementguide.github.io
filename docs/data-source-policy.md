@@ -24,3 +24,7 @@ Use brand and product names only for factual identification. Link to official pr
 ## Legal and scientific review
 
 Manufacturer data is not independent scientific evidence or legal clearance. Legal status, authorised claims, novel-food status, warnings and labelling obligations require separate review for the relevant market.
+
+## Field-level provenance
+
+A source record is not enough by itself. Each manufacturer serving, numeric fact and calculated contribution must point to a `sourceId` and a `sourceField` that appears in that source record's `supports` list. A product page that supports identity does not automatically support a nutrient amount. CI checks the mapping; conflicting or unsupported facts stay out of verified totals.
