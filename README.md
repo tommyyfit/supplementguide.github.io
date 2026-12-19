@@ -33,6 +33,8 @@ Read:
 - docs/product-stack-model.md
 - docs/legal-compliance-cz-eu.md
 - docs/third-party-notices.md
+- docs/open-source-readiness.md
+- docs/release-checklist.md
 - docs/technical-audit-v4.3.0.md
 - LICENSING.md
 

@@ -64,6 +64,11 @@
             lines.push('   ' + selection.servings + '× ' + ((product.manufacturerServing && product.manufacturerServing.text && (product.manufacturerServing.text[lang] || product.manufacturerServing.text.cs)) || ''));
             if (product.verification && product.verification.status === 'source_conflict') {
                 lines.push('   ' + (lang === 'cs' ? 'Rozpor ve zdrojích · hodnoty nejsou započítány.' : 'Source conflict · values are not counted.'));
+            } else if (!['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus)) {
+                lines.push('   ' + (lang === 'cs' ? 'Varianta nepotvrzena · hodnoty nejsou započítány.' : 'Variant not confirmed · values are not counted.'));
+            }
+            if (product.regulatoryReviewStatus === 'not_independently_assessed') {
+                lines.push('   ' + (lang === 'cs' ? 'Právní posouzení: neprovedeno.' : 'Regulatory review: not assessed.'));
             }
             lines.push('');
         });
@@ -72,7 +77,7 @@
             lines.push(lang === 'cs' ? 'Známá množství z vybraných produktů:' : 'Known amounts from selected products:');
             totals.forEach(function (item) {
                 const label = item.label && (item.label[lang] || item.label.cs);
-                lines.push('   ' + (label || item.componentKey) + ': ' + item.amount + ' ' + item.unit);
+                lines.push('   ' + (item.contributionType === 'nutrition' ? (lang === 'cs' ? '[Výživa] ' : '[Nutrition] ') : (lang === 'cs' ? '[Doplněk] ' : '[Supplement] ')) + (label || item.componentKey) + ': ' + item.amount + ' ' + item.unit);
             });
         }
         return lines;
@@ -96,7 +101,8 @@
                     '<div style="font-size:13px;font-weight:800;color:#0f172a;">' + SG.helpers.esc((brand ? brand.name : product.brandId) + ' · ' + (name || '')) + '</div>' +
                     '<div style="font-size:11px;color:#64748b;margin-top:3px;">' + SG.helpers.esc(variant || '') + ' · ' + SG.helpers.esc(selection.servings + '×') + '</div>' +
                     '<div style="font-size:11px;color:#475569;margin-top:5px;">' + SG.helpers.esc(serving || '') + '</div>' +
-                    (conflict ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Rozpor ve zdrojích · nezapočítáno do ověřených součtů.' : 'Source conflict · excluded from verified totals.') + '</div>' : '') +
+                    (conflict ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Rozpor ve zdrojích · nezapočítáno do ověřených součtů.' : 'Source conflict · excluded from verified totals.') + '</div>' : (!['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus) ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Varianta nepotvrzena · nezapočítáno.' : 'Variant not confirmed · excluded.') + '</div>' : '')) +
+                    '<div style="font-size:10px;color:#94a3b8;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Právní posouzení: neprovedeno.' : 'Regulatory review: not assessed.') + '</div>' +
                 '</div>';
             }).join('') +
         '</div>';

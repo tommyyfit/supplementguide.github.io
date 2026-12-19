@@ -47,7 +47,9 @@ A manufacturer page check is not a physical label check, laboratory test, indepe
 
 ## Automated verification
 
-The first repair commit passed the existing GitHub Actions verification. The expanded regression suite then exposed one failing assertion: the GymBeam whey record had not been changed to unknown classification because the initial text replacement missed its line. That data correction is included in the current branch; the latest CI run must be checked before the PR is marked ready.
+Latest GitHub Actions verification for commit e8dddf2 passed on both push and pull-request events. The final run reports 57 ingredient records, 8 product records, 20 Czech screening rules, 26 JavaScript files, and 11 passing tests with zero failures.
+
+An earlier expanded run exposed one failing assertion because the GymBeam whey record had not been changed to unknown classification. The classification was corrected, and the subsequent latest run is green.
 
 The suite checks JavaScript syntax, catalogue provenance, product/ingredient references, variant statuses, source-backed contributions, product-stack totals, overlap warnings and Czech screening amount basis.
 

@@ -61,10 +61,12 @@
                 const unit = String(contribution.unit || '').trim();
                 const amountKind = String(contribution.amountKind || '');
                 if (!/^[a-z0-9_-]{1,64}$/.test(componentKey) || !unit || !amountKind) return;
-                const key = [ingredientRef, componentKey, unit, amountKind].join('|');
+                const contributionType = String(contribution.contributionType || '');
+                if (!['supplement_active', 'nutrition'].includes(contributionType)) return;
+                const key = [ingredientRef, componentKey, unit, amountKind, contributionType].join('|');
                 const current = totals.get(key) || {
                     ingredientRef: ingredientRef, componentKey: componentKey, label: contribution.label || {},
-                    amount: 0, unit: unit, amountKind: amountKind, productIds: [], sourceIds: []
+                    amount: 0, unit: unit, amountKind: amountKind, contributionType: contributionType, productIds: [], sourceIds: []
                 };
                 current.amount += amount * selection.servings;
                 if (!current.productIds.includes(product.id)) current.productIds.push(product.id);
@@ -131,8 +133,8 @@
         if (SG.state.sort === 'az') list = list.slice().sort(function (a, b) { return tx(a.name, lang).localeCompare(tx(b.name, lang), lang); });
         const disclaimer = document.getElementById('product-catalog-disclaimer');
         if (disclaimer) disclaimer.textContent = lang === 'cs'
-            ? 'Nezávislý projekt. Názvy značek slouží pouze k identifikaci výrobků; Supplement Guide není s výrobci spojen ani jimi schválen.'
-            : 'Independent project. Brand names are used only to identify products; Supplement Guide is not affiliated with or endorsed by the manufacturers.';
+            ? 'Nezávislý projekt. Názvy značek slouží pouze k identifikaci výrobků; Supplement Guide není s výrobci spojen ani jimi schválen. Právní klasifikace a soulad produktů nejsou nezávisle posouzeny.'
+            : 'Independent project. Brand names are used only to identify products; Supplement Guide is not affiliated with or endorsed by the manufacturers. Product classification and legal compliance have not been independently assessed.';
         const count = document.getElementById('product-catalog-count');
         if (count) count.innerText = String(list.length);
         if (!list.length) {
@@ -183,6 +185,7 @@
                     '<ul class="space-y-1">' + facts + '</ul>' +
                 '</div>' +
                 '<p class="text-[10px] text-slate-500 mb-2">' + SG.helpers.esc(t.productManufacturerCategory) + ': ' + SG.helpers.esc(tx(product.manufacturerCategoryLabel, lang)) + '</p>' +
+                '<p class="text-[9px] text-slate-400 mb-2">' + (lang === 'cs' ? 'Právní posouzení: neprovedeno' : 'Regulatory review: not assessed') + '</p>' +
                 '<p class="text-[10px] leading-relaxed text-slate-500 mb-4">' + SG.helpers.esc(tx(product.verification && product.verification.note, lang)) + '</p>' +
                 '<div class="mt-auto flex justify-between gap-3 pt-2">' +
                     (productUrl ? '<a href="' + SG.helpers.esc(productUrl) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-black text-brand-600">' + SG.helpers.esc(t.productOfficialPage) + ' ↗</a>' : '') +
@@ -196,6 +199,12 @@
         const list = document.getElementById('product-stack-list');
         if (!card || !list) return;
         const lang = SG.state.lang;
+        const title = document.getElementById('ui-product-stack-title');
+        if (title) title.textContent = lang === 'cs' ? 'Produkty v plánu' : 'Products in plan';
+        const scope = document.getElementById('product-stack-scope');
+        if (scope) scope.textContent = lang === 'cs'
+            ? 'Součty zahrnují pouze ověřené příspěvky z vybraných produktů. Nejde o kompletní denní příjem ani o posouzení bezpečnosti či právního souladu.'
+            : 'Totals include only verified contributions from selected products. They are not a complete daily intake or a safety/legal compliance assessment.';
         const selected = getSelectedProducts();
         if (!selected.length) {
             card.classList.add('hidden');
@@ -231,6 +240,7 @@
                         '<div class="text-[10px] text-slate-500 mt-0.5">' + SG.helpers.esc(tx(product.variant, lang)) + '</div>' +
                         '<div class="text-[10px] text-slate-500 mt-1">' + SG.helpers.esc(formatNumber(selection.servings, lang) + '× ' + (lang === 'cs' ? 'porce výrobce' : 'manufacturer serving')) + '</div>' +
                         '<div class="text-[9px] mt-1 ' + (product.verification && product.verification.status === 'source_conflict' ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400') + '">' + SG.helpers.esc(status) + '</div>' +
+                        '<div class="text-[9px] text-slate-400 mt-1">' + (lang === 'cs' ? 'Právní posouzení: neprovedeno' : 'Regulatory review: not assessed') + '</div>' +
                         '<div class="text-[10px] text-slate-500 mt-1">' + SG.helpers.esc(serving) + '</div>' +
                     '</div>' +
                     '<div class="flex items-center gap-1 shrink-0">' +
@@ -255,7 +265,10 @@
                         const origin = item.productIds.length > 1
                             ? (lang === 'cs' ? ' · součet z ' + item.productIds.length + ' produktů' : ' · combined from ' + item.productIds.length + ' products')
                             : '';
-                        return '<li class="flex justify-between gap-2 text-xs"><span>' + SG.helpers.esc(label) + SG.helpers.esc(origin) + '</span><b class="whitespace-nowrap">' + SG.helpers.esc(amount) + '</b></li>';
+                        const kind = item.contributionType === 'nutrition'
+                            ? (lang === 'cs' ? 'Výživa' : 'Nutrition')
+                            : (lang === 'cs' ? 'Doplněk' : 'Supplement');
+                        return '<li class="flex justify-between items-start gap-2 text-xs"><span><span class="text-[9px] uppercase tracking-wide text-slate-400 mr-1">' + SG.helpers.esc(kind) + '</span>' + SG.helpers.esc(label) + SG.helpers.esc(origin) + '</span><b class="whitespace-nowrap">' + SG.helpers.esc(amount) + '</b></li>';
                     }).join('') + '</ul>';
             } else {
                 totalsEl.classList.add('hidden');

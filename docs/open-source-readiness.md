@@ -9,6 +9,7 @@
 - Issue templates for bugs and feature requests.
 - Data standard v2 and JSON Schema.
 - Source attribution and brand-use policy.
+- Third-party notices for the PDF library and Inter font.
 - Release checklist and technical audit.
 
 ## Not yet open-source
