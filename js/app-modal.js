@@ -1,6 +1,19 @@
 (function () {
     const SG = window.SG = window.SG || {};
 
+    function getReviewedRelationLabels(item, field, lang) {
+        return (Array.isArray(item && item[field]) ? item[field] : []).filter(function (record) {
+            return record && record.status === 'reviewed' &&
+                typeof record.reviewedAt === 'string' && !!record.reviewedAt &&
+                typeof record.reviewerRole === 'string' && !!record.reviewerRole.trim() &&
+                Array.isArray(record.targetItemIds) && record.targetItemIds.length > 0 &&
+                Array.isArray(record.sourceIds) && record.sourceIds.length > 0;
+        }).map(function (record) {
+            const label = record.label;
+            return typeof label === 'string' ? label : (label && (label[lang] || label.cs)) || '';
+        }).filter(Boolean);
+    }
+
     function openModal(id) {
         SG.currentModalId = Number(id);
         const item = (window.supplements || []).find(function (entry) { return Number(entry.id) === Number(id); });
@@ -28,8 +41,8 @@
             fitNote.innerText = fitText || '';
         }
 
-        const confidence = document.getElementById('m-confidence');
-        if (confidence) confidence.innerHTML = '<span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-lg border text-slate-600 bg-slate-50 dark:bg-white/5 dark:text-slate-300 border-slate-200 dark:border-white/10">' + SG.helpers.esc(needsReview ? t.reviewPendingShort : t.reviewedShort) + '</span>';
+        const reviewBadge = document.getElementById('m-confidence');
+        if (reviewBadge) reviewBadge.innerHTML = '<span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-lg border text-slate-600 bg-slate-50 dark:bg-white/5 dark:text-slate-300 border-slate-200 dark:border-white/10">' + SG.helpers.esc(needsReview ? t.reviewPendingShort : t.reviewedShort) + '</span>';
 
         const benefits = document.getElementById('m-benefits');
         if (benefits) {
@@ -38,15 +51,17 @@
 
         const synergyEl = document.getElementById('m-synergy');
         const conflictEl = document.getElementById('m-conflict');
+        const reviewedPairings = getReviewedRelationLabels(item, 'pairings', lang);
+        const reviewedInteractions = getReviewedRelationLabels(item, 'interactions', lang);
         if (synergyEl) {
-            synergyEl.innerHTML = !needsReview && (item.synergy || []).length
-                ? item.synergy.map(function (value) { return '<span class="bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 px-2.5 py-1 rounded-lg text-[10px] font-bold border border-brand-100 dark:border-brand-800">' + SG.helpers.esc(value) + '</span>'; }).join('')
-                : '<span class="text-slate-300 dark:text-slate-600 text-[10px]">—</span>';
+            synergyEl.innerHTML = reviewedPairings.length
+                ? reviewedPairings.map(function (value) { return '<span class="bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 px-2.5 py-1 rounded-lg text-[10px] font-bold border border-brand-100 dark:border-brand-800">' + SG.helpers.esc(value) + '</span>'; }).join('')
+                : '<span class="text-slate-400 dark:text-slate-500 text-[10px]">' + (lang === 'cs' ? 'Bez odborně posouzených záznamů' : 'No evidence-reviewed records') + '</span>';
         }
         if (conflictEl) {
-            conflictEl.innerHTML = !needsReview && (item.conflict || []).length
-                ? item.conflict.map(function (value) { return '<span class="bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-2.5 py-1 rounded-lg text-[10px] font-bold border border-red-100 dark:border-red-800">' + SG.helpers.esc(value) + '</span>'; }).join('')
-                : '<span class="text-slate-300 dark:text-slate-600 text-[10px]">—</span>';
+            conflictEl.innerHTML = reviewedInteractions.length
+                ? reviewedInteractions.map(function (value) { return '<span class="bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-2.5 py-1 rounded-lg text-[10px] font-bold border border-red-100 dark:border-red-800">' + SG.helpers.esc(value) + '</span>'; }).join('')
+                : '<span class="text-slate-400 dark:text-slate-500 text-[10px]">' + (lang === 'cs' ? 'Bez odborně posouzených záznamů' : 'No evidence-reviewed records') + '</span>';
         }
 
         const studiesContainer = document.getElementById('m-studies-container');
