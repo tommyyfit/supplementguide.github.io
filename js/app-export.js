@@ -42,7 +42,8 @@
             lines.push('━━ ' + labels[key] + ' ━━');
             items.forEach(function (item) {
                 lines.push(item.icon + ' ' + ((item.name && (item.name[lang] || item.name.cs)) || ''));
-                if (item.reviewStatus !== 'reviewed') { lines.push('   ' + t.reviewPendingShort); lines.push('   ' + t.legacyDoseNote); lines.push(''); return; }\n                lines.push('   ' + t.compareDosage + ': ' + SG.helpers.getDosage(item, lang));
+                if (item.reviewStatus !== 'reviewed') { lines.push('   ' + t.reviewPendingShort); lines.push('   ' + t.legacyDoseNote); lines.push(''); return; }
+                lines.push('   ' + t.compareDosage + ': ' + SG.helpers.getDosage(item, lang));
                 lines.push('   ' + t.exportTiming + ': ' + ((item.timing && (item.timing[lang] || item.timing.cs)) || ''));
                 lines.push('   ' + t.exportBenefits + ': ' + (((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(', ')));
                 lines.push('');
