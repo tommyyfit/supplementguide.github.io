@@ -21,12 +21,13 @@
                 delete SG.state.savedStacks[name];
                 return;
             }
-            const weight = Number(entry.weight);
-            entry.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : 80;
-            entry.gender = entry.gender === 'female' ? 'female' : 'male';
+            delete entry.weight;
+            delete entry.gender;
             entry.date = typeof entry.date === 'string' ? entry.date : '';
         });
-        persistSavedStacks();
+        const saved = persistSavedStacks();
+        if (saved) SG.constants.LEGACY_SAVED_KEYS.forEach(function (key) { SG.safeStorage.remove(key); });
+        return saved;
     }
 
     function initSavedStacks() {
@@ -110,8 +111,6 @@
         SG.state.savedStacks[name] = {
             stack: (SG.state.stack || []).slice(),
             productStack: SG.products.normalizeProductStack(SG.state.productStack),
-            weight: SG.state.weight,
-            gender: SG.state.gender,
             date: new Date().toISOString()
         };
         if (!persistSavedStacks()) {
@@ -139,10 +138,6 @@
             return Number.isSafeInteger(id) && valid.has(id);
         })));
         SG.state.productStack = SG.products.normalizeProductStack(data.productStack);
-        const weight = Number(data.weight);
-        SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : SG.state.weight;
-        SG.state.gender = data.gender === 'female' ? 'female' : 'male';
-        SG.syncProfileInputs();
         SG.syncUI();
         SG.helpers.showToast(t.stackLoaded);
     }
@@ -207,12 +202,8 @@
             })));
             const productStack = SG.products.normalizeProductStack(parsed.productStack);
             if (!stack.length && !productStack.length) throw new Error('No valid items in backup.');
-            const weight = Number(parsed.weight);
             SG.state.stack = stack;
             SG.state.productStack = productStack;
-            SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : SG.state.weight;
-            SG.state.gender = parsed.gender === 'female' ? 'female' : 'male';
-            SG.syncProfileInputs();
             SG.syncUI();
             SG.helpers.showToast(t.importReady);
         } catch (error) {
@@ -263,12 +254,8 @@
             })));
             const productStack = SG.products.normalizeProductStack(data.productStack);
             if (!stack.length && !productStack.length) throw new Error('Shared stack contains no valid items.');
-            const weight = Number(data.weight);
             SG.state.stack = stack;
             SG.state.productStack = productStack;
-            SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : SG.state.weight;
-            SG.state.gender = data.gender === 'female' ? 'female' : 'male';
-            SG.syncProfileInputs();
             SG.saveState();
 
             if (location.protocol !== 'file:' && window.history && history.replaceState) {
