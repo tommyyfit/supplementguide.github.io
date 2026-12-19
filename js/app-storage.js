@@ -231,7 +231,7 @@
                 url: url.href
             };
 
-            if (typeof navigator.share === 'function') {
+            if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
                 try {
                     if (typeof navigator.canShare !== 'function' || navigator.canShare(shareData)) {
                         await navigator.share(shareData);
