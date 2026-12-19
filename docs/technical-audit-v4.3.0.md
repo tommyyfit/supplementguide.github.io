@@ -13,7 +13,7 @@ This repository is the authoritative working project. TOMMYY-STORAGE archives ar
 
 - 57 legacy ingredient records.
 - 8 curated product records: four GymBeam and four Vilgain.
-- 20 Czech Annex 1 screening rules.
+- 20 Czech Annex 1 screening rules, matching 15 plant conditions and 5 other-substance conditions in the 368/2024 amendment.
 - Existing app is a static browser application with local state and share/export features.
 - The original PR contained a malformed literal newline in js/app-modal.js that prevented JavaScript parsing and stopped CI before tests.
 
@@ -27,7 +27,7 @@ This repository is the authoritative working project. TOMMYY-STORAGE archives ar
 6. Added explicit food, food-supplement and unknown product types.
 7. Added brand attribution and a non-affiliation notice. No manufacturer logos or images are used.
 8. Added source-backed contributions for selected verified values; contribution amount, unit, basis, ingredient reference, source ID and amount kind are explicit.
-9. Updated Czech regulatory screening to require exact amount basis as well as substance, plant part, standardisation, unit and daily-dose basis.
+9. Updated Czech regulatory screening to require exact amount basis as well as substance, plant part, standardisation, unit and daily-dose basis. All 20 Annex 1 amounts and forms were cross-checked against the Ministry of Agriculture's official 368/2024 amendment PDF; legal interpretation and product-level review remain separate release gates.
 10. Added data standard v2, JSON Schema, source policy and regression tests.
 
 ## Product evidence status at audit time

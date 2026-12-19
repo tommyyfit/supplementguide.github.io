@@ -84,7 +84,8 @@ assert.equal(rules.jurisdiction, 'CZ');
 assert.equal(rules.validFrom, '2025-07-01');
 assert.equal(rules.rules.length, 20);
 assert.ok(rules.rules.every((rule) => rule.maxAmount > 0 && rule.unit && rule.amountBasis));
-assert.ok(rules.sourceUrls.every((url) => new URL(url).hostname === 'e-sbirka.gov.cz'));
+assert.ok(rules.sourceUrls.some((url) => new URL(url).hostname === 'e-sbirka.gov.cz'));
+assert.ok(rules.sourceUrls.some((url) => new URL(url).hostname === 'mze.gov.cz'));
 
 const schema = JSON.parse(readFileSync(join(root, 'schemas/catalog-v2.schema.json'), 'utf8'));
 assert.equal(schema.properties.schemaVersion.const, '2.0.0');
