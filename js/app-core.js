@@ -33,8 +33,6 @@
     };
 
     SG.state = { catalogView: 'ingredients', brandFilter: 'all', stack: [], productStack: [],
-        weight: 80,
-        gender: 'male',
         search: '',
         category: 'All',
         sort: 'recommended',
@@ -56,12 +54,10 @@
     SG.cacheDom = function cacheDom() {
         SG.dom.grid = document.getElementById('catalog-grid');
         SG.dom.productGrid = document.getElementById('product-grid');
-        SG.dom.weightInput = document.getElementById('user-weight');
         SG.dom.modal = document.getElementById('modal-backdrop');
         SG.dom.compareBar = document.getElementById('compare-bar');
         SG.dom.searchInput = document.getElementById('search-input');
         SG.dom.sortSelect = document.getElementById('sort-select');
-        SG.dom.genderSelect = document.getElementById('user-gender');
     };
 
     SG.hydrateState = function hydrateState() {
@@ -76,7 +72,7 @@
         try {
             const parsed = JSON.parse(raw);
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
-            ['stack','productStack','weight','gender','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter'].forEach(function (key) {
+            ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter'].forEach(function (key) {
                 if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
             });
         } catch (error) {
@@ -110,13 +106,19 @@
         if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
             Object.keys(saved).slice(0, 50).forEach(function (name) {
                 if (['__proto__', 'prototype', 'constructor'].includes(name.toLowerCase())) return;
-                SG.state.savedStacks[name.slice(0, 48)] = saved[name];
+                const entry = saved[name];
+                if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return;
+                const stack = cleanIds(entry.stack, validIds.size);
+                const productStack = SG.products ? SG.products.normalizeProductStack(entry.productStack) : [];
+                if (!stack.length && !productStack.length) return;
+                SG.state.savedStacks[name.slice(0, 48)] = {
+                    stack: stack,
+                    productStack: productStack,
+                    date: typeof entry.date === 'string' ? entry.date : ''
+                };
             });
         }
 
-        const weight = Number(SG.state.weight);
-        SG.state.weight = Number.isFinite(weight) ? SG.helpers.clamp(weight, 35, 250) : 80;
-        SG.state.gender = SG.state.gender === 'female' ? 'female' : 'male';
         SG.state.lang = SG.state.lang === 'en' ? 'en' : 'cs';
         SG.state.darkMode = SG.state.darkMode === true;
         SG.state.search = '';
@@ -127,17 +129,12 @@
         SG.saveState();
     };
 
-    SG.syncProfileInputs = function syncProfileInputs() {
-        if (SG.dom.weightInput) SG.dom.weightInput.value = SG.state.weight;
-        if (SG.dom.genderSelect) SG.dom.genderSelect.value = SG.state.gender;
-        if (SG.dom.sortSelect) SG.dom.sortSelect.value = SG.state.sort;
-    };
-
     SG.saveState = function saveState() {
         const persisted = Object.assign({}, SG.state);
         delete persisted.search;
         delete persisted.category;
         const saved = SG.safeStorage.set(SG.constants.STATE_KEY, JSON.stringify(persisted));
+        if (saved) SG.constants.LEGACY_STATE_KEYS.forEach(function (key) { SG.safeStorage.remove(key); });
         if (!saved && !SG.storageWarningShown && SG.helpers && SG.helpers.showToast) {
             SG.storageWarningShown = true;
             const message = SG.state.lang === 'cs'
@@ -161,7 +158,6 @@
         SG.hydrateState();
         SG.sanitizeState();
         if (SG.storage && SG.storage.loadSharedStack) SG.storage.loadSharedStack();
-        SG.syncProfileInputs();
         if (SG.applyTheme) SG.applyTheme(false);
         if (SG.initSavedStacks) SG.initSavedStacks();
         if (SG.updateLanguageUI) SG.updateLanguageUI();
