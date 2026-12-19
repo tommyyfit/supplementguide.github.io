@@ -94,14 +94,6 @@
             sortSelect.value = SG.state.sort;
         }
 
-        const genderSelect = document.getElementById('user-gender');
-        if (genderSelect) {
-            const male = genderSelect.querySelector('option[value="male"]');
-            const female = genderSelect.querySelector('option[value="female"]');
-            if (male) male.textContent = t.genderMale;
-            if (female) female.textContent = t.genderFemale;
-        }
-
         const presetMap = {
             'preset-btn-sleep': t.presetSleep,
             'preset-btn-strength': t.presetStrength,
