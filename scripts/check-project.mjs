@@ -36,7 +36,7 @@ function validateSchema(value, node, root, path) {
   if (node.minimum != null && typeof value === 'number' && value < node.minimum) errors.push(path + ' is below minimum');
   if (node.exclusiveMinimum != null && typeof value === 'number' && value <= node.exclusiveMinimum) errors.push(path + ' is not above exclusive minimum');
   if (node.format === 'uri' && typeof value === 'string') { try { new URL(value); } catch { errors.push(path + ' is not an absolute URI'); } }
-  if (node.format === 'date' && typeof value === 'string' && !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) errors.push(path + ' is not an ISO date');
+  if (node.format === 'date' && typeof value === 'string' && !/^\d{4}-\d{2}-\d{2}$/.test(value)) errors.push(path + ' is not an ISO date');
   return errors;
 }
 
