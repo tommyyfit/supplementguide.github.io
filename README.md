@@ -8,7 +8,7 @@ A lightweight, privacy-first supplement and nutrition reference. The existing in
 - Product catalogue: 8 curated product records from GymBeam and Vilgain.
 - Product type distinguishes food, food supplements and unresolved classification.
 - Product variant verification and source conflicts are explicit. The current product list is a small curated set, not a complete catalogue of either brand.
-- Only source-backed contributions from exact or page-selected variants are included in product-derived totals.
+- Manufacturer servings, numeric facts and contributions carry field-level source references; unsupported or conflicted values are excluded from product-derived totals.
 - Czech regulatory screening is limited to 20 entries from the cited annex; it is not legal clearance or a general safety assessment.
 
 ## Product plan
