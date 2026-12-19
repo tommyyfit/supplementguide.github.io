@@ -46,7 +46,7 @@ This repository is the authoritative working project. TOMMYY-STORAGE archives ar
 | Vilgain creatine 300 g | ambiguous variant | source conflict | excluded |
 | Vilgain magnesium 90 caps | exact variant URL | manufacturer page checked | elemental magnesium included |
 | Vilgain D3 + K2 | exact variant URL | source conflict about pump/label wording | excluded |
-| Vilgain Whey unflavoured 1 kg | exact variant URL | manufacturer page checked | protein nutrition included |
+| Vilgain Whey unflavoured 1 kg | exact variant URL | manufacturer page checked; classification text conflict | protein included as nutrition only |
 
 A manufacturer page check is not a physical label check, laboratory test, independent scientific review or legal clearance. Product values can change when manufacturers update pages or packaging.
 
