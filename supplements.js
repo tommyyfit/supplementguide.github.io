@@ -7,7 +7,8 @@ const supplements = [
     { 
         id: 1, 
         category: "Síla", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/creatine/", 
         icon: "⚡", 
         contains: ["Kreatin"], 
@@ -23,7 +24,8 @@ const supplements = [
     { 
         id: 2, 
         category: "Síla", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/whey-protein/", 
         icon: "🥛", 
         contains: ["Bílkoviny"], 
@@ -39,7 +41,8 @@ const supplements = [
     { 
         id: 3, 
         category: "Síla", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/casein-protein/", 
         icon: "🌙", 
         contains: ["Bílkoviny"], 
@@ -55,7 +58,8 @@ const supplements = [
     { 
         id: 4, 
         category: "Síla", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/citrulline/", 
         icon: "🍉", 
         contains: ["Citrulin"], 
@@ -71,7 +75,8 @@ const supplements = [
     { 
         id: 5, 
         category: "Síla", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/beta-alanine/", 
         icon: "🐜", 
         contains: ["Beta-Alanin"], 
@@ -87,7 +92,8 @@ const supplements = [
     { 
         id: 6, 
         category: "Síla", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/bcaa/", 
         icon: "🧬", 
         contains: ["Aminokyseliny"], 
@@ -103,7 +109,8 @@ const supplements = [
     { 
         id: 7, 
         category: "Síla", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/hmb/", 
         icon: "🛑", 
         contains: ["HMB"], 
@@ -119,7 +126,8 @@ const supplements = [
     { 
         id: 8, 
         category: "Síla", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/betaine/", 
         icon: "🚀", 
         contains: ["Betain"], 
@@ -135,7 +143,8 @@ const supplements = [
     { 
         id: 9, 
         category: "Síla", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/taurine/", 
         icon: "🐂", 
         contains: ["Taurin"], 
@@ -151,7 +160,8 @@ const supplements = [
     { 
         id: 10, 
         category: "Síla", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://pubmed.ncbi.nlm.nih.gov/30043889/", 
         icon: "💧", 
         contains: ["Sodík", "Draslík", "Hořčík"], 
@@ -167,7 +177,8 @@ const supplements = [
     { 
         id: 11, 
         category: "Síla", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/arginine/", 
         icon: "🩸", 
         contains: ["Arginin"], 
@@ -183,7 +194,8 @@ const supplements = [
     { 
         id: 12, 
         category: "Síla", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/carbohydrates/", 
         icon: "🍬", 
         contains: ["Sacharidy"], 
@@ -201,7 +213,8 @@ const supplements = [
     { 
         id: 13, 
         category: "Energie", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/caffeine/", 
         icon: "☕", 
         contains: ["Kofein"], 
@@ -217,7 +230,8 @@ const supplements = [
     { 
         id: 14, 
         category: "Energie", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/theanine/", 
         icon: "🧘", 
         contains: ["Theanin"], 
@@ -233,7 +247,8 @@ const supplements = [
     { 
         id: 15, 
         category: "Energie", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/l-tyrosine/", 
         icon: "🧠", 
         contains: ["Tyrosin"], 
@@ -249,7 +264,8 @@ const supplements = [
     { 
         id: 16, 
         category: "Nootropika", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/alpha-gpc/", 
         icon: "💡", 
         contains: ["Cholin"], 
@@ -265,7 +281,8 @@ const supplements = [
     { 
         id: 17, 
         category: "Nootropika", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/yamabushitake/", 
         icon: "🍄", 
         contains: ["Lion's Mane"], 
@@ -281,7 +298,8 @@ const supplements = [
     { 
         id: 18, 
         category: "Energie", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/rhodiola-rosea/", 
         icon: "🌺", 
         contains: ["Rhodiola"], 
@@ -297,7 +315,8 @@ const supplements = [
     { 
         id: 19, 
         category: "Energie", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/yerba-mate/", 
         icon: "🧉", 
         contains: ["Kofein"], 
@@ -313,7 +332,8 @@ const supplements = [
     { 
         id: 20, 
         category: "Energie", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://pubmed.ncbi.nlm.nih.gov/29914035/", 
         icon: "🥥", 
         contains: ["MCT"], 
@@ -329,7 +349,8 @@ const supplements = [
     { 
         id: 21, 
         category: "Nootropika", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/huperzine-a/", 
         icon: "🌿", 
         contains: ["Huperzine"], 
@@ -345,7 +366,8 @@ const supplements = [
     { 
         id: 22, 
         category: "Nootropika", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/bacopa-monnieri/", 
         icon: "🌱", 
         contains: ["Bacopa"], 
@@ -361,7 +383,8 @@ const supplements = [
     { 
         id: 23, 
         category: "Energie", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/panax-ginseng/", 
         icon: "🧧", 
         contains: ["Ginseng"], 
@@ -379,7 +402,8 @@ const supplements = [
     { 
         id: 24, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/magnesium/", 
         icon: "💤", 
         contains: ["Hořčík"], 
@@ -395,7 +419,8 @@ const supplements = [
     { 
         id: 25, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/zinc/", 
         icon: "🛡️", 
         contains: ["Zinek"], 
@@ -411,7 +436,8 @@ const supplements = [
     { 
         id: 26, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/fish-oil/", 
         icon: "🐟", 
         contains: ["Omega-3"], 
@@ -427,7 +453,8 @@ const supplements = [
     { 
         id: 27, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/vitamin-d/", 
         icon: "☀️", 
         contains: ["Vitamín D3"], 
@@ -443,7 +470,8 @@ const supplements = [
     { 
         id: 28, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/vitamin-k/", 
         icon: "🥦", 
         contains: ["Vitamín K2"], 
@@ -459,7 +487,8 @@ const supplements = [
     { 
         id: 29, 
         category: "Zdraví", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://pubmed.ncbi.nlm.nih.gov/12470077/", 
         icon: "🥗", 
         contains: ["Vitamíny"], 
@@ -475,7 +504,8 @@ const supplements = [
     { 
         id: 30, 
         category: "Zdraví", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/ashwagandha/", 
         icon: "🌿", 
         contains: ["Ashwagandha"], 
@@ -491,7 +521,8 @@ const supplements = [
     { 
         id: 31, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/vitamin-c/", 
         icon: "🍊", 
         contains: ["Vitamín C"], 
@@ -507,7 +538,8 @@ const supplements = [
     { 
         id: 32, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/collagen/", 
         icon: "🦴", 
         contains: ["Kolagen"], 
@@ -523,7 +555,8 @@ const supplements = [
     { 
         id: 33, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/n-acetylcysteine/", 
         icon: "🧹", 
         contains: ["NAC"], 
@@ -539,7 +572,8 @@ const supplements = [
     { 
         id: 34, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/curcumin/", 
         icon: "🍛", 
         contains: ["Kurkumin"], 
@@ -555,7 +589,8 @@ const supplements = [
     { 
         id: 35, 
         category: "Zdraví", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/probiotics/", 
         icon: "🦠", 
         contains: ["Probiotika"], 
@@ -571,7 +606,8 @@ const supplements = [
     { 
         id: 36, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://pubmed.ncbi.nlm.nih.gov/16763894/", 
         icon: "⚡", 
         contains: ["Vitamín B"], 
@@ -587,7 +623,8 @@ const supplements = [
     { 
         id: 37, 
         category: "Zdraví", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/boron/", 
         icon: "🪨", 
         contains: ["Bór"], 
@@ -603,7 +640,8 @@ const supplements = [
     { 
         id: 38, 
         category: "Zdraví", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/tongkat-ali/", 
         icon: "🪵", 
         contains: ["Tongkat Ali"], 
@@ -619,7 +657,8 @@ const supplements = [
     { 
         id: 39, 
         category: "Zdraví", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/maca/", 
         icon: "🍠", 
         contains: ["Maca"], 
@@ -635,7 +674,8 @@ const supplements = [
     { 
         id: 40, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/coenzyme-q10/", 
         icon: "❤️", 
         contains: ["Q10"], 
@@ -651,7 +691,8 @@ const supplements = [
     { 
         id: 49, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/glutamine/", 
         icon: "🛡️", 
         contains: ["Glutamin"], 
@@ -667,7 +708,8 @@ const supplements = [
     { 
         id: 50, 
         category: "Zdraví", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/psyllium/", 
         icon: "🌾", 
         contains: ["Vláknina"], 
@@ -685,7 +727,8 @@ const supplements = [
     { 
         id: 41, 
         category: "Spánek", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/melatonin/", 
         icon: "🌙", 
         contains: ["Melatonin"], 
@@ -701,7 +744,8 @@ const supplements = [
     { 
         id: 42, 
         category: "Spánek", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/glycine/", 
         icon: "🍚", 
         contains: ["Glycin"], 
@@ -717,7 +761,8 @@ const supplements = [
     { 
         id: 43, 
         category: "Spánek", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/lemon-balm/", 
         icon: "🍃", 
         contains: ["Meduňka"], 
@@ -733,7 +778,8 @@ const supplements = [
     { 
         id: 44, 
         category: "Spánek", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/valerian/", 
         icon: "🌿", 
         contains: ["Valeriána"], 
@@ -749,7 +795,8 @@ const supplements = [
     { 
         id: 45, 
         category: "Spánek", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/gaba/", 
         icon: "🧘‍♂️", 
         contains: ["GABA"], 
@@ -765,7 +812,8 @@ const supplements = [
     { 
         id: 46, 
         category: "Spánek", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/tryptophan/", 
         icon: "🦃", 
         contains: ["Tryptofan"], 
@@ -781,7 +829,8 @@ const supplements = [
     { 
         id: 47, 
         category: "Spánek", 
-        confidence: "medium",\n        reviewStatus: "needs_review", 
+        confidence: "medium",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/apigenin/", 
         icon: "🌼", 
         contains: ["Apigenin"], 
@@ -797,7 +846,8 @@ const supplements = [
     { 
         id: 48, 
         category: "Spánek", 
-        confidence: "high",\n        reviewStatus: "needs_review", 
+        confidence: "high",
+        reviewStatus: "needs_review", 
         link: "https://examine.com/supplements/tart-cherry/", 
         icon: "🍒", 
         contains: ["Melatonin", "Antioxidanty"], 
@@ -815,7 +865,8 @@ const supplements = [
     {
         id: 51,
         category: "Zdraví",
-        confidence: "high",\n        reviewStatus: "needs_review",
+        confidence: "high",
+        reviewStatus: "needs_review",
         link: "https://examine.com/supplements/astaxanthin/",
         icon: "🦀",
         contains: ["Astaxanthin"],
@@ -831,7 +882,8 @@ const supplements = [
     {
         id: 52,
         category: "Zdraví",
-        confidence: "medium",\n        reviewStatus: "needs_review",
+        confidence: "medium",
+        reviewStatus: "needs_review",
         link: "https://examine.com/supplements/berberine/",
         icon: "🌿",
         contains: ["Berberin"],
@@ -847,7 +899,8 @@ const supplements = [
     {
         id: 53,
         category: "Zdraví",
-        confidence: "medium",\n        reviewStatus: "needs_review",
+        confidence: "medium",
+        reviewStatus: "needs_review",
         link: "https://examine.com/supplements/nicotinamide-mononucleotide/",
         icon: "🔋",
         contains: ["NMN"],
@@ -863,7 +916,8 @@ const supplements = [
     {
         id: 54,
         category: "Síla",
-        confidence: "medium",\n        reviewStatus: "needs_review",
+        confidence: "medium",
+        reviewStatus: "needs_review",
         link: "https://examine.com/supplements/fadogia-agrestis/",
         icon: "🌾",
         contains: ["Fadogia"],
@@ -879,7 +933,8 @@ const supplements = [
     {
         id: 55,
         category: "Zdraví",
-        confidence: "medium",\n        reviewStatus: "needs_review",
+        confidence: "medium",
+        reviewStatus: "needs_review",
         link: "https://examine.com/supplements/shilajit/",
         icon: "🪨",
         contains: ["Fulvic acid", "Minerály"],
@@ -895,7 +950,8 @@ const supplements = [
     {
         id: 56,
         category: "Síla",
-        confidence: "medium",\n        reviewStatus: "needs_review",
+        confidence: "medium",
+        reviewStatus: "needs_review",
         link: "https://examine.com/supplements/turkesterone/",
         icon: "🏆",
         contains: ["Turkesteron"],
@@ -913,7 +969,8 @@ const supplements = [
     {
         id: 57,
         category: "Zdraví",
-        confidence: "low",\n        reviewStatus: "needs_review",
+        confidence: "low",
+        reviewStatus: "needs_review",
         link: "https://examine.com/supplements/tribulus-terrestris/",
         icon: "🌿",
         contains: ["Tribulus Terrestris", "Protodioscin"],
