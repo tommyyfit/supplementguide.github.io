@@ -169,7 +169,7 @@
         const t = window.uiTranslations[lang];
         const wrapper = document.createElement('div');
         wrapper.style.padding = '32px';
-        wrapper.style.fontFamily = 'Inter, Arial, sans-serif';
+        wrapper.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
         wrapper.style.color = '#0f172a';
         wrapper.style.background = '#ffffff';
         const groups = groupStackByTiming();

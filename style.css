@@ -2,6 +2,7 @@
    1. CORE VARIABLES & THEME SETUP — CALM SAGE DESIGN SYSTEM
    ================================================================= */
 :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     --brand-primary: #367755; --brand-hover: #285d43;
     --brand-gradient: linear-gradient(135deg, #367755, #70ab8c);
     --success: #367755; --warning: #b7791f; --danger: #c0443b;
