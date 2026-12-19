@@ -39,10 +39,10 @@ This repository is the authoritative working project. TOMMYY-STORAGE archives ar
 
 | Product | Variant status | Data status | Automatic contribution |
 |---|---|---|---|
-| GymBeam creatine | family page only | manufacturer page checked | excluded until variant locked |
+| GymBeam creatine | page-selected 500 g unflavoured variant | manufacturer page checked | 5 g creatine monohydrate per serving |
 | GymBeam magnesium | family page only | source conflict | excluded |
 | GymBeam Omega 3 | page-selected 240-capsule variant | manufacturer page checked | EPA/DHA included |
-| GymBeam Just Whey | source unavailable | classification/source conflict | excluded |
+| GymBeam Just Whey | page-selected 1 kg chocolate variant | classification/source conflict | excluded |
 | Vilgain creatine 300 g | ambiguous variant | source conflict | excluded |
 | Vilgain magnesium 90 caps | exact variant URL | manufacturer page checked | elemental magnesium included |
 | Vilgain D3 + K2 | exact variant URL | source conflict about pump/label wording | excluded |
