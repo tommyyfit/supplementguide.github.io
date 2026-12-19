@@ -29,6 +29,10 @@ This repository is the authoritative working project. TOMMYY-STORAGE archives ar
 8. Added source-backed contributions for selected verified values; contribution amount, unit, basis, ingredient reference, source ID and amount kind are explicit.
 9. Updated Czech regulatory screening to require exact amount basis as well as substance, plant part, standardisation, unit and daily-dose basis. All 20 Annex 1 amounts and forms were cross-checked against the Ministry of Agriculture's official 368/2024 amendment PDF; legal interpretation and product-level review remain separate release gates.
 10. Added data standard v2, JSON Schema, source policy and regression tests.
+11. Replaced uncalibrated confidence fields with explicitly historical metadata and stopped using legacy free-text synergy/conflict labels in application logic.
+12. Limited interaction warnings and pairings to structured, reviewed, sourced relations; token/name similarity no longer produces health warnings.
+13. Kept unknown timing in the anytime group.
+14. Removed weight and sex from application state, UI, local profiles, backups, exports and share links. Legacy local keys are migrated and removed after successful persistence; legacy imports ignore these fields.
 
 ## Product evidence status at audit time
 
@@ -55,10 +59,10 @@ The suite checks JavaScript syntax, catalogue provenance, product/ingredient ref
 
 ## Not yet independently verified
 
-- Full interactive browser E2E across desktop and mobile.
+- Full interactive browser E2E across desktop and mobile. Node tests do not replace browser E2E.
 - Accessibility audit with assistive technology.
 - Exact physical label photos/packaging for every SKU.
-- Complete scientific review of all 57 legacy ingredient records.
+- Complete scientific review of all 57 legacy ingredient records. All remain needs_review; legacy high/medium/low labels are uncalibrated and not used.
 - Full legal review of every product, claim and Czech/EU market obligation.
 - Third-party licence and asset-rights clearance.
 
