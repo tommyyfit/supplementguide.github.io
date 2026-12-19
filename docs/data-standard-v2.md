@@ -24,7 +24,7 @@ The catalogue is a source-aware reference dataset, not a medical recommendation 
 4. Every amount has a unit and a basis. Do not mix per-serving, per-capsule, per-100g or daily-dose values.
 5. amountKind distinguishes compound mass, elemental mineral amount, fatty-acid amount, protein nutrient amount and other active amounts. Do not convert compound mass into elemental amount without a validated stoichiometric/formula mapping.
 6. contributionType separates supplement-active contributions from nutrition contributions such as protein.
-7. A contribution must reference an existing ingredient, a source belonging to the product, a positive amount, a supported basis and an allowed verification status.
+7. Every manufacturer serving, numeric fact and contribution must reference a source ID and exact source field listed in that source's supports array. A contribution must also reference an existing ingredient, a positive amount, a supported basis and an allowed verification status. CI validates these links and the complete product dataset against the JSON Schema.
 8. Source-conflicted products and products with ambiguous/family-only variants are not automatically included in verified totals.
 9. Contributions are grouped only when ingredient reference, component, unit and amount kind match. No silent unit conversion or cross-form summation.
 10. A manually selected ingredient and a product-derived contribution are kept separate until the standalone ingredient has a structured dose. The UI warns only when canonical ingredient references match; name/token similarity is never treated as an ingredient overlap or interaction.
