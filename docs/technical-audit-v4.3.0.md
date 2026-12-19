@@ -52,11 +52,11 @@ A manufacturer page check is not a physical label check, laboratory test, indepe
 
 ## Automated verification
 
-Latest GitHub Actions push and pull-request workflows for commit f4b6ac0 passed using actions/checkout@v7 and actions/setup-node@v7. The npm run verify job reports 57 ingredient records, 8 product records, 20 Czech screening rules, 26 JavaScript files, and 12 passing tests with zero failures.
+Latest GitHub Actions push and pull-request workflows for commit fc2de49 passed using actions/checkout@v7 and actions/setup-node@v7. The npm run verify job reports 57 ingredient records, 8 product records, 20 Czech screening rules, 28 JavaScript files, and 22 passing tests with zero failures.
 
-An earlier expanded run exposed one failing assertion because the GymBeam whey record had not been changed to unknown classification. The classification was corrected, and both the final push and pull-request workflows passed afterward.
+The checks now validate the actual product dataset against the JSON Schema, require field-level source attribution for manufacturer servings, numeric facts and contributions, validate the dynamic module manifest, and cover privacy migration, legacy share/import handling, unknown timing and reviewed-only relations.
 
-The suite checks JavaScript syntax, catalogue provenance, product/ingredient references, variant statuses, source-backed contributions, product-stack totals, overlap warnings, all 20 Czech Annex 1 maxima and the exact regulatory amount basis.
+The suite also checks product/ingredient references, variant eligibility, product-stack totals, overlap warnings, all 20 Czech Annex 1 maxima and the exact regulatory amount basis.
 
 ## Not yet independently verified
 
