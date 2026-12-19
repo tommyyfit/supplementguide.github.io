@@ -139,13 +139,13 @@
         if (emptyEl) emptyEl.classList.add('hidden');
         if (analysisEl) analysisEl.classList.remove('hidden');
 
-        const slots = { morning: [], pre: [], intra: [], post: [], evening: [] };
+        const slots = { morning: [], pre: [], intra: [], post: [], evening: [], anytime: [] };
         items.forEach(function (item) {
             const slot = SG.helpers.inferTimingSlot(item);
             if (slots[slot]) slots[slot].push(SG.helpers.buildScheduleBadge(item, lang));
         });
         const empty = '<span class="text-[10px] text-slate-400 italic pl-1">—</span>';
-        ['morning', 'pre', 'intra', 'post', 'evening'].forEach(function (slot) {
+        ['morning', 'pre', 'intra', 'post', 'evening', 'anytime'].forEach(function (slot) {
             const target = document.getElementById('schedule-' + slot);
             if (target) target.innerHTML = slots[slot].join('') || empty;
         });

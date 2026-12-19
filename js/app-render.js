@@ -38,6 +38,11 @@
     }
 
     function renderCatalog() {
+        if (SG.state.catalogView === 'products') { if (SG.products) SG.products.renderCatalog(); return; }
+        const productGrid = document.getElementById('product-grid'); if (productGrid) productGrid.classList.add('hidden');
+        const categoryFilters = document.getElementById('category-filters'); if (categoryFilters) categoryFilters.classList.remove('hidden');
+        const brandFilters = document.getElementById('brand-filters'); if (brandFilters) brandFilters.classList.add('hidden');
+        const productNote = document.getElementById('product-catalog-note'); if (productNote) productNote.classList.add('hidden');
         const grid = SG.dom.grid || document.getElementById('catalog-grid');
         if (!grid || !window.supplements || !window.uiTranslations) return;
         const lang = SG.state.lang;
@@ -71,7 +76,7 @@
             const active = (SG.state.stack || []).includes(item.id);
             const inCompare = (SG.state.compareList || []).includes(item.id);
             const nameText = (item.name && (item.name[lang] || item.name.cs)) || '';
-            const descText = (item.description && (item.description[lang] || item.description.cs)) || '';
+            const descText = item.reviewStatus === 'reviewed' ? ((item.description && (item.description[lang] || item.description.cs)) || '') : t.legacyPendingDescription;
             const category = categoryLabels[item.category] || item.category || '';
             const subtleMeta = SG.state.sort === 'evidence' ? (t['confidence' + SG.helpers.capitalize(item.confidence)] || '') : '';
             return '' +

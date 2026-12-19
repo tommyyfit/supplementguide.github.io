@@ -32,8 +32,7 @@
         }
     };
 
-    SG.state = {
-        stack: [],
+    SG.state = { catalogView: 'ingredients', brandFilter: 'all', stack: [],
         weight: 80,
         gender: 'male',
         search: '',
@@ -56,6 +55,7 @@
 
     SG.cacheDom = function cacheDom() {
         SG.dom.grid = document.getElementById('catalog-grid');
+        SG.dom.productGrid = document.getElementById('product-grid');
         SG.dom.weightInput = document.getElementById('user-weight');
         SG.dom.modal = document.getElementById('modal-backdrop');
         SG.dom.compareBar = document.getElementById('compare-bar');
@@ -76,7 +76,7 @@
         try {
             const parsed = JSON.parse(raw);
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
-            ['stack', 'weight', 'gender', 'sort', 'darkMode', 'lang', 'savedStacks', 'compareList'].forEach(function (key) {
+            ['stack','weight','gender','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter'].forEach(function (key) {
                 if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
             });
         } catch (error) {
@@ -120,7 +120,9 @@
         SG.state.darkMode = SG.state.darkMode === true;
         SG.state.search = '';
         SG.state.category = 'All';
-        SG.state.sort = ['recommended', 'evidence', 'az'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
+        SG.state.sort = ['recommended','az'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
+        SG.state.catalogView = SG.state.catalogView === 'products' ? 'products' : 'ingredients';
+        SG.state.brandFilter = ['all','gymbeam','vilgain'].includes(SG.state.brandFilter) ? SG.state.brandFilter : 'all';
         SG.saveState();
     };
 

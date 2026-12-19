@@ -72,6 +72,11 @@
         setText('ui-intra', t.intraWorkout);
         setText('ui-post', t.postWorkout);
         setText('ui-evening', t.evening);
+        setText('ui-anytime', t.anytime);
+        setText('ui-view-ingredients', t.viewIngredients);
+        setText('ui-view-products', t.viewProducts);
+        setText('ui-brand-all', t.brandAll);
+        setText('product-catalog-summary', t.productCatalogNote);
 
         const searchInput = document.getElementById('search-input');
         if (searchInput) searchInput.placeholder = '🔎 ' + t.searchPlaceholder;

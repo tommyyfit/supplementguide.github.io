@@ -6,7 +6,7 @@
         const item = (window.supplements || []).find(function (entry) { return Number(entry.id) === Number(id); });
         if (!item) return;
         const lang = SG.state.lang;
-        const t = window.uiTranslations[lang];
+        const t = window.uiTranslations[lang];\n        const needsReview = item.reviewStatus !== 'reviewed';
         const setText = function (idName, value) {
             const element = document.getElementById(idName);
             if (element) element.innerText = value;

@@ -108,6 +108,8 @@
 
         const themeToggle = document.getElementById('theme-toggle');
         if (themeToggle) themeToggle.addEventListener('click', SG.toggleDarkMode);
+        document.querySelectorAll('[data-catalog-view]').forEach(function (b) { b.addEventListener('click', function () { SG.state.catalogView = b.dataset.catalogView === 'products' ? 'products' : 'ingredients'; SG.saveState(); SG.renderCatalog(); }); });
+        document.querySelectorAll('[data-brand-filter]').forEach(function (b) { b.addEventListener('click', function () { SG.state.brandFilter = b.dataset.brandFilter || 'all'; SG.saveState(); SG.renderCatalog(); }); });
         const langToggle = document.getElementById('lang-toggle');
         if (langToggle) langToggle.addEventListener('click', SG.toggleLanguage);
 

@@ -133,13 +133,10 @@
         return fields.some(function (part) { return part === query || part.indexOf(query) > -1; });
     }
 
-    function hasSynergy(a, b) {
-        return (a.synergy || []).some(function (value) { return itemHasToken(b, value); }) || (b.synergy || []).some(function (value) { return itemHasToken(a, value); });
-    }
+    function hasReviewedRelation(a,b,field){const aId=Number(a&&a.id),bId=Number(b&&b.id);if(!Number.isSafeInteger(aId)||!Number.isSafeInteger(bId))return false;function matches(source,targetId){return(source[field]||[]).some(record=>record&&record.status==='reviewed'&&Array.isArray(record.targetItemIds)&&record.targetItemIds.map(Number).includes(targetId)&&Array.isArray(record.sourceIds)&&record.sourceIds.length>0);}return matches(a,bId)||matches(b,aId);}
+    function hasSynergy(a,b){return hasReviewedRelation(a,b,'pairings');}
 
-    function hasConflict(a, b) {
-        return (a.conflict || []).some(function (value) { return itemHasToken(b, value); }) || (b.conflict || []).some(function (value) { return itemHasToken(a, value); });
-    }
+    function hasConflict(a,b){return hasReviewedRelation(a,b,'interactions');}
 
     function isLikelyOverlap(a, b) {
         const tokensA = [a.name && a.name.cs, a.name && a.name.en].concat(a.contains || []).filter(Boolean).map(normalizeText).join(' ');
@@ -189,30 +186,11 @@
         return count;
     }
 
-    function inferTimingSlot(item) {
-        const timing = normalizeText((item.timing && (item.timing.en || item.timing.cs)) || '');
-        const name = normalizeText((item.name && (item.name.en || item.name.cs)) || '');
-        const contains = (item.contains || []).map(normalizeText).join(' ');
-
-        if (/intra|during|behem|během/.test(timing)) return 'intra';
-        if (/post-workout|po treninku|po tréninku|after workout/.test(timing)) return 'post';
-        if (/pre-workout|pred treninkem|před tréninkem|before workout/.test(timing)) return 'pre';
-        if (/before bed|pred spanim|před spaním|vecer|večer|night/.test(timing)) return 'evening';
-        if (/morning|rano|ráno|dopoledne/.test(timing)) return 'morning';
-        if (/snack|svacina|svačina|anytime|kdykoliv|with food|with meals|s jidlem|s jídlem/.test(timing)) {
-            if (/melatonin|tryptophan|casein|magnesium glycinate|glycin|glycine/.test(name + ' ' + contains)) return 'evening';
-            if (/whey|protein|kreatin|creatine/.test(name + ' ' + contains)) return 'post';
-            return 'morning';
-        }
-        if (/caffeine|kofein|citrulline|citrulin|beta-alanine|tyrosine/.test(name + ' ' + contains)) return 'pre';
-        if (/omega|vitamin d|multivitamin|probiotic|probiotics|zinek|zinc|berberine|shilajit/.test(name + ' ' + contains)) return 'morning';
-        if (/melatonin|magnesium|kasein|casein|glycine|glycin|ashwagandha|tryptophan/.test(name + ' ' + contains)) return 'evening';
-        return 'morning';
-    }
+    function inferTimingSlot(item){const x=normalizeText((item&&item.timing&&(item.timing[SG.state.lang]||item.timing.cs))||'');if(/pre workout|before training|pred treninkem|před tréninkem/.test(x))return'pre';if(/intra workout|during training|behem treninku|během tréninku/.test(x))return'intra';if(/post workout|after training|po treninku|po tréninku/.test(x))return'post';if(/evening|before bed|pred spanim|před spaním|vecer|večer|night/.test(x))return'evening';if(/morning|rano|ráno|dopoledne/.test(x))return'morning';return'anytime';}
 
     function buildScheduleBadge(item, lang) {
         const name = (item.name && (item.name[lang] || item.name.cs)) || '';
-        const dose = getDosage(item, lang);
+        const dose = item && item.reviewStatus === 'reviewed' ? getDosage(item, lang) : (lang === 'cs' ? 'ověřit etiketu' : 'check label');
         return '' +
             '<div class="group bg-white dark:bg-white/5 border border-slate-100 dark:border-white/5 px-3 py-2 rounded-2xl text-xs font-bold dark:text-white shadow-sm flex justify-between items-center gap-2 transition-all hover:border-brand-500 cursor-pointer" onclick="openModal(' + item.id + ')">' +
                 '<span class="truncate">' + esc(name) + '</span>' +

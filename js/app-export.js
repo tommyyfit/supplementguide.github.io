@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     function groupStackByTiming() {
-        const groups = { morning: [], pre: [], intra: [], post: [], evening: [] };
+        const groups = { morning: [], pre: [], intra: [], post: [], evening: [], anytime: [] };
         SG.helpers.getStackItems().forEach(function (item) {
             groups[SG.helpers.inferTimingSlot(item)].push(item);
         });
@@ -109,7 +109,7 @@
         wrapper.style.color = '#0f172a';
         wrapper.style.background = '#ffffff';
         const groups = groupStackByTiming();
-        const labels = { morning: t.morning, pre: t.preWorkout, intra: t.intraWorkout, post: t.postWorkout, evening: t.evening };
+        const labels = { morning: t.morning, pre: t.preWorkout, intra: t.intraWorkout, post: t.postWorkout, evening: t.evening, anytime: t.anytime };
         function renderSection(key) {
             const groupItems = groups[key];
             if (!groupItems.length) return '';
@@ -144,7 +144,7 @@
                     '<div><strong>' + SG.helpers.esc(t.exportAuthor) + ':</strong> tommyy.fit</div>' +
                 '</div>' +
             '</div>' +
-            ['morning', 'pre', 'intra', 'post', 'evening'].map(renderSection).join('') +
+            ['morning', 'pre', 'intra', 'post', 'evening', 'anytime'].map(renderSection).join('') +
             '<div style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:10px;color:#9ca3af;text-align:center;">' + SG.helpers.esc(t.disclaimer) + ' · Supplement Guide ' + SG.constants.VERSION + ' · tommyy.fit</div>';
 
         if (typeof window.html2pdf !== 'function') {

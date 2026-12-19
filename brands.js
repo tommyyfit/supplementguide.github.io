@@ -1,0 +1,1 @@
+window.supplementBrands=[{id:"gymbeam",name:"GymBeam",officialDomain:"gymbeam.cz",officialSite:"https://gymbeam.cz/",catalogUrl:"https://gymbeam.cz/"},{id:"vilgain",name:"Vilgain",officialDomain:"vilgain.cz",officialSite:"https://vilgain.cz/",catalogUrl:"https://vilgain.cz/doplnky-stravy"}];

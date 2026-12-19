@@ -15,7 +15,7 @@
         'js/app-actions.js',
         'js/app-theme-i18n.js',
         'js/app-render.js',
-        'js/app-analysis.js',
+        'js/app-analysis.js','js/app-regulatory.js','js/app-products.js',
         'js/app-modal.js',
         'js/app-compare.js',
         'js/app-export.js',
