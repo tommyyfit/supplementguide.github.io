@@ -122,65 +122,59 @@
         }, 2500);
     }
 
-    function itemHasToken(item, token) {
-        const query = normalizeText(token);
-        if (!query || !item) return false;
-        const fields = []
-            .concat(item.contains || [])
-            .concat([item.name && item.name.cs, item.name && item.name.en])
-            .filter(Boolean)
-            .map(normalizeText);
-        return fields.some(function (part) { return part === query || part.indexOf(query) > -1; });
+    function hasReviewedRelation(a, b, field) {
+        const aId = Number(a && a.id);
+        const bId = Number(b && b.id);
+        if (!Number.isSafeInteger(aId) || !Number.isSafeInteger(bId) || aId === bId) return false;
+
+        function matches(source, targetId) {
+            return (Array.isArray(source && source[field]) ? source[field] : []).some(function (record) {
+                return !!record &&
+                    record.status === 'reviewed' &&
+                    typeof record.reviewedAt === 'string' &&
+                    !!record.reviewedAt &&
+                    typeof record.reviewerRole === 'string' &&
+                    !!record.reviewerRole.trim() &&
+                    Array.isArray(record.targetItemIds) &&
+                    record.targetItemIds.some(function (id) { return Number(id) === targetId; }) &&
+                    Array.isArray(record.sourceIds) &&
+                    record.sourceIds.some(function (id) { return typeof id === 'string' && !!id.trim(); });
+            });
+        }
+
+        return matches(a, bId) || matches(b, aId);
     }
 
-    function hasReviewedRelation(a,b,field){const aId=Number(a&&a.id),bId=Number(b&&b.id);if(!Number.isSafeInteger(aId)||!Number.isSafeInteger(bId))return false;function matches(source,targetId){return(source[field]||[]).some(record=>record&&record.status==='reviewed'&&Array.isArray(record.targetItemIds)&&record.targetItemIds.map(Number).includes(targetId)&&Array.isArray(record.sourceIds)&&record.sourceIds.length>0);}return matches(a,bId)||matches(b,aId);}
-    function hasSynergy(a,b){return hasReviewedRelation(a,b,'pairings');}
+    function hasSynergy(a, b) {
+        return hasReviewedRelation(a, b, 'pairings');
+    }
 
-    function hasConflict(a,b){return hasReviewedRelation(a,b,'interactions');}
+    function hasConflict(a, b) {
+        return hasReviewedRelation(a, b, 'interactions');
+    }
 
-    function isLikelyOverlap(a, b) {
-        const tokensA = [a.name && a.name.cs, a.name && a.name.en].concat(a.contains || []).filter(Boolean).map(normalizeText).join(' ');
-        const tokensB = [b.name && b.name.cs, b.name && b.name.en].concat(b.contains || []).filter(Boolean).map(normalizeText).join(' ');
-        const groups = [
-            ['protein', 'whey', 'casein', 'eaa', 'amino acid', 'aminokyseliny', 'bílkoviny'],
-            ['kofein', 'caffeine'],
-            ['magnesium', 'hořčík'],
-            ['zinek', 'zinc'],
-            ['omega-3', 'omega 3', 'fish oil', 'rybí olej'],
-            ['probiotic', 'probiotics', 'probiotika']
-        ];
-        return groups.some(function (group) {
-            const inA = group.some(function (token) { return tokensA.indexOf(token) > -1; });
-            const inB = group.some(function (token) { return tokensB.indexOf(token) > -1; });
-            return inA && inB;
-        });
+    function hasSharedIngredientReference(a, b) {
+        const ids = new Set((Array.isArray(a && a.ingredientRefs) ? a.ingredientRefs : [])
+            .map(Number).filter(Number.isSafeInteger));
+        return (Array.isArray(b && b.ingredientRefs) ? b.ingredientRefs : [])
+            .some(function (id) { return ids.has(Number(id)); });
     }
 
     function countSynergies(items) {
         let count = 0;
-        const seen = new Set();
-        items.forEach(function (item) {
-            (item.synergy || []).forEach(function (synergyValue) {
-                const query = normalizeText(synergyValue);
-                const match = items.find(function (other) {
-                    return other.id !== item.id && (itemHasToken(other, query) || normalizeText(other.name && other.name.cs).indexOf(query) > -1 || normalizeText(other.name && other.name.en).indexOf(query) > -1);
-                });
-                if (!match) return;
-                const key = [item.id, match.id].sort(function (a, b) { return a - b; }).join('-');
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    count += 1;
-                }
-            });
-        });
+        for (let i = 0; i < items.length; i += 1) {
+            for (let j = i + 1; j < items.length; j += 1) {
+                if (hasSynergy(items[i], items[j])) count += 1;
+            }
+        }
         return count;
     }
 
-    function countLikelyOverlaps(items) {
+    function countSharedIngredientReferences(items) {
         let count = 0;
         for (let i = 0; i < items.length; i += 1) {
             for (let j = i + 1; j < items.length; j += 1) {
-                if (isLikelyOverlap(items[i], items[j])) count += 1;
+                if (hasSharedIngredientReference(items[i], items[j])) count += 1;
             }
         }
         return count;
@@ -222,12 +216,12 @@
                 ? 'Katalog uvádí možnou kombinaci s položkou ' + partner + '. Neznamená to prokázanou synergii ani potvrzení bezpečnosti.'
                 : 'The catalogue lists a possible pairing with ' + partner + '. This does not prove synergy or confirm safety.';
         }
-        const overlapMatch = stackItems.find(function (other) { return isLikelyOverlap(item, other); });
+        const overlapMatch = stackItems.find(function (other) { return hasSharedIngredientReference(item, other); });
         if (overlapMatch) {
             const partner = (overlapMatch.name && (overlapMatch.name[lang] || overlapMatch.name.cs)) || '';
             return lang === 'cs'
-                ? 'Může se překrývat s položkou ' + partner + '. Zkontroluj hlavně celkový příjem stejné látky.'
-                : 'It may overlap with ' + partner + '. Check the total intake of the shared ingredient.';
+                ? 'Obě položky mají stejný strukturovaný odkaz na ingredienci (' + partner + '). To samo o sobě neurčuje množství; zkontroluj etikety a dávky.'
+                : 'Both items share a structured ingredient reference (' + partner + '). This does not establish the amount; check labels and serving sizes.';
         }
         return lang === 'cs'
             ? 'Katalog mezi vybranými položkami neoznačil přímou vazbu. Absence upozornění ale neznamená, že je kombinace bezpečná.'
@@ -282,12 +276,11 @@
         downloadFile: downloadFile,
         copyToClipboard: copyToClipboard,
         showToast: showToast,
-        itemHasToken: itemHasToken,
         hasSynergy: hasSynergy,
         hasConflict: hasConflict,
-        isLikelyOverlap: isLikelyOverlap,
+        hasSharedIngredientReference: hasSharedIngredientReference,
         countSynergies: countSynergies,
-        countLikelyOverlaps: countLikelyOverlaps,
+        countSharedIngredientReferences: countSharedIngredientReferences,
         inferTimingSlot: inferTimingSlot,
         buildScheduleBadge: buildScheduleBadge,
         buildFitNote: buildFitNote,
