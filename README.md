@@ -9,7 +9,7 @@ A lightweight, privacy-first supplement and nutrition reference. The existing in
 - User-controlled service-worker updates; the app does not force-refresh an active session.
 - Neutral sage-green design system, system-font stack, keyboard focus support and reduced-motion handling.
 - Native browser print-to-PDF fallback; no eager third-party PDF runtime.
-- Browser-local stack storage, JSON backup/import, share links and saved profiles remain supported.
+- Browser-local stack storage, JSON backup/import, native device sharing with clipboard fallback, share links and saved profiles remain supported.
 
 ## Current data scope
 
