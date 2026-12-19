@@ -3,10 +3,10 @@
 
     SG.constants = {
         VERSION: '4.3.0',
-        STATE_KEY: 'supplementGuideStateV42',
-        LEGACY_STATE_KEYS: ['supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
-        SAVED_KEY: 'supplement_saved_stacks_v42',
-        LEGACY_SAVED_KEYS: ['supplement_saved_stacks_v4', 'supplement_saved_stacks_v3', 'supplement_saved_stacks_v2']
+        STATE_KEY: 'supplementGuideStateV43',
+        LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
+        SAVED_KEY: 'supplement_saved_stacks_v43',
+        LEGACY_SAVED_KEYS: ['supplement_saved_stacks_v42', 'supplement_saved_stacks_v4', 'supplement_saved_stacks_v3', 'supplement_saved_stacks_v2']
     };
 
     SG.safeStorage = {

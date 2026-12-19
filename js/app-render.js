@@ -1,22 +1,7 @@
 (function () {
     const SG = window.SG = window.SG || {};
 
-    function getItemPriority(item) {
-        const helpers = SG.helpers;
-        const confidenceScore = ({ high: 100, medium: 72, low: 48 })[item.confidence] || 48;
-        let score = confidenceScore;
-        const stackItems = helpers.getStackItems();
-        const tokenBank = [item.name && item.name.cs, item.name && item.name.en].concat(item.contains || []).map(helpers.normalizeText).join(' ');
-        const foundational = ['creatine', 'kreatin', 'omega', 'vitamin d', 'magnesium', 'protein', 'whey', 'zinek', 'zinc', 'electrolytes', 'elektrolyty', 'multivitamin', 'probiotic'];
-        if (foundational.some(function (token) { return tokenBank.indexOf(token) > -1; })) score += 8;
-        if (SG.state.category !== 'All' && item.category === SG.state.category) score += 7;
-        if (stackItems.some(function (other) { return other.id !== item.id && helpers.hasSynergy(item, other); })) score += 10;
-        if (stackItems.some(function (other) { return other.id !== item.id && helpers.hasConflict(item, other); })) score -= 16;
-        if ((SG.state.stack || []).includes(item.id)) score -= 4;
-        const overlapCount = stackItems.filter(function (other) { return other.id !== item.id && helpers.isLikelyOverlap(item, other); }).length;
-        score -= Math.min(overlapCount * 5, 12);
-        return score;
-    }
+    function getItemPriority(item) { return -Number(item.id || 0); }
 
     function sortItems(items) {
         const sorted = items.slice();
@@ -26,19 +11,13 @@
                 return ((a.name && (a.name[lang] || a.name.cs)) || '').localeCompare((b.name && (b.name[lang] || b.name.cs)) || '', lang);
             });
         }
-        if (SG.state.sort === 'evidence') {
-            const rank = { high: 3, medium: 2, low: 1 };
-            return sorted.sort(function (a, b) {
-                return ((rank[b.confidence] || 0) - (rank[a.confidence] || 0)) || (getItemPriority(b) - getItemPriority(a));
-            });
-        }
         return sorted.sort(function (a, b) {
             return (getItemPriority(b) - getItemPriority(a)) || (((a.name && (a.name[lang] || a.name.cs)) || '').localeCompare((b.name && (b.name[lang] || b.name.cs)) || '', lang));
         });
     }
 
     function renderCatalog() {
-        if (SG.state.catalogView === 'products') { if (SG.products) SG.products.renderCatalog(); return; }
+        if (SG.state.catalogView === 'products') { const g=document.getElementById('catalog-grid'),p=document.getElementById('product-grid'),c=document.getElementById('category-filters'),b=document.getElementById('brand-filters'),n=document.getElementById('product-catalog-note'); if(g)g.classList.add('hidden'); if(p)p.classList.remove('hidden'); if(c)c.classList.add('hidden'); if(b)b.classList.remove('hidden'); if(n)n.classList.remove('hidden'); document.querySelectorAll('[data-catalog-view]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.catalogView==='products'?'true':'false')); if(SG.products)SG.products.renderCatalog(); return; }
         const productGrid = document.getElementById('product-grid'); if (productGrid) productGrid.classList.add('hidden');
         const categoryFilters = document.getElementById('category-filters'); if (categoryFilters) categoryFilters.classList.remove('hidden');
         const brandFilters = document.getElementById('brand-filters'); if (brandFilters) brandFilters.classList.add('hidden');
@@ -78,7 +57,7 @@
             const nameText = (item.name && (item.name[lang] || item.name.cs)) || '';
             const descText = item.reviewStatus === 'reviewed' ? ((item.description && (item.description[lang] || item.description.cs)) || '') : t.legacyPendingDescription;
             const category = categoryLabels[item.category] || item.category || '';
-            const subtleMeta = SG.state.sort === 'evidence' ? (t['confidence' + SG.helpers.capitalize(item.confidence)] || '') : '';
+            const subtleMeta = item.reviewStatus === 'reviewed' ? t.reviewedShort : t.reviewPendingShort;
             return '' +
                 '<div class="card-hover p-5 flex flex-col relative card-fade-in bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 rounded-3xl" onclick="openModal(' + item.id + ')">' +
                     '<div class="absolute top-4 right-4 flex items-center gap-2 z-10">' +

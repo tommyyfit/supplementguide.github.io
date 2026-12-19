@@ -32,7 +32,8 @@
             pre: t.preWorkout,
             intra: t.intraWorkout,
             post: t.postWorkout,
-            evening: t.evening
+            evening: t.evening,
+            anytime: t.anytime
         };
         const lines = [];
         Object.keys(groups).forEach(function (key) {
@@ -41,7 +42,7 @@
             lines.push('━━ ' + labels[key] + ' ━━');
             items.forEach(function (item) {
                 lines.push(item.icon + ' ' + ((item.name && (item.name[lang] || item.name.cs)) || ''));
-                lines.push('   ' + t.compareDosage + ': ' + SG.helpers.getDosage(item, lang));
+                if (item.reviewStatus !== 'reviewed') { lines.push('   ' + t.reviewPendingShort); lines.push('   ' + t.legacyDoseNote); lines.push(''); return; }\n                lines.push('   ' + t.compareDosage + ': ' + SG.helpers.getDosage(item, lang));
                 lines.push('   ' + t.exportTiming + ': ' + ((item.timing && (item.timing[lang] || item.timing.cs)) || ''));
                 lines.push('   ' + t.exportBenefits + ': ' + (((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(', ')));
                 lines.push('');
@@ -126,7 +127,7 @@
                                 '<div style="font-size:11px;color:#475569;line-height:1.7;">' +
                                     '<div><strong>' + SG.helpers.esc(t.compareDosage) + ':</strong> ' + SG.helpers.esc(SG.helpers.getDosage(item, lang)) + '</div>' +
                                     '<div><strong>' + SG.helpers.esc(t.exportTiming) + ':</strong> ' + SG.helpers.esc((item.timing && (item.timing[lang] || item.timing.cs)) || '') + '</div>' +
-                                    '<div><strong>' + SG.helpers.esc(t.exportBenefits) + ':</strong> ' + SG.helpers.esc((((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(' · '))) + '</div>' +
+                                    (item.reviewStatus === 'reviewed' ? '<div><strong>' + SG.helpers.esc(t.exportBenefits) + ':</strong> ' + SG.helpers.esc((((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(' · '))) + '</div>' : '<div>' + SG.helpers.esc(t.reviewPendingShort) + '</div>') +
                                 '</div>' +
                             '</div>';
                     }).join('') +

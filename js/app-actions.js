@@ -99,7 +99,7 @@
         const sortSelect = document.getElementById('sort-select');
         if (sortSelect) {
             sortSelect.addEventListener('change', function (event) {
-                SG.state.sort = ['recommended', 'evidence', 'az'].includes(event.target.value) ? event.target.value : 'recommended';
+                SG.state.sort = ['recommended', 'az'].includes(event.target.value) ? event.target.value : 'recommended';
                 event.target.value = SG.state.sort;
                 SG.saveState();
                 if (SG.renderCatalog) SG.renderCatalog();

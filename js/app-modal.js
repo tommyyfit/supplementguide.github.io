@@ -14,9 +14,9 @@
         };
         setText('m-icon', item.icon || '💊');
         setText('m-title', (item.name && (item.name[lang] || item.name.cs)) || '');
-        setText('m-desc', (item.description && (item.description[lang] || item.description.cs)) || '');
+        setText('m-desc', needsReview ? t.legacyPendingDescription : ((item.description && (item.description[lang] || item.description.cs)) || ''));
         setText('m-category', (t.cats && t.cats[item.category]) || item.category);
-        setText('m-dosage', SG.helpers.getDosage(item, lang));
+        setText('m-dosage', SG.helpers.getDosage(item, lang));\n        setText('m-dose-note', needsReview ? t.legacyDoseNote : t.manufacturerDoseNote);\n        const reviewNote = document.getElementById('m-review-note'); if (reviewNote) { reviewNote.classList.toggle('hidden', !needsReview); reviewNote.innerText = needsReview ? t.reviewPending : ''; }
         setText('m-timing', (item.timing && (item.timing[lang] || item.timing.cs)) || '');
 
         const fitNote = document.getElementById('m-fit-note');
@@ -27,30 +27,22 @@
         }
 
         const confidence = document.getElementById('m-confidence');
-        if (confidence) {
-            const map = {
-                high: 'text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400 border-green-200 dark:border-green-800',
-                medium: 'text-yellow-600 bg-yellow-50 dark:bg-yellow-900/20 dark:text-yellow-400 border-yellow-200 dark:border-yellow-800',
-                low: 'text-slate-500 bg-slate-50 dark:bg-slate-800/30 dark:text-slate-400 border-slate-200 dark:border-slate-700'
-            };
-            const klass = map[item.confidence] || map.low;
-            confidence.innerHTML = '<span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-lg border ' + klass + '">🔬 ' + SG.helpers.esc(t['confidence' + SG.helpers.capitalize(item.confidence)] || item.confidence) + '</span>';
-        }
+        if (confidence) confidence.innerHTML = '<span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-lg border text-slate-600 bg-slate-50 dark:bg-white/5 dark:text-slate-300 border-slate-200 dark:border-white/10">' + SG.helpers.esc(needsReview ? t.reviewPendingShort : t.reviewedShort) + '</span>';
 
         const benefits = document.getElementById('m-benefits');
         if (benefits) {
-            benefits.innerHTML = (((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).map(function (value) { return '<li>• ' + SG.helpers.esc(value) + '</li>'; })).join('');
+            benefits.innerHTML = needsReview ? '<li>' + SG.helpers.esc(t.legacyBenefitsHidden) + '</li>' : (((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).map(function (value) { return '<li>• ' + SG.helpers.esc(value) + '</li>'; })).join('');
         }
 
         const synergyEl = document.getElementById('m-synergy');
         const conflictEl = document.getElementById('m-conflict');
         if (synergyEl) {
-            synergyEl.innerHTML = (item.synergy || []).length
+            synergyEl.innerHTML = !needsReview && (item.synergy || []).length
                 ? item.synergy.map(function (value) { return '<span class="bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 px-2.5 py-1 rounded-lg text-[10px] font-bold border border-brand-100 dark:border-brand-800">' + SG.helpers.esc(value) + '</span>'; }).join('')
                 : '<span class="text-slate-300 dark:text-slate-600 text-[10px]">—</span>';
         }
         if (conflictEl) {
-            conflictEl.innerHTML = (item.conflict || []).length
+            conflictEl.innerHTML = !needsReview && (item.conflict || []).length
                 ? item.conflict.map(function (value) { return '<span class="bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-2.5 py-1 rounded-lg text-[10px] font-bold border border-red-100 dark:border-red-800">' + SG.helpers.esc(value) + '</span>'; }).join('')
                 : '<span class="text-slate-300 dark:text-slate-600 text-[10px]">—</span>';
         }
@@ -64,7 +56,7 @@
                 studiesList.innerHTML = safeStudies.map(function (link, index) {
                     return '' +
                         '<a href="' + SG.helpers.esc(link) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between group/study bg-white dark:bg-white/5 p-3 rounded-xl border border-slate-100 dark:border-white/5 hover:border-brand-500 transition-all">' +
-                            '<span class="text-xs font-bold text-slate-700 dark:text-slate-300">' + SG.helpers.esc(t.studyLabel) + ' #' + (index + 1) + '</span>' +
+                            '<span class="text-xs font-bold text-slate-700 dark:text-slate-300">' + SG.helpers.esc(t.legacySourceLabel || t.studyLabel) + ' #' + (index + 1) + '</span>' +
                             '<svg class="w-3 h-3 text-slate-400 group-hover/study:text-brand-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10v-4M14 4h6m0 0v6m0-6L10 14" stroke-width="2.5"/></svg>' +
                         '</a>';
                 }).join('');

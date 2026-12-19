@@ -97,10 +97,10 @@
                     '<div class="flex border-b border-slate-100 dark:border-white/5 min-w-max">' + headers + '</div>' +
                     row(t.compareDosage, function (item) { return SG.helpers.esc(SG.helpers.getDosage(item, lang)); }) +
                     row(t.compareTiming, function (item) { return SG.helpers.esc((item.timing && (item.timing[lang] || item.timing.cs)) || '—'); }) +
-                    row(t.compareBenef, function (item) { return SG.helpers.esc((((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(', ')) || '—'); }) +
-                    row(t.compareSyn, function (item) { return SG.helpers.esc((item.synergy || []).length ? item.synergy.join(', ') : '—'); }) +
-                    row(t.compareCon, function (item) { return SG.helpers.esc((item.conflict || []).length ? item.conflict.join(', ') : '—'); }) +
-                    row(t.compareEvid, function (item) { return SG.helpers.esc(t['confidence' + SG.helpers.capitalize(item.confidence)] || item.confidence); }) +
+                    row(t.compareBenef, function (item) { return SG.helpers.esc(item.reviewStatus === 'reviewed' ? ((((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(', ')) || '—') : t.reviewPendingShort); }) +
+                    row(t.compareSyn, function (item) { return SG.helpers.esc(item.reviewStatus === 'reviewed' ? ((item.pairings || []).filter(x=>x.status==='reviewed'&&x.sourceIds&&x.sourceIds.length).map(x=>x.label).join(', ') || '—') : t.reviewPendingShort); }) +
+                    row(t.compareCon, function (item) { return SG.helpers.esc(item.reviewStatus === 'reviewed' ? ((item.interactions || []).filter(x=>x.status==='reviewed'&&x.sourceIds&&x.sourceIds.length).map(x=>x.label).join(', ') || '—') : t.reviewPendingShort); }) +
+                    row(t.reviewStatusLabel, function (item) { return SG.helpers.esc(item.reviewStatus === 'reviewed' ? t.reviewedShort : t.reviewPendingShort); }) +
                 '</div>' +
                 '<div class="p-4 border-t border-slate-100 dark:border-white/5">' +
                     '<button type="button" onclick="document.getElementById(\'compare-modal-overlay\').remove()" class="w-full py-3 rounded-2xl bg-brand-600 text-white font-black text-sm transition hover:bg-brand-500 active:scale-95">' + SG.helpers.esc(t.compareClose) + '</button>' +
