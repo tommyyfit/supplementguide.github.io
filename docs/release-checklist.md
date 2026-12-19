@@ -9,8 +9,14 @@
 - [ ] Product-only state persists, exports, imports and shares correctly.
 - [ ] TXT, clipboard and PDF exports include products and source-conflict warnings.
 - [ ] Clear-all clears both ingredient and product selections.
+- [ ] Old local-state and saved-profile keys are migrated without demographic fields.
+- [ ] JSON backup, TXT/PDF export and share links contain no weight or sex fields.
+- [ ] Legacy share links and backups ignore old demographic fields.
+- [ ] Unknown timing remains in the anytime group.
+- [ ] Legacy text-only synergy/conflict labels never create reviewed relations.
 - [ ] Keyboard and screen-reader labels are checked.
 - [ ] Responsive layout and contrast are checked in supported browsers.
+- [ ] A real browser smoke/E2E test covers boot, search, catalogue views, add/remove, save/load, import/export, share, theme and language.
 
 ## Product data
 
