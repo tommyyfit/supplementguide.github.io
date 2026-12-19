@@ -34,6 +34,7 @@ const brandMap = new Map(brands.map((brand) => [brand.id, brand]));
 const ingredientIds = new Set(legacy.map((item) => Number(item.id)));
 const variantStates = new Set(['exact_variant_url', 'page_selected_variant', 'family_page_only', 'ambiguous_variant', 'source_unavailable']);
 const productStates = new Set(['manufacturer_page_checked', 'label_checked', 'independently_verified', 'source_conflict', 'pending', 'not_verified']);
+const sourceTypes = new Set(['manufacturer_product_page', 'manufacturer_label', 'manufacturer_product_discussion', 'research_publication', 'regulatory_primary_source', 'other']);
 
 assert.ok(legacy.length > 0);
 assert.ok(legacy.every((item) => item.reviewStatus === 'needs_review' || item.reviewStatus === 'reviewed'));
@@ -61,6 +62,7 @@ for (const product of products) {
     assert.ok(source.id && !sourceIds.has(source.id), 'Duplicate source ID in ' + product.id);
     sourceIds.add(source.id);
     assert.equal(new URL(source.url).protocol, 'https:');
+    assert.ok(sourceTypes.has(source.type), 'Unknown source type in ' + product.id);
     assert.ok(source.publisher && source.accessedAt && Array.isArray(source.supports));
   }
   assert.ok(product.ingredientRefs.every((id) => ingredientIds.has(Number(id))));

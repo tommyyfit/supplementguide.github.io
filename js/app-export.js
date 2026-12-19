@@ -97,14 +97,21 @@
                 const variant = product.variant && (product.variant[lang] || product.variant.cs);
                 const serving = product.manufacturerServing && product.manufacturerServing.text && (product.manufacturerServing.text[lang] || product.manufacturerServing.text.cs);
                 const conflict = product.verification && product.verification.status === 'source_conflict';
+                const productType = product.productType === 'food' ? (lang === 'cs' ? 'Potravina' : 'Food') : product.productType === 'food_supplement' ? (lang === 'cs' ? 'Doplněk stravy' : 'Food supplement') : (lang === 'cs' ? 'Klasifikace neověřena' : 'Classification not verified');
                 return '<div style="padding:14px 16px;border-top:1px solid #eef2f7;">' +
                     '<div style="font-size:13px;font-weight:800;color:#0f172a;">' + SG.helpers.esc((brand ? brand.name : product.brandId) + ' · ' + (name || '')) + '</div>' +
+                    '<div style="font-size:10px;color:#64748b;margin-top:3px;">' + SG.helpers.esc(productType) + '</div>' +
                     '<div style="font-size:11px;color:#64748b;margin-top:3px;">' + SG.helpers.esc(variant || '') + ' · ' + SG.helpers.esc(selection.servings + '×') + '</div>' +
                     '<div style="font-size:11px;color:#475569;margin-top:5px;">' + SG.helpers.esc(serving || '') + '</div>' +
                     (conflict ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Rozpor ve zdrojích · nezapočítáno do ověřených součtů.' : 'Source conflict · excluded from verified totals.') + '</div>' : (!['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus) ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Varianta nepotvrzena · nezapočítáno.' : 'Variant not confirmed · excluded.') + '</div>' : '')) +
                     '<div style="font-size:10px;color:#94a3b8;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Právní posouzení: neprovedeno.' : 'Regulatory review: not assessed.') + '</div>' +
                 '</div>';
             }).join('') +
+            (SG.products.getContributionTotals().length ? '<div style="padding:14px 16px;border-top:1px solid #eef2f7;background:#f8fafc;"><div style="font-size:11px;font-weight:800;color:#475569;margin-bottom:8px;">' + SG.helpers.esc(lang === 'cs' ? 'Známá množství z vybraných produktů' : 'Known amounts from selected products') + '</div>' + SG.products.getContributionTotals().map(function (item) {
+                const label = item.label && (item.label[lang] || item.label.cs);
+                const kind = item.contributionType === 'nutrition' ? (lang === 'cs' ? 'Výživa' : 'Nutrition') : (lang === 'cs' ? 'Doplněk' : 'Supplement');
+                return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#334155;padding:3px 0;"><span>' + SG.helpers.esc(kind + ' · ' + (label || item.componentKey)) + '</span><b>' + SG.helpers.esc(item.amount + ' ' + item.unit) + '</b></div>';
+            }).join('') + '</div>' : '') +
         '</div>';
     }
 

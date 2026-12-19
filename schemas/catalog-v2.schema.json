@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tommyyfit.github.io/supplementguide/schemas/catalog-v2.schema.json",
+  "$id": "https://github.com/tommyyfit/supplementguide.github.io/blob/main/schemas/catalog-v2.schema.json",
   "title": "Supplement Guide product catalogue v2",
   "type": "object",
   "required": ["schemaVersion", "metadata", "brands", "products"],

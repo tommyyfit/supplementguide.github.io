@@ -34,6 +34,8 @@ test('product selections reject unknown IDs and duplicates and normalize serving
     { productId: 'vilgain-magnesium-90', servings: -1 }
   ])));
   assert.deepEqual(actual, [{ productId: 'gb-omega3-240', servings: 1.25 }]);
+  const migrated = JSON.parse(JSON.stringify(api.normalizeProductStack([{ productId: 'gb-omega3-60', servings: 1 }])));
+  assert.deepEqual(migrated, [{ productId: 'gb-omega3-240', servings: 1 }]);
 });
 test('only source-backed, non-conflicted and precisely identified variants contribute to totals', () => {
   const { window, api } = makeContext();

@@ -13,11 +13,13 @@
 
     function normalizeProductStack(input) {
         const products = getProductMap();
+        const aliases = { 'gb-omega3-60': 'gb-omega3-240' };
         const seen = new Set();
         const result = [];
         (Array.isArray(input) ? input : []).slice(0, 40).forEach(function (entry) {
             if (!entry || typeof entry !== 'object') return;
-            const productId = String(entry.productId || entry.id || '');
+            const rawId = String(entry.productId || entry.id || '');
+            const productId = aliases[rawId] || rawId;
             if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(productId) || !products.has(productId) || seen.has(productId)) return;
             const servings = Number(entry.servings);
             if (!Number.isFinite(servings) || servings <= 0) return;
@@ -186,7 +188,8 @@
                 '</div>' +
                 '<p class="text-[10px] text-slate-500 mb-2">' + SG.helpers.esc(t.productManufacturerCategory) + ': ' + SG.helpers.esc(tx(product.manufacturerCategoryLabel, lang)) + '</p>' +
                 '<p class="text-[9px] text-slate-400 mb-2">' + (lang === 'cs' ? 'Právní posouzení: neprovedeno' : 'Regulatory review: not assessed') + '</p>' +
-                '<p class="text-[10px] leading-relaxed text-slate-500 mb-4">' + SG.helpers.esc(tx(product.verification && product.verification.note, lang)) + '</p>' +
+                '<p class="text-[10px] leading-relaxed text-slate-500 mb-1">' + SG.helpers.esc(tx(product.verification && product.verification.note, lang)) + '</p>' +
+                '<p class="text-[9px] text-slate-400 mb-4">' + SG.helpers.esc((lang === 'cs' ? 'Zdroj zkontrolován: ' : 'Source checked: ') + (product.verification && product.verification.checkedAt || '—')) + '</p>' +
                 '<div class="mt-auto flex justify-between gap-3 pt-2">' +
                     (productUrl ? '<a href="' + SG.helpers.esc(productUrl) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-black text-brand-600">' + SG.helpers.esc(t.productOfficialPage) + ' ↗</a>' : '') +
                 '</div>' + action +
