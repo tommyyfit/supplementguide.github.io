@@ -1,9 +1,65 @@
-# Technical audit — V4.3.0
+# Technical audit — V4.3.0 working branch
 
-Working branch: improve/supplement-guide-v4-3-0. PR #1 was a draft and was not merged.
+Audit target: tommyyfit/supplementguide.github.io  
+Working branch: improve/supplement-guide-v4-3-0  
+Base: main / V4.2.3  
+Audit date: 2026-12-19
 
-Changes: brand/product catalogue separated from ingredient records; legacy ingredient entries flagged for review; product sources, exact variants and source conflicts recorded; Czech regulatory dataset added; interaction matching accepts only explicit reviewed records; unknown timing maps to anytime; CI and data tests added.
+## Source-of-truth decision
 
-Source conflicts retained: GymBeam magnesium current page says 225 mg in three capsules while an older question mentions 375 mg on pack; GymBeam Just Whey page uses conflicting category wording; Vilgain D3+K2 support clarifies two pump presses (0.2 ml) while bottle wording mentions two drops; Vilgain Whey hero says 23 g while nutrition table says 22 g per 30 g.
+This repository is the authoritative working project. TOMMYY-STORAGE archives are not used as the implementation baseline. The existing application, data and design are preserved; work is developed on the PR branch, not directly on main.
 
-Remaining: full browser E2E/visual tests; item-by-item legacy ingredient review; full brand catalogue ingestion; explicit licence approval. No product images/logos. No merge or production deployment.
+## Baseline facts
+
+- 57 legacy ingredient records.
+- 8 curated product records: four GymBeam and four Vilgain.
+- 20 Czech Annex 1 screening rules.
+- Existing app is a static browser application with local state and share/export features.
+- The original PR contained a malformed literal newline in js/app-modal.js that prevented JavaScript parsing and stopped CI before tests.
+
+## Findings and changes
+
+1. Fixed the malformed JavaScript in app-modal.js.
+2. Added a separate productStack state; ingredient IDs remain unchanged.
+3. Added product selection, serving adjustment, removal and product-derived totals.
+4. Added product selections to local state, saved profiles, JSON backup/import, share links and text/PDF export.
+5. Added source/variant gates: source-conflicted products and family-page/ambiguous/unavailable variants are excluded from verified totals.
+6. Added explicit food, food-supplement and unknown product types.
+7. Added brand attribution and a non-affiliation notice. No manufacturer logos or images are used.
+8. Added source-backed contributions for selected verified values; contribution amount, unit, basis, ingredient reference, source ID and amount kind are explicit.
+9. Updated Czech regulatory screening to require exact amount basis as well as substance, plant part, standardisation, unit and daily-dose basis.
+10. Added data standard v2, JSON Schema, source policy and regression tests.
+
+## Product evidence status at audit time
+
+| Product | Variant status | Data status | Automatic contribution |
+|---|---|---|---|
+| GymBeam creatine | family page only | manufacturer page checked | excluded until variant locked |
+| GymBeam magnesium | family page only | source conflict | excluded |
+| GymBeam Omega 3 | page-selected 240-capsule variant | manufacturer page checked | EPA/DHA included |
+| GymBeam Just Whey | source unavailable | classification/source conflict | excluded |
+| Vilgain creatine 300 g | ambiguous variant | source conflict | excluded |
+| Vilgain magnesium 90 caps | exact variant URL | manufacturer page checked | elemental magnesium included |
+| Vilgain D3 + K2 | exact variant URL | source conflict about pump/label wording | excluded |
+| Vilgain Whey unflavoured 1 kg | exact variant URL | manufacturer page checked | protein nutrition included |
+
+A manufacturer page check is not a physical label check, laboratory test, independent scientific review or legal clearance. Product values can change when manufacturers update pages or packaging.
+
+## Automated verification
+
+The first repair commit passed the existing GitHub Actions verification. The expanded regression suite then exposed one failing assertion: the GymBeam whey record had not been changed to unknown classification because the initial text replacement missed its line. That data correction is included in the current branch; the latest CI run must be checked before the PR is marked ready.
+
+The suite checks JavaScript syntax, catalogue provenance, product/ingredient references, variant statuses, source-backed contributions, product-stack totals, overlap warnings and Czech screening amount basis.
+
+## Not yet independently verified
+
+- Full interactive browser E2E across desktop and mobile.
+- Accessibility audit with assistive technology.
+- Exact physical label photos/packaging for every SKU.
+- Complete scientific review of all 57 legacy ingredient records.
+- Full legal review of every product, claim and Czech/EU market obligation.
+- Third-party licence and asset-rights clearance.
+
+## Release decision
+
+Keep the PR open and in draft until the latest CI is green and the remaining manual release gates are complete. Do not merge to main or claim full open-source/legal readiness yet.

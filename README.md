@@ -1,11 +1,40 @@
 # Supplement Guide
 
-Static ingredient reference, brand-product catalogue and stack planner.
+A lightweight, privacy-first supplement and nutrition reference. The existing ingredient catalogue and personal ingredient stack remain the foundation. The product catalogue is an additional, source-aware layer.
 
-The current starter catalogue contains eight specific GymBeam/Vilgain variants with official sources and caveats; it is not the full brand assortment. Legacy ingredient entries are flagged as pending evidence/source review. A Czech dataset contains 20 scoped maximum-amount entries from the supplement regulation annex.
+## Current working scope
 
-Run locally with `python -m http.server 8000`. Verify with Node.js 20+ using `npm run verify`; no npm packages are required.
+- Existing ingredient catalogue: 57 records. Presence in the catalogue does not mean scientific validation.
+- Product catalogue: 8 curated product records from GymBeam and Vilgain.
+- Product type distinguishes food, food supplements and unresolved classification.
+- Product variant confidence and source conflicts are explicit.
+- Only source-backed contributions from exact or page-selected variants are included in product-derived totals.
+- Czech regulatory screening is limited to 20 entries from the cited annex; it is not legal clearance or a general safety assessment.
 
-Manufacturer-page checks are not independent laboratory or batch tests. Manufacturer category wording is attributed, not an independent legal classification. No rule match does not establish legality or safety. No product images or logos are copied.
+## Product plan
 
-No open-source licence has yet been applied; public GitHub visibility does not grant reuse rights. See LICENSING.md.
+Products are added separately from standalone ingredients. The product plan supports serving adjustments, local persistence, saved profiles, JSON backup/import, share links and TXT/PDF export. Conflicted or insufficiently identified variants remain visible but are excluded from verified totals.
+
+## Development
+
+Requires Node.js 20 or later.
+
+    npm run check
+    npm test
+    npm run verify
+
+The project is a static browser application. The product plan does not introduce a server-side account or health-data upload.
+
+## Data and legal status
+
+Read:
+- docs/data-standard-v2.md
+- docs/data-source-policy.md
+- docs/product-stack-model.md
+- docs/legal-compliance-cz-eu.md
+- docs/technical-audit-v4.3.0.md
+- LICENSING.md
+
+Brand names are used for factual product identification only. No affiliation or endorsement is implied. No manufacturer logos or product images are copied.
+
+The repository currently has no licence. Public visibility does not grant reuse rights. Do not represent the project as fully open-source until the owner confirms the licence and rights to the code and data.
