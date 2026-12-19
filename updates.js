@@ -13,6 +13,7 @@ const changeLogData = [
             { type: "new", icon: "📲", title: "Installable App & Offline Access", items: [
                 "Added a web app manifest and a service worker that caches the complete first-party application shell for offline use.",
                 "Added a user-controlled update prompt so an app update does not reload the page unexpectedly.",
+                "Added native device sharing for stack links, with clipboard fallback where the Web Share API is unavailable.",
                 "Added install support where the browser exposes the native install prompt, plus a clear offline status."
             ]},
             { type: "refactor", icon: "🧩", title: "Modern Loading & Privacy", items: [
