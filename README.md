@@ -32,6 +32,7 @@ Read:
 - docs/data-source-policy.md
 - docs/product-stack-model.md
 - docs/legal-compliance-cz-eu.md
+- docs/third-party-notices.md
 - docs/technical-audit-v4.3.0.md
 - LICENSING.md
 
