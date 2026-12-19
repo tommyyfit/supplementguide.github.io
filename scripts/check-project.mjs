@@ -38,6 +38,20 @@ const sourceTypes = new Set(['manufacturer_product_page', 'manufacturer_label', 
 
 assert.ok(legacy.length > 0);
 assert.ok(legacy.every((item) => item.reviewStatus === 'needs_review' || item.reviewStatus === 'reviewed'));
+assert.ok(legacy.every((item) => !Object.prototype.hasOwnProperty.call(item, 'confidence')));
+assert.ok(legacy.every((item) => !Object.prototype.hasOwnProperty.call(item, 'synergy') && !Object.prototype.hasOwnProperty.call(item, 'conflict')));
+for (const item of legacy) {
+  if (item.reviewStatus === 'reviewed') {
+    assert.ok(item.reviewedAt && item.reviewerRole && Array.isArray(item.evidenceSources) && item.evidenceSources.length > 0, 'Reviewed ingredient lacks evidence metadata: ' + item.id);
+  }
+  for (const field of ['pairings', 'interactions']) {
+    for (const relation of item[field] || []) {
+      if (relation.status === 'reviewed') {
+        assert.ok(relation.reviewedAt && relation.reviewerRole && Array.isArray(relation.targetItemIds) && relation.targetItemIds.length && Array.isArray(relation.sourceIds) && relation.sourceIds.length, 'Reviewed relation lacks provenance: ' + item.id);
+      }
+    }
+  }
+}
 assert.equal(new Set(brands.map((brand) => brand.id)).size, brands.length);
 
 for (const brand of brands) {
@@ -94,5 +108,9 @@ assert.ok(schema.$defs && schema.$defs.product && schema.$defs.contribution);
 const html = readFileSync(join(root, 'index.html'), 'utf8');
 for (const match of html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)) {
   if (!/^https?:/.test(match[1])) assert.ok(existsSync(join(root, match[1])), 'Missing local script ' + match[1]);
+}
+const loader = readFileSync(join(root, 'script.js'), 'utf8');
+for (const match of loader.matchAll(/["'](js\/[^"']+\.js)["']/g)) {
+  assert.ok(existsSync(join(root, match[1])), 'Missing dynamically loaded module ' + match[1]);
 }
 console.log('Checks passed: ' + legacy.length + ' ingredient records, ' + products.length + ' product records, ' + rules.rules.length + ' Czech screening rules, ' + jsFiles.length + ' JS files.');
