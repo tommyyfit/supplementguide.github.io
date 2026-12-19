@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        VERSION: '4.3.0',
+        VERSION: '4.4.0',
         STATE_KEY: 'supplementGuideStateV43',
         LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
         SAVED_KEY: 'supplement_saved_stacks_v43',
@@ -32,11 +32,14 @@
         }
     };
 
+    const savedDarkMode = SG.safeStorage.get('darkMode');
+    const prefersDarkMode = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
     SG.state = { catalogView: 'ingredients', brandFilter: 'all', stack: [], productStack: [],
         search: '',
         category: 'All',
         sort: 'recommended',
-        darkMode: SG.safeStorage.get('darkMode') === 'true',
+        darkMode: savedDarkMode === null ? prefersDarkMode : savedDarkMode === 'true',
         lang: 'cs',
         savedStacks: Object.create(null),
         compareList: []

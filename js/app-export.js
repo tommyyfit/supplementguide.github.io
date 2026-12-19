@@ -212,8 +212,24 @@
             '<div style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:10px;color:#9ca3af;text-align:center;">' + SG.helpers.esc(t.disclaimer) + ' · Supplement Guide ' + SG.constants.VERSION + ' · tommyy.fit</div>';
 
         if (typeof window.html2pdf !== 'function') {
-            SG.helpers.showToast(SG.state.lang === 'cs' ? 'PDF export není dostupný offline.' : 'PDF export is not available offline.', 'warn');
+            const previousPrintRoot = document.getElementById('pdf-print-root');
+            if (previousPrintRoot) previousPrintRoot.remove();
+            const printRoot = document.createElement('section');
+            printRoot.id = 'pdf-print-root';
+            printRoot.lang = lang;
+            printRoot.innerHTML = wrapper.innerHTML;
+            document.body.appendChild(printRoot);
+            const cleanup = function () { if (printRoot.isConnected) printRoot.remove(); window.removeEventListener('afterprint', cleanup); };
+            window.addEventListener('afterprint', cleanup, { once: true });
             closeExportModal();
+            try {
+                if (typeof window.print !== 'function') throw new Error('Print is not available.');
+                window.print(); cleanup();
+                SG.helpers.showToast(lang === 'cs' ? 'V tiskovém dialogu zvol „Uložit jako PDF“.' : 'Choose “Save as PDF” in the print dialog.');
+            } catch (error) {
+                cleanup(); console.warn('Native PDF print fallback failed.', error);
+                SG.helpers.showToast(lang === 'cs' ? 'PDF export se nepodařil.' : 'PDF export failed.', 'warn');
+            }
             return;
         }
 

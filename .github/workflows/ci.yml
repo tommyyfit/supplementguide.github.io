@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, "improve/**"]
+    branches: [main, "improve/**", "feat/**"]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -13,5 +13,5 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
       - run: npm run verify

@@ -4,6 +4,34 @@
 
 const changeLogData = [
     {
+        version: "4.4.0",
+        date: "2026-12-19",
+        title: "V4.4.0 — Modern App Foundation & Offline Support",
+        badge: "MAJOR",
+        description: "A major platform refresh focused on a calmer interface, installable offline access, native browser modules, and more accessible interactions. Existing ingredient and product records remain unchanged.",
+        changes: [
+            { type: "new", icon: "📲", title: "Installable App & Offline Access", items: [
+                "Added a web app manifest and a service worker that caches the complete first-party application shell for offline use.",
+                "Added a user-controlled update prompt so an app update does not reload the page unexpectedly.",
+                "Added install support where the browser exposes the native install prompt, plus a clear offline status."
+            ]},
+            { type: "refactor", icon: "🧩", title: "Modern Loading & Privacy", items: [
+                "Replaced sequential script injection with native JavaScript modules while keeping the existing module boundaries and global compatibility API.",
+                "Removed eager Google Fonts loading and the always-loaded PDF CDN dependency.",
+                "PDF export now falls back to the browser's native print-to-PDF flow, including offline use."
+            ]},
+            { type: "design", icon: "🌿", title: "Calmer Visual System", items: [
+                "Introduced a neutral, sage-green design palette with more restrained surfaces and shadows.",
+                "Reduced card motion and added reduced-motion and keyboard focus-visible support.",
+                "New visitors inherit their operating-system light/dark preference unless they have chosen a theme."
+            ]},
+            { type: "fix", icon: "⌨️", title: "Keyboard & Dialog Accessibility", items: [
+                "Added Ctrl+K / Cmd+K to jump directly to catalogue search.",
+                "Ingredient and confirmation dialogs move focus inside, keep keyboard focus contained, and restore focus when closed."
+            ]}
+        ]
+    },
+    {
         version: "4.3.0",
         date: "2026-12-13",
         title: "V4.3.0 — Reliability, Mobile & Safer Reference Guidance",

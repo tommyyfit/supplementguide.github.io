@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+const root = new URL('../', import.meta.url);
+const read = path => readFileSync(new URL(path, root), 'utf8');
+
+test('PWA manifest is installable and uses the first-party icon', () => {
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.equal(manifest.name, 'Supplement Guide');
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.icons.some(icon => icon.src === 'icons/icon.svg' && icon.sizes === 'any'));
+  assert.ok(existsSync(new URL('icons/icon.svg', root)));
+});
+
+test('service worker cache list contains existing first-party assets and matches app version', () => {
+  const worker = read('service-worker.js');
+  const match = worker.match(/const APP_SHELL = \[([\s\S]*?)\];/);
+  assert.ok(match);
+  const assets = Array.from(match[1].matchAll(/['"]([^'"]+)['"]/g), item => item[1]);
+  assert.ok(assets.includes('./index.html'));
+  assert.ok(assets.includes('./js/app-entry.js'));
+  assert.ok(assets.includes('./js/app-pwa.js'));
+  assert.equal(new Set(assets).size, assets.length);
+  for (const asset of assets) assert.ok(existsSync(new URL(asset.replace(/^\.\//,'').split('?')[0], root)), 'Missing cached asset: ' + asset);
+  const workerVersion = worker.match(/const APP_VERSION = '([^']+)'/);
+  const coreVersion = read('js/app-core.js').match(/VERSION: '([^']+)'/);
+  assert.ok(workerVersion && coreVersion);
+  assert.equal(workerVersion[1], coreVersion[1]);
+});
+
+test('native module entry preserves the established dependency order', () => {
+  const entry = read('js/app-entry.js');
+  const imports = Array.from(entry.matchAll(/^import ['"]\.\/([^'"]+)['"];$/gm), item => item[1]);
+  assert.deepEqual(imports, [
+    'app-core.js','app-helpers.js','app-dialogs.js','app-storage.js','app-actions.js',
+    'app-theme-i18n.js','app-render.js','app-analysis.js','app-regulatory.js',
+    'app-products.js','app-modal.js','app-compare.js','app-export.js','app-mobile.js',
+    'app-boot.js','app-pwa.js'
+  ]);
+  for (const path of imports) assert.ok(existsSync(new URL('js/' + path, root)));
+  const html = read('index.html');
+  assert.match(html, /<script type="module" src="js\/app-entry\.js"><\/script>/);
+  assert.doesNotMatch(html, /<script src="script\.js"><\/script>/);
+});
+
+test('first paint no longer depends on remote fonts or an eager PDF script', () => {
+  const html = read('index.html');
+  assert.match(html, /rel="manifest" href="manifest\.webmanifest"/);
+  assert.doesNotMatch(html, /fonts\.googleapis\.com/);
+  assert.doesNotMatch(html, /cdnjs\.cloudflare\.com\/ajax\/libs\/html2pdf/);
+});

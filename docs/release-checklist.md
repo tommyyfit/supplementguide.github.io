@@ -18,6 +18,16 @@
 - [ ] Responsive layout and contrast are checked in supported browsers.
 - [ ] A real browser smoke/E2E test covers boot, search, catalogue views, add/remove, save/load, import/export, share, theme and language.
 
+## PWA and offline
+
+- [ ] Web app manifest is valid and the icon is available on the deployed path.
+- [ ] Service worker installs and precaches every first-party application asset.
+- [ ] A first visit works online; a later visit opens the app shell offline.
+- [ ] Shared-stack URLs still apply their query payload when opened offline.
+- [ ] A waiting service-worker update is applied only after the user chooses Update.
+- [ ] Install prompt is shown only when supported by the browser.
+- [ ] PDF export opens the browser print dialog and can be saved as PDF without a third-party runtime.
+
 ## Product data
 
 - [ ] Exact package/variant verified for every record.

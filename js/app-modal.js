@@ -18,6 +18,10 @@
         SG.currentModalId = Number(id);
         const item = (window.supplements || []).find(function (entry) { return Number(entry.id) === Number(id); });
         if (!item) return;
+        const modal = SG.dom.modal || document.getElementById('modal-backdrop');
+        if (!modal) return;
+        const wasHidden = modal.classList.contains('hidden');
+        if (wasHidden) SG.modalPreviousFocus = document.activeElement;
         const lang = SG.state.lang;
         const t = window.uiTranslations[lang];
         const needsReview = item.reviewStatus !== 'reviewed';
@@ -104,14 +108,14 @@
             };
         }
 
-        const modal = SG.dom.modal || document.getElementById('modal-backdrop');
-        if (!modal) return;
         modal.classList.remove('hidden');
+        modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
         requestAnimationFrame(function () {
             modal.classList.remove('opacity-0');
             const content = document.getElementById('modal-content');
             if (content) content.classList.remove('scale-95');
+            if (wasHidden) { const closeButton = document.getElementById('m-close-btn'); if (closeButton) closeButton.focus({ preventScroll: true }); }
         });
     }
 
@@ -119,12 +123,16 @@
         const modal = SG.dom.modal || document.getElementById('modal-backdrop');
         if (!modal || modal.classList.contains('hidden')) return;
         modal.classList.add('opacity-0');
+        modal.setAttribute('aria-hidden', 'true');
         const content = document.getElementById('modal-content');
         if (content) content.classList.add('scale-95');
         setTimeout(function () {
             modal.classList.add('hidden');
             document.body.style.overflow = '';
             SG.currentModalId = null;
+            const previousFocus = SG.modalPreviousFocus;
+            SG.modalPreviousFocus = null;
+            if (previousFocus && previousFocus !== document.body && previousFocus.isConnected && typeof previousFocus.focus === 'function') previousFocus.focus({ preventScroll: true });
         }, 280);
     }
 
