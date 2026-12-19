@@ -7,7 +7,7 @@ A lightweight, privacy-first supplement and nutrition reference. The existing in
 - Existing ingredient catalogue: 57 records. Presence in the catalogue does not mean scientific validation.
 - Product catalogue: 8 curated product records from GymBeam and Vilgain.
 - Product type distinguishes food, food supplements and unresolved classification.
-- Product variant confidence and source conflicts are explicit.
+- Product variant verification and source conflicts are explicit. The current product list is a small curated set, not a complete catalogue of either brand.
 - Only source-backed contributions from exact or page-selected variants are included in product-derived totals.
 - Czech regulatory screening is limited to 20 entries from the cited annex; it is not legal clearance or a general safety assessment.
 
@@ -23,12 +23,14 @@ Requires Node.js 20 or later.
     npm test
     npm run verify
 
-The project is a static browser application. The product plan does not introduce a server-side account or health-data upload.
+The project is a static browser application. Stack data stays in browser storage unless the user exports or shares it. No weight or sex data is collected, stored, exported or included in share links. Share links still disclose the selected ingredient and product IDs.
 
 ## Data and legal status
 
 Read:
 - docs/data-standard-v2.md
+- docs/evidence-review-methodology.md
+- docs/privacy-and-data-handling.md
 - docs/data-source-policy.md
 - docs/product-stack-model.md
 - docs/legal-compliance-cz-eu.md
