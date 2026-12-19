@@ -20,7 +20,7 @@ test('brand identifiers and official domains are unique and explicit', () => {
   assert.equal(new Set(brands.map((brand) => brand.id)).size, brands.length);
   assert.ok(brands.every((brand) => brand.officialDomain && brand.trademarkNotice));
 });
-test('every product has an explicit brand, variant confidence and provenance', () => {
+test('every product has an explicit brand, variant verification and field-level provenance', () => {
   const ids = new Set(legacy.map((item) => Number(item.id)));
   for (const product of products) {
     assert.ok(brands.some((brand) => brand.id === product.brandId));
@@ -30,6 +30,11 @@ test('every product has an explicit brand, variant confidence and provenance', (
     assert.equal(product.regulatoryReviewStatus, 'not_independently_assessed');
     assert.equal(product.imagePolicy.status, 'not_used');
     assert.ok(product.ingredientRefs.every((id) => ids.has(Number(id))));
+    assert.ok(product.manufacturerServing.sourceId && product.manufacturerServing.sourceField);
+    for (const fact of product.facts) {
+      const source = product.sources.find((item) => item.id === fact.sourceId);
+      assert.ok(source && source.supports.includes(fact.sourceField));
+    }
     assert.ok(product.facts.every((fact) => fact.amount > 0 && fact.unit && fact.basis));
     for (const contribution of product.contributions || []) {
       assert.ok(ids.has(Number(contribution.ingredientRef)));
