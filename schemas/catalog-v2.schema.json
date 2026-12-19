@@ -61,18 +61,20 @@
     },
     "amount": {
       "type": "object",
-      "required": ["amount", "unit", "basis"],
+      "required": ["amount", "unit", "basis", "sourceId", "sourceField"],
       "properties": {
         "amount": { "type": "number", "exclusiveMinimum": 0 },
         "unit": { "type": "string", "minLength": 1 },
         "basis": { "enum": ["per_manufacturer_serving", "per_daily_dose", "per_capsule", "per_unit", "per_100g", "per_100ml", "unknown"] },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "sourceField": { "type": "string", "minLength": 1 },
         "qualifier": { "enum": ["minimum", "maximum", "approximate", "exact"] }
       },
       "additionalProperties": true
     },
     "contribution": {
       "type": "object",
-      "required": ["ingredientRef", "componentKey", "label", "amount", "unit", "amountKind", "contributionType", "basis", "sourceId", "verificationStatus"],
+      "required": ["ingredientRef", "componentKey", "label", "amount", "unit", "amountKind", "contributionType", "basis", "sourceId", "sourceField", "verificationStatus"],
       "properties": {
         "ingredientRef": { "type": "integer", "minimum": 1 },
         "componentKey": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
@@ -83,6 +85,7 @@
         "contributionType": { "enum": ["supplement_active", "nutrition"] },
         "basis": { "const": "per_manufacturer_serving" },
         "sourceId": { "type": "string", "minLength": 1 },
+        "sourceField": { "type": "string", "minLength": 1 },
         "verificationStatus": { "enum": ["manufacturer_page_checked", "label_checked", "independently_verified"] },
         "regulatoryKey": { "type": "string" },
         "plantPart": { "type": ["string", "null"] },
@@ -107,11 +110,13 @@
         "productUrl": { "type": "string", "format": "uri" },
         "manufacturerServing": {
           "type": "object",
-          "required": ["amount", "unit", "text"],
+          "required": ["amount", "unit", "text", "sourceId", "sourceField"],
           "properties": {
             "amount": { "type": "number", "exclusiveMinimum": 0 },
             "unit": { "type": "string", "minLength": 1 },
-            "text": { "$ref": "#/$defs/localizedText" }
+            "text": { "$ref": "#/$defs/localizedText" },
+            "sourceId": { "type": "string", "minLength": 1 },
+            "sourceField": { "type": "string", "minLength": 1 }
           }
         },
         "facts": { "type": "array", "items": { "$ref": "#/$defs/amount" } },
