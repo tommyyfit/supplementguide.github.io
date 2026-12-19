@@ -46,6 +46,7 @@
             const product = selection.product;
             const productStatus = product.verification && product.verification.status;
             if (!['manufacturer_page_checked', 'label_checked', 'independently_verified'].includes(productStatus)) return;
+            if (!['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus)) return;
             const sourceIds = new Set((product.sources || []).filter(function (source) {
                 return source && source.id && SG.helpers.safeExternalUrl(source.url);
             }).map(function (source) { return source.id; }));
@@ -85,6 +86,14 @@
                 ? 'Některé vybrané produkty mají rozpor v údajích výrobce. Jejich hodnoty nejsou zahrnuty do ověřených součtů; zkontroluj přesnou etiketu.'
                 : 'Some selected products have conflicting manufacturer information. Their values are excluded from verified totals; check the exact label.');
         }
+        const variantPending = selected.filter(function (entry) {
+            return entry.product.verification && entry.product.verification.status !== 'source_conflict' && !['exact_variant_url', 'page_selected_variant'].includes(entry.product.variantVerificationStatus);
+        });
+        if (variantPending.length) {
+            warnings.push(lang === 'cs'
+                ? 'U některých produktů není přesně potvrzena konkrétní varianta. Jejich množství proto není zahrnuto do ověřených součtů.'
+                : 'Some product variants are not precisely confirmed. Their amounts are therefore excluded from verified totals.');
+        }
         const totals = getContributionTotals();
         const manualIds = new Set((SG.state.stack || []).map(Number));
         if (totals.some(function (item) { return manualIds.has(item.ingredientRef); })) {
@@ -120,6 +129,10 @@
             return !term || haystack.includes(term);
         });
         if (SG.state.sort === 'az') list = list.slice().sort(function (a, b) { return tx(a.name, lang).localeCompare(tx(b.name, lang), lang); });
+        const disclaimer = document.getElementById('product-catalog-disclaimer');
+        if (disclaimer) disclaimer.textContent = lang === 'cs'
+            ? 'Nezávislý projekt. Názvy značek slouží pouze k identifikaci výrobků; Supplement Guide není s výrobci spojen ani jimi schválen.'
+            : 'Independent project. Brand names are used only to identify products; Supplement Guide is not affiliated with or endorsed by the manufacturers.';
         const count = document.getElementById('product-catalog-count');
         if (count) count.innerText = String(list.length);
         if (!list.length) {
@@ -131,8 +144,13 @@
             const productId = /^[a-z0-9][a-z0-9-]{0,79}$/.test(String(product.id)) ? String(product.id) : '';
             const selection = productId ? getSelection(productId) : null;
             const sourceConflict = product.verification && product.verification.status === 'source_conflict';
-            const status = sourceConflict ? t.productSourceConflict : t.productSourceChecked;
-            const typeLabel = product.productType === 'food' ? (lang === 'cs' ? 'Potravina' : 'Food') : (lang === 'cs' ? 'Doplněk stravy' : 'Food supplement');
+            const variantConfirmed = ['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus);
+            const status = sourceConflict ? t.productSourceConflict : variantConfirmed ? t.productSourceChecked : (lang === 'cs' ? 'Varianta není přesně potvrzena' : 'Variant not precisely confirmed');
+            const typeLabel = product.productType === 'food'
+                ? (lang === 'cs' ? 'Potravina · označení výrobce' : 'Food · manufacturer label')
+                : product.productType === 'food_supplement'
+                    ? (lang === 'cs' ? 'Doplněk stravy · označení výrobce' : 'Food supplement · manufacturer label')
+                    : (lang === 'cs' ? 'Klasifikace neověřena' : 'Classification not verified');
             const facts = (product.facts || []).map(function (fact) {
                 return '<li class="flex justify-between gap-3 text-xs"><span>' + SG.helpers.esc(tx(fact.label, lang)) + '</span><b>' +
                     (fact.qualifier === 'minimum' ? '≥' : '') + SG.helpers.esc(fact.amount + ' ' + fact.unit) + '</b></li>';
@@ -193,10 +211,17 @@
             const product = selection.product;
             const brand = (window.supplementBrands || []).find(function (item) { return item.id === product.brandId; });
             const id = product.id;
-            const typeLabel = product.productType === 'food' ? (lang === 'cs' ? 'Potravina' : 'Food') : (lang === 'cs' ? 'Doplněk stravy' : 'Food supplement');
+            const typeLabel = product.productType === 'food'
+                ? (lang === 'cs' ? 'Potravina · označení výrobce' : 'Food · manufacturer label')
+                : product.productType === 'food_supplement'
+                    ? (lang === 'cs' ? 'Doplněk stravy · označení výrobce' : 'Food supplement · manufacturer label')
+                    : (lang === 'cs' ? 'Klasifikace neověřena' : 'Classification not verified');
+            const variantConfirmed = ['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus);
             const status = product.verification && product.verification.status === 'source_conflict'
                 ? (lang === 'cs' ? 'Rozpor ve zdrojích · nezapočítáno' : 'Source conflict · excluded')
-                : (lang === 'cs' ? 'Údaj výrobce' : 'Manufacturer data');
+                : variantConfirmed
+                    ? (lang === 'cs' ? 'Údaj výrobce' : 'Manufacturer data')
+                    : (lang === 'cs' ? 'Varianta nepotvrzena · nezapočítáno' : 'Variant not confirmed · excluded');
             const serving = tx(product.manufacturerServing && product.manufacturerServing.text, lang);
             return '<div class="rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 p-3">' +
                 '<div class="flex justify-between items-start gap-2">' +
