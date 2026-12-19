@@ -1,7 +1,36 @@
-# Product and stack model
+# Product plan and ingredient stack model
 
-The current active stack remains ingredient-based. Product cards are brand-attributed records linked to canonical ingredient IDs. They do not yet add a product to the stack or aggregate doses across SKUs.
+## State model
 
-The next safe iteration should let a user select an exact product variant and servings, then expand that choice into canonical ingredient contributions. Each contribution must preserve the product/source/variant provenance, normalise elemental amounts, and avoid double counting. Do not mix a manufacturer serving with a personal dose recommendation. Keep foods such as whey protein distinct from legally classified food supplements.
+The existing state.stack remains a list of canonical ingredient IDs. It is not converted into product IDs.
 
-Do not copy logos or product photography without rights. Use factual brand attribution and official product links. The project is independent and not endorsed by GymBeam or Vilgain.
+Product selections are stored separately:
+
+    productStack = [{ productId: "vilgain-magnesium-90", servings: 1 }]
+
+- One product ID can appear only once.
+- Serving count is normalised to quarter-serving increments, from 0.25 to 10.
+- Maximum 40 selected product records.
+- Unknown product IDs and invalid amounts are discarded during hydration/import.
+- Existing ingredient-only local storage, saved profiles, backups and share links remain backward-compatible.
+
+## User flow
+
+1. Catalogue card identifies brand, product name, variant, manufacturer category, serving, facts, source status and official page.
+2. User adds the product to the plan. Default is one manufacturer serving.
+3. Serving controls adjust by 0.25; the user can remove the product.
+4. The sidebar shows selected products and known, source-backed contributions.
+5. Product count is included in the existing stack count.
+6. Clear-all clears both ingredient selections and product selections.
+
+## What is counted
+
+Only explicit contributions with matching product source, known ingredient reference, verified product and verified exact/page-selected variant are included. Source-conflicted products and ambiguous/family-only variants remain visible but are excluded from verified totals.
+
+Contributions are grouped by ingredient reference, component key, unit and amount kind. Different units or chemical forms are not silently converted or merged.
+
+The product-derived subtotal is not a complete dietary intake and is not a safety verdict. Standalone ingredient selections are not merged because their doses are not structured. When a product contribution overlaps a manually selected ingredient, the UI shows a warning.
+
+## Exports and persistence
+
+Product selections are included in local state hydration and persistence, saved stack profiles, JSON export/import, shareable stack links, TXT, clipboard and PDF export. Legacy data without productStack loads normally.

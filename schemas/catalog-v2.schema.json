@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tommyyfit.github.io/supplementguide/schemas/catalog-v2.schema.json",
+  "title": "Supplement Guide product catalogue v2",
+  "type": "object",
+  "required": ["schemaVersion", "metadata", "brands", "products"],
+  "properties": {
+    "schemaVersion": { "const": "2.0.0" },
+    "metadata": {
+      "type": "object",
+      "required": ["jurisdiction", "independentProject", "nonAffiliationNotice"],
+      "properties": {
+        "jurisdiction": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "independentProject": { "type": "boolean" },
+        "nonAffiliationNotice": { "$ref": "#/$defs/localizedText" }
+      }
+    },
+    "brands": { "type": "array", "items": { "$ref": "#/$defs/brand" } },
+    "products": { "type": "array", "items": { "$ref": "#/$defs/product" } }
+  },
+  "$defs": {
+    "localizedText": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["cs", "en"],
+          "properties": {
+            "cs": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "brand": {
+      "type": "object",
+      "required": ["id", "name", "officialDomain", "officialSite", "catalogUrl", "trademarkNotice"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "officialDomain": { "type": "string", "minLength": 3 },
+        "officialSite": { "type": "string", "format": "uri" },
+        "catalogUrl": { "type": "string", "format": "uri" },
+        "trademarkNotice": { "$ref": "#/$defs/localizedText" }
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "type", "url", "publisher", "accessedAt", "supports"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["manufacturer_product_page", "manufacturer_label", "manufacturer_product_discussion", "research_publication", "regulatory_primary_source", "other"] },
+        "url": { "type": "string", "format": "uri" },
+        "publisher": { "type": "string", "minLength": 1 },
+        "accessedAt": { "type": "string", "format": "date" },
+        "supports": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      },
+      "additionalProperties": true
+    },
+    "amount": {
+      "type": "object",
+      "required": ["amount", "unit", "basis"],
+      "properties": {
+        "amount": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "minLength": 1 },
+        "basis": { "enum": ["per_manufacturer_serving", "per_daily_dose", "per_capsule", "per_unit", "per_100g", "per_100ml", "unknown"] },
+        "qualifier": { "enum": ["minimum", "maximum", "approximate", "exact"] }
+      },
+      "additionalProperties": true
+    },
+    "contribution": {
+      "type": "object",
+      "required": ["ingredientRef", "componentKey", "label", "amount", "unit", "amountKind", "contributionType", "basis", "sourceId", "verificationStatus"],
+      "properties": {
+        "ingredientRef": { "type": "integer", "minimum": 1 },
+        "componentKey": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "label": { "$ref": "#/$defs/localizedText" },
+        "amount": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "minLength": 1 },
+        "amountKind": { "enum": ["compound_mass", "elemental_mineral_amount", "fatty_acid_amount", "protein_nutrient_amount", "active_substance_mass", "standardized_extract_mass", "other"] },
+        "contributionType": { "enum": ["supplement_active", "nutrition"] },
+        "basis": { "const": "per_manufacturer_serving" },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "verificationStatus": { "enum": ["manufacturer_page_checked", "label_checked", "independently_verified"] },
+        "regulatoryKey": { "type": "string" },
+        "plantPart": { "type": ["string", "null"] },
+        "standardization": { "type": ["string", "null"] },
+        "amountBasis": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "product": {
+      "type": "object",
+      "required": ["id", "brandId", "name", "variant", "variantVerificationStatus", "category", "productType", "manufacturerCategoryLabel", "classificationStatus", "productUrl", "manufacturerServing", "facts", "ingredientRefs", "sources", "verification", "regulatoryReviewStatus", "imagePolicy"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]+$" },
+        "brandId": { "type": "string", "minLength": 1 },
+        "name": { "$ref": "#/$defs/localizedText" },
+        "variant": { "$ref": "#/$defs/localizedText" },
+        "variantVerificationStatus": { "enum": ["exact_variant_url", "page_selected_variant", "family_page_only", "ambiguous_variant", "source_unavailable"] },
+        "category": { "type": "string", "minLength": 1 },
+        "productType": { "enum": ["food", "food_supplement", "unknown"] },
+        "manufacturerCategoryLabel": { "$ref": "#/$defs/localizedText" },
+        "classificationStatus": { "enum": ["manufacturer_label", "conflicting_manufacturer_fields", "independently_reviewed", "not_assessed"] },
+        "productUrl": { "type": "string", "format": "uri" },
+        "manufacturerServing": {
+          "type": "object",
+          "required": ["amount", "unit", "text"],
+          "properties": {
+            "amount": { "type": "number", "exclusiveMinimum": 0 },
+            "unit": { "type": "string", "minLength": 1 },
+            "text": { "$ref": "#/$defs/localizedText" }
+          }
+        },
+        "facts": { "type": "array", "items": { "$ref": "#/$defs/amount" } },
+        "contributions": { "type": "array", "items": { "$ref": "#/$defs/contribution" } },
+        "ingredientRefs": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "uniqueItems": true },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" }, "minItems": 1 },
+        "verification": {
+          "type": "object",
+          "required": ["status", "checkedAt", "note"],
+          "properties": {
+            "status": { "enum": ["manufacturer_page_checked", "label_checked", "independently_verified", "source_conflict", "pending", "not_verified"] },
+            "checkedAt": { "type": "string", "format": "date" },
+            "note": { "$ref": "#/$defs/localizedText" }
+          }
+        },
+        "regulatoryReviewStatus": { "enum": ["not_independently_assessed", "pending", "reviewed", "needs_legal_review", "not_applicable"] },
+        "imagePolicy": {
+          "type": "object",
+          "required": ["status", "note"],
+          "properties": {
+            "status": { "enum": ["not_used", "licensed", "permission_granted"] },
+            "note": { "type": "string" }
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,77 @@
+# Supplement Guide data standard v2.0.0
+
+## Purpose
+
+The catalogue is a source-aware reference dataset, not a medical recommendation engine. It must preserve the difference between an ingredient, a branded product, a package variant, a manufacturer serving, an evidence-based reference and a legal limit.
+
+## Core entities
+
+- Ingredient: canonical substance in the existing ingredient catalogue. It is not a retail product.
+- Brand: factual identity, official domain and official links. A brand name does not prove the legal manufacturer or distributor.
+- Product: a manufacturer-branded formulation with its own stable ID.
+- Variant: exact flavour, strength, pack size, delivery form or SKU. Family pages must not be presented as exact SKU evidence.
+- Source: a URL, publisher, source type, access date and the exact fields it supports.
+- Fact: a manufacturer-stated amount with unit and basis. Facts are not automatically personal doses.
+- Contribution: an explicitly mapped amount from one manufacturer serving to one canonical ingredient or nutrition component.
+- Regulatory rule: a jurisdiction-specific rule with its exact plant part, standardisation, amount basis, unit, effective date and primary legal source.
+- Verification: status of the source and variant, separate from scientific review and legal review.
+
+## Required distinctions
+
+1. productType is food, food_supplement or unknown. A manufacturer category label is stored separately and is not represented as an independent legal conclusion.
+2. variantVerificationStatus is exact_variant_url, page_selected_variant, family_page_only, ambiguous_variant or source_unavailable.
+3. verification.status is separate from regulatoryReviewStatus. A manufacturer page check is not a label audit, laboratory test, safety assessment or legal clearance.
+4. Every amount has a unit and a basis. Do not mix per-serving, per-capsule, per-100g or daily-dose values.
+5. amountKind distinguishes compound mass, elemental mineral amount, fatty-acid amount, protein nutrient amount and other active amounts. Do not convert compound mass into elemental amount without a validated stoichiometric/formula mapping.
+6. contributionType separates supplement-active contributions from nutrition contributions such as protein.
+7. A contribution must reference an existing ingredient, a source belonging to the product, a positive amount, a supported basis and an allowed verification status.
+8. Source-conflicted products and products with ambiguous/family-only variants are not automatically included in verified totals.
+9. Contributions are grouped only when ingredient reference, component, unit and amount kind match. No silent unit conversion or cross-form summation.
+10. A manually selected ingredient and a product-derived contribution are kept separate until the standalone ingredient has a structured dose. The UI warns about overlap instead of guessing.
+
+## Source and verification statuses
+
+| Field | Status | Meaning |
+|---|---|---|
+| verification.status | manufacturer_page_checked | Public manufacturer page checked on the recorded date |
+| | label_checked | Exact package label checked; retain pack/variant evidence |
+| | independently_verified | Independent verification recorded with evidence |
+| | source_conflict | Conflicting values or classification; excluded from automatic totals |
+| | pending / not_verified | Not ready for numeric use |
+| variantVerificationStatus | exact_variant_url | URL identifies the exact variant |
+| | page_selected_variant | Page visibly showed the selected variant at access time |
+| | family_page_only | Product family page does not lock the selected SKU |
+| | ambiguous_variant | Multiple variants/rows cannot be mapped confidently |
+| | source_unavailable | Source could not be checked |
+
+## Contributions and totals
+
+A contribution is stored per manufacturer serving. The application multiplies it by the selected serving count only when:
+- the product is not source-conflicted;
+- the variant is exact or explicitly selected on the page;
+- the contribution source ID belongs to the product;
+- the contribution references a known ingredient;
+- the contribution status is manufacturer-page, label or independent verification;
+- the unit, component and amount kind are explicit.
+
+This is a product-derived subtotal, not a complete daily intake. Food intake, standalone ingredient doses, medicines and other sources are not automatically included. The app must say so.
+
+## Regulatory data
+
+A legal maximum is not a recommended dose or a general tolerable upper intake level. The evaluator requires an exact match for substance key, plant part, standardisation, amountBasis, unit and daily-dose basis. No match means no_rule_found, never "legal" or "safe". within_listed_maximum means only that the supplied value is below that one listed maximum.
+
+## Brands, marks and images
+
+Brand names are used only to identify products. No affiliation, sponsorship, endorsement or partnership is implied. Do not copy logos, product photography, label artwork or marketing copy without permission or a suitable licence. Product pages are linked to their publishers. Third-party trademarks and content remain with their owners.
+
+## Health claims and scientific content
+
+Store claim text only when needed for review, together with the exact authorised claim reference, conditions of use, jurisdiction and review status. Do not convert manufacturer marketing into a scientific conclusion. Research references must identify the population, form, dose, outcome and limitations.
+
+## Compatibility and migration
+
+The existing ingredient-only stack remains unchanged. Product selections are stored separately as productStack: [{ productId, servings }]. Older backups without productStack remain valid and load as an empty product selection. New backups and share links include both arrays.
+
+## Validation
+
+Run npm run verify. The checks validate JavaScript syntax, source provenance, product/ingredient references, variant statuses, contribution eligibility, the 20-entry Czech screening dataset and the v2 schema structure.
