@@ -47,11 +47,11 @@ A manufacturer page check is not a physical label check, laboratory test, indepe
 
 ## Automated verification
 
-Latest GitHub Actions verification for commit a2c8da0 passed on both push and pull-request events. A subsequent CI maintenance change updates the workflow actions to their current major releases; that commit must also pass before the PR is marked ready. The final run reports 57 ingredient records, 8 product records, 20 Czech screening rules, 26 JavaScript files, and 11 passing tests with zero failures.
+Latest GitHub Actions push and pull-request workflows for commit f4b6ac0 passed using actions/checkout@v7 and actions/setup-node@v7. The npm run verify job reports 57 ingredient records, 8 product records, 20 Czech screening rules, 26 JavaScript files, and 12 passing tests with zero failures.
 
-An earlier expanded run exposed one failing assertion because the GymBeam whey record had not been changed to unknown classification. The classification was corrected, and the subsequent latest run is green.
+An earlier expanded run exposed one failing assertion because the GymBeam whey record had not been changed to unknown classification. The classification was corrected, and both the final push and pull-request workflows passed afterward.
 
-The suite checks JavaScript syntax, catalogue provenance, product/ingredient references, variant statuses, source-backed contributions, product-stack totals, overlap warnings and Czech screening amount basis.
+The suite checks JavaScript syntax, catalogue provenance, product/ingredient references, variant statuses, source-backed contributions, product-stack totals, overlap warnings, all 20 Czech Annex 1 maxima and the exact regulatory amount basis.
 
 ## Not yet independently verified
 
@@ -64,4 +64,4 @@ The suite checks JavaScript syntax, catalogue provenance, product/ingredient ref
 
 ## Release decision
 
-Keep the PR open and in draft until the latest CI is green and the remaining manual release gates are complete. Do not merge to main or claim full open-source/legal readiness yet.
+Keep the PR open and in draft until the remaining manual release gates are complete. CI is green, but the browser, physical-label, scientific, legal and licensing reviews are still pending. Do not merge to main or claim full open-source/legal readiness yet.
