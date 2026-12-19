@@ -16,7 +16,6 @@
             '║ ' + t.exportTitle.toUpperCase() + ' ║',
             '╚══════════════════════════════════════════════╝',
             '',
-            t.exportProfile + ': ' + (SG.state.gender === 'male' ? t.exportMale : t.exportFemale) + ', ' + SG.state.weight + ' kg',
             t.exportGenerated + ': ' + SG.helpers.getFormattedDate(),
             t.exportAuthor + ': tommyy.fit',
             '',
@@ -204,7 +203,6 @@
                     '<div style="font-size:12px;color:#64748b;margin-top:6px;">' + SG.helpers.esc(t.exportSubtitle) + '</div>' +
                 '</div>' +
                 '<div style="text-align:right;font-size:11px;color:#64748b;line-height:1.7;">' +
-                    '<div><strong>' + SG.helpers.esc(t.exportProfile) + ':</strong> ' + (SG.state.gender === 'male' ? SG.helpers.esc(t.exportMale) : SG.helpers.esc(t.exportFemale)) + ', ' + SG.state.weight + ' kg</div>' +
                     '<div><strong>' + SG.helpers.esc(t.exportGenerated) + ':</strong> ' + SG.helpers.esc(SG.helpers.getFormattedDate()) + '</div>' +
                     '<div><strong>' + SG.helpers.esc(t.exportAuthor) + ':</strong> tommyy.fit</div>' +
                 '</div>' +
