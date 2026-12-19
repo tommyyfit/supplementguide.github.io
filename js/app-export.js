@@ -49,7 +49,57 @@
                 lines.push('');
             });
         });
+        return lines.concat(buildProductExportLines(lang));
+    }
+
+    function buildProductExportLines(lang) {
+        const selected = SG.products ? SG.products.getSelectedProducts() : [];
+        if (!selected.length) return [];
+        const lines = ['━━ ' + (lang === 'cs' ? 'Produkty v plánu' : 'Products in plan') + ' ━━'];
+        selected.forEach(function (selection) {
+            const product = selection.product;
+            const brand = (window.supplementBrands || []).find(function (entry) { return entry.id === product.brandId; });
+            lines.push((brand ? brand.name : product.brandId) + ' · ' + ((product.name && (product.name[lang] || product.name.cs)) || ''));
+            lines.push('   ' + ((product.variant && (product.variant[lang] || product.variant.cs)) || ''));
+            lines.push('   ' + selection.servings + '× ' + ((product.manufacturerServing && product.manufacturerServing.text && (product.manufacturerServing.text[lang] || product.manufacturerServing.text.cs)) || ''));
+            if (product.verification && product.verification.status === 'source_conflict') {
+                lines.push('   ' + (lang === 'cs' ? 'Rozpor ve zdrojích · hodnoty nejsou započítány.' : 'Source conflict · values are not counted.'));
+            }
+            lines.push('');
+        });
+        const totals = SG.products.getContributionTotals();
+        if (totals.length) {
+            lines.push(lang === 'cs' ? 'Známá množství z vybraných produktů:' : 'Known amounts from selected products:');
+            totals.forEach(function (item) {
+                const label = item.label && (item.label[lang] || item.label.cs);
+                lines.push('   ' + (label || item.componentKey) + ': ' + item.amount + ' ' + item.unit);
+            });
+        }
         return lines;
+    }
+
+    function renderProductSection(lang) {
+        const selected = SG.products ? SG.products.getSelectedProducts() : [];
+        if (!selected.length) return '';
+        return '<div style="margin-top:20px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;">' +
+            '<div style="padding:12px 16px;background:#f8fafc;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;">' +
+                SG.helpers.esc(lang === 'cs' ? 'Produkty v plánu' : 'Products in plan') +
+            '</div>' +
+            selected.map(function (selection) {
+                const product = selection.product;
+                const brand = (window.supplementBrands || []).find(function (entry) { return entry.id === product.brandId; });
+                const name = product.name && (product.name[lang] || product.name.cs);
+                const variant = product.variant && (product.variant[lang] || product.variant.cs);
+                const serving = product.manufacturerServing && product.manufacturerServing.text && (product.manufacturerServing.text[lang] || product.manufacturerServing.text.cs);
+                const conflict = product.verification && product.verification.status === 'source_conflict';
+                return '<div style="padding:14px 16px;border-top:1px solid #eef2f7;">' +
+                    '<div style="font-size:13px;font-weight:800;color:#0f172a;">' + SG.helpers.esc((brand ? brand.name : product.brandId) + ' · ' + (name || '')) + '</div>' +
+                    '<div style="font-size:11px;color:#64748b;margin-top:3px;">' + SG.helpers.esc(variant || '') + ' · ' + SG.helpers.esc(selection.servings + '×') + '</div>' +
+                    '<div style="font-size:11px;color:#475569;margin-top:5px;">' + SG.helpers.esc(serving || '') + '</div>' +
+                    (conflict ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Rozpor ve zdrojích · nezapočítáno do ověřených součtů.' : 'Source conflict · excluded from verified totals.') + '</div>' : '') +
+                '</div>';
+            }).join('') +
+        '</div>';
     }
 
     function closeExportModal() {
@@ -87,7 +137,7 @@
 
     function exportStackText() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length) {
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.exportEmpty, 'warn');
             return;
         }
@@ -147,6 +197,7 @@
                 '</div>' +
             '</div>' +
             ['morning', 'pre', 'intra', 'post', 'evening', 'anytime'].map(renderSection).join('') +
+            renderProductSection(lang) +
             '<div style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:10px;color:#9ca3af;text-align:center;">' + SG.helpers.esc(t.disclaimer) + ' · Supplement Guide ' + SG.constants.VERSION + ' · tommyy.fit</div>';
 
         if (typeof window.html2pdf !== 'function') {
@@ -177,7 +228,7 @@
 
     function copyStackToClipboard() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length) {
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
             return;
         }
