@@ -7,7 +7,6 @@ window.supplementProducts=[
 {id:"vilgain-magnesium-90",brandId:"vilgain",name:{cs:"Hořčík bisglycinát",en:"Magnesium Bisglycinate"},variant:{cs:"90 kapslí",en:"90 capsules"},variantVerificationStatus:"exact_variant_url",category:"Zdraví",productType:"food_supplement",manufacturerCategoryLabel:{cs:"Doplněk stravy",en:"Food supplement"},classificationStatus:"manufacturer_label",productUrl:"https://vilgain.cz/vilgain-horcik-bisglycinat/90-kapsli-42170",manufacturerServing:{sourceId:"vilgain-magnesium",sourceField:"serving",amount:3,unit:"capsules",text:{cs:"3 kapsle; 90 kapslí obsahuje 30 dávek.",en:"3 capsules; 90 capsules contain 30 servings."}},facts:[{label:{cs:"Elementární hořčík",en:"Elemental magnesium"},amount:225,unit:"mg",sourceId:"vilgain-magnesium",sourceField:"elemental_amount",basis:"per_manufacturer_serving"}],contributions:[{ingredientRef:24,componentKey:"elemental_magnesium",label:{cs:"Elementární hořčík",en:"Elemental magnesium"},amount:225,unit:"mg",amountKind:"elemental_mineral_amount",contributionType:"supplement_active",basis:"per_manufacturer_serving",sourceId:"vilgain-magnesium",sourceField:"elemental_amount",verificationStatus:"manufacturer_page_checked"}],ingredientRefs:[24],sources:[{id:"vilgain-magnesium",type:"manufacturer_product_page",url:"https://vilgain.cz/vilgain-horcik-bisglycinat/90-kapsli-42170",publisher:"Vilgain",accessedAt:"2026-12-19",supports:["variant","serving","elemental_amount"]}],verification:{status:"manufacturer_page_checked",checkedAt:"2026-12-19",note:{cs:"Stránka uvádí 225 mg hořčíku ve 3 kapslích. Ověřena stránka, nikoli fyzické balení nebo šarže.",en:"Page lists 225 mg magnesium in 3 capsules. Page checked, not physical pack or batch."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
 {id:"vilgain-d3k2-30ml",brandId:"vilgain",name:{cs:"Vitamin D3 + K2 MK-7",en:"Vitamin D3 + K2 MK-7"},variant:{cs:"30 ml · pumpička",en:"30 ml · pump dispenser"},variantVerificationStatus:"exact_variant_url",category:"Zdraví",productType:"food_supplement",manufacturerCategoryLabel:{cs:"Doplněk stravy",en:"Food supplement"},classificationStatus:"manufacturer_label",productUrl:"https://vilgain.cz/vilgain-vitamin-d3-k2/30-ml-42453",manufacturerServing:{sourceId:"vilgain-d3k2",sourceField:"serving",amount:0.2,unit:"ml",text:{cs:"2 stlačení pumpičky = 0,2 ml podle upřesnění podpory výrobce.",en:"2 pump presses = 0.2 ml per manufacturer support."}},facts:[{label:{cs:"Vitamin D3",en:"Vitamin D3"},amount:1000,unit:"IU",sourceId:"vilgain-d3k2",sourceField:"d3",basis:"per_manufacturer_serving"},{label:{cs:"Vitamin K2 MK-7",en:"Vitamin K2 MK-7"},amount:50,unit:"µg",sourceId:"vilgain-d3k2",sourceField:"k2",basis:"per_manufacturer_serving"}],ingredientRefs:[27,28],sources:[{id:"vilgain-d3k2",type:"manufacturer_product_page",url:"https://vilgain.cz/vilgain-vitamin-d3-k2/30-ml-42453",publisher:"Vilgain",accessedAt:"2026-12-19",supports:["serving","d3","k2"]},{id:"vilgain-d3k2-support",type:"manufacturer_product_discussion",url:"https://vilgain.cz/vilgain-vitamin-d3-k2/diskuze",publisher:"Vilgain",accessedAt:"2026-12-19",supports:["pump_clarification","label_discrepancy"]}],verification:{status:"source_conflict",checkedAt:"2026-12-19",note:{cs:"Podpora výrobce upřesňuje 2 stlačení pumpičky (0,2 ml), text na lahvičce zmiňuje 2 kapky. Ověř aktuální etiketu konkrétního balení.",en:"Manufacturer support clarifies 2 pump presses (0.2 ml), while the bottle says 2 drops. Check the exact current pack label."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
 {id:"vilgain-whey-unflavoured-1kg",brandId:"vilgain",name:{cs:"Whey Protein",en:"Whey Protein"},variant:{cs:"Bez příchutě · 1 000 g",en:"Unflavoured · 1,000 g"},variantVerificationStatus:"exact_variant_url",category:"Síla",productType:"unknown",manufacturerCategoryLabel:{cs:"Potravina / doplněk stravy (rozpor v textu stránky)",en:"Food / food supplement (conflicting page statements)"},classificationStatus:"conflicting_manufacturer_fields",productUrl:"https://vilgain.cz/vilgain-whey-protein-2/bez-prichute-1-000-g-44904",manufacturerServing:{sourceId:"vilgain-whey",sourceField:"serving",amount:30,unit:"g",text:{cs:"30 g porce podle nutriční tabulky.",en:"30 g serving according to nutrition table."}},facts:[{label:{cs:"Bílkoviny",en:"Protein"},amount:22,unit:"g",sourceId:"vilgain-whey",sourceField:"protein_table_value",basis:"per_manufacturer_serving"}],contributions:[{ingredientRef:2,componentKey:"protein",label:{cs:"Bílkoviny",en:"Protein"},amount:22,unit:"g",amountKind:"protein_nutrient_amount",contributionType:"nutrition",basis:"per_manufacturer_serving",sourceId:"vilgain-whey",sourceField:"protein_table_value",verificationStatus:"manufacturer_page_checked"}],ingredientRefs:[2],sources:[{id:"vilgain-whey",type:"manufacturer_product_page",url:"https://vilgain.cz/vilgain-whey-protein-2/bez-prichute-1-000-g-44904",publisher:"Vilgain",accessedAt:"2026-12-19",supports:["variant","serving","protein_table_value","manufacturer_category_text","faq_classification_text"]}],verification:{status:"manufacturer_page_checked",checkedAt:"2026-12-19",note:{cs:"Stránka uvádí 22 g bílkovin na 30 g porci. V upozornění ale označuje produkt jako potravinu, zatímco FAQ jej nazývá doplňkem stravy. Množství bílkovin je vedeno odděleně jako výživa; právní klasifikace zůstává nevyřešená.",en:"The page lists 22 g protein per 30 g serving. Its warning calls the product a food, while the FAQ calls it a food supplement. Protein is tracked separately as nutrition; legal classification remains unresolved."}},regulatoryReviewStatus:"not_independently_assessed",imagePolicy:{status:"not_used",note:"No manufacturer images or logos are copied."}},
-[
   {
     "id": "gb-vitamin-c-1000-90tabs",
     "brandId": "gymbeam",
@@ -56,7 +55,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c",
+        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
+
         "amount": 1000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -148,7 +148,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 27,
-        "componentKey": "vitamin_d3",
+        "componentKey": "vitamin_d3","label": {"cs": "Vitamín D3", "en": "Vitamin D3"},
+
         "amount": 50,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -240,7 +241,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 25,
-        "componentKey": "zinc",
+        "componentKey": "zinc","label": {"cs": "Zinek", "en": "Zinc"},
+
         "amount": 15,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -332,7 +334,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 5,
-        "componentKey": "beta_alanine",
+        "componentKey": "beta_alanine","label": {"cs": "Beta-alanin", "en": "Beta-alanine"},
+
         "amount": 1900,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -468,7 +471,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 10,
-        "componentKey": "sodium",
+        "componentKey": "sodium","label": {"cs": "Sodík", "en": "Sodium"},
+
         "amount": 240,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -480,7 +484,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "potassium",
+        "componentKey": "potassium","label": {"cs": "Draslík", "en": "Potassium"},
+
         "amount": 309,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -492,7 +497,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "magnesium",
+        "componentKey": "magnesium","label": {"cs": "Hořčík", "en": "Magnesium"},
+
         "amount": 144,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -504,7 +510,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "calcium",
+        "componentKey": "calcium","label": {"cs": "Vápník", "en": "Calcium"},
+
         "amount": 200,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -516,7 +523,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "chloride",
+        "componentKey": "chloride","label": {"cs": "Chloridy", "en": "Chloride"},
+
         "amount": 360,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -608,7 +616,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 2,
-        "componentKey": "protein",
+        "componentKey": "protein","label": {"cs": "Bílkoviny", "en": "Protein"},
+
         "amount": 19,
         "unit": "g",
         "amountKind": "protein_nutrient_amount",
@@ -722,7 +731,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 26,
-        "componentKey": "epa",
+        "componentKey": "epa","label": {"cs": "EPA", "en": "EPA"},
+
         "amount": 330,
         "unit": "mg",
         "amountKind": "fatty_acid_amount",
@@ -734,7 +744,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 26,
-        "componentKey": "dha",
+        "componentKey": "dha","label": {"cs": "DHA", "en": "DHA"},
+
         "amount": 220,
         "unit": "mg",
         "amountKind": "fatty_acid_amount",
@@ -993,7 +1004,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 4,
-        "componentKey": "citrulline_malate",
+        "componentKey": "citrulline_malate","label": {"cs": "Citrulin malát", "en": "Citrulline malate"},
+
         "amount": 6000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1085,7 +1097,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 2,
-        "componentKey": "protein",
+        "componentKey": "protein","label": {"cs": "Bílkoviny", "en": "Protein"},
+
         "amount": 22,
         "unit": "g",
         "amountKind": "protein_nutrient_amount",
@@ -1116,7 +1129,7 @@ window.supplementProducts=[
       },
       {
         "id": "gb-true-whey-chocolate-1kg-lab-report-2026",
-        "type": "independent_lab_report",
+        "type": "other",
         "publisher": "Labor Dr. Scheller GmbH",
         "url": "https://gymbeam.cz/media/lab_tests/microbiology-heavy-metals-5075-25-1000g-chocolate-2026.pdf",
         "accessedAt": "2026-12-19",
@@ -1193,7 +1206,7 @@ window.supplementProducts=[
       },
       {
         "id": "gb-vegan-blend-chocolate-1kg-lab-report-2026",
-        "type": "independent_lab_report",
+        "type": "other",
         "publisher": "Labor Dr. Scheller GmbH",
         "url": "https://gymbeam.cz/media/lab_tests/PB26-12159_GymBeam_Fitness_Company_GmbH___Vegan_Blend_-_GymBeam_1000_g_-_chocolate_-_00.pdf",
         "accessedAt": "2026-12-19",
@@ -1277,7 +1290,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 30,
-        "componentKey": "ashwagandha_extract",
+        "componentKey": "ashwagandha_extract","label": {"cs": "Extrakt ashwagandhy", "en": "Ashwagandha extract"},
+
         "amount": 200,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1369,7 +1383,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 6,
-        "componentKey": "eaa_blend",
+        "componentKey": "eaa_blend","label": {"cs": "Směs esenciálních aminokyselin", "en": "Essential amino acid blend"},
+
         "amount": 12,
         "unit": "g",
         "amountKind": "compound_mass",
@@ -1461,7 +1476,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 15,
-        "componentKey": "l_tyrosine",
+        "componentKey": "l_tyrosine","label": {"cs": "L-tyrosin", "en": "L-tyrosine"},
+
         "amount": 1000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1553,7 +1569,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 14,
-        "componentKey": "l_theanine",
+        "componentKey": "l_theanine","label": {"cs": "L-theanin", "en": "L-theanine"},
+
         "amount": 100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1712,7 +1729,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 50,
-        "componentKey": "psyllium_husk",
+        "componentKey": "psyllium_husk","label": {"cs": "Psyllium", "en": "Psyllium"},
+
         "amount": 2100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1816,7 +1834,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c",
+        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
+
         "amount": 500,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -1828,7 +1847,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 25,
-        "componentKey": "zinc",
+        "componentKey": "zinc","label": {"cs": "Zinek", "en": "Zinc"},
+
         "amount": 15,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -1920,7 +1940,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 49,
-        "componentKey": "l_glutamine",
+        "componentKey": "l_glutamine","label": {"cs": "L-glutamin", "en": "L-glutamine"},
+
         "amount": 6000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -2135,7 +2156,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 40,
-        "componentKey": "coq10_ubiquinol",
+        "componentKey": "coq10_ubiquinol","label": {"cs": "Ubiquinol (CoQ10)", "en": "Ubiquinol (CoQ10)"},
+
         "amount": 100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -2227,7 +2249,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 9,
-        "componentKey": "taurine",
+        "componentKey": "taurine","label": {"cs": "Taurin", "en": "Taurine"},
+
         "amount": 3000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -2429,7 +2452,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 28,
-        "componentKey": "vitamin_k2",
+        "componentKey": "vitamin_k2","label": {"cs": "Vitamín K2", "en": "Vitamin K2"},
+
         "amount": 100,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -2609,7 +2633,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 26,
-        "componentKey": "epa",
+        "componentKey": "epa","label": {"cs": "EPA", "en": "EPA"},
+
         "amount": 300,
         "unit": "mg",
         "amountKind": "fatty_acid_amount",
@@ -2621,7 +2646,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 26,
-        "componentKey": "dha",
+        "componentKey": "dha","label": {"cs": "DHA", "en": "DHA"},
+
         "amount": 200,
         "unit": "mg",
         "amountKind": "fatty_acid_amount",
@@ -3005,7 +3031,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 27,
-        "componentKey": "vitamin_d3",
+        "componentKey": "vitamin_d3","label": {"cs": "Vitamín D3", "en": "Vitamin D3"},
+
         "amount": 5,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -3017,7 +3044,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 28,
-        "componentKey": "vitamin_k2",
+        "componentKey": "vitamin_k2","label": {"cs": "Vitamín K2", "en": "Vitamin K2"},
+
         "amount": 75,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -3029,7 +3057,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c",
+        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
+
         "amount": 120,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3041,7 +3070,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 25,
-        "componentKey": "zinc",
+        "componentKey": "zinc","label": {"cs": "Zinek", "en": "Zinc"},
+
         "amount": 10,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -3053,7 +3083,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b1",
+        "componentKey": "vitamin_b1","label": {"cs": "Vitamín B1", "en": "Vitamin B1"},
+
         "amount": 1.65,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3065,7 +3096,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b2",
+        "componentKey": "vitamin_b2","label": {"cs": "Vitamín B2", "en": "Vitamin B2"},
+
         "amount": 2.1,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3077,7 +3109,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b3",
+        "componentKey": "vitamin_b3","label": {"cs": "Vitamín B3", "en": "Vitamin B3"},
+
         "amount": 24,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3089,7 +3122,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b5",
+        "componentKey": "vitamin_b5","label": {"cs": "Vitamín B5", "en": "Vitamin B5"},
+
         "amount": 9,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3101,7 +3135,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b6",
+        "componentKey": "vitamin_b6","label": {"cs": "Vitamín B6", "en": "Vitamin B6"},
+
         "amount": 2.1,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3113,7 +3148,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b7",
+        "componentKey": "vitamin_b7","label": {"cs": "Biotin (B7)", "en": "Biotin (B7)"},
+
         "amount": 75,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -3125,7 +3161,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b9",
+        "componentKey": "vitamin_b9","label": {"cs": "Kyselina listová (B9)", "en": "Folate (B9)"},
+
         "amount": 300,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -3137,7 +3174,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b12",
+        "componentKey": "vitamin_b12","label": {"cs": "Vitamín B12", "en": "Vitamin B12"},
+
         "amount": 5,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -3262,7 +3300,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 10,
-        "componentKey": "sodium",
+        "componentKey": "sodium","label": {"cs": "Sodík", "en": "Sodium"},
+
         "amount": 1000,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -3274,7 +3313,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "potassium",
+        "componentKey": "potassium","label": {"cs": "Draslík", "en": "Potassium"},
+
         "amount": 300,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -3286,7 +3326,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 10,
-        "componentKey": "magnesium",
+        "componentKey": "magnesium","label": {"cs": "Hořčík", "en": "Magnesium"},
+
         "amount": 80,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -3445,7 +3486,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 32,
-        "componentKey": "peptinex_collagen_peptides",
+        "componentKey": "peptinex_collagen_peptides","label": {"cs": "Kolagenní peptidy Peptinex", "en": "Peptinex collagen peptides"},
+
         "amount": 5000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3457,7 +3499,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 32,
-        "componentKey": "naticol_collagen_peptides",
+        "componentKey": "naticol_collagen_peptides","label": {"cs": "Kolagenní peptidy Naticol", "en": "Naticol collagen peptides"},
+
         "amount": 1000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3469,7 +3512,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c",
+        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
+
         "amount": 80,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3651,7 +3695,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 30,
-        "componentKey": "ashwagandha_extract",
+        "componentKey": "ashwagandha_extract","label": {"cs": "Extrakt ashwagandhy", "en": "Ashwagandha extract"},
+
         "amount": 500,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3743,7 +3788,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 5,
-        "componentKey": "beta_alanine",
+        "componentKey": "beta_alanine","label": {"cs": "Beta-alanin", "en": "Beta-alanine"},
+
         "amount": 3200,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3846,7 +3892,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 4,
-        "componentKey": "citrulline_malate",
+        "componentKey": "citrulline_malate","label": {"cs": "Citrulin malát", "en": "Citrulline malate"},
+
         "amount": 6000,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -3938,7 +3985,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 25,
-        "componentKey": "zinc",
+        "componentKey": "zinc","label": {"cs": "Zinek", "en": "Zinc"},
+
         "amount": 10,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -4107,7 +4155,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 27,
-        "componentKey": "vitamin_d3",
+        "componentKey": "vitamin_d3","label": {"cs": "Vitamín D3", "en": "Vitamin D3"},
+
         "amount": 25,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -4258,7 +4307,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 44,
-        "componentKey": "valerian_extract",
+        "componentKey": "valerian_extract","label": {"cs": "Extrakt z kozlíku", "en": "Valerian extract"},
+
         "amount": 450,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4270,7 +4320,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 46,
-        "componentKey": "l_tryptophan",
+        "componentKey": "l_tryptophan","label": {"cs": "L-tryptofan", "en": "L-tryptophan"},
+
         "amount": 400,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4282,7 +4333,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 48,
-        "componentKey": "tart_cherry_extract",
+        "componentKey": "tart_cherry_extract","label": {"cs": "Extrakt z višní", "en": "Tart cherry extract"},
+
         "amount": 400,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4294,7 +4346,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 43,
-        "componentKey": "lemon_balm_extract",
+        "componentKey": "lemon_balm_extract","label": {"cs": "Extrakt z meduňky", "en": "Lemon balm extract"},
+
         "amount": 200,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4306,7 +4359,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 45,
-        "componentKey": "gaba",
+        "componentKey": "gaba","label": {"cs": "GABA", "en": "GABA"},
+
         "amount": 100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4398,7 +4452,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c",
+        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
+
         "amount": 500,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4567,7 +4622,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b1",
+        "componentKey": "vitamin_b1","label": {"cs": "Vitamín B1", "en": "Vitamin B1"},
+
         "amount": 10,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4579,7 +4635,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b2",
+        "componentKey": "vitamin_b2","label": {"cs": "Vitamín B2", "en": "Vitamin B2"},
+
         "amount": 10,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4591,7 +4648,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b3",
+        "componentKey": "vitamin_b3","label": {"cs": "Vitamín B3", "en": "Vitamin B3"},
+
         "amount": 50,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4603,7 +4661,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b5",
+        "componentKey": "vitamin_b5","label": {"cs": "Vitamín B5", "en": "Vitamin B5"},
+
         "amount": 20,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4615,7 +4674,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b6",
+        "componentKey": "vitamin_b6","label": {"cs": "Vitamín B6", "en": "Vitamin B6"},
+
         "amount": 10,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4627,7 +4687,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b7",
+        "componentKey": "vitamin_b7","label": {"cs": "Biotin (B7)", "en": "Biotin (B7)"},
+
         "amount": 50,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -4639,7 +4700,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b9",
+        "componentKey": "vitamin_b9","label": {"cs": "Kyselina listová (B9)", "en": "Folate (B9)"},
+
         "amount": 200,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -4651,7 +4713,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 36,
-        "componentKey": "vitamin_b12",
+        "componentKey": "vitamin_b12","label": {"cs": "Vitamín B12", "en": "Vitamin B12"},
+
         "amount": 2.5,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -4754,7 +4817,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 14,
-        "componentKey": "l_theanine",
+        "componentKey": "l_theanine","label": {"cs": "L-theanin", "en": "L-theanine"},
+
         "amount": 100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -4846,7 +4910,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 28,
-        "componentKey": "vitamin_k2",
+        "componentKey": "vitamin_k2","label": {"cs": "Vitamín K2", "en": "Vitamin K2"},
+
         "amount": 200,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -5181,7 +5246,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 15,
-        "componentKey": "l_tyrosine",
+        "componentKey": "l_tyrosine","label": {"cs": "L-tyrosin", "en": "L-tyrosine"},
+
         "amount": 400,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -5193,7 +5259,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 14,
-        "componentKey": "l_theanine",
+        "componentKey": "l_theanine","label": {"cs": "L-theanin", "en": "L-theanine"},
+
         "amount": 100,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -5205,7 +5272,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 13,
-        "componentKey": "caffeine",
+        "componentKey": "caffeine","label": {"cs": "Kofein", "en": "Caffeine"},
+
         "amount": 120,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -5332,7 +5400,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 31,
-        "componentKey": "vitamin_c",
+        "componentKey": "vitamin_c","label": {"cs": "Vitamín C", "en": "Vitamin C"},
+
         "amount": 225,
         "unit": "mg",
         "amountKind": "compound_mass",
@@ -5344,7 +5413,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 27,
-        "componentKey": "vitamin_d3",
+        "componentKey": "vitamin_d3","label": {"cs": "Vitamín D3", "en": "Vitamin D3"},
+
         "amount": 15,
         "unit": "µg",
         "amountKind": "compound_mass",
@@ -5356,7 +5426,8 @@ window.supplementProducts=[
       },
       {
         "ingredientRef": 25,
-        "componentKey": "zinc",
+        "componentKey": "zinc","label": {"cs": "Zinek", "en": "Zinc"},
+
         "amount": 7.5,
         "unit": "mg",
         "amountKind": "elemental_mineral_amount",
@@ -5387,7 +5458,7 @@ window.supplementProducts=[
       },
       {
         "id": "vilgain-immunity-booster-official-article",
-        "type": "manufacturer_article",
+        "type": "other",
         "publisher": "Vilgain",
         "url": "https://vilgain.cz/nejlepsi-vitamin-c",
         "accessedAt": "2026-12-19",
@@ -5503,7 +5574,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 2,
-        "componentKey": "protein",
+        "componentKey": "protein","label": {"cs": "Bílkoviny", "en": "Protein"},
+
         "amount": 22,
         "unit": "g",
         "amountKind": "protein_nutrient_amount",
@@ -5639,7 +5711,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 3,
-        "componentKey": "protein",
+        "componentKey": "protein","label": {"cs": "Bílkoviny", "en": "Protein"},
+
         "amount": 25,
         "unit": "g",
         "amountKind": "protein_nutrient_amount",
@@ -5775,7 +5848,8 @@ window.supplementProducts=[
     "contributions": [
       {
         "ingredientRef": 2,
-        "componentKey": "protein",
+        "componentKey": "protein","label": {"cs": "Bílkoviny", "en": "Protein"},
+
         "amount": 26,
         "unit": "g",
         "amountKind": "protein_nutrient_amount",
@@ -6053,5 +6127,4 @@ window.supplementProducts=[
       "status": "not_used"
     }
   }
-]
 ];
