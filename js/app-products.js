@@ -16,7 +16,7 @@
         const aliases = { 'gb-omega3-60': 'gb-omega3-240' };
         const seen = new Set();
         const result = [];
-        (Array.isArray(input) ? input : []).slice(0, 40).forEach(function (entry) {
+        (Array.isArray(input) ? input : []).slice(0, 60).forEach(function (entry) {
             if (!entry || typeof entry !== 'object') return;
             const rawId = String(entry.productId || entry.id || '');
             const productId = aliases[rawId] || rawId;
