@@ -1835,7 +1835,7 @@ window.supplementProducts=[
     "category": "Bílkoviny",
     "productType": "food",
     "manufacturerCategoryLabel": {
-      "cs": "Potravina pro zvláštní výživu",
+      "cs": "Potraviny pro zvláštní výživu",
       "en": "Food for special dietary use"
     },
     "classificationStatus": "manufacturer_label",
@@ -1944,7 +1944,7 @@ window.supplementProducts=[
     "category": "Bílkoviny",
     "productType": "food",
     "manufacturerCategoryLabel": {
-      "cs": "Potravina pro zvláštní výživu",
+      "cs": "Potraviny pro zvláštní výživu",
       "en": "Food for special dietary use"
     },
     "classificationStatus": "manufacturer_label",
@@ -1960,8 +1960,37 @@ window.supplementProducts=[
       "sourceField": "serving"
     },
     "ingredientRefs": [],
-    "facts": [],
-    "contributions": [],
+    "facts": [
+      {
+        "label": {
+          "cs": "Bílkoviny",
+          "en": "Protein"
+        },
+        "amount": 22,
+        "unit": "g",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "nutrition_per_serving",
+        "sourceId": "gb-vegan-blend-chocolate-1kg-official-page"
+      }
+    ],
+    "contributions": [
+      {
+        "ingredientRef": 2,
+        "componentKey": "protein",
+        "label": {
+          "cs": "Bílkoviny",
+          "en": "Protein"
+        },
+        "amount": 22,
+        "unit": "g",
+        "amountKind": "protein_nutrient_amount",
+        "contributionType": "nutrition",
+        "basis": "per_manufacturer_serving",
+        "sourceField": "nutrition_per_serving",
+        "verificationStatus": "manufacturer_page_checked",
+        "sourceId": "gb-vegan-blend-chocolate-1kg-official-page"
+      }
+    ],
     "sources": [
       {
         "id": "gb-vegan-blend-chocolate-1kg-official-page",
@@ -6609,8 +6638,8 @@ window.supplementProducts=[
     "category": "Bílkoviny",
     "productType": "food",
     "manufacturerCategoryLabel": {
-      "cs": "Potravina",
-      "en": "Food"
+      "cs": "Nápoj v prášku, se sladidly",
+      "en": "Powdered drink with sweeteners"
     },
     "classificationStatus": "manufacturer_label",
     "productUrl": "https://vilgain.cz/vilgain-grass-fed-whey-protein/banan-1-000-g-33421",
@@ -6891,11 +6920,11 @@ window.supplementProducts=[
     "category": "Bílkoviny",
     "productType": "food",
     "manufacturerCategoryLabel": {
-      "cs": "Potravina",
-      "en": "Food"
+      "cs": "Potravina, se sladidly",
+      "en": "Food with sweeteners"
     },
     "classificationStatus": "manufacturer_label",
-    "productUrl": "https://vilgain.cz/vilgain-grass-fed-whey-protein-isolate",
+    "productUrl": "https://vilgain.cz/vilgain-grass-fed-whey-protein-isolate/cokolada-1-000-g-41891",
     "manufacturerServing": {
       "amount": 30,
       "unit": "g",
@@ -7011,7 +7040,7 @@ window.supplementProducts=[
         "en": "Official manufacturer product page checked on 2026-12-19. Values match the selected variant and manufacturer-declared serving; catalogue inclusion does not establish clinical efficacy or individual suitability."
       }
     },
-    "variantVerificationStatus": "page_selected_variant",
+    "variantVerificationStatus": "exact_variant_url",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
       "status": "not_used",

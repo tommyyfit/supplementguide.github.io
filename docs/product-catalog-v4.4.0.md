@@ -63,7 +63,7 @@ V4.4.0 additions:
 - `vilgain-probiotics-60caps`
 - `vilgain-ashwagandha-90caps`
 - `vilgain-beta-alanine-120caps`
-- `vilgain-citrulline-malate-300g`
+- `vilgain-citrulline-malate-240g`
 - `vilgain-zinc-bisglycinate-90caps`
 - `vilgain-magnesium-malate-90caps`
 - `vilgain-vitamin-d3-90caps`
