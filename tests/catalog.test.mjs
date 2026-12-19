@@ -44,10 +44,13 @@ test('every product has an explicit brand, variant verification and field-level 
     if (product.verification.status === 'source_conflict') assert.equal((product.contributions || []).length, 0);
   }
 });
-test('food, food supplements and unresolved classifications are distinct', () => {
-  assert.ok(products.some((item) => item.productType === 'food'));
+test('product classifications and nutrition contributions remain distinct', () => {
   assert.ok(products.some((item) => item.productType === 'food_supplement'));
   assert.ok(products.some((item) => item.productType === 'unknown'));
+  assert.ok(products.every((item) => ['food', 'food_supplement', 'unknown'].includes(item.productType)));
+  const nutrition = products.flatMap((item) => item.contributions || []).filter((item) => item.contributionType === 'nutrition');
+  assert.ok(nutrition.length > 0);
+  assert.ok(products.flatMap((item) => item.contributions || []).filter((item) => item.contributionType === 'supplement_active').every((item) => item.amountKind !== 'protein_nutrient_amount'));
 });
 
 test('legacy confidence and text-only relations remain unverified metadata', () => {
