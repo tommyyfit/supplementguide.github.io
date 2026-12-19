@@ -823,7 +823,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -919,7 +920,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -1015,7 +1017,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -1111,7 +1114,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -1315,7 +1319,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -1411,7 +1416,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -1545,7 +1551,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -1622,7 +1629,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -1712,7 +1720,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -1808,7 +1817,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -1916,7 +1926,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -1993,7 +2004,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -2100,7 +2112,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -2196,7 +2209,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -2292,7 +2306,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -2388,7 +2403,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -2455,7 +2471,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -2551,7 +2568,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -2675,7 +2693,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -2771,7 +2790,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -2894,7 +2914,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -2990,7 +3011,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -3086,7 +3108,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -3196,7 +3219,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -3292,7 +3316,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -3369,7 +3394,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -3492,7 +3518,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -4073,7 +4100,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -4234,7 +4262,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -4440,7 +4469,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "exact_variant_url",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -4519,7 +4549,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -4626,7 +4657,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -4722,7 +4754,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -4829,7 +4862,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "exact_variant_url",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -4925,7 +4959,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -5002,7 +5037,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "exact_variant_url",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -5098,7 +5134,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -5317,7 +5354,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -5413,7 +5451,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -5698,7 +5737,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -5805,7 +5845,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -5901,7 +5942,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -5989,7 +6031,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -6077,7 +6120,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -6295,7 +6339,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -6546,7 +6591,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -6686,7 +6732,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "exact_variant_url",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -6826,7 +6873,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "exact_variant_url",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -6966,7 +7014,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -7045,7 +7094,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -7133,7 +7183,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   },
   {
@@ -7229,7 +7280,8 @@ window.supplementProducts=[
     "variantVerificationStatus": "page_selected_variant",
     "regulatoryReviewStatus": "not_independently_assessed",
     "imagePolicy": {
-      "status": "not_used"
+      "status": "not_used",
+      "note": "No product image is stored in this catalogue record; consult the official manufacturer page for current product imagery."
     }
   }
 ];
