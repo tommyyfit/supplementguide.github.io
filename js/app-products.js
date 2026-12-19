@@ -291,7 +291,7 @@
         if (!product) return;
         const current = normalizeProductStack(SG.state.productStack);
         if (current.some(function (entry) { return entry.productId === String(productId); })) return;
-        if (current.length >= 40) {
+        if (current.length >= 60) {
             SG.helpers.showToast(langText('The product plan is full.', 'Plán produktů je plný.'), 'warn');
             return;
         }
