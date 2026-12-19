@@ -78,25 +78,6 @@
             }, 120));
         }
 
-        const weightInput = document.getElementById('user-weight');
-        if (weightInput) {
-            weightInput.addEventListener('change', function (event) {
-                SG.state.weight = SG.helpers.clamp(Number(event.target.value) || 80, 35, 250);
-                event.target.value = SG.state.weight;
-                SG.saveState();
-                if (SG.analyze) SG.analyze();
-            });
-        }
-
-        const genderSelect = document.getElementById('user-gender');
-        if (genderSelect) {
-            genderSelect.addEventListener('change', function (event) {
-                SG.state.gender = event.target.value === 'female' ? 'female' : 'male';
-                SG.saveState();
-                if (SG.analyze) SG.analyze();
-            });
-        }
-
         const sortSelect = document.getElementById('sort-select');
         if (sortSelect) {
             sortSelect.addEventListener('change', function (event) {
