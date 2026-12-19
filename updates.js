@@ -8,12 +8,14 @@ const changeLogData = [
         date: "2026-12-19",
         title: "V4.4.0 — Modern App Foundation & Offline Support",
         badge: "MAJOR",
-        description: "A major platform refresh focused on a calmer interface, installable offline access, native browser modules, and more accessible interactions. Existing ingredient and product records remain unchanged.",
+        description: "A major platform refresh focused on a calmer interface, installable offline access, native browser modules, and more accessible interactions. The catalogue now contains 60 source-backed products: 30 GymBeam and 30 Vilgain.",
         changes: [
             { type: "new", icon: "📲", title: "Installable App & Offline Access", items: [
                 "Added a web app manifest and a service worker that caches the complete first-party application shell for offline use.",
                 "Added a user-controlled update prompt so an app update does not reload the page unexpectedly.",
                 "Added native device sharing for stack links, with clipboard fallback where the Web Share API is unavailable.",
+                "Expanded the curated product catalogue to 60 products: 30 GymBeam and 30 Vilgain, with official product-page provenance and variant-specific serving data.",
+                "Raised the selectable product-stack limit to 60 so it matches the expanded catalogue.",
                 "Added install support where the browser exposes the native install prompt, plus a clear offline status."
             ]},
             { type: "refactor", icon: "🧩", title: "Modern Loading & Privacy", items: [

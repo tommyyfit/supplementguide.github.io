@@ -30,6 +30,15 @@
 
 ## Product data
 
+- [ ] Product catalogue contains exactly 30 GymBeam and 30 Vilgain records.
+- [ ] Every new product has an official manufacturer product-page URL and a verified serving source.
+- [ ] Every displayed numeric fact and Smart Stack contribution cites a source field supported by that source.
+- [ ] Product variant, package size and flavour match the selected official page.
+- [ ] Mixed-form mineral blends are not incorrectly mapped to a single-form ingredient.
+- [ ] CFU and enzyme activity units remain in their native units and are not converted into mass contributions.
+- [ ] Manufacturer lab-test claims are distinguished from batch-specific reports and independent efficacy evidence.
+- [ ] Existing source-conflict records remain flagged and excluded from unsupported totals.
+
 - [ ] Exact package/variant verified for every record.
 - [ ] Source IDs, publishers, access dates and supported fields are correct.
 - [ ] Source conflicts resolved or remain excluded from totals.

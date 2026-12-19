@@ -34,3 +34,5 @@ The product-derived subtotal is not a complete dietary intake and is not a safet
 ## Exports and persistence
 
 Product selections are included in local state hydration and persistence, saved stack profiles, JSON export/import, shareable stack links, TXT, clipboard and PDF export. Legacy data without productStack loads normally.
+
+V4.4.0 expands the curated catalogue to 60 products. The product stack accepts up to 60 selected products so the selection limit matches the catalogue size.

@@ -70,3 +70,34 @@ test('Vilgain whey classification conflict stays separate from its nutrition fac
   assert.equal(product.verification.status, 'manufacturer_page_checked');
   assert.ok(product.contributions.every((item) => item.contributionType === 'nutrition'));
 });
+
+
+test('V4.4.0 product catalogue contains exactly 30 GymBeam and 30 Vilgain products', () => {
+  assert.equal(products.length, 60);
+  assert.equal(new Set(products.map((item) => item.id)).size, 60);
+  assert.equal(products.filter((item) => item.brandId === 'gymbeam').length, 30);
+  assert.equal(products.filter((item) => item.brandId === 'vilgain').length, 30);
+});
+
+test('product pages, serving values, facts and contributions have official field-level provenance', () => {
+  for (const product of products) {
+    const brand = brands.find((item) => item.id === product.brandId);
+    const host = new URL(product.productUrl).hostname;
+    assert.ok(host === brand.officialDomain || host.endsWith('.' + brand.officialDomain));
+    const servingSource = product.sources.find((source) => source.id === product.manufacturerServing.sourceId);
+    assert.ok(servingSource && servingSource.supports.includes(product.manufacturerServing.sourceField));
+    for (const fact of product.facts) {
+      const source = product.sources.find((item) => item.id === fact.sourceId);
+      assert.ok(source && source.supports.includes(fact.sourceField));
+    }
+    for (const contribution of product.contributions || []) {
+      const source = product.sources.find((item) => item.id === contribution.sourceId);
+      assert.ok(source && source.supports.includes(contribution.sourceField));
+      assert.equal(contribution.verificationStatus, 'manufacturer_page_checked');
+    }
+    for (const source of product.sources) {
+      const sourceHost = new URL(source.url).hostname;
+      assert.ok(sourceHost === brand.officialDomain || sourceHost.endsWith('.' + brand.officialDomain));
+    }
+  }
+});

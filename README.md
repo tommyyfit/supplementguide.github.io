@@ -14,7 +14,7 @@ A lightweight, privacy-first supplement and nutrition reference. The existing in
 ## Current data scope
 
 - Ingredient catalogue: 57 legacy records. Presence in the catalogue does not mean scientific validation; records without a documented review remain `needs_review`.
-- Product catalogue: 8 curated product records from GymBeam and Vilgain. This is not a complete catalogue of either brand.
+- Product catalogue: 60 curated product records — exactly 30 GymBeam and 30 Vilgain. V4.4.0 adds 52 records sourced from official manufacturer pages; this is not a complete catalogue of either brand.
 - Product type distinguishes food, food supplements and unresolved classification.
 - Product variant verification and source conflicts are explicit. Unsupported or conflicted values are excluded from verified totals.
 - Manufacturer servings, numeric facts and contributions carry field-level source references.
