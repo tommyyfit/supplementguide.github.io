@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+function makeStorage() {
+  const data = new Map();
+  return { data, getItem(key) { return data.has(key) ? data.get(key) : null; }, setItem(key, value) { data.set(key, String(value)); }, removeItem(key) { data.delete(key); } };
+}
+function loadCore(storage) {
+  const window = { localStorage: storage, supplements: [{ id: 1 }] };
+  const context = vm.createContext({ window, console, URL, URLSearchParams });
+  vm.runInContext(readFileSync(new URL('../js/app-core.js', import.meta.url), 'utf8'), context);
+  window.SG.products = { normalizeProductStack: (items) => Array.isArray(items) ? items : [] };
+  window.SG.helpers = { showToast() {} };
+  return window.SG;
+}
+function loadStorageModule() {
+  const storage = makeStorage(), copied = [], downloads = [];
+  const location = { href: 'https://example.test/?keep=1', search: '', protocol: 'https:', pathname: '/', hash: '' };
+  const history = { replaceState() {} };
+  const window = { supplements: [{ id: 1 }], history, uiTranslations: { cs: { stackEmpty: 'Prázdný stack', backupReady: 'Záloha připravena', linkCopied: 'Odkaz zkopírován', importReady: 'Import hotov', importInvalid: 'Neplatný import', invalidLink: 'Neplatný odkaz' } } };
+  const SG = window.SG = {
+    state: { stack: [1], productStack: [{ productId: 'test-product', servings: 1 }], lang: 'cs', savedStacks: { Legacy: { stack: [1], productStack: [{ productId: 'test-product', servings: 1 }], weight: 91, gender: 'female', date: '2026-12-18T00:00:00.000Z' } } },
+    constants: { VERSION: '4.3.0', SAVED_KEY: 'saved-v43', LEGACY_SAVED_KEYS: ['saved-v42'] },
+    safeStorage: { get(key) { return storage.getItem(key); }, set(key, value) { storage.setItem(key, value); return true; }, remove(key) { storage.removeItem(key); return true; } },
+    products: { normalizeProductStack(items) { return (Array.isArray(items) ? items : []).filter((item) => item && item.productId === 'test-product').map((item) => ({ productId: item.productId, servings: item.servings || 1 })); } },
+    helpers: {
+      showToast() {}, formatSavedDate() { return ''; }, esc(value) { return String(value); }, getFileName(ext) { return 'stack.' + ext; },
+      downloadFile(name, content, type) { downloads.push({ name, content, type }); },
+      copyToClipboard(value, onSuccess) { copied.push(value); if (onSuccess) onSuccess(); },
+      encodeSharePayload(payload) { return JSON.stringify(payload); }, decodeSharePayload(value) { return JSON.parse(value); }
+    },
+    saveState() {}, syncUI() {}
+  };
+  const context = vm.createContext({ window, location, history, URL, URLSearchParams, console, Date, JSON, Set, Array, Object });
+  vm.runInContext(readFileSync(new URL('../js/app-storage.js', import.meta.url), 'utf8'), context);
+  return { window, SG, storage, copied, downloads, location };
+}
+test('legacy local state migration drops demographics and removes old keys', () => {
+  const storage = makeStorage();
+  storage.setItem('supplementGuideStateV42', JSON.stringify({ stack: [1], weight: 91, gender: 'female', savedStacks: { Legacy: { stack: [1], productStack: [], weight: 91, gender: 'female', date: '2026-12-18' } } }));
+  const SG = loadCore(storage);
+  SG.hydrateState(); SG.sanitizeState();
+  assert.equal('weight' in SG.state, false); assert.equal('gender' in SG.state, false);
+  assert.equal(storage.getItem('supplementGuideStateV42'), null);
+  const saved = JSON.parse(storage.getItem('supplementGuideStateV43'));
+  assert.equal('weight' in saved, false); assert.equal('gender' in saved, false);
+  assert.equal('weight' in saved.savedStacks.Legacy, false); assert.equal('gender' in saved.savedStacks.Legacy, false);
+});
+test('saved profile cleanup strips legacy demographics and purges the old profile key', () => {
+  const { SG, storage } = loadStorageModule();
+  storage.setItem('saved-v42', JSON.stringify({ Legacy: { stack: [1], productStack: [{ productId: 'test-product', servings: 1 }], weight: 91, gender: 'female' } }));
+  SG.storage.cleanupSavedStacks();
+  const saved = JSON.parse(storage.getItem('saved-v43'));
+  assert.equal('weight' in saved.Legacy, false); assert.equal('gender' in saved.Legacy, false);
+  assert.equal(storage.getItem('saved-v42'), null);
+});
+test('JSON backups contain only the selected stack and product plan, not demographics', () => {
+  const { SG, downloads } = loadStorageModule(); SG.storage.exportStackJSON();
+  const payload = JSON.parse(downloads[0].content);
+  assert.equal('weight' in payload, false); assert.equal('gender' in payload, false);
+  assert.deepEqual(payload.stack, [1]); assert.deepEqual(payload.productStack, [{ productId: 'test-product', servings: 1 }]);
+});
+test('new share links do not encode demographics', () => {
+  const { SG, copied } = loadStorageModule(); SG.storage.shareStack();
+  const payload = JSON.parse(new URL(copied[0]).searchParams.get('stack'));
+  assert.equal('weight' in payload, false); assert.equal('gender' in payload, false);
+  assert.deepEqual(payload.stack, [1]); assert.deepEqual(payload.productStack, [{ productId: 'test-product', servings: 1 }]);
+});
+test('legacy imports and shared links ignore previously exported demographics', async () => {
+  const { SG, location, window } = loadStorageModule();
+  const oldPayload = JSON.stringify({ stack: [1], productStack: [{ productId: 'test-product', servings: 1 }], weight: 91, gender: 'female' });
+  await SG.storage.handleImportJSON({ target: { files: [{ size: oldPayload.length, text: async () => oldPayload }], value: '' } });
+  assert.equal('weight' in SG.state, false); assert.equal('gender' in SG.state, false);
+  location.search = '?stack=' + encodeURIComponent(oldPayload); SG.storage.loadSharedStack();
+  assert.equal('weight' in SG.state, false); assert.equal('gender' in SG.state, false);
+  assert.equal(window.SG.state.stack.length, 1);
+});
