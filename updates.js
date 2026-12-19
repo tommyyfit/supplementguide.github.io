@@ -4,6 +4,46 @@
 
 const changeLogData = [
     {
+        version: "4.3.0",
+        date: "2026-12-13",
+        title: "V4.3.0 — Reliability, Mobile & Safer Reference Guidance",
+        badge: "QUALITY",
+        description: "A focused quality release that activates the maintained modular source, improves local persistence and imports, fixes mobile stack state, and removes misleading dosage and stack-score behavior.",
+        changes: [
+            {
+                type: "fix",
+                icon: "🛠",
+                title: "Reliability & Data Handling",
+                items: [
+                    "The app now loads its maintained JavaScript modules in a deterministic order; script.js is a small compatibility loader.",
+                    "Local storage failures no longer prevent the app from starting. Invalid, duplicate and out-of-range saved values are normalized.",
+                    "JSON and shared-stack imports now enforce size and structure limits, validate supplement IDs and preserve unrelated URL parameters.",
+                    "File downloads keep their object URLs alive long enough for browsers to finish the download."
+                ]
+            },
+            {
+                type: "fix",
+                icon: "📱",
+                title: "Mobile Stack",
+                items: [
+                    "The mobile panel now moves the original stack element instead of cloning it, avoiding stale content, duplicate IDs and detached event handlers.",
+                    "Keyboard focus, Escape-to-close and focus restoration are supported."
+                ]
+            },
+            {
+                type: "design",
+                icon: "🧭",
+                title: "More Careful Supplement Guidance",
+                items: [
+                    "Removed the automatic whey-protein dose calculation based on body weight and the caffeine override that replaced the catalogue value.",
+                    "The stack widget now shows descriptive counts instead of an invented 0–100 quality score.",
+                    "Catalogue pairings, possible conflicts and evidence labels use more cautious wording. The app explicitly states that its interaction list is incomplete and is not a medical assessment."
+                ]
+            }
+        ]
+    },
+
+    {
         version: "4.2.3",
         date: "2026-04-23",
         title: "V4.2.3 — Tribulus Terrestris Catalog Update",

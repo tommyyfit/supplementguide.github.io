@@ -11,6 +11,7 @@
 
     function toggleItem(id) {
         id = Number(id);
+        if (!Number.isSafeInteger(id) || !(window.supplements || []).some(function (item) { return Number(item.id) === id; })) return;
         if (!Array.isArray(SG.state.stack)) SG.state.stack = [];
         const t = window.uiTranslations[SG.state.lang];
         const idx = SG.state.stack.indexOf(id);
@@ -40,6 +41,7 @@
         });
         if (!ok) return;
         SG.state.stack = [];
+        SG.state.productStack = [];
         SG.syncUI();
     }
 
@@ -76,29 +78,11 @@
             }, 120));
         }
 
-        const weightInput = document.getElementById('user-weight');
-        if (weightInput) {
-            weightInput.addEventListener('change', function (event) {
-                SG.state.weight = SG.helpers.clamp(Number(event.target.value) || 80, 35, 250);
-                event.target.value = SG.state.weight;
-                SG.saveState();
-                if (SG.analyze) SG.analyze();
-            });
-        }
-
-        const genderSelect = document.getElementById('user-gender');
-        if (genderSelect) {
-            genderSelect.addEventListener('change', function (event) {
-                SG.state.gender = event.target.value === 'female' ? 'female' : 'male';
-                SG.saveState();
-                if (SG.analyze) SG.analyze();
-            });
-        }
-
         const sortSelect = document.getElementById('sort-select');
         if (sortSelect) {
             sortSelect.addEventListener('change', function (event) {
-                SG.state.sort = event.target.value;
+                SG.state.sort = ['recommended', 'az'].includes(event.target.value) ? event.target.value : 'recommended';
+                event.target.value = SG.state.sort;
                 SG.saveState();
                 if (SG.renderCatalog) SG.renderCatalog();
             });
@@ -106,6 +90,8 @@
 
         const themeToggle = document.getElementById('theme-toggle');
         if (themeToggle) themeToggle.addEventListener('click', SG.toggleDarkMode);
+        document.querySelectorAll('[data-catalog-view]').forEach(function (b) { b.addEventListener('click', function () { SG.state.catalogView = b.dataset.catalogView === 'products' ? 'products' : 'ingredients'; SG.saveState(); SG.renderCatalog(); }); });
+        document.querySelectorAll('[data-brand-filter]').forEach(function (b) { b.addEventListener('click', function () { SG.state.brandFilter = b.dataset.brandFilter || 'all'; SG.saveState(); SG.renderCatalog(); }); });
         const langToggle = document.getElementById('lang-toggle');
         if (langToggle) langToggle.addEventListener('click', SG.toggleLanguage);
 

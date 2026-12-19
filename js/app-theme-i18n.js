@@ -27,7 +27,8 @@
 
     function toggleDarkMode() {
         SG.state.darkMode = !SG.state.darkMode;
-        localStorage.setItem('darkMode', String(SG.state.darkMode));
+        SG.safeStorage.set('darkMode', String(SG.state.darkMode));
+        SG.saveState();
         applyTheme(true);
     }
 
@@ -71,6 +72,16 @@
         setText('ui-intra', t.intraWorkout);
         setText('ui-post', t.postWorkout);
         setText('ui-evening', t.evening);
+        setText('ui-anytime', t.anytime);
+        setText('ui-view-ingredients', t.viewIngredients);
+        setText('ui-view-products', t.viewProducts);
+        setText('ui-brand-all', t.brandAll);
+        setText('product-catalog-summary', t.productCatalogNote);
+        setText('ui-anytime', t.anytime);
+        setText('ui-view-ingredients', t.viewIngredients);
+        setText('ui-view-products', t.viewProducts);
+        setText('ui-brand-all', t.brandAll);
+        setText('product-catalog-summary', t.productCatalogNote);
 
         const searchInput = document.getElementById('search-input');
         if (searchInput) searchInput.placeholder = '🔎 ' + t.searchPlaceholder;
@@ -79,17 +90,8 @@
         if (sortSelect) {
             const options = sortSelect.options;
             if (options[0]) options[0].text = '⭐ ' + t.sortRecommended;
-            if (options[1]) options[1].text = '🧬 ' + t.sortEvidence;
-            if (options[2]) options[2].text = '🔠 ' + t.sortAZ;
+            if (options[1]) options[1].text = '🔠 ' + t.sortAZ;
             sortSelect.value = SG.state.sort;
-        }
-
-        const genderSelect = document.getElementById('user-gender');
-        if (genderSelect) {
-            const male = genderSelect.querySelector('option[value="male"]');
-            const female = genderSelect.querySelector('option[value="female"]');
-            if (male) male.textContent = t.genderMale;
-            if (female) female.textContent = t.genderFemale;
         }
 
         const presetMap = {
