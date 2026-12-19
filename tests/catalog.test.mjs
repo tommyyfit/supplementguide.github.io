@@ -44,3 +44,13 @@ test('food, food supplements and unresolved classifications are distinct', () =>
   assert.ok(products.some((item) => item.productType === 'food_supplement'));
   assert.ok(products.some((item) => item.productType === 'unknown'));
 });
+
+test('legacy confidence and text-only relations remain unverified metadata', () => {
+  assert.ok(legacy.every((item) => item.reviewStatus === 'needs_review'));
+  for (const item of legacy) {
+    assert.equal(Object.prototype.hasOwnProperty.call(item, 'confidence'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(item, 'synergy'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(item, 'conflict'), false);
+    if (item.legacyConfidenceUncalibrated != null) assert.ok(['high', 'medium', 'low'].includes(item.legacyConfidenceUncalibrated));
+  }
+});
