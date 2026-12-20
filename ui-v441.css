@@ -6,7 +6,7 @@
     --bg-surface-alt: #eef3ef;
     --text-primary: #18251d;
     --text-secondary: #4f6256;
-    --text-muted: #748379;
+    --text-muted: #65756b;
     --border-color: rgba(31, 63, 45, .13);
     --glass-bg: rgba(250, 252, 250, .9);
     --glass-border: rgba(31, 63, 45, .09);
@@ -138,6 +138,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 #mobile-stack-overlay { background: rgba(247, 250, 247, .98); color: var(--text-primary); }
 html.dark #mobile-stack-overlay { background: rgba(14, 21, 17, .98); }
+html:not(.dark) .text-slate-400 { color: var(--text-muted) !important; }
 body.settings-open { overflow: hidden; }
 .sg-icon-button {
     width: 2.5rem; height: 2.5rem; display: inline-flex; align-items: center; justify-content: center;

@@ -98,3 +98,23 @@ test('theme resolution correctly handles explicit and system modes', () => {
   assert.equal(resolve('dark', false), true);
   assert.equal(resolve('light', true), false);
 });
+
+
+test('light and dark secondary text tokens meet WCAG AA contrast on their page surfaces', () => {
+  const css = read('ui-v441.css');
+  const light = css.match(/:root\s*\{([\s\S]*?)\n\}/)[1];
+  const dark = css.match(/html\.dark body, body\.dark\s*\{([\s\S]*?)\n\}/)[1];
+  const token = (block, name) => block.match(new RegExp('--' + name + ':\\s*(#[0-9a-fA-F]{6})'))[1];
+  const luminance = hex => {
+    const channels = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255).map(value =>
+      value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4)
+    );
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  };
+  const ratio = (foreground, background) => {
+    const a = luminance(foreground), b = luminance(background);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  };
+  assert.ok(ratio(token(light, 'text-muted'), token(light, 'bg-page')) >= 4.5);
+  assert.ok(ratio(token(dark, 'text-muted'), token(dark, 'bg-surface')) >= 4.5);
+});
