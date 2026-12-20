@@ -31,7 +31,7 @@
                 .concat((item.benefits && item.benefits.en) || [])
                 .concat(item.contains || [])
                 .concat(item.category)
-                .concat((window.uiTranslations[lang].cats || {})[item.category])
+                .concat((((window.uiTranslations || {})[lang] || {}).cats || {})[item.category])
                 .filter(Boolean)
                 .map(SG.helpers.normalizeText)
                 .join(' ');

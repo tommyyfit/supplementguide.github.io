@@ -120,6 +120,7 @@
         const term = SG.helpers.normalizeText(SG.state.search || '');
         const brandFilter = SG.state.brandFilter || 'all';
         const categoryFilter = SG.state.category || 'All';
+        const categoryLabels = (((window.uiTranslations || {})[lang] || {}).cats || {});
         let list = products.filter(function (product) {
             if (brandFilter !== 'all' && product.brandId !== brandFilter) return false;
             if (categoryFilter !== 'All' && product.category !== categoryFilter) return false;
@@ -136,7 +137,7 @@
             const haystack = [
                 tx(product.name, lang), tx(product.name, 'cs'), tx(product.name, 'en'),
                 tx(product.variant, lang), tx(product.variant, 'cs'), tx(product.variant, 'en'),
-                brand && brand.name, product.category, (window.uiTranslations[lang].cats || {})[product.category], typeLabel,
+                brand && brand.name, product.category, categoryLabels[product.category], typeLabel,
                 tx(product.manufacturerCategoryLabel, lang),
                 tx(product.verification && product.verification.note, lang),
                 facts
