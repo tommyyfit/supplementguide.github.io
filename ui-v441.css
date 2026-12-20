@@ -19,6 +19,30 @@
     --sg-shadow-dialog: 0 28px 90px rgba(12, 24, 16, .22);
     --sg-radius-card: 1.5rem;
 }
+html.dark body, body.dark {
+    --bg-page: #0e1511;
+    --bg-surface: #151f19;
+    --bg-surface-alt: #1c2921;
+    --text-primary: #edf4ef;
+    --text-secondary: #bdc9c0;
+    --text-muted: #94a398;
+    --border-color: rgba(213, 232, 218, .12);
+    --glass-bg: rgba(17, 26, 20, .9);
+    --glass-border: rgba(213, 232, 218, .1);
+    --brand-primary: #83b995;
+    --brand-hover: #9acba9;
+    --brand-gradient: linear-gradient(135deg, #285d43, #4d8763);
+    --color-brand-50: #1b2b21;
+    --color-brand-100: #23392b;
+    --color-brand-200: #2b4d38;
+    --color-brand-300: #3e6d50;
+    --color-brand-400: #70ab8c;
+    --color-brand-500: #3f805e;
+    --color-brand-600: #326b4d;
+    --color-brand-700: #285d43;
+    --color-brand-800: #214b36;
+    --color-brand-900: #193a2b;
+}
 html.dark {
     color-scheme: dark;
     --bg-page: #0e1511;
