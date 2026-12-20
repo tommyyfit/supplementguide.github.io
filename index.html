@@ -420,7 +420,7 @@
                     <h2 id="library-title">Knihovna doplňků</h2>
                     <p id="library-description">Procházej ingredience a produkty s jasným původem údajů.</p>
                 </div>
-                <div class="sg-library-stats" aria-label="Rozsah knihovny">
+                <div id="library-stats" class="sg-library-stats" aria-label="Rozsah knihovny">
                     <div class="sg-library-stat"><strong id="library-ingredient-count">57</strong><span id="library-ingredients-label">Ingredience</span></div>
                     <div class="sg-library-stat"><strong id="library-product-count">60</strong><span id="library-products-label">Produkty</span></div>
                     <div class="sg-library-stat"><strong id="library-brand-count">2</strong><span id="library-brands-label">Značky</span></div>
@@ -466,7 +466,7 @@
                     </label>
                 </div>
                 <div class="sg-toolbar-secondary">
-                    <div class="sg-view-switch" role="group" aria-label="Typ knihovny">
+                    <div id="catalog-view-switch" class="sg-view-switch" role="group" aria-label="Typ knihovny">
                         <button type="button" data-catalog-view="ingredients" id="ui-view-ingredients" aria-pressed="true"><span aria-hidden="true">◈</span> <span id="library-view-ingredients">Složky</span></button>
                         <button type="button" data-catalog-view="products" id="ui-view-products" aria-pressed="false"><span aria-hidden="true">▦</span> <span id="library-view-products">Produkty</span></button>
                     </div>
@@ -476,14 +476,7 @@
                         <button type="button" data-brand-filter="vilgain" aria-pressed="false">Vilgain</button>
                     </div>
                 </div>
-                <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie">
-                    <button class="filter-btn active" data-cat="All" type="button" aria-pressed="true">Vše</button>
-                    <button class="filter-btn" data-cat="Síla" type="button" aria-pressed="false">Síla</button>
-                    <button class="filter-btn" data-cat="Zdraví" type="button" aria-pressed="false">Zdraví</button>
-                    <button class="filter-btn" data-cat="Spánek" type="button" aria-pressed="false">Spánek</button>
-                    <button class="filter-btn" data-cat="Energie" type="button" aria-pressed="false">Energie</button>
-                    <button class="filter-btn" data-cat="Nootropika" type="button" aria-pressed="false">Nootropika</button>
-                </div>
+                <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie"></div>
                 <div id="product-catalog-note" class="sg-product-note hidden">
                     <div><p id="product-catalog-summary">Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.</p><p id="product-catalog-disclaimer">Nezávislý projekt. Názvy značek slouží pouze k identifikaci výrobků; Supplement Guide není s výrobci spojen ani jimi schválen.</p></div>
                     <div class="sg-product-note__links"><a href="https://gymbeam.cz/" target="_blank" rel="noopener noreferrer">GymBeam ↗</a><a href="https://vilgain.cz/doplnky-stravy" target="_blank" rel="noopener noreferrer">Vilgain ↗</a></div>
@@ -491,7 +484,7 @@
                 </div>
                 <div class="sg-results-row">
                     <p id="catalog-results-count" aria-live="polite">57 / 57 záznamů</p>
-                    <div class="sg-layout-switch" role="group" aria-label="Rozložení knihovny">
+                    <div id="catalog-layout-switch" class="sg-layout-switch" role="group" aria-label="Rozložení knihovny">
                         <button type="button" data-catalog-layout="grid" aria-pressed="true" title="Mřížka"><span aria-hidden="true">▦</span><span id="ui-layout-grid">Mřížka</span></button>
                         <button type="button" data-catalog-layout="list" aria-pressed="false" title="Seznam"><span aria-hidden="true">☷</span><span id="ui-layout-list">Seznam</span></button>
                     </div>

@@ -68,6 +68,14 @@ test('product library filters by brand, category and normalized full-text search
   window.SG.state.category = 'All';
   window.SG.state.search = 'omega';
   assert.ok(api.getFilteredProducts().some(item => /omega/i.test(item.name.cs)));
+
+  window.SG.state.catalogView = 'products';
+  window.SG.state.search = '';
+  vm.runInContext(read('js/app-render.js'), context);
+  const productCategories = window.SG.getLibraryCategories();
+  assert.equal(productCategories.length, 10);
+  assert.ok(productCategories.includes('Hydratace'));
+  assert.ok(productCategories.includes('Výživa'));
 });
 
 test('ingredient library filters by category and diacritic-insensitive search', () => {
@@ -116,6 +124,8 @@ test('ingredient cards remain semantic and product provenance stays available in
   assert.match(render, /<article class="sg-ingredient-card/);
   assert.match(render, /sg-ingredient-card__main/);
   assert.match(render, /aria-pressed=/);
+  assert.match(render, /function getLibraryCategories/);
+  assert.match(render, /function renderCategoryFilters/);
   assert.match(products, /<details class="sg-product-details">/);
   assert.match(products, /product\.sources/);
   assert.match(products, /regulatoryNote/);

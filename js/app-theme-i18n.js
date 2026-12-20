@@ -125,6 +125,15 @@
         setText('quick-start-hint', t.quickStartHint);
         setText('ui-layout-grid', t.gridView);
         setText('ui-layout-list', t.listView);
+        const setGroupLabel = function (id, value) {
+            const element = document.getElementById(id);
+            if (element && value) element.setAttribute('aria-label', value);
+        };
+        setGroupLabel('library-stats', t.libraryStatsLabel);
+        setGroupLabel('catalog-view-switch', t.catalogViewLabel);
+        setGroupLabel('brand-filters', t.brandFilterLabel);
+        setGroupLabel('category-filters', t.categoryFilterLabel);
+        setGroupLabel('catalog-layout-switch', t.catalogLayoutLabel);
 
         const searchInput = document.getElementById('search-input');
         if (searchInput) {

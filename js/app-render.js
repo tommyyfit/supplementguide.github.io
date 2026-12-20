@@ -40,6 +40,36 @@
         return sortItems(filtered);
     }
 
+    function getLibraryCategories() {
+        const source = SG.state.catalogView === 'products'
+            ? (window.supplementProducts || [])
+            : (window.supplements || []);
+        return Array.from(new Set(source.map(function (item) {
+            return String(item && item.category || '').trim();
+        }).filter(Boolean)));
+    }
+
+    function renderCategoryFilters() {
+        const container = document.getElementById('category-filters');
+        if (!container) return;
+        const lang = SG.state.lang;
+        const t = (window.uiTranslations || {})[lang] || {};
+        const labels = Object.assign({}, t.cats || {}, t.productCats || {});
+        const categories = getLibraryCategories();
+        if (SG.state.category !== 'All' && !categories.includes(SG.state.category)) {
+            SG.state.category = 'All';
+        }
+        const entries = [{ value: 'All', label: (t.cats && t.cats.All) || (lang === 'cs' ? 'Vše' : 'All') }]
+            .concat(categories.map(function (category) {
+                return { value: category, label: labels[category] || category };
+            }));
+        container.innerHTML = entries.map(function (entry) {
+            return '<button type="button" class="filter-btn" data-cat="' + SG.helpers.esc(entry.value) +
+                '" aria-pressed="' + String(SG.state.category === entry.value) + '">' +
+                SG.helpers.esc(entry.label) + '</button>';
+        }).join('');
+    }
+
     function updateLibraryChrome() {
         const lang = SG.state.lang;
         const isProducts = SG.state.catalogView === 'products';
@@ -50,7 +80,10 @@
         const categoryFilters = document.getElementById('category-filters');
         const brandFilters = document.getElementById('brand-filters');
         const productNote = document.getElementById('product-catalog-note');
-        if (categoryFilters) categoryFilters.classList.remove('hidden');
+        if (categoryFilters) {
+            categoryFilters.classList.remove('hidden');
+            renderCategoryFilters();
+        }
         if (brandFilters) brandFilters.classList.toggle('hidden', !isProducts);
         if (productNote) productNote.classList.toggle('hidden', !isProducts);
 
@@ -194,6 +227,8 @@
     }
 
     SG.emptyCatalogState = emptyStateMarkup;
+    SG.getLibraryCategories = getLibraryCategories;
+    SG.renderCategoryFilters = renderCategoryFilters;
     SG.getFilteredIngredients = getFilteredIngredients;
     SG.updateCatalogResults = updateCatalogResults;
     SG.getItemPriority = getItemPriority;

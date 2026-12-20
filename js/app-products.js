@@ -120,7 +120,8 @@
         const term = SG.helpers.normalizeText(SG.state.search || '');
         const brandFilter = SG.state.brandFilter || 'all';
         const categoryFilter = SG.state.category || 'All';
-        const categoryLabels = (((window.uiTranslations || {})[lang] || {}).cats || {});
+        const translation = ((window.uiTranslations || {})[lang] || {});
+        const categoryLabels = Object.assign({}, translation.cats || {}, translation.productCats || {});
         let list = products.filter(function (product) {
             if (brandFilter !== 'all' && product.brandId !== brandFilter) return false;
             if (categoryFilter !== 'All' && product.category !== categoryFilter) return false;
@@ -190,7 +191,7 @@
                 : product.productType === 'food_supplement'
                     ? (t.productTypeSupplement || (lang === 'cs' ? 'Doplněk stravy' : 'Food supplement'))
                     : (t.productTypeUnknown || (lang === 'cs' ? 'Klasifikace neověřena' : 'Classification unresolved'));
-            const categoryLabel = (t.cats && t.cats[product.category]) || product.category || '';
+            const categoryLabel = Object.assign({}, t.cats || {}, t.productCats || {})[product.category] || product.category || '';
             const facts = (product.facts || []).map(function (fact) {
                 return '<li><span>' + SG.helpers.esc(tx(fact.label, lang)) + '</span><strong>' +
                     (fact.qualifier === 'minimum' ? '≥' : '') + SG.helpers.esc(formatNumber(fact.amount, lang) + ' ' + fact.unit) + '</strong></li>';
