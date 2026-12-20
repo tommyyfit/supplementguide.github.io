@@ -191,7 +191,7 @@
             if (file.size > 256 * 1024) throw new Error('Import file is too large.');
             const text = await file.text();
             const parsed = JSON.parse(text);
-            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || (parsed.stack != null && !Array.isArray(parsed.stack)) || (parsed.productStack != null && !Array.isArray(parsed.productStack)) || (parsed.stack || []).length > 100 || (parsed.productStack || []).length > 40) {
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || (parsed.stack != null && !Array.isArray(parsed.stack)) || (parsed.productStack != null && !Array.isArray(parsed.productStack)) || (parsed.stack || []).length > 100 || (parsed.productStack || []).length > 60) {
                 throw new Error('Invalid stack backup.');
             }
             const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
@@ -259,7 +259,7 @@
         try {
             if (encoded.length > 4096) throw new Error('Shared stack URL is too long.');
             const data = SG.helpers.decodeSharePayload(encoded);
-            if (!data || typeof data !== 'object' || (data.stack != null && !Array.isArray(data.stack)) || (data.productStack != null && !Array.isArray(data.productStack)) || (data.stack || []).length > 100 || (data.productStack || []).length > 40) {
+            if (!data || typeof data !== 'object' || (data.stack != null && !Array.isArray(data.stack)) || (data.productStack != null && !Array.isArray(data.productStack)) || (data.stack || []).length > 100 || (data.productStack || []).length > 60) {
                 throw new Error('Invalid shared stack.');
             }
             const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
