@@ -126,6 +126,7 @@ test('ingredient cards remain semantic and product provenance stays available in
   assert.match(render, /aria-pressed=/);
   assert.match(render, /function getLibraryCategories/);
   assert.match(render, /function renderCategoryFilters/);
+  assert.match(render, /container\.dataset\.categorySignature/);
   assert.match(products, /<details class="sg-product-details">/);
   assert.match(products, /product\.sources/);
   assert.match(products, /regulatoryNote/);

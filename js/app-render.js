@@ -63,11 +63,18 @@
             .concat(categories.map(function (category) {
                 return { value: category, label: labels[category] || category };
             }));
-        container.innerHTML = entries.map(function (entry) {
-            return '<button type="button" class="filter-btn" data-cat="' + SG.helpers.esc(entry.value) +
-                '" aria-pressed="' + String(SG.state.category === entry.value) + '">' +
-                SG.helpers.esc(entry.label) + '</button>';
-        }).join('');
+        const signature = JSON.stringify(entries);
+        if (container.dataset.categorySignature !== signature) {
+            container.innerHTML = entries.map(function (entry) {
+                return '<button type="button" class="filter-btn" data-cat="' + SG.helpers.esc(entry.value) +
+                    '" aria-pressed="' + String(SG.state.category === entry.value) + '">' +
+                    SG.helpers.esc(entry.label) + '</button>';
+            }).join('');
+            container.dataset.categorySignature = signature;
+        }
+        container.querySelectorAll('[data-cat]').forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.dataset.cat === SG.state.category));
+        });
     }
 
     function updateLibraryChrome() {
