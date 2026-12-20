@@ -111,6 +111,7 @@
             const icon = categoryIcons[key] ? categoryIcons[key] + ' ' : '';
             btn.innerText = icon + t.cats[key];
         });
+        if (SG.pwa && SG.pwa.refreshUI) SG.pwa.refreshUI();
     }
 
     function toggleLanguage() {

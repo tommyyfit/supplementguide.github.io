@@ -15,6 +15,7 @@
         if (!backdrop || !dialog || !titleEl || !messageEl || !confirmBtn || !cancelBtn || !inputWrap || !input) {
             return Promise.resolve(options.mode === 'prompt' ? '' : false);
         }
+        SG.dialogPreviousFocus = document.activeElement;
         titleEl.innerText = options.title || t.confirmTitle;
         messageEl.innerText = options.message || '';
         confirmBtn.innerText = options.confirmText || t.dialogConfirm;
@@ -23,9 +24,11 @@
         input.placeholder = options.placeholder || t.dialogPlaceholder || '';
         input.value = '';
         backdrop.classList.remove('hidden');
+        backdrop.setAttribute('aria-hidden', 'false');
         requestAnimationFrame(function () {
             backdrop.classList.remove('opacity-0');
             dialog.classList.remove('translate-y-4', 'scale-[0.98]');
+            if (options.mode === 'prompt') input.focus({ preventScroll: true }); else confirmBtn.focus({ preventScroll: true });
         });
         return new Promise(function (resolve) {
             SG.dialogResolver = function (value) {
@@ -33,7 +36,6 @@
                 closeDialog();
                 resolve(result);
             };
-            if (options.mode === 'prompt') setTimeout(function () { input.focus(); }, 50);
         });
     }
 
@@ -42,9 +44,13 @@
         const dialog = document.getElementById('app-dialog');
         if (!backdrop || !dialog) return;
         backdrop.classList.add('opacity-0');
+        backdrop.setAttribute('aria-hidden', 'true');
         dialog.classList.add('translate-y-4', 'scale-[0.98]');
         setTimeout(function () {
             backdrop.classList.add('hidden');
+            const previousFocus = SG.dialogPreviousFocus;
+            SG.dialogPreviousFocus = null;
+            if (previousFocus && previousFocus !== document.body && previousFocus.isConnected && typeof previousFocus.focus === 'function') previousFocus.focus({ preventScroll: true });
         }, 260);
         SG.dialogResolver = null;
     }

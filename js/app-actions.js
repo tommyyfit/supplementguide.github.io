@@ -129,14 +129,29 @@
         const confirmBtn = document.getElementById('dialog-confirm');
         if (confirmBtn) confirmBtn.addEventListener('click', function () { SG.dialogs.resolveDialog(true); });
 
+        function trapTabFocus(container, event) {
+            const focusable = Array.from(container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+                .filter(function (element) { return element.getClientRects().length > 0 && !element.closest('[hidden], .hidden'); });
+            if (!focusable.length) { event.preventDefault(); if (container.focus) container.focus(); return; }
+            const first = focusable[0], last = focusable[focusable.length - 1];
+            if (event.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+        }
         document.addEventListener('keydown', function (event) {
-            if (event.key !== 'Escape') return;
-            const backdrop = document.getElementById('app-dialog-backdrop');
-            if (backdrop && !backdrop.classList.contains('hidden')) {
-                SG.dialogs.resolveDialog(false);
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                if (searchInput) { searchInput.focus(); searchInput.select(); }
                 return;
             }
-            SG.modal.closeModal();
+            const dialogBackdrop = document.getElementById('app-dialog-backdrop');
+            const dialogOpen = dialogBackdrop && !dialogBackdrop.classList.contains('hidden');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const modalOpen = modalBackdrop && !modalBackdrop.classList.contains('hidden');
+            if (event.key === 'Tab' && dialogOpen) { trapTabFocus(dialogBackdrop, event); return; }
+            if (event.key === 'Tab' && modalOpen) { trapTabFocus(modalBackdrop, event); return; }
+            if (event.key !== 'Escape') return;
+            if (dialogOpen) { SG.dialogs.resolveDialog(false); return; }
+            if (modalOpen) SG.modal.closeModal();
             if (SG.exporter) SG.exporter.closeExportModal();
         });
     }

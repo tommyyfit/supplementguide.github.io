@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "Supplement Guide",
+  "short_name": "Supp Guide",
+  "description": "A privacy-first supplement and nutrition reference.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#f5f8f6",
+  "theme_color": "#2f6d54",
+  "icons": [{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

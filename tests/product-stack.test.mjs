@@ -71,3 +71,11 @@ test('conflicts and ingredient/product overlap are surfaced instead of silently 
   assert.ok(warnings.some((warning) => warning.includes('rozpor')));
   assert.ok(warnings.some((warning) => warning.includes('současně')));
 });
+
+
+test('product stack accepts the full 60-product catalogue', () => {
+  const { window, api } = makeContext();
+  for (const product of window.supplementProducts) api.addToStack(product.id);
+  assert.equal(window.SG.state.productStack.length, 60);
+  assert.equal(new Set(window.SG.state.productStack.map((entry) => entry.productId)).size, 60);
+});

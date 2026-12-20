@@ -18,7 +18,26 @@
 - [ ] Responsive layout and contrast are checked in supported browsers.
 - [ ] A real browser smoke/E2E test covers boot, search, catalogue views, add/remove, save/load, import/export, share, theme and language.
 
+## PWA and offline
+
+- [ ] Web app manifest is valid and the icon is available on the deployed path.
+- [ ] Service worker installs and precaches every first-party application asset.
+- [ ] A first visit works online; a later visit opens the app shell offline.
+- [ ] Shared-stack URLs still apply their query payload when opened offline.
+- [ ] A waiting service-worker update is applied only after the user chooses Update.
+- [ ] Install prompt is shown only when supported by the browser.
+- [ ] PDF export opens the browser print dialog and can be saved as PDF without a third-party runtime.
+
 ## Product data
+
+- [ ] Product catalogue contains exactly 30 GymBeam and 30 Vilgain records.
+- [ ] Every new product has an official manufacturer product-page URL and a verified serving source.
+- [ ] Every displayed numeric fact and Smart Stack contribution cites a source field supported by that source.
+- [ ] Product variant, package size and flavour match the selected official page.
+- [ ] Mixed-form mineral blends are not incorrectly mapped to a single-form ingredient.
+- [ ] CFU and enzyme activity units remain in their native units and are not converted into mass contributions.
+- [ ] Manufacturer lab-test claims are distinguished from batch-specific reports and independent efficacy evidence.
+- [ ] Existing source-conflict records remain flagged and excluded from unsupported totals.
 
 - [ ] Exact package/variant verified for every record.
 - [ ] Source IDs, publishers, access dates and supported fields are correct.

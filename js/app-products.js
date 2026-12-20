@@ -16,7 +16,7 @@
         const aliases = { 'gb-omega3-60': 'gb-omega3-240' };
         const seen = new Set();
         const result = [];
-        (Array.isArray(input) ? input : []).slice(0, 40).forEach(function (entry) {
+        (Array.isArray(input) ? input : []).slice(0, 60).forEach(function (entry) {
             if (!entry || typeof entry !== 'object') return;
             const rawId = String(entry.productId || entry.id || '');
             const productId = aliases[rawId] || rawId;
@@ -291,7 +291,7 @@
         if (!product) return;
         const current = normalizeProductStack(SG.state.productStack);
         if (current.some(function (entry) { return entry.productId === String(productId); })) return;
-        if (current.length >= 40) {
+        if (current.length >= 60) {
             SG.helpers.showToast(langText('The product plan is full.', 'Plán produktů je plný.'), 'warn');
             return;
         }

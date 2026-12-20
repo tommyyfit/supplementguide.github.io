@@ -212,7 +212,7 @@
         }
     }
 
-    function shareStack() {
+    async function shareStack() {
         const t = window.uiTranslations[SG.state.lang];
         if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
@@ -225,6 +225,24 @@
             };
             const url = new URL(location.href);
             url.searchParams.set('stack', SG.helpers.encodeSharePayload(payload));
+            const shareData = {
+                title: 'Supplement Guide',
+                text: SG.state.lang === 'cs' ? 'Můj plán doplňků stravy' : 'My supplement plan',
+                url: url.href
+            };
+
+            if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+                try {
+                    if (typeof navigator.canShare !== 'function' || navigator.canShare(shareData)) {
+                        await navigator.share(shareData);
+                        return;
+                    }
+                } catch (error) {
+                    if (error && error.name === 'AbortError') return;
+                    console.warn('Native share sheet unavailable; using clipboard fallback.', error);
+                }
+            }
+
             SG.helpers.copyToClipboard(url.href, function () {
                 SG.helpers.showToast(t.linkCopied);
             });
