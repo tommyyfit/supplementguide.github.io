@@ -16,7 +16,7 @@ jobs:
       - name: Create source archive
         shell: bash
         run: |
-          git archive --format=zip --output=Supplement-Guide-V4.5.0.zip HEAD -- . ':(exclude).github/workflows/export-source-zip.yml'
+          git archive --format=zip --output=Supplement-Guide-V4.5.0.zip "${GITHUB_SHA}^"
       - uses: actions/upload-artifact@v4
         with:
           name: Supplement-Guide-V4.5.0
