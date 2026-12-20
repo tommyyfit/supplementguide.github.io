@@ -1,0 +1,25 @@
+name: Export V4.5.0 source ZIP
+
+on:
+  push:
+    branches:
+      - export/v4-5-0-source-zip
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create source archive
+        shell: bash
+        run: |
+          git archive --format=zip --output=Supplement-Guide-V4.5.0.zip HEAD -- . ':(exclude).github/workflows/export-source-zip.yml'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Supplement-Guide-V4.5.0
+          path: Supplement-Guide-V4.5.0.zip
+          if-no-files-found: error
+          retention-days: 7
