@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        VERSION: '4.4.0',
+        VERSION: '4.4.1',
         STATE_KEY: 'supplementGuideStateV43',
         LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
         SAVED_KEY: 'supplement_saved_stacks_v43',
@@ -32,14 +32,21 @@
         }
     };
 
+    const savedThemeMode = SG.safeStorage.get('themeMode');
     const savedDarkMode = SG.safeStorage.get('darkMode');
     const prefersDarkMode = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const initialThemeMode = ['system', 'light', 'dark'].includes(savedThemeMode)
+        ? savedThemeMode
+        : (savedDarkMode === null ? 'system' : (savedDarkMode === 'true' ? 'dark' : 'light'));
 
     SG.state = { catalogView: 'ingredients', brandFilter: 'all', stack: [], productStack: [],
         search: '',
         category: 'All',
         sort: 'recommended',
-        darkMode: savedDarkMode === null ? prefersDarkMode : savedDarkMode === 'true',
+        themeMode: initialThemeMode,
+        darkMode: initialThemeMode === 'system' ? prefersDarkMode : initialThemeMode === 'dark',
+        density: 'comfortable',
+        fontScale: 'normal',
         lang: 'cs',
         savedStacks: Object.create(null),
         compareList: []
@@ -75,9 +82,12 @@
         try {
             const parsed = JSON.parse(raw);
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
-            ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter'].forEach(function (key) {
+            ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter','themeMode','density','fontScale'].forEach(function (key) {
                 if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
             });
+            if (!Object.prototype.hasOwnProperty.call(parsed, 'themeMode') && typeof parsed.darkMode === 'boolean') {
+                SG.state.themeMode = parsed.darkMode ? 'dark' : 'light';
+            }
         } catch (error) {
             console.warn('Supplement Guide state could not be restored.', error);
         }
@@ -123,7 +133,14 @@
         }
 
         SG.state.lang = SG.state.lang === 'en' ? 'en' : 'cs';
-        SG.state.darkMode = SG.state.darkMode === true;
+        SG.state.themeMode = ['system', 'light', 'dark'].includes(SG.state.themeMode)
+            ? SG.state.themeMode
+            : (SG.state.darkMode === true ? 'dark' : 'system');
+        SG.state.darkMode = SG.state.themeMode === 'system'
+            ? prefersDarkMode
+            : SG.state.themeMode === 'dark';
+        SG.state.density = ['comfortable', 'compact'].includes(SG.state.density) ? SG.state.density : 'comfortable';
+        SG.state.fontScale = ['normal', 'large'].includes(SG.state.fontScale) ? SG.state.fontScale : 'normal';
         SG.state.search = '';
         SG.state.category = 'All';
         SG.state.sort = ['recommended','az'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
@@ -165,6 +182,7 @@
         if (SG.initSavedStacks) SG.initSavedStacks();
         if (SG.updateLanguageUI) SG.updateLanguageUI();
         if (SG.setupEvents) SG.setupEvents();
+        if (SG.initSettings) SG.initSettings();
         if (SG.renderCatalog) SG.renderCatalog();
         if (SG.analyze) SG.analyze();
         if (SG.renderCompareBar) SG.renderCompareBar();

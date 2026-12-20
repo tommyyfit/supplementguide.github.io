@@ -2,6 +2,14 @@
 
 A lightweight, privacy-first supplement and nutrition reference. The existing ingredient catalogue and personal ingredient stack remain the foundation. The product catalogue is a separate, source-aware layer.
 
+## V4.4.1 interface and personalization update
+
+- Adds a dedicated settings dialog in the top-right header with system, light and dark appearance modes.
+- Adds persistent comfortable/compact density and standard/large text-size preferences.
+- Reworks light and dark surfaces, contrast, controls, cards, dialogs and responsive spacing through a separate design layer.
+- Keeps appearance preferences local to the current browser and preserves the existing stack, saved profiles, catalogue and import/export formats.
+- Supports system theme changes live when the selected mode is System.
+
 ## V4.4.0 platform update
 
 - Native JavaScript module entry point; no frontend framework or runtime bundler is required.

@@ -23,7 +23,7 @@ function loadStorageModule() {
     state: { stack: [1], productStack: [{ productId: 'test-product', servings: 1 }], lang: 'cs', savedStacks: { Legacy: { stack: [1], productStack: [{ productId: 'test-product', servings: 1 }], weight: 91, gender: 'female', date: '2026-12-18T00:00:00.000Z' } } },
     constants: { VERSION: '4.3.0', SAVED_KEY: 'saved-v43', LEGACY_SAVED_KEYS: ['saved-v42'] },
     safeStorage: { get(key) { return storage.getItem(key); }, set(key, value) { storage.setItem(key, value); return true; }, remove(key) { storage.removeItem(key); return true; } },
-    products: { normalizeProductStack(items) { return (Array.isArray(items) ? items : []).filter((item) => item && item.productId === 'test-product').map((item) => ({ productId: item.productId, servings: item.servings || 1 })); } },
+    products: { normalizeProductStack(items) { return (Array.isArray(items) ? items : []).filter((item) => item && typeof item.productId === 'string').slice(0, 60).map((item) => ({ productId: item.productId, servings: item.servings || 1 })); } },
     helpers: {
       showToast() {}, formatSavedDate() { return ''; }, esc(value) { return String(value); }, getFileName(ext) { return 'stack.' + ext; },
       downloadFile(name, content, type) { downloads.push({ name, content, type }); },
@@ -75,4 +75,32 @@ test('legacy imports and shared links ignore previously exported demographics', 
   location.search = '?stack=' + encodeURIComponent(oldPayload); SG.storage.loadSharedStack();
   assert.equal('weight' in SG.state, false); assert.equal('gender' in SG.state, false);
   assert.equal(window.SG.state.stack.length, 1);
+});
+
+
+test('60-product plans can be imported and loaded from shared links', async () => {
+  const productStack = Array.from({ length: 60 }, (_, index) => ({
+    productId: 'product-' + String(index + 1).padStart(2, '0'),
+    servings: 1
+  }));
+  const payload = JSON.stringify({ stack: [], productStack });
+
+  const imported = loadStorageModule();
+  await imported.SG.storage.handleImportJSON({
+    target: { files: [{ size: payload.length, text: async () => payload }], value: '' }
+  });
+  assert.equal(imported.SG.state.productStack.length, 60);
+
+  const shared = loadStorageModule();
+  shared.location.search = '?stack=' + encodeURIComponent(payload);
+  shared.SG.storage.loadSharedStack();
+  assert.equal(shared.SG.state.productStack.length, 60);
+
+  const exported = loadStorageModule();
+  exported.SG.state.stack = [];
+  exported.SG.state.productStack = productStack;
+  await exported.SG.storage.shareStack();
+  const url = new URL(exported.copied[0]);
+  const sharedPayload = JSON.parse(url.searchParams.get('stack'));
+  assert.equal(sharedPayload.productStack.length, 60);
 });

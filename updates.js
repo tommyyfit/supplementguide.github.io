@@ -4,6 +4,31 @@
 
 const changeLogData = [
     {
+        version: "4.4.1",
+        date: "2026-12-20",
+        title: "V4.4.1 — Interface, Themes & Personal Settings",
+        badge: "DESIGN",
+        description: "A focused interface release that improves both light and dark appearance, adds a dedicated settings dialog, and makes display preferences personal and persistent.",
+        changes: [
+            { type: "design", icon: "🎨", title: "A More Cohesive Interface", items: [
+                "Refined the light palette with clearer surfaces, calmer borders, more readable secondary text and consistent card depth.",
+                "Refined dark mode with layered charcoal-green surfaces, improved contrast and fewer harsh pure-black areas.",
+                "Improved the header, catalogue cards, stack sidebar, filters, controls and dialogs across desktop and mobile."
+            ]},
+            { type: "new", icon: "⚙️", title: "Personal Settings", items: [
+                "Added a settings button in the top-right corner and an accessible settings dialog.",
+                "Choose System, Light or Dark appearance; System follows operating-system changes automatically.",
+                "Choose Comfortable or Compact layout density and Standard or Larger text.",
+                "Appearance preferences stay in local browser storage and do not alter supplement data or backups."
+            ]},
+            { type: "fix", icon: "♿", title: "Accessibility & Consistency", items: [
+                "Added keyboard focus management, Escape-to-close and focus trapping for settings.",
+                "Updated theme metadata and first-paint theme restoration to prevent avoidable theme flashes.",
+                "Removed duplicate language refresh operations and aligned PWA cache assets with the release version."
+            ]}
+        ]
+    },
+    {
         version: "4.4.0",
         date: "2026-12-19",
         title: "V4.4.0 — Modern App Foundation & Offline Support",
