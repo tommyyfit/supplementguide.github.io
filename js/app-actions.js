@@ -71,11 +71,27 @@
         }
 
         const searchInput = document.getElementById('search-input');
+        const searchClear = document.getElementById('search-clear');
         if (searchInput) {
-            searchInput.addEventListener('input', debounce(function (event) {
-                SG.state.search = event.target.value || '';
+            const renderSearch = debounce(function () {
                 if (SG.renderCatalog) SG.renderCatalog();
-            }, 120));
+            }, 120);
+            searchInput.addEventListener('input', function (event) {
+                SG.state.search = event.target.value || '';
+                if (searchClear) searchClear.hidden = !SG.state.search;
+                renderSearch();
+            });
+        }
+        if (searchClear) {
+            searchClear.addEventListener('click', function () {
+                if (searchInput) {
+                    searchInput.value = '';
+                    searchInput.focus();
+                }
+                SG.state.search = '';
+                searchClear.hidden = true;
+                if (SG.renderCatalog) SG.renderCatalog();
+            });
         }
 
         const sortSelect = document.getElementById('sort-select');
@@ -90,20 +106,46 @@
 
         const themeToggle = document.getElementById('theme-toggle');
         if (themeToggle) themeToggle.addEventListener('click', SG.toggleDarkMode);
-        document.querySelectorAll('[data-catalog-view]').forEach(function (b) { b.addEventListener('click', function () { SG.state.catalogView = b.dataset.catalogView === 'products' ? 'products' : 'ingredients'; SG.saveState(); SG.renderCatalog(); }); });
-        document.querySelectorAll('[data-brand-filter]').forEach(function (b) { b.addEventListener('click', function () { SG.state.brandFilter = b.dataset.brandFilter || 'all'; SG.saveState(); SG.renderCatalog(); }); });
+        document.querySelectorAll('[data-catalog-view]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                SG.state.catalogView = button.dataset.catalogView === 'products' ? 'products' : 'ingredients';
+                SG.saveState();
+                if (SG.renderCatalog) SG.renderCatalog();
+            });
+        });
+        document.querySelectorAll('[data-brand-filter]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                SG.state.brandFilter = ['gymbeam', 'vilgain'].includes(button.dataset.brandFilter) ? button.dataset.brandFilter : 'all';
+                SG.saveState();
+                if (SG.renderCatalog) SG.renderCatalog();
+            });
+        });
+        document.querySelectorAll('[data-catalog-layout]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                SG.state.catalogLayout = button.dataset.catalogLayout === 'list' ? 'list' : 'grid';
+                SG.saveState();
+                if (SG.applyTheme) SG.applyTheme(true);
+                if (SG.renderCatalog) SG.renderCatalog();
+            });
+        });
         const langToggle = document.getElementById('lang-toggle');
         if (langToggle) langToggle.addEventListener('click', SG.toggleLanguage);
 
         document.addEventListener('click', function (event) {
+            const resetButton = event.target.closest && event.target.closest('[data-reset-library-filters]');
+            if (resetButton) {
+                SG.state.search = '';
+                SG.state.category = 'All';
+                SG.state.brandFilter = 'all';
+                if (searchInput) searchInput.value = '';
+                const sortSelect = document.getElementById('sort-select');
+                if (sortSelect) sortSelect.value = SG.state.sort || 'recommended';
+                if (searchClear) searchClear.hidden = true;
+                if (SG.renderCatalog) SG.renderCatalog();
+                return;
+            }
             const button = event.target.closest && event.target.closest('.filter-btn');
             if (!button) return;
-            document.querySelectorAll('.filter-btn').forEach(function (btn) {
-                btn.classList.remove('active', 'bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-black');
-                btn.classList.add('bg-slate-100', 'text-slate-600', 'dark:bg-[#2C2C2E]', 'dark:text-slate-300');
-            });
-            button.classList.add('active', 'bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-black');
-            button.classList.remove('bg-slate-100', 'dark:bg-[#2C2C2E]');
             SG.state.category = button.dataset.cat || 'All';
             if (SG.renderCatalog) SG.renderCatalog();
         });
@@ -138,6 +180,13 @@
             else if (!event.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
         }
         document.addEventListener('keydown', function (event) {
+            const target = event.target;
+            const editing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+            if (!editing && event.key === '/' && searchInput) {
+                event.preventDefault();
+                searchInput.focus();
+                return;
+            }
             if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
                 event.preventDefault();
                 if (searchInput) { searchInput.focus(); searchInput.select(); }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Supplement Guide V4.4.1 | Personal supplement reference</title>
+    <title>Supplement Guide V4.5.0 | Personal supplement reference</title>
     <meta name="description" content="Organize supplement references, compare entries and export a personal stack. Informational tool, not medical advice." />
     <meta name="author" content="tommyyfit" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="icons/icon.svg" />
     <meta name="theme-color" content="#347653" />
     <meta name="color-scheme" content="light dark" />
-    <meta property="og:title" content="Supplement Guide V4.4.1" />
+    <meta property="og:title" content="Supplement Guide V4.5.0" />
     <meta property="og:description" content="Organize supplement references, compare entries and export a personal stack. Informational tool, not medical advice." />
     <meta property="og:type" content="website" />
 
@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="tailwind.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="ui-v441.css" />
+    <link rel="stylesheet" href="ui-v450.css" />
 
     <script>
         (function () {
@@ -94,7 +95,7 @@
                     <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                         Supplement<span class="text-brand-600">Guide</span>
                         <span class="ml-1.5 text-[10px] font-extrabold bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-1.5 py-0.5 rounded-md border border-brand-200 dark:border-brand-800 align-middle">
-                            V4.4.1
+                            V4.5.0
                         </span>
                     </h1>
                     <p class="text-[10px] font-semibold tracking-wide text-slate-400 dark:text-slate-500 uppercase">
@@ -168,10 +169,10 @@
     <!-- MAIN -->
     <main
         id="main-content"
-        class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start relative"
+        class="flex-grow max-w-[1440px] w-full mx-auto px-4 sm:px-6 xl:px-8 py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start relative"
     >
         <!-- SIDEBAR -->
-        <aside id="stack-sidebar" class="hidden lg:block lg:col-span-4 order-1 self-start">
+        <aside id="stack-sidebar" class="hidden lg:block lg:col-span-4 order-2 self-start">
             <div class="bg-white/70 dark:bg-[#0A0A0A]/80 backdrop-blur-2xl rounded-[2.5rem] shadow-glass border border-slate-200/50 dark:border-white/5 p-5 xl:p-6 sticky top-[5rem] transition-all flex flex-col max-h-[calc(100vh-120px)] z-30">
                 <!-- Header row -->
                 <div class="flex items-center justify-between mb-6 border-b border-slate-100 dark:border-white/5 pb-5 flex-none">
@@ -412,135 +413,93 @@
         </button>
 
         <!-- CATALOG SECTION -->
-        <section class="lg:col-span-8 order-2 w-full">
+        <section id="library-section" class="lg:col-span-8 order-1 w-full min-w-0">
+            <div class="sg-library-hero">
+                <div class="sg-library-hero__copy">
+                    <span id="library-eyebrow" class="sg-library-eyebrow">PŘEHLEDNÁ KNIHOVNA</span>
+                    <h2 id="library-title">Knihovna doplňků</h2>
+                    <p id="library-description">Procházej ingredience a produkty s jasným původem údajů.</p>
+                </div>
+                <div class="sg-library-stats" aria-label="Rozsah knihovny">
+                    <div class="sg-library-stat"><strong id="library-ingredient-count">57</strong><span id="library-ingredients-label">Ingredience</span></div>
+                    <div class="sg-library-stat"><strong id="library-product-count">60</strong><span id="library-products-label">Produkty</span></div>
+                    <div class="sg-library-stat"><strong id="library-brand-count">2</strong><span id="library-brands-label">Značky</span></div>
+                </div>
+                <span class="sg-library-hero__orb sg-library-hero__orb--one" aria-hidden="true"></span>
+                <span class="sg-library-hero__orb sg-library-hero__orb--two" aria-hidden="true"></span>
+            </div>
+
             <!-- Quick start -->
-            <div class="bg-white/80 dark:bg-[#0A0A0A]/80 backdrop-blur-md p-3 sm:p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-white/5 mb-4 transition-colors duration-300 glass-header">
-                <div class="w-full max-w-[1100px] mx-auto">
-                    <p
-                        id="ui-preset-title"
-                        class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3 px-1 text-center sm:text-left"
-                    >
-                        ⚡ Rychlý start
-                    </p>
+            <div class="sg-quick-start">
+                <div class="sg-quick-start__heading">
+                    <div>
+                        <p id="ui-preset-title">Rychlý start</p>
+                        <span id="quick-start-hint">Začni podle svého cíle.</span>
+                    </div>
+                    <span class="sg-quick-start__mark" aria-hidden="true">✦</span>
+                </div>
+                <div class="sg-quick-start__options">
+                    <button id="preset-btn-sleep" type="button" onclick="loadPreset('sleep')" class="preset-btn"><span aria-hidden="true">◒</span> Spánek</button>
+                    <button id="preset-btn-strength" type="button" onclick="loadPreset('strength')" class="preset-btn"><span aria-hidden="true">↗</span> Síla</button>
+                    <button id="preset-btn-energy" type="button" onclick="loadPreset('energy')" class="preset-btn"><span aria-hidden="true">ϟ</span> Energie</button>
+                    <button id="preset-btn-focus" type="button" onclick="loadPreset('focus')" class="preset-btn"><span aria-hidden="true">⌘</span> Focus</button>
+                    <button id="preset-btn-health" type="button" onclick="loadPreset('health')" class="preset-btn"><span aria-hidden="true">＋</span> Zdraví</button>
+                </div>
+            </div>
 
-                    <div class="flex sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible scrollbar-hide snap-x sm:snap-none sm:justify-center">
-                        <button
-                            id="preset-btn-sleep"
-                            type="button"
-                            onclick="loadPreset('sleep')"
-                            class="preset-btn shrink-0 snap-center whitespace-nowrap text-[11px] font-black px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-brand-500 hover:text-white transition-all active:scale-95"
-                        >
-                            💤 Spánek
-                        </button>
-                        <button
-                            id="preset-btn-strength"
-                            type="button"
-                            onclick="loadPreset('strength')"
-                            class="preset-btn shrink-0 snap-center whitespace-nowrap text-[11px] font-black px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-brand-500 hover:text-white transition-all active:scale-95"
-                        >
-                            💪 Síla
-                        </button>
-                        <button
-                            id="preset-btn-energy"
-                            type="button"
-                            onclick="loadPreset('energy')"
-                            class="preset-btn shrink-0 snap-center whitespace-nowrap text-[11px] font-black px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-brand-500 hover:text-white transition-all active:scale-95"
-                        >
-                            ⚡ Energie
-                        </button>
-                        <button
-                            id="preset-btn-focus"
-                            type="button"
-                            onclick="loadPreset('focus')"
-                            class="preset-btn shrink-0 snap-center whitespace-nowrap text-[11px] font-black px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-brand-500 hover:text-white transition-all active:scale-95"
-                        >
-                            🧠 Focus
-                        </button>
-                        <button
-                            id="preset-btn-health"
-                            type="button"
-                            onclick="loadPreset('health')"
-                            class="preset-btn shrink-0 snap-center whitespace-nowrap text-[11px] font-black px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-brand-500 hover:text-white transition-all active:scale-95"
-                        >
-                            🛡️ Zdraví
-                        </button>
+            <!-- Unified library toolbar -->
+            <div id="catalog-toolbar" class="sg-catalog-toolbar">
+                <div class="sg-toolbar-primary">
+                    <label class="sg-search-field">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path stroke-linecap="round" d="m16 16 5 5"/></svg>
+                        <input type="search" id="search-input" autocomplete="off" aria-keyshortcuts="Control+K Meta+K /" placeholder="Hledat (např. kreatin)" aria-label="Hledat v knihovně" />
+                        <kbd class="sg-search-shortcut" aria-hidden="true">Ctrl K</kbd>
+                        <button id="search-clear" type="button" hidden aria-label="Vymazat hledání" title="Vymazat hledání">×</button>
+                    </label>
+                    <label class="sg-sort-field">
+                        <span class="sr-only">Seřadit záznamy</span>
+                        <select id="sort-select" aria-label="Seřadit záznamy">
+                            <option value="recommended">Katalogové pořadí</option>
+                            <option value="az">A–Z</option>
+                        </select>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/></svg>
+                    </label>
+                </div>
+                <div class="sg-toolbar-secondary">
+                    <div class="sg-view-switch" role="group" aria-label="Typ knihovny">
+                        <button type="button" data-catalog-view="ingredients" id="ui-view-ingredients" aria-pressed="true"><span aria-hidden="true">◈</span> <span id="library-view-ingredients">Složky</span></button>
+                        <button type="button" data-catalog-view="products" id="ui-view-products" aria-pressed="false"><span aria-hidden="true">▦</span> <span id="library-view-products">Produkty</span></button>
+                    </div>
+                    <div id="brand-filters" class="sg-brand-filters hidden" role="group" aria-label="Filtrovat podle značky">
+                        <button type="button" data-brand-filter="all" id="ui-brand-all" aria-pressed="true">Všechny značky</button>
+                        <button type="button" data-brand-filter="gymbeam" aria-pressed="false">GymBeam</button>
+                        <button type="button" data-brand-filter="vilgain" aria-pressed="false">Vilgain</button>
+                    </div>
+                </div>
+                <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie">
+                    <button class="filter-btn active" data-cat="All" type="button" aria-pressed="true">Vše</button>
+                    <button class="filter-btn" data-cat="Síla" type="button" aria-pressed="false">Síla</button>
+                    <button class="filter-btn" data-cat="Zdraví" type="button" aria-pressed="false">Zdraví</button>
+                    <button class="filter-btn" data-cat="Spánek" type="button" aria-pressed="false">Spánek</button>
+                    <button class="filter-btn" data-cat="Energie" type="button" aria-pressed="false">Energie</button>
+                    <button class="filter-btn" data-cat="Nootropika" type="button" aria-pressed="false">Nootropika</button>
+                </div>
+                <div id="product-catalog-note" class="sg-product-note hidden">
+                    <div><p id="product-catalog-summary">Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.</p><p id="product-catalog-disclaimer">Nezávislý projekt. Názvy značek slouží pouze k identifikaci výrobků; Supplement Guide není s výrobci spojen ani jimi schválen.</p></div>
+                    <div class="sg-product-note__links"><a href="https://gymbeam.cz/" target="_blank" rel="noopener noreferrer">GymBeam ↗</a><a href="https://vilgain.cz/doplnky-stravy" target="_blank" rel="noopener noreferrer">Vilgain ↗</a></div>
+                    <span class="sg-product-note__count"><strong id="product-catalog-count">60</strong> <span>produktů</span></span>
+                </div>
+                <div class="sg-results-row">
+                    <p id="catalog-results-count" aria-live="polite">57 / 57 záznamů</p>
+                    <div class="sg-layout-switch" role="group" aria-label="Rozložení knihovny">
+                        <button type="button" data-catalog-layout="grid" aria-pressed="true" title="Mřížka"><span aria-hidden="true">▦</span><span id="ui-layout-grid">Mřížka</span></button>
+                        <button type="button" data-catalog-layout="list" aria-pressed="false" title="Seznam"><span aria-hidden="true">☷</span><span id="ui-layout-list">Seznam</span></button>
                     </div>
                 </div>
             </div>
 
-            <!-- Search + Filters -->
-            <div class="bg-white/80 dark:bg-[#0A0A0A]/80 backdrop-blur-md p-3 sm:p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-white/5 mb-6 sticky top-[5rem] z-40 transition-colors duration-300 glass-header">
-                <div class="w-full max-w-[1100px] mx-auto flex flex-col gap-3">
-                    <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center lg:justify-center">
-                        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto lg:min-w-[640px] lg:justify-center">
-                            <div class="relative w-full sm:flex-1 sm:min-w-[260px]">
-                                <input
-                                    type="search"
-                                    id="search-input"
-                                    autocomplete="off"
-                                    aria-keyshortcuts="Control+K Meta+K"
-                                    placeholder="🔎 Hledat doplněk..."
-                                    aria-label="Vyhledat doplněk"
-                                    class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-[#1C1C1E] border-0 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-black transition-all text-xs font-bold"
-                                />
-                                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                                </svg>
-                            </div>
-
-                            <div class="relative w-full sm:w-[220px]">
-                                <select
-                                    id="sort-select"
-                                    aria-label="Seřadit doplňky"
-                                    class="appearance-none w-full py-2.5 pl-3 pr-9 rounded-xl bg-slate-100 dark:bg-[#1C1C1E] border-0 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 transition-all text-xs font-black tracking-wide"
-                                >
-                                    <option value="recommended">⭐ Nejvhodnější</option>
-                                    <option value="az">🔠 A–Z</option>
-                                </select>
-                                <svg class="w-4 h-4 text-slate-400 absolute right-3 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                        <div class="inline-flex gap-1 rounded-xl bg-slate-100 dark:bg-[#1C1C1E] p-1">
-                            <button type="button" data-catalog-view="ingredients" id="ui-view-ingredients" class="px-3 py-2 rounded-lg text-xs font-black">Složky</button>
-                            <button type="button" data-catalog-view="products" id="ui-view-products" class="px-3 py-2 rounded-lg text-xs font-black">Produkty</button>
-                        </div>
-                        <div id="brand-filters" class="hidden flex gap-2 flex-wrap">
-                            <button type="button" data-brand-filter="all" id="ui-brand-all" class="px-3 py-1.5 rounded-lg text-xs font-bold">Všechny značky</button>
-                            <button type="button" data-brand-filter="gymbeam" class="px-3 py-1.5 rounded-lg text-xs font-bold">GymBeam</button>
-                            <button type="button" data-brand-filter="vilgain" class="px-3 py-1.5 rounded-lg text-xs font-bold">Vilgain</button>
-                        </div>
-                    </div>
-                    <div id="product-catalog-note" class="hidden rounded-xl bg-slate-50 dark:bg-white/5 px-4 py-3 text-[11px] text-slate-500"><p id="product-catalog-summary">Výběr variant z oficiálních produktových stránek.</p><div class="flex gap-3 flex-wrap mt-2"><a href="https://gymbeam.cz/" target="_blank" rel="noopener noreferrer">GymBeam · e-shop ↗</a><a href="https://vilgain.cz/doplnky-stravy" target="_blank" rel="noopener noreferrer">Vilgain · doplňky ↗</a></div><p class="mt-2"><span id="product-catalog-count">8</span> produktových záznamů v tomto výběru.</p><p id="product-catalog-disclaimer" class="mt-2 text-[10px] leading-relaxed">Nezávislý projekt. Názvy značek slouží pouze k identifikaci výrobků; Supplement Guide není s výrobci spojen ani jimi schválen.</p></div>
-                    <div id="category-filters" class="flex sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0 scrollbar-hide snap-x sm:snap-none sm:justify-center">
-                        <button class="filter-btn active shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-black shadow-md whitespace-nowrap snap-center" data-cat="All" type="button">
-                            ✨ Vše
-                        </button>
-                        <button class="filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-[#1C1C1E] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#2C2C2E] transition whitespace-nowrap snap-center" data-cat="Síla" type="button">
-                            💪 Síla
-                        </button>
-                        <button class="filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-[#1C1C1E] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#2C2C2E] transition whitespace-nowrap snap-center" data-cat="Zdraví" type="button">
-                            🛡️ Zdraví
-                        </button>
-                        <button class="filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-[#1C1C1E] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#2C2C2E] transition whitespace-nowrap snap-center" data-cat="Spánek" type="button">
-                            💤 Spánek
-                        </button>
-                        <button class="filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-[#1C1C1E] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#2C2C2E] transition whitespace-nowrap snap-center" data-cat="Energie" type="button">
-                            ⚡ Energie
-                        </button>
-                        <button class="filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-[#1C1C1E] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#2C2C2E] transition whitespace-nowrap snap-center" data-cat="Nootropika" type="button">
-                            🧠 Nootropika
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Catalog grid -->
-            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-12 relative z-10 justify-items-center"></div><div id="product-grid" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-12 relative z-10 justify-items-center"></div>
+            <div id="catalog-grid" class="sg-catalog-grid pb-12" aria-label="Knihovna ingrediencí"></div>
+            <div id="product-grid" class="sg-catalog-grid pb-12 hidden" aria-label="Knihovna produktů"></div>
         </section>
     </main>
 
@@ -688,7 +647,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="text-[10px] font-bold tracking-widest text-slate-500 dark:text-slate-400 uppercase text-center sm:text-left">
                 © 2026 <span class="text-slate-900 dark:text-white">Supplement</span><span class="text-brand-600">Guide</span>
-                <span class="text-brand-400 font-extrabold">V4.4.1</span>
+                <span class="text-brand-400 font-extrabold">V4.5.0</span>
             </div>
 
             <div class="hidden md:flex items-center gap-2 px-4 py-1.5 bg-slate-100/50 dark:bg-white/5 rounded-full border border-slate-200/50 dark:border-white/5">
@@ -770,7 +729,7 @@
                         <strong id="settings-local-label">Soukromí na prvním místě</strong>
                         <p id="settings-local-note">Nastavení se ukládá pouze v tomto prohlížeči.</p>
                     </div>
-                    <span id="settings-version" class="sg-version-pill">V4.4.1</span>
+                    <span id="settings-version" class="sg-version-pill">V4.5.0</span>
                 </div>
                 <button id="settings-reset" type="button" class="sg-reset-button">Obnovit výchozí nastavení</button>
             </div>

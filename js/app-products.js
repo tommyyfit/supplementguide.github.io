@@ -112,6 +112,45 @@
         return Number(value).toLocaleString(lang === 'cs' ? 'cs-CZ' : 'en-US', { maximumFractionDigits: 2 });
     }
 
+    function getFilteredProducts() {
+        const lang = SG.state.lang;
+        const brands = window.supplementBrands || [];
+        const products = window.supplementProducts || [];
+        const brandMap = new Map(brands.map(function (brand) { return [brand.id, brand]; }));
+        const term = SG.helpers.normalizeText(SG.state.search || '');
+        const brandFilter = SG.state.brandFilter || 'all';
+        const categoryFilter = SG.state.category || 'All';
+        let list = products.filter(function (product) {
+            if (brandFilter !== 'all' && product.brandId !== brandFilter) return false;
+            if (categoryFilter !== 'All' && product.category !== categoryFilter) return false;
+            if (!term) return true;
+            const brand = brandMap.get(product.brandId);
+            const typeLabel = product.productType === 'food'
+                ? (lang === 'cs' ? 'potravina' : 'food')
+                : product.productType === 'food_supplement'
+                    ? (lang === 'cs' ? 'doplněk stravy' : 'food supplement')
+                    : (lang === 'cs' ? 'klasifikace neověřena' : 'classification unresolved');
+            const facts = (product.facts || []).map(function (fact) {
+                return tx(fact.label, lang) + ' ' + fact.amount + ' ' + fact.unit;
+            }).join(' ');
+            const haystack = [
+                tx(product.name, lang), tx(product.name, 'cs'), tx(product.name, 'en'),
+                tx(product.variant, lang), tx(product.variant, 'cs'), tx(product.variant, 'en'),
+                brand && brand.name, product.category, typeLabel,
+                tx(product.manufacturerCategoryLabel, lang),
+                tx(product.verification && product.verification.note, lang),
+                facts
+            ].filter(Boolean).map(SG.helpers.normalizeText).join(' ');
+            return haystack.includes(term);
+        });
+        if (SG.state.sort === 'az') {
+            list = list.slice().sort(function (a, b) {
+                return tx(a.name, lang).localeCompare(tx(b.name, lang), lang);
+            });
+        }
+        return list;
+    }
+
     function renderCatalog() {
         const grid = document.getElementById('product-grid');
         if (!grid) return;
@@ -119,80 +158,109 @@
         const t = window.uiTranslations[lang];
         const brands = window.supplementBrands || [];
         const products = window.supplementProducts || [];
-        const brandMap = Object.fromEntries(brands.map(function (brand) { return [brand.id, brand]; }));
-        const term = SG.helpers.normalizeText(SG.state.search || '');
-        const filter = SG.state.brandFilter || 'all';
-        let list = products.filter(function (product) {
-            if (filter !== 'all' && product.brandId !== filter) return false;
-            const brand = brandMap[product.brandId];
-            const haystack = [
-                tx(product.name, lang), tx(product.name, 'cs'), tx(product.variant, lang),
-                brand && brand.name,
-                (product.facts || []).map(function (fact) { return tx(fact.label, lang) + ' ' + fact.amount + ' ' + fact.unit; }).join(' ')
-            ].map(SG.helpers.normalizeText).join(' ');
-            return !term || haystack.includes(term);
-        });
-        if (SG.state.sort === 'az') list = list.slice().sort(function (a, b) { return tx(a.name, lang).localeCompare(tx(b.name, lang), lang); });
+        const brandMap = new Map(brands.map(function (brand) { return [brand.id, brand]; }));
+        const list = getFilteredProducts();
         const disclaimer = document.getElementById('product-catalog-disclaimer');
         if (disclaimer) disclaimer.textContent = lang === 'cs'
             ? 'Nezávislý projekt. Názvy značek slouží pouze k identifikaci výrobků; Supplement Guide není s výrobci spojen ani jimi schválen. Právní klasifikace a soulad produktů nejsou nezávisle posouzeny.'
             : 'Independent project. Brand names are used only to identify products; Supplement Guide is not affiliated with or endorsed by the manufacturers. Product classification and legal compliance have not been independently assessed.';
         const count = document.getElementById('product-catalog-count');
-        if (count) count.innerText = String(list.length);
+        if (count) count.textContent = String(list.length);
+        if (SG.updateCatalogResults) SG.updateCatalogResults(list.length, products.length);
+
         if (!list.length) {
-            grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-10">' + SG.helpers.esc(t.notFound) + '</p>';
+            grid.innerHTML = '<div class="col-span-full">' + emptyStateMarkup(t) + '</div>';
             return;
         }
+
         grid.innerHTML = list.map(function (product) {
-            const brand = brandMap[product.brandId];
+            const brand = brandMap.get(product.brandId);
             const productId = /^[a-z0-9][a-z0-9-]{0,79}$/.test(String(product.id)) ? String(product.id) : '';
             const selection = productId ? getSelection(productId) : null;
             const sourceConflict = product.verification && product.verification.status === 'source_conflict';
             const variantConfirmed = ['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus);
-            const status = sourceConflict ? t.productSourceConflict : variantConfirmed ? t.productSourceChecked : (lang === 'cs' ? 'Varianta není přesně potvrzena' : 'Variant not precisely confirmed');
+            const status = sourceConflict
+                ? t.productSourceConflict
+                : variantConfirmed
+                    ? t.productSourceChecked
+                    : (t.productVariantPending || (lang === 'cs' ? 'Varianta nepotvrzena' : 'Variant not confirmed'));
             const typeLabel = product.productType === 'food'
-                ? (lang === 'cs' ? 'Potravina · označení výrobce' : 'Food · manufacturer label')
+                ? (t.productTypeFood || (lang === 'cs' ? 'Potravina' : 'Food'))
                 : product.productType === 'food_supplement'
-                    ? (lang === 'cs' ? 'Doplněk stravy · označení výrobce' : 'Food supplement · manufacturer label')
-                    : (lang === 'cs' ? 'Klasifikace neověřena' : 'Classification not verified');
+                    ? (t.productTypeSupplement || (lang === 'cs' ? 'Doplněk stravy' : 'Food supplement'))
+                    : (t.productTypeUnknown || (lang === 'cs' ? 'Klasifikace neověřena' : 'Classification unresolved'));
+            const categoryLabel = (t.cats && t.cats[product.category]) || product.category || '';
             const facts = (product.facts || []).map(function (fact) {
-                return '<li class="flex justify-between gap-3 text-xs"><span>' + SG.helpers.esc(tx(fact.label, lang)) + '</span><b>' +
-                    (fact.qualifier === 'minimum' ? '≥' : '') + SG.helpers.esc(fact.amount + ' ' + fact.unit) + '</b></li>';
-            }).join('');
+                return '<li><span>' + SG.helpers.esc(tx(fact.label, lang)) + '</span><strong>' +
+                    (fact.qualifier === 'minimum' ? '≥' : '') + SG.helpers.esc(formatNumber(fact.amount, lang) + ' ' + fact.unit) + '</strong></li>';
+            });
+            const factsPreview = facts.slice(0, 3).join('') || '<li class="sg-fact-empty">' + SG.helpers.esc(t.productNoFacts || (lang === 'cs' ? 'Číselné údaje nejsou uvedeny.' : 'No numeric facts listed.')) + '</li>';
+            const factsRemainder = facts.slice(3).join('');
+            const serving = tx(product.manufacturerServing && product.manufacturerServing.text, lang);
+            const manufacturerCategory = tx(product.manufacturerCategoryLabel, lang);
+            const verificationNote = tx(product.verification && product.verification.note, lang);
+            const checkedAt = product.verification && product.verification.checkedAt || '';
+            const productUrl = SG.helpers.safeExternalUrl(product.productUrl);
+            const sourceLinks = (product.sources || []).map(function (source) {
+                const url = SG.helpers.safeExternalUrl(source.url);
+                if (!url) return '';
+                return '<a href="' + SG.helpers.esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+                    SG.helpers.esc(source.publisher || source.type || (lang === 'cs' ? 'Zdroj výrobce' : 'Manufacturer source')) + ' ↗</a>';
+            }).filter(Boolean).join('');
+            const regulatoryNote = t.regulatoryNotAssessed || (lang === 'cs' ? 'Právní posouzení nebylo nezávisle provedeno.' : 'Regulatory review has not been independently assessed.');
+            const detailsLabel = t.productDetails || (lang === 'cs' ? 'Podrobnosti a zdroje' : 'Details & sources');
+            const servingLabel = t.productManufacturerServing || (lang === 'cs' ? 'Porce výrobce' : 'Manufacturer serving');
+            const officialLabel = t.productOfficialPage || (lang === 'cs' ? 'Stránka výrobce' : 'Manufacturer page');
             let action = '';
             if (selection) {
-                action = '<div class="mt-auto flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-white/5">' +
-                    '<span class="text-[10px] font-black text-brand-600 dark:text-brand-400">' + (lang === 'cs' ? 'V plánu' : 'In plan') + '</span>' +
-                    '<div class="flex items-center gap-1">' +
-                    '<button type="button" onclick="changeProductServings(\'' + productId + '\',-0.25)" aria-label="' + (lang === 'cs' ? 'Snížit množství' : 'Decrease servings') + '" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/10 font-black" ' + (selection.servings <= 0.25 ? 'disabled' : '') + '>−</button>' +
-                    '<span class="min-w-[34px] text-center text-xs font-black">' + formatNumber(selection.servings, lang) + '×</span>' +
-                    '<button type="button" onclick="changeProductServings(\'' + productId + '\',0.25)" aria-label="' + (lang === 'cs' ? 'Zvýšit množství' : 'Increase servings') + '" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/10 font-black" ' + (selection.servings >= 10 ? 'disabled' : '') + '>+</button>' +
-                    '</div></div>';
+                action = '<div class="sg-product-selection">' +
+                    '<span class="sg-plan-state"><span aria-hidden="true">✓</span> ' + SG.helpers.esc(t.inPlan || (lang === 'cs' ? 'V plánu' : 'In plan')) + '</span>' +
+                    '<div class="sg-serving-stepper">' +
+                        '<button type="button" onclick="changeProductServings(\'' + SG.helpers.esc(productId) + '\',-0.25)" aria-label="' + SG.helpers.esc(t.decreaseServing || (lang === 'cs' ? 'Snížit porci' : 'Decrease serving')) + '" ' + (selection.servings <= 0.25 ? 'disabled' : '') + '>−</button>' +
+                        '<span>' + SG.helpers.esc(formatNumber(selection.servings, lang)) + '×</span>' +
+                        '<button type="button" onclick="changeProductServings(\'' + SG.helpers.esc(productId) + '\',0.25)" aria-label="' + SG.helpers.esc(t.increaseServing || (lang === 'cs' ? 'Zvýšit porci' : 'Increase serving')) + '" ' + (selection.servings >= 10 ? 'disabled' : '') + '>+</button>' +
+                    '</div>' +
+                '</div>';
             } else if (productId) {
-                action = '<button type="button" onclick="addProductToStack(\'' + productId + '\')" class="mt-auto w-full pt-3 border-t border-slate-100 dark:border-white/5 text-xs font-black text-brand-600 dark:text-brand-400 text-left">' +
-                    (lang === 'cs' ? '+ Přidat do plánu' : '+ Add to plan') + '</button>';
+                action = '<button type="button" class="sg-add-plan-button" onclick="addProductToStack(\'' + SG.helpers.esc(productId) + '\')">' +
+                    '<span aria-hidden="true">+</span> ' + SG.helpers.esc(t.addToPlan || (lang === 'cs' ? 'Přidat do plánu' : 'Add to plan')) + '</button>';
             }
-            const productUrl = SG.helpers.safeExternalUrl(product.productUrl);
-            return '<article class="card-hover p-5 flex flex-col bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 rounded-3xl">' +
-                '<div class="flex justify-between gap-2 mb-3 flex-wrap">' +
-                    '<span class="rounded-full bg-brand-500/10 text-brand-700 px-2.5 py-1 text-[10px] font-black">' + SG.helpers.esc(brand ? brand.name : product.brandId) + '</span>' +
-                    '<span class="rounded-full bg-slate-100 dark:bg-white/5 px-2.5 py-1 text-[9px] text-slate-500 font-bold">' + SG.helpers.esc(typeLabel) + '</span>' +
+            return '<article class="sg-product-card card-hover">' +
+                '<div class="sg-product-card__top">' +
+                    '<div class="sg-product-card__labels">' +
+                        '<span class="sg-brand-pill">' + SG.helpers.esc(brand ? brand.name : product.brandId) + '</span>' +
+                        '<span class="sg-category-pill">' + SG.helpers.esc(categoryLabel) + '</span>' +
+                    '</div>' +
+                    '<span class="sg-product-status ' + (sourceConflict ? 'is-conflict' : variantConfirmed ? 'is-checked' : 'is-pending') + '">' +
+                        '<span class="sg-product-status__dot" aria-hidden="true"></span>' + SG.helpers.esc(status) +
+                    '</span>' +
                 '</div>' +
-                '<div class="text-[9px] font-bold mb-2 ' + (sourceConflict ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400') + '">' + SG.helpers.esc(status) + '</div>' +
-                '<h3 class="font-bold text-lg">' + SG.helpers.esc(tx(product.name, lang)) + '</h3>' +
-                '<p class="text-xs text-slate-500 mt-1 mb-3">' + SG.helpers.esc(tx(product.variant, lang)) + '</p>' +
-                '<div class="rounded-2xl bg-slate-50 dark:bg-white/5 p-3 mb-3">' +
-                    '<p class="text-[10px] uppercase font-black text-slate-400">' + SG.helpers.esc(t.productManufacturerServing) + '</p>' +
-                    '<p class="text-xs font-bold my-2">' + SG.helpers.esc(tx(product.manufacturerServing && product.manufacturerServing.text, lang)) + '</p>' +
-                    '<ul class="space-y-1">' + facts + '</ul>' +
+                '<div class="sg-product-card__identity">' +
+                    '<span class="sg-product-card__type">' + SG.helpers.esc(typeLabel) + '</span>' +
+                    '<h3>' + SG.helpers.esc(tx(product.name, lang)) + '</h3>' +
+                    '<p>' + SG.helpers.esc(tx(product.variant, lang)) + '</p>' +
                 '</div>' +
-                '<p class="text-[10px] text-slate-500 mb-2">' + SG.helpers.esc(t.productManufacturerCategory) + ': ' + SG.helpers.esc(tx(product.manufacturerCategoryLabel, lang)) + '</p>' +
-                '<p class="text-[9px] text-slate-400 mb-2">' + (lang === 'cs' ? 'Právní posouzení: neprovedeno' : 'Regulatory review: not assessed') + '</p>' +
-                '<p class="text-[10px] leading-relaxed text-slate-500 mb-1">' + SG.helpers.esc(tx(product.verification && product.verification.note, lang)) + '</p>' +
-                '<p class="text-[9px] text-slate-400 mb-4">' + SG.helpers.esc((lang === 'cs' ? 'Zdroj zkontrolován: ' : 'Source checked: ') + (product.verification && product.verification.checkedAt || '—')) + '</p>' +
-                '<div class="mt-auto flex justify-between gap-3 pt-2">' +
-                    (productUrl ? '<a href="' + SG.helpers.esc(productUrl) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-black text-brand-600">' + SG.helpers.esc(t.productOfficialPage) + ' ↗</a>' : '') +
-                '</div>' + action +
+                '<div class="sg-product-card__serving">' +
+                    '<div class="sg-section-label">' + SG.helpers.esc(servingLabel) + '</div>' +
+                    '<p class="sg-serving-description">' + SG.helpers.esc(serving || '—') + '</p>' +
+                    '<div class="sg-section-label sg-facts-label">' + SG.helpers.esc(t.productAmountsPerServing || (lang === 'cs' ? 'Množství na porci' : 'Amounts per serving')) + '</div>' +
+                    '<ul class="sg-product-facts">' + factsPreview + '</ul>' +
+                '</div>' +
+                '<details class="sg-product-details">' +
+                    '<summary>' + SG.helpers.esc(detailsLabel) + '</summary>' +
+                    '<div class="sg-product-details__body">' +
+                        (factsRemainder ? '<ul class="sg-product-facts sg-product-facts--extra">' + factsRemainder + '</ul>' : '') +
+                        '<div><span class="sg-section-label">' + SG.helpers.esc(t.productManufacturerCategory || (lang === 'cs' ? 'Kategorie výrobce' : 'Manufacturer category')) + '</span><p>' + SG.helpers.esc(manufacturerCategory || '—') + '</p></div>' +
+                        '<p class="sg-regulatory-note">' + SG.helpers.esc(regulatoryNote) + '</p>' +
+                        (verificationNote ? '<p>' + SG.helpers.esc(verificationNote) + '</p>' : '') +
+                        (checkedAt ? '<p class="sg-checked-date">' + SG.helpers.esc((lang === 'cs' ? 'Kontrola stránky: ' : 'Page checked: ') + checkedAt) + '</p>' : '') +
+                        (sourceLinks ? '<div class="sg-source-links">' + sourceLinks + '</div>' : '') +
+                    '</div>' +
+                '</details>' +
+                '<div class="sg-product-card__footer">' +
+                    (productUrl ? '<a class="sg-official-link" href="' + SG.helpers.esc(productUrl) + '" target="_blank" rel="noopener noreferrer">' + SG.helpers.esc(officialLabel) + ' ↗</a>' : '<span></span>') +
+                    action +
+                '</div>' +
             '</article>';
         }).join('');
     }
@@ -327,6 +395,7 @@
         getSelectedProducts: getSelectedProducts,
         getContributionTotals: getContributionTotals,
         buildWarnings: buildWarnings,
+        getFilteredProducts: getFilteredProducts,
         renderCatalog: renderCatalog,
         renderProductStack: renderProductStack,
         addToStack: addToStack,

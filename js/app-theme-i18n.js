@@ -22,6 +22,7 @@
         html.dataset.themeMode = SG.state.themeMode || (isDark ? 'dark' : 'light');
         html.dataset.uiDensity = SG.state.density || 'comfortable';
         html.dataset.fontScale = SG.state.fontScale || 'normal';
+        html.dataset.catalogLayout = SG.state.catalogLayout || 'grid';
         html.style.colorScheme = isDark ? 'dark' : 'light';
         if (document.body) document.body.classList.toggle('dark', isDark);
         const sun = document.getElementById('theme-icon-sun');
@@ -113,9 +114,23 @@
         setText('ui-view-products', t.viewProducts);
         setText('ui-brand-all', t.brandAll);
         setText('product-catalog-summary', t.productCatalogNote);
+        setText('library-eyebrow', t.libraryEyebrow);
+        setText('library-title', t.libraryTitle);
+        setText('library-description', t.libraryDescription);
+        setText('library-ingredients-label', t.libraryIngredients);
+        setText('library-products-label', t.libraryProducts);
+        setText('library-brands-label', t.libraryBrands);
+        setText('quick-start-hint', t.quickStartHint);
+        setText('ui-layout-grid', t.gridView);
+        setText('ui-layout-list', t.listView);
 
         const searchInput = document.getElementById('search-input');
-        if (searchInput) searchInput.placeholder = '🔎 ' + t.searchPlaceholder;
+        if (searchInput) {
+            searchInput.placeholder = '🔎 ' + t.searchPlaceholder;
+            searchInput.setAttribute('aria-label', t.librarySearchLabel || t.searchPlaceholder);
+        }
+        const searchClear = document.getElementById('search-clear');
+        if (searchClear) { searchClear.setAttribute('aria-label', t.clearSearch || 'Clear search'); searchClear.title = t.clearSearch || 'Clear search'; }
 
         const sortSelect = document.getElementById('sort-select');
         if (sortSelect) {
