@@ -1,13 +1,13 @@
-const APP_VERSION = '4.4.0';
+const APP_VERSION = '4.4.1';
 const CACHE_PREFIX = 'supplement-guide-shell-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const APP_SHELL = [
     './index.html', './manifest.webmanifest', './icons/icon.svg',
-    './tailwind.css', './style.css', './translations.js', './supplements.js',
+    './tailwind.css', './style.css', './ui-v441.css', './translations.js', './supplements.js',
     './brands.js', './products.js', './regulatory-rules.js', './updates.js',
     './script.js', './js/app-entry.js', './js/app-pwa.js', './js/app-core.js',
     './js/app-helpers.js', './js/app-dialogs.js', './js/app-storage.js',
-    './js/app-actions.js', './js/app-theme-i18n.js', './js/app-render.js',
+    './js/app-actions.js', './js/app-theme-i18n.js', './js/app-settings.js', './js/app-render.js',
     './js/app-analysis.js', './js/app-regulatory.js', './js/app-products.js',
     './js/app-modal.js', './js/app-compare.js', './js/app-export.js',
     './js/app-mobile.js', './js/app-boot.js'

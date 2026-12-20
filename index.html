@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Supplement Guide V4.4.0 | Personal supplement reference</title>
+    <title>Supplement Guide V4.4.1 | Personal supplement reference</title>
     <meta name="description" content="Organize supplement references, compare entries and export a personal stack. Informational tool, not medical advice." />
     <meta name="author" content="tommyyfit" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -12,9 +12,9 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/icon.svg" />
-    <meta name="theme-color" content="#2F6D54" />
+    <meta name="theme-color" content="#347653" />
     <meta name="color-scheme" content="light dark" />
-    <meta property="og:title" content="Supplement Guide V4.4.0" />
+    <meta property="og:title" content="Supplement Guide V4.4.1" />
     <meta property="og:description" content="Organize supplement references, compare entries and export a personal stack. Informational tool, not medical advice." />
     <meta property="og:type" content="website" />
 
@@ -22,19 +22,26 @@
 
     <link rel="stylesheet" href="tailwind.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ui-v441.css" />
 
     <script>
         (function () {
-            let isDark = false;
+            var isDark = false;
             try {
-                const savedTheme = window.localStorage.getItem('darkMode');
-                isDark = savedTheme === null
-                    ? !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
-                    : savedTheme === 'true';
+                var mode = window.localStorage.getItem('themeMode');
+                if (mode === 'dark' || mode === 'light') isDark = mode === 'dark';
+                else if (mode === 'system') isDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                else {
+                    var legacy = window.localStorage.getItem('darkMode');
+                    isDark = legacy === null
+                        ? !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+                        : legacy === 'true';
+                }
             } catch (error) {
                 isDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
             }
             document.documentElement.classList.toggle('dark', isDark);
+            document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
             window.__SG_DARK__ = isDark;
             document.addEventListener('DOMContentLoaded', function () {
                 document.body.classList.toggle('dark', isDark);
@@ -87,7 +94,7 @@
                     <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                         Supplement<span class="text-brand-600">Guide</span>
                         <span class="ml-1.5 text-[10px] font-extrabold bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-1.5 py-0.5 rounded-md border border-brand-200 dark:border-brand-800 align-middle">
-                            V4.4.0
+                            V4.4.1
                         </span>
                     </h1>
                     <p class="text-[10px] font-semibold tracking-wide text-slate-400 dark:text-slate-500 uppercase">
@@ -144,6 +151,15 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span class="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white dark:border-[#0A0A0A]" aria-hidden="true"></span>
+                </button>
+
+                <!-- Settings -->
+                <button id="settings-toggle" type="button" class="sg-icon-button" aria-label="Otevřít nastavení" aria-haspopup="dialog" aria-controls="settings-dialog" aria-expanded="false" title="Nastavení">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.78.62l-.05.07h-3.4l-.05-.08a1.7 1.7 0 0 0-1.62-.82 1.7 1.7 0 0 0-.78.2l-.08.04-2.94-1.7.02-.09a1.7 1.7 0 0 0-.62-1.78l-.07-.05v-3.4l.08-.05a1.7 1.7 0 0 0 .82-1.62 1.7 1.7 0 0 0-.2-.78l-.04-.08 1.7-2.94.09.02a1.7 1.7 0 0 0 1.78-.62l.05-.07h3.4l.05.08a1.7 1.7 0 0 0 1.62.82 1.7 1.7 0 0 0 .78-.2l.08-.04 2.94 1.7-.02.09a1.7 1.7 0 0 0 .62 1.78l.07.05v3.4z"></path>
+                    </svg>
+                    <span class="sr-only">Nastavení</span>
                 </button>
             </div>
         </div>
@@ -672,7 +688,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="text-[10px] font-bold tracking-widest text-slate-500 dark:text-slate-400 uppercase text-center sm:text-left">
                 © 2026 <span class="text-slate-900 dark:text-white">Supplement</span><span class="text-brand-600">Guide</span>
-                <span class="text-brand-400 font-extrabold">V4.4.0</span>
+                <span class="text-brand-400 font-extrabold">V4.4.1</span>
             </div>
 
             <div class="hidden md:flex items-center gap-2 px-4 py-1.5 bg-slate-100/50 dark:bg-white/5 rounded-full border border-slate-200/50 dark:border-white/5">
@@ -703,6 +719,63 @@
     </footer>
 
     <input type="file" id="json-import-input" accept="application/json" class="hidden" />
+
+    <!-- SETTINGS -->
+    <div id="settings-dialog-backdrop" class="sg-settings-backdrop" hidden aria-hidden="true">
+        <section id="settings-dialog" class="sg-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-describedby="settings-description" tabindex="-1">
+            <header class="sg-settings-header">
+                <div class="sg-settings-heading">
+                    <span class="sg-settings-eyebrow" id="settings-eyebrow">SUPPLEMENT GUIDE</span>
+                    <h2 id="settings-title">Nastavení</h2>
+                    <p id="settings-description">Uprav si vzhled aplikace podle sebe.</p>
+                </div>
+                <button id="settings-close" type="button" class="sg-settings-close" aria-label="Zavřít nastavení" title="Zavřít">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+                </button>
+            </header>
+            <div class="sg-settings-content">
+                <section class="sg-setting-section" aria-labelledby="settings-theme-label">
+                    <div class="sg-setting-copy">
+                        <h3 id="settings-theme-label">Vzhled</h3>
+                        <p id="settings-theme-help">Vyber si světlý, tmavý nebo systémový režim.</p>
+                    </div>
+                    <div class="sg-segmented" role="group" aria-label="Barevný režim">
+                        <button type="button" data-theme-mode="system" aria-pressed="false">Systém</button>
+                        <button type="button" data-theme-mode="light" aria-pressed="false">Světlý</button>
+                        <button type="button" data-theme-mode="dark" aria-pressed="false">Tmavý</button>
+                    </div>
+                </section>
+                <section class="sg-setting-section" aria-labelledby="settings-density-label">
+                    <div class="sg-setting-copy">
+                        <h3 id="settings-density-label">Rozložení</h3>
+                        <p id="settings-density-help">Zvol si více prostoru nebo kompaktnější zobrazení.</p>
+                    </div>
+                    <div class="sg-segmented" role="group" aria-label="Hustota rozhraní">
+                        <button type="button" data-ui-density="comfortable" aria-pressed="false">Pohodlné</button>
+                        <button type="button" data-ui-density="compact" aria-pressed="false">Kompaktní</button>
+                    </div>
+                </section>
+                <section class="sg-setting-section" aria-labelledby="settings-font-label">
+                    <div class="sg-setting-copy">
+                        <h3 id="settings-font-label">Velikost textu</h3>
+                        <p id="settings-font-help">Uprav čitelnost textu v celé aplikaci.</p>
+                    </div>
+                    <div class="sg-segmented" role="group" aria-label="Velikost textu">
+                        <button type="button" data-font-scale="normal" aria-pressed="false">Standardní</button>
+                        <button type="button" data-font-scale="large" aria-pressed="false">Větší</button>
+                    </div>
+                </section>
+                <div class="sg-settings-footer">
+                    <div>
+                        <strong id="settings-local-label">Soukromí na prvním místě</strong>
+                        <p id="settings-local-note">Nastavení se ukládá pouze v tomto prohlížeči.</p>
+                    </div>
+                    <span id="settings-version" class="sg-version-pill">V4.4.1</span>
+                </div>
+                <button id="settings-reset" type="button" class="sg-reset-button">Obnovit výchozí nastavení</button>
+            </div>
+        </section>
+    </div>
 
     <!-- APP DIALOG -->
     <div

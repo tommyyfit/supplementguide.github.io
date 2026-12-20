@@ -10,26 +10,62 @@
         Nootropika: '🧠'
     };
 
-    function applyTheme(animate) {
-        const html = document.documentElement;
-        if (!animate) html.style.transition = 'none';
-        html.classList.toggle('dark', !!SG.state.darkMode);
-        document.body.classList.toggle('dark', !!SG.state.darkMode);
-        const sun = document.getElementById('theme-icon-sun');
-        const moon = document.getElementById('theme-icon-moon');
-        if (sun) sun.classList.toggle('hidden', !!SG.state.darkMode);
-        if (moon) moon.classList.toggle('hidden', !SG.state.darkMode);
-        if (!animate) {
-            void html.offsetHeight;
-            html.style.transition = '';
-        }
+    function resolveTheme(mode, systemPrefersDark) {
+        return mode === 'dark' || (mode === 'system' && !!systemPrefersDark);
     }
 
-    function toggleDarkMode() {
-        SG.state.darkMode = !SG.state.darkMode;
+    function applyTheme(animate) {
+        const html = document.documentElement;
+        const isDark = !!SG.state.darkMode;
+        if (!animate) html.classList.add('theme-no-transition');
+        html.classList.toggle('dark', isDark);
+        html.dataset.themeMode = SG.state.themeMode || (isDark ? 'dark' : 'light');
+        html.dataset.uiDensity = SG.state.density || 'comfortable';
+        html.dataset.fontScale = SG.state.fontScale || 'normal';
+        html.style.colorScheme = isDark ? 'dark' : 'light';
+        if (document.body) document.body.classList.toggle('dark', isDark);
+        const sun = document.getElementById('theme-icon-sun');
+        const moon = document.getElementById('theme-icon-moon');
+        if (sun) sun.classList.toggle('hidden', isDark);
+        if (moon) moon.classList.toggle('hidden', !isDark);
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            const label = SG.state.lang === 'en'
+                ? (isDark ? 'Switch to light mode' : 'Switch to dark mode')
+                : (isDark ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim');
+            themeToggle.setAttribute('aria-label', label);
+            themeToggle.title = label;
+        }
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute('content', isDark ? '#101813' : '#f5f8f5');
+        if (!animate) requestAnimationFrame(function () { html.classList.remove('theme-no-transition'); });
+        if (SG.settings && SG.settings.refresh) SG.settings.refresh();
+    }
+
+    function setThemeMode(mode) {
+        if (!['system', 'light', 'dark'].includes(mode)) return false;
+        SG.state.themeMode = mode;
+        SG.state.darkMode = resolveTheme(mode, !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
+        SG.safeStorage.set('themeMode', mode);
         SG.safeStorage.set('darkMode', String(SG.state.darkMode));
         SG.saveState();
         applyTheme(true);
+        return true;
+    }
+
+    function toggleDarkMode() {
+        setThemeMode(SG.state.darkMode ? 'light' : 'dark');
+    }
+
+    const systemTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    if (systemTheme) {
+        const handleSystemThemeChange = function (event) {
+            if (SG.state.themeMode !== 'system') return;
+            SG.state.darkMode = !!event.matches;
+            applyTheme(true);
+        };
+        if (systemTheme.addEventListener) systemTheme.addEventListener('change', handleSystemThemeChange);
+        else if (systemTheme.addListener) systemTheme.addListener(handleSystemThemeChange);
     }
 
     function updateLanguageUI() {
@@ -77,11 +113,6 @@
         setText('ui-view-products', t.viewProducts);
         setText('ui-brand-all', t.brandAll);
         setText('product-catalog-summary', t.productCatalogNote);
-        setText('ui-anytime', t.anytime);
-        setText('ui-view-ingredients', t.viewIngredients);
-        setText('ui-view-products', t.viewProducts);
-        setText('ui-brand-all', t.brandAll);
-        setText('product-catalog-summary', t.productCatalogNote);
 
         const searchInput = document.getElementById('search-input');
         if (searchInput) searchInput.placeholder = '🔎 ' + t.searchPlaceholder;
@@ -111,6 +142,7 @@
             const icon = categoryIcons[key] ? categoryIcons[key] + ' ' : '';
             btn.innerText = icon + t.cats[key];
         });
+        if (SG.settings && SG.settings.refresh) SG.settings.refresh();
         if (SG.pwa && SG.pwa.refreshUI) SG.pwa.refreshUI();
     }
 
@@ -126,7 +158,9 @@
         SG.helpers.showToast(SG.state.lang === 'cs' ? 'Jazyk: Čeština' : 'Language: English');
     }
 
+    SG.resolveTheme = resolveTheme;
     SG.applyTheme = applyTheme;
+    SG.setThemeMode = setThemeMode;
     SG.toggleDarkMode = toggleDarkMode;
     SG.updateLanguageUI = updateLanguageUI;
     SG.toggleLanguage = toggleLanguage;
