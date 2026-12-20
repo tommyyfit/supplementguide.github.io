@@ -18,7 +18,7 @@ jobs:
       - name: Create source archive
         shell: bash
         run: |
-          git archive --format=zip --output=Supplement-Guide-V4.5.0.zip "${GITHUB_SHA}^"
+          git archive --format=zip --output=Supplement-Guide-V4.5.0.zip 1d1131156bb3296aa73ee2928d0e5c7b5c8654d5
       - uses: actions/upload-artifact@v4
         with:
           name: Supplement-Guide-V4.5.0
