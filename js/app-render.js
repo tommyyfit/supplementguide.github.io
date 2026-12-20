@@ -31,6 +31,7 @@
                 .concat((item.benefits && item.benefits.en) || [])
                 .concat(item.contains || [])
                 .concat(item.category)
+                .concat((window.uiTranslations[lang].cats || {})[item.category])
                 .filter(Boolean)
                 .map(SG.helpers.normalizeText)
                 .join(' ');
@@ -69,7 +70,6 @@
         const searchInput = document.getElementById('search-input');
         const clearButton = document.getElementById('search-clear');
         if (clearButton) clearButton.hidden = !(searchInput && searchInput.value);
-        if (searchInput && searchInput.value !== (SG.state.search || '')) searchInput.value = SG.state.search || '';
 
         const ingredientCount = document.getElementById('library-ingredient-count');
         const productCount = document.getElementById('library-product-count');

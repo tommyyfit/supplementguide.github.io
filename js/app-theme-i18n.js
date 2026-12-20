@@ -115,6 +115,7 @@
         setText('library-view-products', t.viewProducts);
         setText('ui-brand-all', t.brandAll);
         setText('product-catalog-summary', t.productCatalogNote);
+        setText('product-catalog-count-label', t.libraryProducts);
         setText('library-eyebrow', t.libraryEyebrow);
         setText('library-title', t.libraryTitle);
         setText('library-description', t.libraryDescription);

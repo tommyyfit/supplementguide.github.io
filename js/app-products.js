@@ -136,7 +136,7 @@
             const haystack = [
                 tx(product.name, lang), tx(product.name, 'cs'), tx(product.name, 'en'),
                 tx(product.variant, lang), tx(product.variant, 'cs'), tx(product.variant, 'en'),
-                brand && brand.name, product.category, typeLabel,
+                brand && brand.name, product.category, (window.uiTranslations[lang].cats || {})[product.category], typeLabel,
                 tx(product.manufacturerCategoryLabel, lang),
                 tx(product.verification && product.verification.note, lang),
                 facts
