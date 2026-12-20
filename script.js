@@ -28,7 +28,7 @@
         if (index >= modules.length) return;
         const path = modules[index++];
         const script = document.createElement('script');
-        script.src = new URL(path + '?v=4.4.0', baseUrl).href;
+        script.src = new URL(path + '?v=4.5.0', baseUrl).href;
         script.async = false;
         script.onload = loadNext;
         script.onerror = function () {

@@ -16,23 +16,14 @@
         });
     }
 
-    function renderCatalog() {
-        if (SG.state.catalogView === 'products') { const g=document.getElementById('catalog-grid'),p=document.getElementById('product-grid'),c=document.getElementById('category-filters'),b=document.getElementById('brand-filters'),n=document.getElementById('product-catalog-note'); if(g)g.classList.add('hidden'); if(p)p.classList.remove('hidden'); if(c)c.classList.add('hidden'); if(b)b.classList.remove('hidden'); if(n)n.classList.remove('hidden'); document.querySelectorAll('[data-catalog-view]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.catalogView==='products'?'true':'false')); if(SG.products)SG.products.renderCatalog(); return; }
-        const productGrid = document.getElementById('product-grid'); if (productGrid) productGrid.classList.add('hidden');
-        const categoryFilters = document.getElementById('category-filters'); if (categoryFilters) categoryFilters.classList.remove('hidden');
-        const brandFilters = document.getElementById('brand-filters'); if (brandFilters) brandFilters.classList.add('hidden');
-        const productNote = document.getElementById('product-catalog-note'); if (productNote) productNote.classList.add('hidden');
-        const grid = SG.dom.grid || document.getElementById('catalog-grid');
-        if (!grid || !window.supplements || !window.uiTranslations) return;
+    function getFilteredIngredients() {
         const lang = SG.state.lang;
-        const t = window.uiTranslations[lang];
-        const categoryLabels = t.cats || {};
         const term = SG.helpers.normalizeText(SG.state.search || '');
-        const filtered = sortItems(window.supplements.filter(function (item) {
-            const categoryOk = SG.state.category === 'All' || item.category === SG.state.category;
-            if (!categoryOk) return false;
+        const category = SG.state.category || 'All';
+        const filtered = (window.supplements || []).filter(function (item) {
+            if (category !== 'All' && item.category !== category) return false;
             if (!term) return true;
-            const hay = []
+            const haystack = []
                 .concat([item.name && item.name[lang], item.name && item.name.cs, item.name && item.name.en])
                 .concat([item.description && item.description[lang], item.description && item.description.cs, item.description && item.description.en])
                 .concat((item.benefits && item.benefits[lang]) || [])
@@ -40,44 +31,174 @@
                 .concat((item.benefits && item.benefits.en) || [])
                 .concat(item.contains || [])
                 .concat(item.category)
+                .concat((((window.uiTranslations || {})[lang] || {}).cats || {})[item.category])
                 .filter(Boolean)
                 .map(SG.helpers.normalizeText)
                 .join(' ');
-            return hay.indexOf(term) > -1;
-        }));
+            return haystack.includes(term);
+        });
+        return sortItems(filtered);
+    }
+
+    function getLibraryCategories() {
+        const source = SG.state.catalogView === 'products'
+            ? (window.supplementProducts || [])
+            : (window.supplements || []);
+        return Array.from(new Set(source.map(function (item) {
+            return String(item && item.category || '').trim();
+        }).filter(Boolean)));
+    }
+
+    function renderCategoryFilters() {
+        const container = document.getElementById('category-filters');
+        if (!container) return;
+        const lang = SG.state.lang;
+        const t = (window.uiTranslations || {})[lang] || {};
+        const labels = Object.assign({}, t.cats || {}, t.productCats || {});
+        const categories = getLibraryCategories();
+        if (SG.state.category !== 'All' && !categories.includes(SG.state.category)) {
+            SG.state.category = 'All';
+        }
+        const entries = [{ value: 'All', label: (t.cats && t.cats.All) || (lang === 'cs' ? 'Vše' : 'All') }]
+            .concat(categories.map(function (category) {
+                return { value: category, label: labels[category] || category };
+            }));
+        const signature = JSON.stringify(entries);
+        if (container.dataset.categorySignature !== signature) {
+            container.innerHTML = entries.map(function (entry) {
+                return '<button type="button" class="filter-btn" data-cat="' + SG.helpers.esc(entry.value) +
+                    '" aria-pressed="' + String(SG.state.category === entry.value) + '">' +
+                    SG.helpers.esc(entry.label) + '</button>';
+            }).join('');
+            container.dataset.categorySignature = signature;
+        }
+        container.querySelectorAll('[data-cat]').forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.dataset.cat === SG.state.category));
+        });
+    }
+
+    function updateLibraryChrome() {
+        const lang = SG.state.lang;
+        const isProducts = SG.state.catalogView === 'products';
+        const layout = SG.state.catalogLayout === 'list' ? 'list' : 'grid';
+        const root = document.documentElement;
+        if (root) root.dataset.catalogLayout = layout;
+
+        const categoryFilters = document.getElementById('category-filters');
+        const brandFilters = document.getElementById('brand-filters');
+        const productNote = document.getElementById('product-catalog-note');
+        if (categoryFilters) {
+            categoryFilters.classList.remove('hidden');
+            renderCategoryFilters();
+        }
+        if (brandFilters) brandFilters.classList.toggle('hidden', !isProducts);
+        if (productNote) productNote.classList.toggle('hidden', !isProducts);
+
+        document.querySelectorAll('[data-catalog-view]').forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.dataset.catalogView === SG.state.catalogView));
+        });
+        document.querySelectorAll('[data-catalog-layout]').forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.dataset.catalogLayout === layout));
+        });
+        document.querySelectorAll('[data-brand-filter]').forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.dataset.brandFilter === (SG.state.brandFilter || 'all')));
+        });
+        document.querySelectorAll('[data-cat]').forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.dataset.cat === (SG.state.category || 'All')));
+        });
+
+        const searchInput = document.getElementById('search-input');
+        const clearButton = document.getElementById('search-clear');
+        if (clearButton) clearButton.hidden = !(searchInput && searchInput.value);
+
+        const ingredientCount = document.getElementById('library-ingredient-count');
+        const productCount = document.getElementById('library-product-count');
+        const brandCount = document.getElementById('library-brand-count');
+        if (ingredientCount) ingredientCount.textContent = String((window.supplements || []).length);
+        if (productCount) productCount.textContent = String((window.supplementProducts || []).length);
+        if (brandCount) brandCount.textContent = String((window.supplementBrands || []).length);
+    }
+
+    function updateCatalogResults(count, total) {
+        const lang = SG.state.lang;
+        const result = document.getElementById('catalog-results-count');
+        if (result) {
+            const label = lang === 'cs' ? 'záznamů' : 'records';
+            result.textContent = count + ' / ' + total + ' ' + label;
+        }
+    }
+
+    function emptyStateMarkup(t) {
+        const title = t.libraryEmptyTitle || t.notFound;
+        const description = t.libraryEmptyDescription || (SG.state.lang === 'cs'
+            ? 'Zkus změnit hledaný výraz nebo upravit filtry.'
+            : 'Try another search or adjust your filters.');
+        const reset = t.libraryResetFilters || (SG.state.lang === 'cs' ? 'Vymazat filtry' : 'Clear filters');
+        return '<div class="sg-empty-state">' +
+            '<span class="sg-empty-state__icon" aria-hidden="true">⌕</span>' +
+            '<h3>' + SG.helpers.esc(title) + '</h3>' +
+            '<p>' + SG.helpers.esc(description) + '</p>' +
+            '<button type="button" class="sg-secondary-button" data-reset-library-filters>' + SG.helpers.esc(reset) + '</button>' +
+        '</div>';
+    }
+
+    function renderCatalog() {
+        updateLibraryChrome();
+        const grid = document.getElementById('catalog-grid');
+        const productGrid = document.getElementById('product-grid');
+        const isProducts = SG.state.catalogView === 'products';
+        if (grid) grid.classList.toggle('hidden', isProducts);
+        if (productGrid) productGrid.classList.toggle('hidden', !isProducts);
+        if (isProducts) {
+            if (SG.products) SG.products.renderCatalog();
+            return;
+        }
+        if (!grid || !window.supplements || !window.uiTranslations) return;
+        const lang = SG.state.lang;
+        const t = window.uiTranslations[lang];
+        const categoryLabels = t.cats || {};
+        const filtered = getFilteredIngredients();
+        updateCatalogResults(filtered.length, (window.supplements || []).length);
 
         if (!filtered.length) {
-            grid.innerHTML = '<div class="col-span-full text-center text-slate-400 py-10 opacity-60 text-sm">' + SG.helpers.esc(t.notFound) + '</div>';
+            grid.innerHTML = emptyStateMarkup(t);
             return;
         }
 
         grid.innerHTML = filtered.map(function (item) {
-            const active = (SG.state.stack || []).includes(item.id);
-            const inCompare = (SG.state.compareList || []).includes(item.id);
+            const id = Number(item.id);
+            const active = (SG.state.stack || []).includes(id);
+            const inCompare = (SG.state.compareList || []).includes(id);
             const nameText = (item.name && (item.name[lang] || item.name.cs)) || '';
-            const descText = item.reviewStatus === 'reviewed' ? ((item.description && (item.description[lang] || item.description.cs)) || '') : t.legacyPendingDescription;
+            const descText = item.reviewStatus === 'reviewed'
+                ? ((item.description && (item.description[lang] || item.description.cs)) || '')
+                : t.legacyPendingDescription;
             const category = categoryLabels[item.category] || item.category || '';
-            const subtleMeta = item.reviewStatus === 'reviewed' ? t.reviewedShort : t.reviewPendingShort;
-            return '' +
-                '<div class="card-hover p-5 flex flex-col relative card-fade-in bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 rounded-3xl" onclick="openModal(' + item.id + ')">' +
-                    '<div class="absolute top-4 right-4 flex items-center gap-2 z-10">' +
-                        (inCompare ? '<span class="text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20">VS</span>' : '') +
+            const statusText = item.reviewStatus === 'reviewed' ? t.reviewedShort : t.reviewPendingShort;
+            const detailLabel = t.detail || (lang === 'cs' ? 'Detail' : 'Details');
+            const compareLabel = t.compareBtn || (lang === 'cs' ? 'Porovnat' : 'Compare');
+            const addLabel = active ? (t.removeStack || 'Remove from plan') : (t.addStack || 'Add to plan');
+            return '<article class="sg-ingredient-card card-hover">' +
+                '<button type="button" class="sg-ingredient-card__main" onclick="openModal(' + id + ')" aria-label="' +
+                    SG.helpers.esc((lang === 'cs' ? 'Otevřít detail: ' : 'Open details: ') + nameText) + '">' +
+                    '<div class="sg-card-topline">' +
+                        '<span class="sg-ingredient-icon icon-bg-' + SG.helpers.esc(item.category || 'default') + '">' + SG.helpers.esc(item.icon || '◈') + '</span>' +
+                        '<span class="sg-category-pill">' + SG.helpers.esc(category) + '</span>' +
                     '</div>' +
-                    '<div class="flex justify-between items-start mb-3 pr-14">' +
-                        '<div class="w-12 h-12 flex items-center justify-center rounded-2xl text-2xl icon-bg-' + item.category + '">' + (item.icon || '') + '</div>' +
-                        '<span class="cat-badge-' + item.category + '">' + SG.helpers.esc(category) + '</span>' +
+                    '<span class="sg-ingredient-card__name">' + SG.helpers.esc(nameText) + '</span>' +
+                    '<span class="sg-ingredient-card__description">' + SG.helpers.esc(descText) + '</span>' +
+                    '<span class="sg-review-state ' + (item.reviewStatus === 'reviewed' ? 'is-reviewed' : 'is-pending') + '">' +
+                        '<span class="sg-review-state__dot" aria-hidden="true"></span>' + SG.helpers.esc(statusText) +
+                    '</span>' +
+                '</button>' +
+                '<div class="sg-ingredient-card__footer">' +
+                    '<button type="button" class="sg-text-button" onclick="openModal(' + id + ')">' + SG.helpers.esc(detailLabel) + '</button>' +
+                    '<div class="sg-card-actions">' +
+                        '<button type="button" class="sg-icon-action ' + (inCompare ? 'is-active' : '') + '" onclick="toggleCompare(' + id + ')" aria-label="' + SG.helpers.esc(compareLabel) + '" aria-pressed="' + String(inCompare) + '" title="' + SG.helpers.esc(compareLabel) + '">⇄</button>' +
+                        '<button type="button" class="sg-icon-action sg-icon-action--primary ' + (active ? 'is-active' : '') + '" onclick="toggleItem(' + id + ')" aria-label="' + SG.helpers.esc(addLabel) + '" aria-pressed="' + String(active) + '" title="' + SG.helpers.esc(addLabel) + '">' + (active ? '✓' : '+') + '</button>' +
                     '</div>' +
-                    '<h3 class="font-bold text-slate-900 dark:text-white text-lg mb-1 leading-tight tracking-tight">' + SG.helpers.esc(nameText) + '</h3>' +
-                    '<p class="text-sm text-slate-500 dark:text-slate-400 mb-3 line-clamp-2 font-medium">' + SG.helpers.esc(descText) + '</p>' +
-                    (subtleMeta ? '<div class="mb-3 text-[10px] font-bold tracking-wide text-slate-400 dark:text-slate-500">' + SG.helpers.esc(subtleMeta) + '</div>' : '<div class="mb-1"></div>') +
-                    '<div class="mt-auto pt-4 border-t border-slate-50 dark:border-white/5 flex justify-between items-center gap-3">' +
-                        '<button type="button" onclick="event.stopPropagation();openModal(' + item.id + ')" class="text-xs font-black text-slate-400 hover:text-brand-500 uppercase tracking-widest transition">' + SG.helpers.esc(t.detail || 'Details') + '</button>' +
-                        '<div class="flex items-center gap-2">' +
-                            '<button type="button" onclick="event.stopPropagation();toggleCompare(' + item.id + ')" class="w-10 h-10 rounded-full flex items-center justify-center transition-all font-bold ' + (inCompare ? 'bg-brand-500 text-white shadow-lg shadow-brand-500/25' : 'bg-slate-100 dark:bg-white/10 text-slate-400 hover:text-brand-500') + '" title="' + SG.helpers.esc(t.compareBtn) + '">⇄</button>' +
-                            '<button type="button" onclick="event.stopPropagation();toggleItem(' + item.id + ')" class="w-10 h-10 rounded-full flex items-center justify-center shadow-sm transition-all font-bold ' + (active ? 'bg-green-500 text-white' : 'bg-slate-100 dark:bg-white/10 text-slate-400 hover:text-brand-500') + '">' + (active ? '✓' : '+') + '</button>' +
-                        '</div>' +
-                    '</div>' +
-                '</div>';
+                '</div>' +
+            '</article>';
         }).join('');
     }
 
@@ -112,6 +233,11 @@
             '</div>';
     }
 
+    SG.emptyCatalogState = emptyStateMarkup;
+    SG.getLibraryCategories = getLibraryCategories;
+    SG.renderCategoryFilters = renderCategoryFilters;
+    SG.getFilteredIngredients = getFilteredIngredients;
+    SG.updateCatalogResults = updateCatalogResults;
     SG.getItemPriority = getItemPriority;
     SG.sortItems = sortItems;
     SG.renderCatalog = renderCatalog;

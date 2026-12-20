@@ -24,6 +24,7 @@ test('service worker cache list contains existing first-party assets and matches
   assert.ok(assets.includes('./js/app-pwa.js'));
   assert.ok(assets.includes('./js/app-settings.js'));
   assert.ok(assets.includes('./ui-v441.css'));
+  assert.ok(assets.includes('./ui-v450.css'));
   assert.equal(new Set(assets).size, assets.length);
   for (const asset of assets) assert.ok(existsSync(new URL(asset.replace(/^\.\//,'').split('?')[0], root)), 'Missing cached asset: ' + asset);
   const workerVersion = worker.match(/const APP_VERSION = '([^']+)'/);

@@ -1,9 +1,9 @@
-const APP_VERSION = '4.4.1';
+const APP_VERSION = '4.5.0';
 const CACHE_PREFIX = 'supplement-guide-shell-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const APP_SHELL = [
     './index.html', './manifest.webmanifest', './icons/icon.svg',
-    './tailwind.css', './style.css', './ui-v441.css', './translations.js', './supplements.js',
+    './tailwind.css', './style.css', './ui-v441.css', './ui-v450.css', './translations.js', './supplements.js',
     './brands.js', './products.js', './regulatory-rules.js', './updates.js',
     './script.js', './js/app-entry.js', './js/app-pwa.js', './js/app-core.js',
     './js/app-helpers.js', './js/app-dialogs.js', './js/app-storage.js',

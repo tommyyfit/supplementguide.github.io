@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        VERSION: '4.4.1',
+        VERSION: '4.5.0',
         STATE_KEY: 'supplementGuideStateV43',
         LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
         SAVED_KEY: 'supplement_saved_stacks_v43',
@@ -47,6 +47,7 @@
         darkMode: initialThemeMode === 'system' ? prefersDarkMode : initialThemeMode === 'dark',
         density: 'comfortable',
         fontScale: 'normal',
+        catalogLayout: 'grid',
         lang: 'cs',
         savedStacks: Object.create(null),
         compareList: []
@@ -82,7 +83,7 @@
         try {
             const parsed = JSON.parse(raw);
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
-            ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter','themeMode','density','fontScale'].forEach(function (key) {
+            ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter','themeMode','density','fontScale','catalogLayout'].forEach(function (key) {
                 if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
             });
             if (!Object.prototype.hasOwnProperty.call(parsed, 'themeMode') && typeof parsed.darkMode === 'boolean') {
@@ -141,6 +142,7 @@
             : SG.state.themeMode === 'dark';
         SG.state.density = ['comfortable', 'compact'].includes(SG.state.density) ? SG.state.density : 'comfortable';
         SG.state.fontScale = ['normal', 'large'].includes(SG.state.fontScale) ? SG.state.fontScale : 'normal';
+        SG.state.catalogLayout = ['grid', 'list'].includes(SG.state.catalogLayout) ? SG.state.catalogLayout : 'grid';
         SG.state.search = '';
         SG.state.category = 'All';
         SG.state.sort = ['recommended','az'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
