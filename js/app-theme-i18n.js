@@ -23,6 +23,7 @@
         html.dataset.uiDensity = SG.state.density || 'comfortable';
         html.dataset.fontScale = SG.state.fontScale || 'normal';
         html.dataset.catalogLayout = SG.state.catalogLayout || 'grid';
+        html.dataset.catalogLayout = SG.state.catalogLayout || 'grid';
         html.style.colorScheme = isDark ? 'dark' : 'light';
         if (document.body) document.body.classList.toggle('dark', isDark);
         const sun = document.getElementById('theme-icon-sun');
@@ -110,8 +111,8 @@
         setText('ui-post', t.postWorkout);
         setText('ui-evening', t.evening);
         setText('ui-anytime', t.anytime);
-        setText('ui-view-ingredients', t.viewIngredients);
-        setText('ui-view-products', t.viewProducts);
+        setText('library-view-ingredients', t.viewIngredients);
+        setText('library-view-products', t.viewProducts);
         setText('ui-brand-all', t.brandAll);
         setText('product-catalog-summary', t.productCatalogNote);
         setText('library-eyebrow', t.libraryEyebrow);

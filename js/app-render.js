@@ -193,6 +193,7 @@
             '</div>';
     }
 
+    SG.emptyCatalogState = emptyStateMarkup;
     SG.getFilteredIngredients = getFilteredIngredients;
     SG.updateCatalogResults = updateCatalogResults;
     SG.getItemPriority = getItemPriority;

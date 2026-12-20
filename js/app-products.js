@@ -169,7 +169,7 @@
         if (SG.updateCatalogResults) SG.updateCatalogResults(list.length, products.length);
 
         if (!list.length) {
-            grid.innerHTML = '<div class="col-span-full">' + emptyStateMarkup(t) + '</div>';
+            grid.innerHTML = '<div class="col-span-full">' + (SG.emptyCatalogState ? SG.emptyCatalogState(t) : '<p class="sg-empty-state">' + SG.helpers.esc(t.notFound) + '</p>') + '</div>';
             return;
         }
 
