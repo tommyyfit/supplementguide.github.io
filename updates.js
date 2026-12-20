@@ -4,6 +4,37 @@
 
 const changeLogData = [
     {
+        version: "4.5.0",
+        date: "2026-12-20",
+        title: "V4.5.0 — Library Experience Redesign",
+        badge: "LIBRARY",
+        description: "A full interface pass focused on making the ingredient and product libraries easier to explore, understand and use.",
+        changes: [
+            { type: "design", icon: "▦", title: "A More Professional Library", items: [
+                "Introduced a clear library header with live ingredient, product and brand counts.",
+                "Moved the personal stack to the right on desktop so the library becomes the primary workspace.",
+                "Refined the page hierarchy, card system, surfaces, spacing and responsive behavior in both light and dark themes."
+            ]},
+            { type: "new", icon: "⌕", title: "Better Discovery & Navigation", items: [
+                "Unified search, sorting, category filters, brand filters and ingredient/product switching.",
+                "Added persistent Grid and List layouts, clear-search and reset-filter actions.",
+                "Product filtering now supports category, brand and broader search across variant, facts and manufacturer notes.",
+                "Added the / keyboard shortcut alongside Ctrl/Cmd + K."
+            ]},
+            { type: "design", icon: "◈", title: "Cleaner, More Useful Cards", items: [
+                "Rebuilt ingredient cards with clear review status and accessible detail, compare and plan actions.",
+                "Simplified product cards around manufacturer serving information and key facts.",
+                "Moved provenance, source notes, manufacturer classification and regulatory caveats into expandable details.",
+                "Kept unresolved variants and source conflicts visible; no new scientific or legal verification claims were introduced."
+            ]},
+            { type: "fix", icon: "♿", title: "Accessibility & Preservation", items: [
+                "Added accessible pressed states, clearer focus styles and keyboard-friendly controls.",
+                "Preserved the existing 57 ingredient records, 60 product records, stack data, saved profiles, import/export and share links.",
+                "Added the new visual stylesheet to the offline PWA application shell."
+            ]}
+        ]
+    },
+    {
         version: "4.4.1",
         date: "2026-12-20",
         title: "V4.4.1 — Interface, Themes & Personal Settings",

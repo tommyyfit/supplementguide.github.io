@@ -1,5 +1,17 @@
 # Supplement Guide
 
+## V4.5.0 — Library Experience Redesign
+
+- Rebuilds the library workspace with a clearer hierarchy, a dedicated catalogue hero and live inventory counts.
+- Moves the personal stack to the right on desktop so the reference library is the primary workspace.
+- Unifies search, sort, category, brand and ingredient/product navigation in one toolbar.
+- Adds a persistent grid/list layout preference and clear-search/reset-filter controls.
+- Redesigns ingredient cards for clearer review status and accessible actions; keeps legacy claims visibly pending review.
+- Reworks product cards to show manufacturer serving facts first and move source notes, manufacturer classification and regulatory caveats into expandable details.
+- Adds product category filtering and broader search across product, variant, brand, manufacturer classification and source notes.
+- Preserves existing supplement/product records, evidence fields, stack IDs, exports, share links and browser-local storage.
+
+
 A lightweight, privacy-first supplement and nutrition reference. The existing ingredient catalogue and personal ingredient stack remain the foundation. The product catalogue is a separate, source-aware layer.
 
 ## V4.4.1 interface and personalization update
