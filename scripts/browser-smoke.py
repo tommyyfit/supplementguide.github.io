@@ -66,6 +66,13 @@ with sync_playwright() as p:
         expect(page.locator('html')).to_have_attribute('lang','cs' if locale.startswith('cs') else 'en')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'Horizontal overflow'
         page.screenshot(path=str(output / f'library-{width}.png'))
+        assert page.locator('header.glass-header').inner_text().find('V4.6.4') == -1
+        if width >= 1024:
+            page.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)")
+            expect(page.locator('#stack-return')).to_be_visible()
+            page.locator('#stack-return').click()
+            page.wait_for_function('window.scrollY < 10')
+        expect(cards.first.locator('.sg-ingredient-icon svg')).to_have_count(1)
         page.locator('#lang-toggle').click()
         page.locator('#search-input').fill('creatine')
         page.wait_for_function("document.querySelectorAll('.sg-ingredient-card').length > 0 && document.querySelectorAll('.sg-ingredient-card').length < 57")
@@ -116,10 +123,38 @@ with sync_playwright() as p:
         page.locator('#install-app-btn').click()
         expect(page.locator('#install-app-btn')).to_be_hidden()
         expect(page.locator('#settings-install-instructions')).to_be_visible()
-        page.locator('[data-theme-mode="dark"]').click()
+        page.locator('button[data-ui-density="compact"]').click()
+        expect(page.locator('html')).to_have_attribute('data-ui-density', 'compact')
+        page.locator('button[data-font-scale="large"]').click()
+        expect(page.locator('html')).to_have_attribute('data-font-scale', 'large')
+        assert page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)") >= 18
+        with page.expect_download() as full_download:
+            page.locator('#settings-backup').click()
+        full_backup = json.loads(Path(full_download.value.path()).read_text())
+        assert full_backup['backupVersion'] == 1 and full_backup['preferences']['density'] == 'compact'
+        assert 'savedStacks' in full_backup
+        page.locator('button[data-font-scale="normal"]').click()
+        page.locator('button[data-ui-density="comfortable"]').click()
+        page.locator('#json-import-input').set_input_files({'name':'full.json','mimeType':'application/json','buffer':json.dumps(full_backup).encode()})
+        expect(page.locator('#dialog-confirm')).to_be_visible()
+        page.locator('#dialog-cancel').click()
+        expect(page.locator('html')).to_have_attribute('data-ui-density', 'comfortable')
+        page.locator('#json-import-input').set_input_files({'name':'full.json','mimeType':'application/json','buffer':json.dumps(full_backup).encode()})
+        expect(page.locator('#dialog-confirm')).to_be_visible()
+        page.locator('#dialog-confirm').click()
+        expect(page.locator('html')).to_have_attribute('data-ui-density', 'compact')
+        expect(page.locator('html')).to_have_attribute('data-font-scale', 'large')
+        page.locator('button[data-font-scale="normal"]').click()
+        page.locator('button[data-ui-density="comfortable"]').click()
+        page.locator('button[data-theme-mode="dark"]').click()
         expect(page.locator('html')).to_have_class(__import__('re').compile(r'\bdark\b'))
         page.locator('[data-theme-mode="system"]').click()
         page.locator('#settings-close').click()
+        page.locator('#updates-toggle').click()
+        expect(page.locator('#updates-content')).to_be_visible()
+        expect(page.locator('#updates-body h3').first).not_to_contain_text('4.6.4')
+        page.locator('#updates-close').click()
+        expect(page.locator('#updates-modal')).to_be_hidden()
         # The app shell must survive an offline reload after installation.
         page.wait_for_function('!!navigator.serviceWorker.controller')
         # WebKit's setOffline emulation breaks service-worker responses:

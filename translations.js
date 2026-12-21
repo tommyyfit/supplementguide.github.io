@@ -5,8 +5,8 @@
 const uiTranslations = {
   cs: {
     // Header / profile
-    genderMale:    "Muž 👨",
-    genderFemale:  "Žena 👩",
+    genderMale:    "Muž ",
+    genderFemale:  "Žena ",
     langCode:      "CZ",
 
     // Sidebar titles
@@ -28,9 +28,9 @@ const uiTranslations = {
     stackOverviewNote: "Nejde o hodnocení bezpečnosti ani účinnosti.",
 
     // Warnings
-    warningTitle:  "⚠️ Upozornění k ověření",
-    warning:       "⚠️ Upozornění",
-    tip:           "💡 Tip",
+    warningTitle:  "Upozornění k ověření",
+    warning:       "Upozornění",
+    tip:           "Tip",
 
     // Schedule slots
     dailyPlan:     "Denní plán",
@@ -80,8 +80,8 @@ const uiTranslations = {
     exportTitle:      "Export seznamu",
     exportSubtitle:   "Supplement Guide · tommyy.fit",
     exportCancel:     "Zrušit",
-    txtExportReady:   "✅ TXT export připraven",
-    pdfExportReady:   "✅ PDF export připraven",
+    txtExportReady:   "TXT export připraven",
+    pdfExportReady:   "PDF export připraven",
     exportEmpty:      "Stack je prázdný",
     exportSectionHdr: "Přehled stacku",
     exportProfile:    "Profil",
@@ -96,7 +96,7 @@ const uiTranslations = {
     searchPlaceholder: "Hledat (např. kreatin)",
     libraryEyebrow: "KATALOG",
     libraryTitle: "Knihovna doplňků",
-    libraryDescription: "Najdi složku nebo produkt a přidej jej do svého seznamu.",
+    libraryDescription: "Doplňky stravy a produkty na jednom místě.",
     libraryIngredients: "Ingredience",
     libraryProducts: "Produkty",
     libraryBrands: "Značky",
@@ -138,8 +138,8 @@ const uiTranslations = {
     },
 
     // Modal detail
-    benefits:    "✅ Přínosy",
-    usage:       "ℹ️ Jak užívat",
+    benefits:    "Přínosy",
+    usage:       "Jak užívat",
     dose:        "Orientační dávkování:",
     timing:      "Kdy užívat:",
     synergy:     "Možné kombinace",
@@ -169,11 +169,11 @@ const uiTranslations = {
 
     // Preset stacks
     presetTitle:    "Rychlý start",
-    presetSleep:    "💤 Spánek",
-    presetStrength: "💪 Síla",
-    presetEnergy:   "⚡ Energie",
-    presetFocus:    "🧠 Focus",
-    presetHealth:   "🛡️ Zdraví",
+    presetSleep:    "Spánek",
+    presetStrength: "Síla",
+    presetEnergy:   "Energie",
+    presetFocus:    "Focus",
+    presetHealth:   "Zdraví",
     presetLoaded:   "Preset načten",
 
     // Compare
@@ -209,7 +209,7 @@ const uiTranslations = {
     copyOk:             "Kopírováno",
     sortRecommended:    "Katalogové pořadí",
     sortEvidence:       "Síla důkazů",
-    sortAZ:             "A–Z", viewIngredients:"Složky",viewProducts:"Produkty",brandAll:"Všechny značky",productCatalogNote:"Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.",productSourceChecked:"Stránka výrobce zkontrolována",productSourceConflict:"Rozpor v údajích · ověř etiketu",productOfficialPage:"Oficiální stránka",productIngredientDetail:"Detail složky",productManufacturerServing:"Porce uvedená výrobcem",productManufacturerCategory:"Kategorie uvedená výrobcem",reviewPending:"Položka čeká na odbornou a zdrojovou kontrolu.",legacyPendingDescription:"Původní popis čeká na odborné a zdrojové ověření; nejde o doporučení.",legacyDoseNote:"Původní údaj není ověřen pro konkrétní výrobek. Řiď se aktuální etiketou.",manufacturerDoseNote:"Údaj z etikety nebo stránky výrobce, nikoli osobní doporučení.",legalDisclaimer:"Informativní katalog, ne osobní doporučení. Ověř aktuální etiketu a zdravotní tvrzení.",reviewPendingShort:"Čeká na kontrolu",reviewedShort:"Zkontrolováno",legacyBenefitsHidden:"Přínosy čekají na odbornou a právní kontrolu.",legacySourceLabel:"Odkaz z původního katalogu · relevance neověřena",
+    sortAZ:             "A–Z", viewIngredients:"Složky",viewProducts:"Produkty",brandAll:"Všechny značky",productCatalogNote:"Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.",productSourceChecked:"Stránka výrobce zkontrolována",productSourceConflict:"Rozpor v údajích · ověř etiketu",productOfficialPage:"Oficiální stránka",productIngredientDetail:"Detail složky",productManufacturerServing:"Porce uvedená výrobcem",productManufacturerCategory:"Kategorie uvedená výrobcem",reviewPending:"Položka čeká na odbornou a zdrojovou kontrolu.",legacyPendingDescription:"Dávkování a zdravotní účinky nejsou v katalogu ověřeny.",legacyDoseNote:"Původní údaj není ověřen pro konkrétní výrobek. Řiď se aktuální etiketou.",manufacturerDoseNote:"Údaj z etikety nebo stránky výrobce, nikoli osobní doporučení.",legalDisclaimer:"Informativní katalog, ne osobní doporučení. Ověř aktuální etiketu a zdravotní tvrzení.",reviewPendingShort:"Údaje neověřeny",reviewedShort:"Zkontrolováno",legacyBenefitsHidden:"Přínosy čekají na odbornou a právní kontrolu.",legacySourceLabel:"Odkaz z původního katalogu · relevance neověřena",
     insightsTitle:      "Přehled stacku",
     insightStrong:      "Silný základ",
     insightBalanced:    "Poznámka",
@@ -238,8 +238,8 @@ const uiTranslations = {
 
   en: {
     // Header / profile
-    genderMale:    "Man 👨",
-    genderFemale:  "Woman 👩",
+    genderMale:    "Man ",
+    genderFemale:  "Woman ",
     langCode:      "EN",
 
     // Sidebar titles
@@ -261,9 +261,9 @@ const uiTranslations = {
     stackOverviewNote: "This is not a safety or effectiveness rating.",
 
     // Warnings
-    warningTitle:  "⚠️ Notes to review",
-    warning:       "⚠️ Notice",
-    tip:           "💡 Tip",
+    warningTitle:  "Notes to review",
+    warning:       "Notice",
+    tip:           "Tip",
 
     // Schedule slots
     dailyPlan:    "Daily Plan",
@@ -313,8 +313,8 @@ const uiTranslations = {
     exportTitle:      "Export list",
     exportSubtitle:   "Supplement Guide · tommyy.fit",
     exportCancel:     "Cancel",
-    txtExportReady:   "✅ TXT export ready",
-    pdfExportReady:   "✅ PDF export ready",
+    txtExportReady:   "TXT export ready",
+    pdfExportReady:   "PDF export ready",
     exportEmpty:      "Stack is empty",
     exportSectionHdr: "Stack overview",
     exportProfile:    "Profile",
@@ -329,7 +329,7 @@ const uiTranslations = {
     searchPlaceholder: "Search (e.g. creatine)",
     libraryEyebrow: "CATALOGUE",
     libraryTitle: "Supplement library",
-    libraryDescription: "Find an ingredient or product and add it to your list.",
+    libraryDescription: "Supplements and products in one place.",
     libraryIngredients: "Ingredients",
     libraryProducts: "Products",
     libraryBrands: "Brands",
@@ -371,8 +371,8 @@ const uiTranslations = {
     },
 
     // Modal detail
-    benefits:    "✅ Benefits",
-    usage:       "ℹ️ How to use",
+    benefits:    "Benefits",
+    usage:       "How to use",
     dose:        "Reference dosage:",
     timing:      "Timing:",
     synergy:     "Listed pairings",
@@ -402,11 +402,11 @@ const uiTranslations = {
 
     // Preset stacks
     presetTitle:    "Quick Start",
-    presetSleep:    "💤 Sleep",
-    presetStrength: "💪 Strength",
-    presetEnergy:   "⚡ Energy",
-    presetFocus:    "🧠 Focus",
-    presetHealth:   "🛡️ Health",
+    presetSleep:    "Sleep",
+    presetStrength: "Strength",
+    presetEnergy:   "Energy",
+    presetFocus:    "Focus",
+    presetHealth:   "Health",
     presetLoaded:   "Preset loaded",
 
     // Compare
@@ -442,17 +442,17 @@ const uiTranslations = {
     copyOk:             "Copied",
     sortRecommended:    "Catalogue order",
     sortEvidence:       "Evidence",
-    sortAZ:             "A–Z", viewIngredients:"Složky",viewProducts:"Produkty",brandAll:"Všechny značky",productCatalogNote:"Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.",productSourceChecked:"Stránka výrobce zkontrolována",productSourceConflict:"Rozpor v údajích · ověř etiketu",productOfficialPage:"Oficiální stránka",productIngredientDetail:"Detail složky",productManufacturerServing:"Porce uvedená výrobcem",productManufacturerCategory:"Kategorie uvedená výrobcem",reviewPending:"Položka čeká na odbornou a zdrojovou kontrolu.",legacyPendingDescription:"Původní popis čeká na odborné a zdrojové ověření; nejde o doporučení.",legacyDoseNote:"Původní údaj není ověřen pro konkrétní výrobek. Řiď se aktuální etiketou.",manufacturerDoseNote:"Údaj z etikety nebo stránky výrobce, nikoli osobní doporučení.",legalDisclaimer:"Informativní katalog, ne osobní doporučení. Ověř aktuální etiketu a zdravotní tvrzení.",reviewPendingShort:"Čeká na kontrolu",reviewedShort:"Zkontrolováno",legacyBenefitsHidden:"Přínosy čekají na odbornou a právní kontrolu.",legacySourceLabel:"Odkaz z původního katalogu · relevance neověřena",
+    sortAZ: "A–Z",
     viewIngredients:"Ingredients", viewProducts:"Products", brandAll:"All brands",
     productCatalogNote:"Starter set of exact variants from official product pages; not a full range or batch laboratory verification.",
     productSourceChecked:"Manufacturer page checked", productSourceConflict:"Source conflict · check label",
     productOfficialPage:"Official product page", productIngredientDetail:"Ingredient details",
     productManufacturerServing:"Manufacturer serving", productManufacturerCategory:"Manufacturer category",
-    reviewPending:"Legacy entry pending evidence and source review.", legacyPendingDescription:"Legacy description pending evidence/source review; not a recommendation.",
+    reviewPending:"Legacy entry pending evidence and source review.", legacyPendingDescription:"Dosage and health effects have not been verified in this catalogue.",
     legacyDoseNote:"Legacy catalogue value, not verified for a specific product. Follow the current label.",
     manufacturerDoseNote:"Manufacturer page/label value, not an individual recommendation.",
     legalDisclaimer:"Informational catalogue, not personal advice. Verify product labels, claims and interactions.",
-    reviewPendingShort:"Pending review", reviewedShort:"Reviewed", legacyBenefitsHidden:"Benefits hidden until scientific and legal review is complete.",
+    reviewPendingShort:"Not independently reviewed", reviewedShort:"Reviewed", legacyBenefitsHidden:"Benefits hidden until scientific and legal review is complete.",
     legacySourceLabel:"Legacy catalogue link · relevance unchecked", reviewStatusLabel:"Review status",
     insightsTitle:      "Stack overview",
     insightStrong:      "Strong base",

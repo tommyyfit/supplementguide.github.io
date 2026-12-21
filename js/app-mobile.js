@@ -118,4 +118,25 @@
     }
 
     SG.initMobileStack = initMobileStack;
+    SG.initStackReturn = function () {
+        const button = document.getElementById('stack-return'), sidebar = document.getElementById('stack-sidebar'), toolbar = document.getElementById('catalog-toolbar');
+        if (!button || !sidebar || !toolbar) return;
+        let pending = false;
+        function update() {
+            pending = false;
+            const top = parseFloat(getComputedStyle(toolbar).top) || 0;
+            toolbar.classList.toggle('is-docked', toolbar.getBoundingClientRect().top <= top + 1);
+            button.hidden = window.innerWidth < 1024 || sidebar.getBoundingClientRect().bottom > top + 100 || window.scrollY < 200;
+        }
+        function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+        window.addEventListener('scroll', schedule, {passive:true});
+        window.addEventListener('resize', schedule);
+        button.addEventListener('click', function () {
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({top:0, behavior:reduced ? 'instant' : 'smooth'});
+            const heading = document.getElementById('ui-stack-title');
+            if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
+        });
+        update();
+    };
 })();

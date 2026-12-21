@@ -3,6 +3,7 @@
 // =================================================================
 
 const changeLogData = [
+    {version:"4.6.4",date:"2026-12-21",title:"Interface and backups",titleCs:"Rozhraní a zálohy",description:"Simpler catalogue, stack navigation and working display settings.",descriptionCs:"Přehlednější katalog, návrat ke stacku a funkční nastavení zobrazení.",changes:[{type:"fix",title:"Changes",titleCs:"Změny",items:["Return to your stack from the catalogue.","Adjust density and text size.","Export and restore local backups from Settings."],itemsCs:["Návrat ke stacku z katalogu.","Funkční velikost textu a hustota rozhraní.","Export a obnova místní zálohy z Nastavení."]}]},
     {
         version: "4.6.3", date: "2026-12-21", title: "V4.6.3 — Settings and installation", badge: "FIX",
         description: "Installation is now in Settings. Mobile controls and offline status are clearer.",
@@ -577,15 +578,15 @@ function initUpdatesModal() {
     // 1. Create Modal HTML Structure if it doesn't exist
     if (!document.getElementById('updates-modal')) {
         const modalHTML = `
-        <div id="updates-modal" class="fixed inset-0 z-[250] hidden">
+        <div id="updates-modal" class="fixed inset-0 z-[250] hidden" role="dialog" aria-modal="true" aria-labelledby="updates-title">
             <div class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity opacity-0" id="updates-backdrop"></div>
             
             <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
-                <div id="updates-content" class="w-full max-w-lg bg-white/90 dark:bg-[#1C1C1E]/90 backdrop-blur-2xl rounded-[2rem] shadow-2xl border border-white/50 dark:border-white/10 flex flex-col max-h-[85vh] transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto overflow-hidden">
+                <div id="updates-content" class="w-full bg-white/90 dark:bg-[#1C1C1E]/90 backdrop-blur-2xl rounded-[2rem] shadow-2xl border border-white/50 dark:border-white/10 flex flex-col max-h-[85vh] transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto overflow-hidden">
                     
                     <div class="px-6 py-5 border-b border-slate-200/50 dark:border-white/10 flex justify-between items-center bg-white/50 dark:bg-[#2C2C2E]/50 shrink-0">
                         <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <span class="text-xl">🚀</span> What's New
+                            <span id="updates-title">Release notes</span>
                         </h2>
                         <button id="updates-close" class="p-2 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -597,7 +598,7 @@ function initUpdatesModal() {
 
                     <div class="p-5 border-t border-slate-200/50 dark:border-white/10 bg-slate-50/80 dark:bg-[#2C2C2E]/80 shrink-0">
                         <button id="updates-ok-btn" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-lg shadow-brand-500/30 transition transform active:scale-95">
-                            Awesome!
+                            Close
                         </button>
                     </div>
                 </div>
@@ -638,7 +639,8 @@ function openUpdates(modal, backdrop, content) {
         content.classList.remove('scale-95', 'opacity-0');
         content.classList.add('scale-100', 'opacity-100');
     });
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('updates-open');
+    document.getElementById('updates-close')?.focus();
 }
 
 function closeUpdates(modal, backdrop, content) {
@@ -648,7 +650,8 @@ function closeUpdates(modal, backdrop, content) {
 
     setTimeout(() => {
         modal.classList.add('hidden');
-        document.body.style.overflow = '';
+        document.body.classList.remove('updates-open');
+        document.getElementById('updates-toggle')?.focus({preventScroll:true});
     }, 300);
 }
 
@@ -656,7 +659,11 @@ function renderUpdatesContent() {
     const container = document.getElementById('updates-body');
     if (!container) return;
 
-    container.innerHTML = changeLogData.map(log => `
+    const cs = window.SG?.state?.lang === 'cs';
+    const title = document.getElementById('updates-title'); if (title) title.textContent = cs ? 'Historie verzí' : 'Release notes';
+    const close = document.getElementById('updates-close'); if (close) close.setAttribute('aria-label', cs ? 'Zavřít' : 'Close');
+    const ok = document.getElementById('updates-ok-btn'); if (ok) ok.textContent = cs ? 'Zavřít' : 'Close';
+    container.innerHTML = (cs ? '<p class="sg-history-note">Starší poznámky k vydání jsou v angličtině.</p>' : '') + changeLogData.map(log => `
         <div class="space-y-4">
             <div class="flex items-center justify-between">
                 <div>
@@ -664,23 +671,23 @@ function renderUpdatesContent() {
                         <span class="text-xs font-bold px-2 py-0.5 rounded text-brand-700 bg-brand-100 dark:text-brand-300 dark:bg-brand-900/40 border border-brand-200 dark:border-brand-800">v${log.version}</span>
                         <span class="text-xs text-slate-400 font-medium">${log.date}</span>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">${log.title}</h3>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">${(cs && log.titleCs || log.title).replace(/^V?[\d.]+\s*[—–-]\s*/i, '')}</h3>
                 </div>
                 ${log.badge ? `<span class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-1 rounded bg-slate-900 text-white dark:bg-white dark:text-black">${log.badge}</span>` : ''}
             </div>
             
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-100 dark:bg-white/5 p-3 rounded-xl border border-slate-200 dark:border-white/5">
-                ${log.description}
+                ${cs && log.descriptionCs || log.description}
             </p>
 
             <div class="space-y-4 pt-2">
                 ${log.changes.map(section => `
                     <div>
                         <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2">
-                            <span>${section.icon}</span> ${section.title}
+                            ${window.SG.helpers.svgIcon(section.type === 'fix' ? 'check' : section.type === 'design' ? 'grid' : 'plus')} ${cs && section.titleCs || section.title}
                         </h4>
                         <ul class="space-y-2">
-                            ${section.items.map(item => `
+                            ${(cs && section.itemsCs || section.items).map(item => `
                                 <li class="text-sm text-slate-700 dark:text-slate-300 flex items-start gap-2.5">
                                     <span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mt-2 shrink-0"></span>
                                     <span class="leading-relaxed">${item}</span>

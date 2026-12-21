@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        VERSION: '4.6.3',
+        VERSION: '4.6.4',
         STATE_KEY: 'supplementGuideStateV43',
         ROUTINE_KEY: 'supplementGuideRoutineV1',
         LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
@@ -214,5 +214,6 @@
         if (SG.analyze) SG.analyze();
         if (SG.renderCompareBar) SG.renderCompareBar();
         if (SG.initMobileStack) SG.initMobileStack();
+        if (SG.initStackReturn) SG.initStackReturn();
     };
 })();

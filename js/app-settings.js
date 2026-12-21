@@ -55,7 +55,15 @@
         setText('settings-local-label', t.privacy);
         setText('settings-local-note', t.local);
         setText('settings-reset', t.reset);
-        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '4.6.3'));
+        const cs = SG.state.lang === 'cs';
+        setText('settings-data-title', cs ? 'Data a zálohy' : 'Data and backups');
+        setText('settings-data-help', cs ? 'Záloha plánu, historie, profilů a nastavení. Soubor není šifrovaný.' : 'Back up your plan, history, profiles and preferences. The file is not encrypted.');
+        setText('settings-backup', cs ? 'Stáhnout zálohu' : 'Download backup');
+        setText('settings-restore', cs ? 'Obnovit zálohu' : 'Restore backup');
+        const available = SG.safeStorage.set('sg-storage-probe', '1');
+        if (available) SG.safeStorage.remove('sg-storage-probe');
+        setText('settings-data-status', available ? (cs ? 'Místní úložiště dostupné' : 'Local storage available') : (cs ? 'Úložiště nedostupné. Stáhni zálohu.' : 'Storage unavailable. Download a backup.'));
+        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '4.6.4'));
 
         const settingsButton = document.getElementById('settings-toggle');
         if (settingsButton) {
@@ -181,22 +189,24 @@
         openButton.addEventListener('click', open);
         closeButton.addEventListener('click', close);
         resetButton.addEventListener('click', reset);
+        document.getElementById('settings-backup')?.addEventListener('click', () => SG.storage.exportStackJSON(true));
+        document.getElementById('settings-restore')?.addEventListener('click', () => SG.storage.triggerImportJSON());
         backdrop.addEventListener('click', function (event) {
             if (event.target === backdrop) {
                 close();
                 return;
             }
-            const themeButton = event.target.closest('[data-theme-mode]');
+            const themeButton = event.target.closest('button[data-theme-mode]');
             if (themeButton) {
                 setOption('themeMode', themeButton.dataset.themeMode);
                 return;
             }
-            const densityButton = event.target.closest('[data-ui-density]');
+            const densityButton = event.target.closest('button[data-ui-density]');
             if (densityButton) {
                 setOption('density', densityButton.dataset.uiDensity);
                 return;
             }
-            const fontButton = event.target.closest('[data-font-scale]');
+            const fontButton = event.target.closest('button[data-font-scale]');
             if (fontButton) setOption('fontScale', fontButton.dataset.fontScale);
         });
 
