@@ -1,19 +1,60 @@
 """Browser acceptance against a local or preview HTTP(S) URL. Uses only synthetic data."""
 import argparse
+import atexit
 import json
+import subprocess
+import sys
+import time
 from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+from urllib.error import URLError
 from playwright.sync_api import sync_playwright, expect
 
 parser = argparse.ArgumentParser()
 parser.add_argument('url')
 parser.add_argument('--browser', choices=['chromium','firefox','webkit'], default='chromium')
 parser.add_argument('--screenshots', default='browser-smoke-output')
+parser.add_argument('--local-root', type=Path, help='Serve this directory on the loopback URL and stop its origin for the offline test.')
 args = parser.parse_args()
 output = Path(args.screenshots)
 output.mkdir(parents=True, exist_ok=True)
+def stop_origin(process):
+    if process.poll() is None:
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=5)
+
+def start_origin():
+    address = urlsplit(args.url)
+    if address.scheme != 'http' or address.hostname != '127.0.0.1' or not address.port or address.path not in ('', '/'):
+        parser.error('--local-root requires http://127.0.0.1:PORT/')
+    process = subprocess.Popen(
+        [sys.executable, '-m', 'http.server', str(address.port), '--bind', '127.0.0.1',
+         '--directory', str(args.local_root.resolve())],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    atexit.register(stop_origin, process)
+    for _ in range(100):
+        if process.poll() is not None:
+            raise RuntimeError('Local origin exited before startup')
+        try:
+            with urlopen(args.url, timeout=1) as response:
+                if response.status == 200 and process.poll() is None:
+                    return process
+        except (URLError, OSError):
+            pass
+        time.sleep(0.1)
+    stop_origin(process)
+    raise RuntimeError('Local origin did not start')
+
 with sync_playwright() as p:
     browser = getattr(p, args.browser).launch()
     for width, height, locale in [(1440,900,'en-US'),(390,844,'cs-CZ'),(320,700,'en-US')]:
+        origin = start_origin() if args.local_root else None
         context = browser.new_context(viewport={'width': width, 'height': height}, locale=locale, accept_downloads=True)
         page = context.new_page()
         page.set_default_timeout(15000)
@@ -62,7 +103,19 @@ with sync_playwright() as p:
         page.locator('#settings-close').click()
         # The app shell must survive an offline reload after installation.
         page.wait_for_function('!!navigator.serviceWorker.controller')
-        context.set_offline(True)
+        # WebKit's setOffline emulation breaks service-worker responses:
+        # https://github.com/microsoft/playwright/issues/42775
+        # Stop the actual origin instead in CI, for every engine. A direct
+        # network request must fail before reloading the controlled page.
+        if origin is not None:
+            stop_origin(origin)
+            try:
+                with urlopen(args.url, timeout=2):
+                    raise AssertionError('Origin still reachable')
+            except (URLError, OSError):
+                pass
+        else:
+            context.set_offline(True)
         page.reload(wait_until='load')
         page.wait_for_function('window.SG && SG.state.stack.length === 1 && SG.state.productStack.length === 1')
         assert page.evaluate('Object.values(SG.state.routine.logs).some(x => x.completed.length === 1)')
