@@ -115,7 +115,7 @@ test('library shell exposes accessible controls and places the plan beside the p
   assert.match(html, /id="category-filters"/);
   assert.match(html, /id="brand-filters"/);
   assert.match(html, /id="stack-sidebar" class="hidden lg:block lg:col-span-4 order-2/);
-  assert.match(html, /V4\.5\.0/);
+  assert.match(html, /V4\.6\.2/);
 });
 
 test('ingredient cards remain semantic and product provenance stays available in disclosures', () => {

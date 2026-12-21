@@ -4,6 +4,45 @@
 
 const changeLogData = [
     {
+        version: "4.6.2", date: "2026-12-21", title: "V4.6.2 — Routine and offline fixes", badge: "FIX",
+        description: "Fixes for daily records, offline updates and unreviewed catalogue content.",
+        changes: [{ type: "fix", icon: "✓", title: "Changes", items: ["Refresh the daily checklist after midnight.", "Do not offer unreviewed preset plans or search by unreviewed claims.", "Use one cached app version and reload open tabs when an update takes control."] }]
+    },
+    {
+        version: "4.6.1",
+        date: "2026-12-21",
+        title: "V4.6.1 — Public Release Hardening",
+        badge: "RELIABILITY",
+        description: "Release candidate with safer evidence display, locale defaults and consistent offline updates.",
+        changes: [
+            { type: "fix", icon: "✓", title: "Safety and privacy", items: ["Hide unreviewed dosage and timing; keep manual routine choices.", "Share only stack parameters; suppress outbound referrer."] },
+            { type: "fix", icon: "✓", title: "Global and offline support", items: ["Choose Czech for Czech browser locales and English otherwise.", "Keep cached HTML and assets on the same release; add PNG app icons."] }
+        ]
+    },
+    {
+        version: "4.6.0",
+        date: "2026-12-20",
+        title: "V4.6.0 — Personal Daily Routine & Adherence",
+        badge: "ROUTINE",
+        description: "Turns the selected stack into an editable personal routine with daily check-offs and a privacy-first history.",
+        changes: [
+            { type: "new", icon: "✓", title: "A Routine You Can Actually Use", items: [
+                "Replaced the static schedule with an editable routine for selected ingredients and products.",
+                "Keep catalogue timing as an ingredient default or assign a personal time slot; products remain unassigned until you choose.",
+                "Mark items complete, see daily progress at a glance and reset today's marks without touching previous days."
+            ]},
+            { type: "new", icon: "▥", title: "Seven-Day History & Print", items: [
+                "Added a seven-day overview based only on recorded days; days without a record are not counted as missed.",
+                "Added a clean print / Save as PDF layout for the current routine."
+            ]},
+            { type: "fix", icon: "⌂", title: "Privacy, Backups & Offline Reliability", items: [
+                "Routine settings and up to 30 days of completion history stay in local browser storage.",
+                "JSON backups now include routine data; share links intentionally exclude timing and adherence history.",
+                "Added the new routine module and stylesheet to the versioned offline PWA cache without changing catalogue records or evidence status."
+            ]}
+        ]
+    },
+    {
         version: "4.5.0",
         date: "2026-12-20",
         title: "V4.5.0 — Library Experience Redesign",

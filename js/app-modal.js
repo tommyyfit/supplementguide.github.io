@@ -36,7 +36,7 @@
         setText('m-dosage', SG.helpers.getDosage(item, lang));
         setText('m-dose-note', needsReview ? t.legacyDoseNote : t.manufacturerDoseNote);
         const reviewNote = document.getElementById('m-review-note'); if (reviewNote) { reviewNote.classList.toggle('hidden', !needsReview); reviewNote.innerText = needsReview ? t.reviewPending : ''; }
-        setText('m-timing', (item.timing && (item.timing[lang] || item.timing.cs)) || '');
+        setText('m-timing', SG.helpers.getTiming(item, lang));
 
         const fitNote = document.getElementById('m-fit-note');
         if (fitNote) {

@@ -10,7 +10,7 @@
             comfortable: 'Pohodlné', compact: 'Kompaktní',
             font: 'Velikost textu', fontHelp: 'Uprav čitelnost textu v celé aplikaci.',
             normal: 'Standardní', large: 'Větší',
-            privacy: 'Soukromí na prvním místě', local: 'Nastavení se ukládá pouze v tomto prohlížeči.',
+            privacy: 'Místní úložiště', local: 'Nastavení se ukládá pouze v tomto prohlížeči.',
             reset: 'Obnovit výchozí nastavení', resetDone: 'Vzhled byl obnoven na výchozí nastavení.',
             themeLabel: 'Barevný režim', densityLabel: 'Hustota rozhraní', fontLabel: 'Velikost textu'
         },
@@ -23,7 +23,7 @@
             comfortable: 'Comfortable', compact: 'Compact',
             font: 'Text size', fontHelp: 'Adjust text size across the application.',
             normal: 'Standard', large: 'Larger',
-            privacy: 'Privacy first', local: 'Preferences are stored only in this browser.',
+            privacy: 'Local storage', local: 'Preferences are stored only in this browser.',
             reset: 'Restore default settings', resetDone: 'Appearance settings were restored.',
             themeLabel: 'Color theme', densityLabel: 'Layout density', fontLabel: 'Text size'
         }
@@ -55,7 +55,7 @@
         setText('settings-local-label', t.privacy);
         setText('settings-local-note', t.local);
         setText('settings-reset', t.reset);
-        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '4.4.1'));
+        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '4.6.2'));
 
         const settingsButton = document.getElementById('settings-toggle');
         if (settingsButton) {

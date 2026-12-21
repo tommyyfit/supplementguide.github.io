@@ -48,11 +48,9 @@
     function loadPreset(key) {
         const ids = presetStacks[key];
         if (!ids) return;
-        const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
-        SG.state.stack = ids.filter(function (id) { return valid.has(Number(id)); });
-        SG.syncUI();
-        const t = window.uiTranslations[SG.state.lang];
-        SG.helpers.showToast(t.presetLoaded + ': ' + t['preset' + SG.helpers.capitalize(key)]);
+        // Legacy presets are not published recommendations. Do not change a user's plan.
+        SG.helpers.showToast(SG.state.lang === 'cs' ? 'Předvolby čekají na odbornou kontrolu.' : 'Presets are awaiting review.', 'warn');
+        return false;
     }
 
     function setupEvents() {

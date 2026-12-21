@@ -60,15 +60,18 @@
             previousFocus = null;
         }
 
+        SG.closeMobileStack = closeStack;
+
         function onKeydown(event) {
-            if (!overlay.classList.contains('active')) return;
+            if (!overlay.classList.contains('active') || event.defaultPrevented) return;
+            if (['app-dialog-backdrop', 'modal-backdrop', 'settings-dialog-backdrop', 'compare-modal-overlay', 'export-modal-overlay'].some(function (id) { const el = document.getElementById(id); return el && !el.classList.contains('hidden') && !el.hidden; })) return;
             if (event.key === 'Escape') {
                 event.preventDefault();
                 closeStack();
                 return;
             }
             if (event.key !== 'Tab') return;
-            const focusable = Array.from(inner.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+            const focusable = Array.from(inner.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (element) { return element.getClientRects().length > 0 && !element.closest('[hidden], .hidden'); });
             if (!focusable.length) {
                 event.preventDefault();
                 closeBtn.focus();

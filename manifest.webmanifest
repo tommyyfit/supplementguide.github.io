@@ -2,8 +2,8 @@
   "id": "./",
   "name": "Supplement Guide",
   "short_name": "Supp Guide",
-  "description": "A privacy-first supplement and nutrition reference.",
-  "lang": "cs",
+  "description": "Supplement list, label information and daily checklist.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -18,7 +18,19 @@
       "src": "icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

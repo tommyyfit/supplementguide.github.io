@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="cs" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Supplement Guide V4.5.0 | Personal supplement reference</title>
-    <meta name="description" content="Organize supplement references, compare entries and export a personal stack. Informational tool, not medical advice." />
+    <title>Supplement Guide | TOMMYY.FIT</title>
+    <meta name="description" content="Keep a supplement list, compare label information and track your daily routine. Not medical advice." />
     <meta name="author" content="tommyyfit" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Supplement Guide" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="icons/icon.svg" />
     <meta name="theme-color" content="#347653" />
     <meta name="color-scheme" content="light dark" />
-    <meta property="og:title" content="Supplement Guide V4.5.0" />
-    <meta property="og:description" content="Organize supplement references, compare entries and export a personal stack. Informational tool, not medical advice." />
+    <meta property="og:title" content="Supplement Guide | TOMMYY.FIT" />
+    <meta property="og:description" content="Keep a supplement list, compare label information and track your daily routine. Not medical advice." />
     <meta property="og:type" content="website" />
 
     <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
@@ -24,6 +26,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="ui-v441.css" />
     <link rel="stylesheet" href="ui-v450.css" />
+    <link rel="stylesheet" href="ui-v460.css" />
 
     <script>
         (function () {
@@ -56,6 +59,8 @@
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[999] focus:bg-brand-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-xl">
         Přeskočit na obsah
     </a>
+
+    <noscript><p style="padding:16px;text-align:center">Supplement Guide requires JavaScript. / Supplement Guide vyžaduje JavaScript.</p></noscript>
 
     <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
@@ -95,7 +100,7 @@
                     <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                         Supplement<span class="text-brand-600">Guide</span>
                         <span class="ml-1.5 text-[10px] font-extrabold bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-1.5 py-0.5 rounded-md border border-brand-200 dark:border-brand-800 align-middle">
-                            V4.5.0
+                            V4.6.2
                         </span>
                     </h1>
                     <p class="text-[10px] font-semibold tracking-wide text-slate-400 dark:text-slate-500 uppercase">
@@ -250,79 +255,40 @@
                             <ul id="warnings-list" class="text-xs text-red-800/80 dark:text-red-200/80 space-y-1.5 list-none pl-1"></ul>
                         </div>
 
-                        <!-- Schedule -->
-                        <div class="space-y-5 pt-1">
-                            <h3 id="ui-harmonogram" class="text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] pl-1 flex items-center gap-2">
-                                <span class="w-1 h-1 bg-brand-500 rounded-full"></span>
-                                Harmonogram
-                            </h3>
-
-                            <div class="relative space-y-0 pl-2">
-                                <div class="absolute left-[19px] top-2 bottom-4 w-[2px] bg-gradient-to-b from-orange-400 via-brand-500 to-indigo-600 opacity-20 rounded-full"></div>
-
-                                <div class="relative pb-6 group">
-                                    <div class="flex items-start gap-4">
-                                        <div class="flex-none w-10 h-10 bg-white dark:bg-[#1C1C1E] rounded-xl border border-slate-100 dark:border-white/10 flex items-center justify-center shadow-md z-10 group-hover:scale-110 transition-transform duration-300">
-                                            <span class="text-lg">🌅</span>
-                                        </div>
-                                        <div class="flex-grow pt-1">
-                                            <h4 id="ui-morning" class="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider mb-2">Ráno</h4>
-                                            <div id="schedule-morning" class="space-y-2 text-xs text-slate-500 dark:text-slate-400 italic">—</div>
-                                        </div>
+                        <!-- V4.6.2: Personal daily routine -->
+                        <section id="routine-panel" class="sg-routine-panel hidden" aria-labelledby="routine-title">
+                            <div class="sg-routine-summary">
+                                <div class="sg-routine-summary__top">
+                                    <div>
+                                        <span class="sg-routine-eyebrow">SUPPLEMENT GUIDE · DAILY</span>
+                                        <h3 id="routine-title">Denní rutina</h3>
+                                        <p id="routine-progress-label" aria-live="polite">Splněno 0 z 0 položek</p>
                                     </div>
+                                    <strong id="routine-progress-percent">0%</strong>
                                 </div>
-
-                                <div class="relative pb-6 group">
-                                    <div class="flex items-start gap-4">
-                                        <div class="flex-none w-10 h-10 bg-white dark:bg-[#1C1C1E] rounded-xl border border-slate-100 dark:border-white/10 flex items-center justify-center shadow-md z-10 group-hover:scale-110 transition-transform duration-300">
-                                            <span class="text-lg">⚡</span>
-                                        </div>
-                                        <div class="flex-grow pt-1">
-                                            <h4 id="ui-pre" class="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider mb-2">Před tréninkem</h4>
-                                            <div id="schedule-pre" class="space-y-2 text-xs text-slate-500 dark:text-slate-400 italic">—</div>
-                                        </div>
-                                    </div>
+                                <div class="sg-routine-progress" role="progressbar" aria-label="Průběh dnešní rutiny" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%">
+                                    <span id="routine-progress-bar"></span>
                                 </div>
-
-                                <div class="relative pb-6 group">
-                                    <div class="flex items-start gap-4">
-                                        <div class="flex-none w-10 h-10 bg-white dark:bg-[#1C1C1E] rounded-xl border border-slate-100 dark:border-white/10 flex items-center justify-center shadow-md z-10 group-hover:scale-110 transition-transform duration-300">
-                                            <span class="text-lg">💧</span>
-                                        </div>
-                                        <div class="flex-grow pt-1">
-                                            <h4 id="ui-intra" class="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider mb-2">Během tréninku</h4>
-                                            <div id="schedule-intra" class="space-y-2 text-xs text-slate-500 dark:text-slate-400 italic">—</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="relative pb-6 group">
-                                    <div class="flex items-start gap-4">
-                                        <div class="flex-none w-10 h-10 bg-white dark:bg-[#1C1C1E] rounded-xl border border-slate-100 dark:border-white/10 flex items-center justify-center shadow-md z-10 group-hover:scale-110 transition-transform duration-300">
-                                            <span class="text-lg">💪</span>
-                                        </div>
-                                        <div class="flex-grow pt-1">
-                                            <h4 id="ui-post" class="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider mb-2">Po tréninku</h4>
-                                            <div id="schedule-post" class="space-y-2 text-xs text-slate-500 dark:text-slate-400 italic">—</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="relative group">
-                                    <div class="flex items-start gap-4">
-                                        <div class="flex-none w-10 h-10 bg-white dark:bg-[#1C1C1E] rounded-xl border border-slate-100 dark:border-white/10 flex items-center justify-center shadow-md z-10 group-hover:scale-110 transition-transform duration-300">
-                                            <span class="text-lg">🌙</span>
-                                        </div>
-                                        <div class="flex-grow pt-1">
-                                            <h4 id="ui-evening" class="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider mb-2">Večer</h4>
-                                            <div id="schedule-evening" class="space-y-2 text-xs text-slate-500 dark:text-slate-400 italic">—</div>
-                                            <h4 id="ui-anytime" class="text-xs font-black uppercase tracking-wider mt-4 mb-2">Kdykoliv / neurčeno</h4>
-                                            <div id="schedule-anytime" class="space-y-2 text-xs text-slate-500 dark:text-slate-400 italic">—</div>
-                                        </div>
-                                    </div>
+                                <div class="sg-routine-summary__actions">
+                                    <button type="button" id="routine-reset-today" data-routine-reset>Reset dneška</button>
+                                    <button type="button" id="routine-print" data-routine-print>Tisk / PDF</button>
                                 </div>
                             </div>
-                        </div>
+
+                            <div id="routine-groups" class="sg-routine-groups"></div>
+
+                            <section class="sg-routine-week" aria-labelledby="routine-week-title">
+                                <div class="sg-routine-week__heading">
+                                    <h4 id="routine-week-title">Posledních 7 dní</h4>
+                                    <p id="routine-week-summary">Historie se začne tvořit při používání checklistu.</p>
+                                </div>
+                                <div id="routine-week-grid" class="sg-routine-week__grid" aria-label="Přehled zaznamenané rutiny za posledních sedm dní"></div>
+                            </section>
+
+                            <p id="routine-note" class="sg-routine-note">Checklist slouží pouze k osobní evidenci. Neurčuje, zda máš produkt užívat ani jak často.</p>
+                            <div class="sg-routine-print-meta"><strong>Supplement Guide</strong><span id="routine-print-date"></span></div>
+                        </section>
+
                     </div>
 
                 </div>
@@ -430,21 +396,8 @@
             </div>
 
             <!-- Quick start -->
-            <div class="sg-quick-start">
-                <div class="sg-quick-start__heading">
-                    <div>
-                        <p id="ui-preset-title">Rychlý start</p>
-                        <span id="quick-start-hint">Začni podle svého cíle.</span>
-                    </div>
-                    <span class="sg-quick-start__mark" aria-hidden="true">✦</span>
-                </div>
-                <div class="sg-quick-start__options">
-                    <button id="preset-btn-sleep" type="button" onclick="loadPreset('sleep')" class="preset-btn"><span aria-hidden="true">◒</span> Spánek</button>
-                    <button id="preset-btn-strength" type="button" onclick="loadPreset('strength')" class="preset-btn"><span aria-hidden="true">↗</span> Síla</button>
-                    <button id="preset-btn-energy" type="button" onclick="loadPreset('energy')" class="preset-btn"><span aria-hidden="true">ϟ</span> Energie</button>
-                    <button id="preset-btn-focus" type="button" onclick="loadPreset('focus')" class="preset-btn"><span aria-hidden="true">⌘</span> Focus</button>
-                    <button id="preset-btn-health" type="button" onclick="loadPreset('health')" class="preset-btn"><span aria-hidden="true">＋</span> Zdraví</button>
-                </div>
+            <div class="sg-quick-start" role="note">
+                <p id="catalog-review-note">Ingredient information is awaiting review. Use the catalogue to record your own list, not to choose a treatment.</p>
             </div>
 
             <!-- Unified library toolbar -->
@@ -640,7 +593,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="text-[10px] font-bold tracking-widest text-slate-500 dark:text-slate-400 uppercase text-center sm:text-left">
                 © 2026 <span class="text-slate-900 dark:text-white">Supplement</span><span class="text-brand-600">Guide</span>
-                <span class="text-brand-400 font-extrabold">V4.5.0</span>
+                <span class="text-brand-400 font-extrabold">V4.6.2</span>
             </div>
 
             <div class="hidden md:flex items-center gap-2 px-4 py-1.5 bg-slate-100/50 dark:bg-white/5 rounded-full border border-slate-200/50 dark:border-white/5">
@@ -722,7 +675,7 @@
                         <strong id="settings-local-label">Soukromí na prvním místě</strong>
                         <p id="settings-local-note">Nastavení se ukládá pouze v tomto prohlížeči.</p>
                     </div>
-                    <span id="settings-version" class="sg-version-pill">V4.5.0</span>
+                    <span id="settings-version" class="sg-version-pill">V4.6.2</span>
                 </div>
                 <button id="settings-reset" type="button" class="sg-reset-button">Obnovit výchozí nastavení</button>
             </div>

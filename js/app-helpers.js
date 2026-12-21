@@ -32,7 +32,13 @@
     }
 
     function getDosage(item, lang) {
-        return (item.dosage && item.dosage[lang]) || item.dosage || '';
+        if (!item || item.reviewStatus !== 'reviewed') return lang === 'cs' ? 'Čeká na kontrolu' : 'Pending review';
+        return typeof item.dosage === 'string' ? item.dosage : ((item.dosage && (item.dosage[lang] || item.dosage.cs)) || '');
+    }
+
+    function getTiming(item, lang) {
+        if (!item || item.reviewStatus !== 'reviewed') return lang === 'cs' ? 'Čeká na kontrolu' : 'Pending review';
+        return (item.timing && (item.timing[lang] || item.timing.cs)) || '—';
     }
 
     function formatSavedDate(iso) {
@@ -240,7 +246,7 @@
     }
 
     function decodeSharePayload(encoded) {
-        if (typeof encoded !== 'string' || !encoded || encoded.length > 4096) {
+        if (typeof encoded !== 'string' || !encoded || encoded.length > 8192) {
             throw new Error('Invalid shared stack payload.');
         }
         const binary = atob(encoded);
@@ -270,6 +276,7 @@
         normalizeText: normalizeText,
         getStackItems: getStackItems,
         getDosage: getDosage,
+        getTiming: getTiming,
         formatSavedDate: formatSavedDate,
         getFormattedDate: getFormattedDate,
         getFileName: getFileName,

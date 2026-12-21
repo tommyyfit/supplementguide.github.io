@@ -30,7 +30,6 @@
         if (warnings.length) insights.push({ type: 'caution', text: t.insightConflict });
         if (pairings > 0) insights.push({ type: 'balanced', text: t.insightSynergy });
         if (overlapPairs > 0) insights.push({ type: 'caution', text: t.insightValue });
-        if (items.length <= 2) insights.push({ type: 'balanced', text: t.insightMinimal });
 
         const seen = new Set();
         return insights.filter(function (insight) {
@@ -92,10 +91,7 @@
         const analysisEl = document.getElementById('stack-analysis');
 
         if (!totalCount) {
-            ['morning', 'pre', 'intra', 'post', 'evening', 'anytime'].forEach(function (slot) {
-                const target = document.getElementById('schedule-' + slot);
-                if (target) target.innerHTML = '<span class="text-[10px] text-slate-400 italic pl-1">—</span>';
-            });
+            if (SG.routine && SG.routine.render) SG.routine.render();
             if (emptyEl) emptyEl.classList.remove('hidden');
             if (analysisEl) analysisEl.classList.add('hidden');
             if (SG.renderStackScore) SG.renderStackScore(0, 0, 0, t);
@@ -106,24 +102,7 @@
 
         if (emptyEl) emptyEl.classList.add('hidden');
         if (analysisEl) analysisEl.classList.remove('hidden');
-
-        const slots = { morning: [], pre: [], intra: [], post: [], evening: [], anytime: [] };
-        items.forEach(function (item) {
-            const slot = SG.helpers.inferTimingSlot(item);
-            if (slots[slot]) slots[slot].push(SG.helpers.buildScheduleBadge(item, lang));
-        });
-        const empty = '<span class="text-[10px] text-slate-400 italic pl-1">—</span>';
-        ['morning', 'pre', 'intra', 'post', 'evening', 'anytime'].forEach(function (slot) {
-            const target = document.getElementById('schedule-' + slot);
-            if (target) target.innerHTML = slots[slot].join('') || empty;
-        });
-
-        document.querySelectorAll('[data-remove-id]').forEach(function (button) {
-            button.addEventListener('click', function (event) {
-                event.stopPropagation();
-                SG.actions.removeFromStack(Number(button.dataset.removeId));
-            }, { once: true });
-        });
+        if (SG.routine && SG.routine.render) SG.routine.render();
 
         const warnings = buildWarnings(items, lang).concat(SG.products ? SG.products.buildWarnings(lang) : []);
         const insights = items.length ? buildInsights(items, warnings, lang) : [];

@@ -96,7 +96,7 @@
                 '<div class="overflow-x-auto">' +
                     '<div class="flex border-b border-slate-100 dark:border-white/5 min-w-max">' + headers + '</div>' +
                     row(t.compareDosage, function (item) { return SG.helpers.esc(SG.helpers.getDosage(item, lang)); }) +
-                    row(t.compareTiming, function (item) { return SG.helpers.esc((item.timing && (item.timing[lang] || item.timing.cs)) || '—'); }) +
+                    row(t.compareTiming, function (item) { return SG.helpers.esc(SG.helpers.getTiming(item, lang)); }) +
                     row(t.compareBenef, function (item) { return SG.helpers.esc(item.reviewStatus === 'reviewed' ? ((((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(', ')) || '—') : t.reviewPendingShort); }) +
                     row(t.compareSyn, function (item) { return SG.helpers.esc(item.reviewStatus === 'reviewed' ? ((item.pairings || []).filter(x=>x.status==='reviewed'&&x.sourceIds&&x.sourceIds.length).map(x=>x.label).join(', ') || '—') : t.reviewPendingShort); }) +
                     row(t.compareCon, function (item) { return SG.helpers.esc(item.reviewStatus === 'reviewed' ? ((item.interactions || []).filter(x=>x.status==='reviewed'&&x.sourceIds&&x.sourceIds.length).map(x=>x.label).join(', ') || '—') : t.reviewPendingShort); }) +

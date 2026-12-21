@@ -1,0 +1,126 @@
+"""Browser acceptance against a local or preview HTTP(S) URL. Uses only synthetic data."""
+import argparse
+import atexit
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+from urllib.error import URLError
+from playwright.sync_api import sync_playwright, expect
+
+parser = argparse.ArgumentParser()
+parser.add_argument('url')
+parser.add_argument('--browser', choices=['chromium','firefox','webkit'], default='chromium')
+parser.add_argument('--screenshots', default='browser-smoke-output')
+parser.add_argument('--local-root', type=Path, help='Serve this directory on the loopback URL and stop its origin for the offline test.')
+args = parser.parse_args()
+output = Path(args.screenshots)
+output.mkdir(parents=True, exist_ok=True)
+def stop_origin(process):
+    if process.poll() is None:
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=5)
+
+def start_origin():
+    address = urlsplit(args.url)
+    if address.scheme != 'http' or address.hostname != '127.0.0.1' or not address.port or address.path not in ('', '/'):
+        parser.error('--local-root requires http://127.0.0.1:PORT/')
+    process = subprocess.Popen(
+        [sys.executable, '-m', 'http.server', str(address.port), '--bind', '127.0.0.1',
+         '--directory', str(args.local_root.resolve())],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    atexit.register(stop_origin, process)
+    for _ in range(100):
+        if process.poll() is not None:
+            raise RuntimeError('Local origin exited before startup')
+        try:
+            with urlopen(args.url, timeout=1) as response:
+                if response.status == 200 and process.poll() is None:
+                    return process
+        except (URLError, OSError):
+            pass
+        time.sleep(0.1)
+    stop_origin(process)
+    raise RuntimeError('Local origin did not start')
+
+with sync_playwright() as p:
+    browser = getattr(p, args.browser).launch()
+    for width, height, locale in [(1440,900,'en-US'),(390,844,'cs-CZ'),(320,700,'en-US')]:
+        origin = start_origin() if args.local_root else None
+        context = browser.new_context(viewport={'width': width, 'height': height}, locale=locale, accept_downloads=True)
+        page = context.new_page()
+        page.set_default_timeout(15000)
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(args.url, wait_until='load')
+        cards = page.locator('.sg-ingredient-card')
+        expect(cards).to_have_count(57)
+        expect(page.locator('html')).to_have_attribute('lang','cs' if locale.startswith('cs') else 'en')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'Horizontal overflow'
+        page.screenshot(path=str(output / f'library-{width}.png'))
+        page.locator('#lang-toggle').click()
+        page.locator('#search-input').fill('creatine')
+        page.wait_for_function("document.querySelectorAll('.sg-ingredient-card').length > 0 && document.querySelectorAll('.sg-ingredient-card').length < 57")
+        cards.first.locator('.sg-icon-action--primary').click()
+        page.locator('#search-clear').click()
+        expect(cards).to_have_count(57)
+        page.locator('#ui-view-products').click()
+        expect(page.locator('.sg-product-card')).to_have_count(60)
+        page.locator('.sg-add-plan-button').first.click()
+        page.wait_for_function('SG.state.stack.length === 1 && SG.state.productStack.length === 1')
+        if width < 1024:
+            page.locator('#mobile-stack-fab').click()
+        check = page.locator('[data-routine-toggle]').first
+        check.click()
+        expect(page.locator('#routine-progress-percent')).to_have_text('50%')
+        key = check.get_attribute('data-routine-toggle')
+        page.locator(f'[data-routine-slot="{key}"]').select_option('evening')
+        expect(page.locator(f'[data-routine-slot="{key}"]')).to_have_value('evening')
+        page.screenshot(path=str(output / f'routine-{width}.png'))
+        with page.expect_download() as downloaded:
+            page.locator('#btn-txt-backup').click()
+        backup = json.loads(Path(downloaded.value.path()).read_text())
+        assert len(backup['stack']) == 1 and len(backup['productStack']) == 1
+        assert any(len(x['completed']) == 1 for x in backup['routine']['logs'].values())
+        # Importing a different plan must offer cancellation without changing the existing list.
+        changed = {'stack': [], 'productStack': backup['productStack']}
+        page.locator('#json-import-input').set_input_files({'name':'changed.json','mimeType':'application/json','buffer':json.dumps(changed).encode()})
+        expect(page.locator('#dialog-confirm')).to_be_visible()
+        page.locator('#dialog-cancel').click()
+        page.wait_for_function('SG.state.stack.length === 1')
+        if width < 1024:
+            page.locator('.stack-close-btn').click()
+        page.locator('#settings-toggle').click()
+        expect(page.locator('#settings-dialog')).to_be_visible()
+        page.locator('#settings-close').click()
+        # The app shell must survive an offline reload after installation.
+        page.wait_for_function('!!navigator.serviceWorker.controller')
+        # WebKit's setOffline emulation breaks service-worker responses:
+        # https://github.com/microsoft/playwright/issues/42775
+        # Stop the actual origin instead in CI, for every engine. A direct
+        # network request must fail before reloading the controlled page.
+        if origin is not None:
+            stop_origin(origin)
+            try:
+                with urlopen(args.url, timeout=2):
+                    raise AssertionError('Origin still reachable')
+            except (URLError, OSError):
+                pass
+        else:
+            context.set_offline(True)
+        page.reload(wait_until='load')
+        page.wait_for_function('window.SG && SG.state.stack.length === 1 && SG.state.productStack.length === 1')
+        assert page.evaluate('Object.values(SG.state.routine.logs).some(x => x.completed.length === 1)')
+        assert page.evaluate('Object.values(SG.state.routine.entries).some(x => x.slot === "evening")')
+        assert not errors, errors
+        context.close()
+        print(f'PASS {args.browser} {width}x{height} {locale}: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline')
+    browser.close()

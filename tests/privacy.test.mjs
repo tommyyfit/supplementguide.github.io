@@ -30,7 +30,7 @@ function loadStorageModule() {
       copyToClipboard(value, onSuccess) { copied.push(value); if (onSuccess) onSuccess(); },
       encodeSharePayload(payload) { return JSON.stringify(payload); }, decodeSharePayload(value) { return JSON.parse(value); }
     },
-    saveState() {}, syncUI() {}
+    dialogs: { showConfirm: async () => true }, saveState() {}, syncUI() {}
   };
   const context = vm.createContext({ window, location, history, URL, URLSearchParams, console, Date, JSON, Set, Array, Object });
   vm.runInContext(readFileSync(new URL('../js/app-storage.js', import.meta.url), 'utf8'), context);
@@ -93,7 +93,7 @@ test('60-product plans can be imported and loaded from shared links', async () =
 
   const shared = loadStorageModule();
   shared.location.search = '?stack=' + encodeURIComponent(payload);
-  shared.SG.storage.loadSharedStack();
+  await shared.SG.storage.loadSharedStack();
   assert.equal(shared.SG.state.productStack.length, 60);
 
   const exported = loadStorageModule();
@@ -103,4 +103,79 @@ test('60-product plans can be imported and loaded from shared links', async () =
   const url = new URL(exported.copied[0]);
   const sharedPayload = JSON.parse(url.searchParams.get('stack'));
   assert.equal(sharedPayload.productStack.length, 60);
+});
+
+test('routine settings and local history are included in JSON backups but excluded from share links', async () => {
+  const { SG, downloads, copied } = loadStorageModule();
+  const routineBackup = {
+    version: 1,
+    entries: { 'i:1': { slot: 'evening' } },
+    logs: { '2026-12-19': { planned: ['i:1'], completed: ['i:1'] } }
+  };
+  SG.routine = {
+    exportData() { return routineBackup; },
+    normalizeState(value) { return value; }
+  };
+
+  SG.storage.exportStackJSON();
+  const backup = JSON.parse(downloads[0].content);
+  assert.deepEqual(backup.routine, routineBackup);
+
+  await SG.storage.shareStack();
+  const shared = JSON.parse(new URL(copied[0]).searchParams.get('stack'));
+  assert.equal(Object.hasOwn(shared, 'routine'), false);
+
+  const importPayload = JSON.stringify({ stack: [1], productStack: [{ productId: 'test-product', servings: 1 }], routine: routineBackup });
+  await SG.storage.handleImportJSON({ target: { files: [{ size: importPayload.length, text: async () => importPayload }], value: '' } });
+  assert.deepEqual(SG.state.routine, routineBackup);
+});
+
+test('routine history can be backed up and restored even after the active stack is cleared', async () => {
+  const { SG, downloads } = loadStorageModule();
+  const routineOnly = { version: 1, entries: {}, logs: { '2026-12-19': { planned: ['i:1'], completed: ['i:1'] } } };
+  SG.state.stack = [];
+  SG.state.productStack = [];
+  SG.routine = {
+    exportData() { return routineOnly; },
+    normalizeState(value) { return value; }
+  };
+  SG.storage.exportStackJSON();
+  const payload = JSON.parse(downloads[0].content);
+  assert.deepEqual(payload.stack, []);
+  assert.deepEqual(payload.productStack, []);
+  assert.deepEqual(payload.routine, routineOnly);
+
+  const importPayload = JSON.stringify({ stack: [], productStack: [], routine: routineOnly });
+  await SG.storage.handleImportJSON({ target: { files: [{ size: importPayload.length, text: async () => importPayload }], value: '' } });
+  assert.deepEqual(SG.state.routine, routineOnly);
+});
+
+test('shared URLs omit unrelated query parameters and fragments', () => {
+  const {SG, copied, location} = loadStorageModule();
+  location.href='https://example.test/guide/?keep=1&private=secret#local';
+  SG.storage.shareStack();
+  const url=new URL(copied[0]);
+  assert.deepEqual(Array.from(url.searchParams.keys()),['stack']);
+  assert.equal(url.hash,'');
+});
+
+test('opening a different shared stack cannot silently replace an existing plan', async () => {
+  const {SG,location}=loadStorageModule();
+  location.search='?stack='+encodeURIComponent(JSON.stringify({stack:[],productStack:[{productId:'new-product',servings:2}]}));
+  let prompts=0;SG.dialogs={showConfirm:async()=>{prompts++;return false;}};
+  await SG.storage.loadSharedStack();assert.equal(prompts,1);assert.deepEqual(SG.state.stack,[1]);
+  SG.dialogs.showConfirm=async()=>true;
+  await SG.storage.loadSharedStack();assert.equal(SG.state.stack.length,0);assert.equal(SG.state.productStack[0].productId,'new-product');
+});
+
+
+test('a different backup cannot replace an existing plan without confirmation', async () => {
+  const {SG}=loadStorageModule();
+  const raw=JSON.stringify({stack:[],productStack:[{productId:'new-product',servings:2}]});
+  let prompts=0;SG.dialogs.showConfirm=async()=>{prompts++;return false;};
+  await SG.storage.handleImportJSON({target:{files:[{size:raw.length,text:async()=>raw}],value:''}});
+  assert.equal(prompts,1);assert.deepEqual(SG.state.stack,[1]);assert.equal(SG.state.productStack[0].productId,'test-product');
+  SG.dialogs.showConfirm=async()=>true;
+  await SG.storage.handleImportJSON({target:{files:[{size:raw.length,text:async()=>raw}],value:''}});
+  assert.equal(SG.state.stack.length,0);assert.equal(SG.state.productStack[0].productId,'new-product');
 });
