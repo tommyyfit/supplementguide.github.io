@@ -88,7 +88,7 @@
                 type="button"
                 class="flex items-center gap-3 group cursor-pointer text-left"
                 onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-                aria-label="Přejít nahoru"
+                id="home-top" aria-label="Přejít nahoru"
             >
                 <div class="bg-brand-600 text-white p-2 rounded-xl shadow-lg shadow-brand-500/30 transition-transform group-hover:scale-105">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -99,12 +99,10 @@
                 <div class="hidden sm:block leading-tight">
                     <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                         Supplement<span class="text-brand-600">Guide</span>
-                        <span class="ml-1.5 text-[10px] font-extrabold bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-1.5 py-0.5 rounded-md border border-brand-200 dark:border-brand-800 align-middle">
-                            V4.6.3
-                        </span>
+                        
                     </h1>
                     <p class="text-[10px] font-semibold tracking-wide text-slate-400 dark:text-slate-500 uppercase">
-                        Personal stack planner
+                        <span id="header-subtitle">Personal stack planner</span>
                     </p>
                 </div>
             </button>
@@ -209,7 +207,7 @@
                         <div class="relative w-20 h-20 mx-auto mb-4">
                             <div class="absolute inset-0 bg-brand-500/10 rounded-full animate-ping group-hover:animate-none"></div>
                             <div class="relative w-20 h-20 bg-slate-50 dark:bg-white/5 rounded-full flex items-center justify-center border-2 border-dashed border-slate-200 dark:border-white/10">
-                                <span class="text-3xl">📦</span>
+                                <span class="text-3xl"><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg></span>
                             </div>
                         </div>
                         <p class="text-sm font-bold text-slate-600 dark:text-slate-300" id="ui-empty">Váš stack zeje prázdnotou</p>
@@ -246,12 +244,12 @@
                         <!-- Warnings -->
                         <div id="warnings-container" class="hidden p-4 bg-red-500/5 dark:bg-red-500/10 border border-red-500/20 rounded-2xl">
                             <h3 id="ui-warning-title" class="text-[11px] font-black text-red-600 dark:text-red-400 uppercase tracking-tighter mb-2 flex items-center gap-2">
-                                ⚠️ Kritické upozornění
+                                <svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 9v5m0 3h.01"/></svg> Kritické upozornění
                             </h3>
                             <ul id="warnings-list" class="text-xs text-red-800/80 dark:text-red-200/80 space-y-1.5 list-none pl-1"></ul>
                         </div>
 
-                        <!-- V4.6.3: Personal daily routine -->
+                        <!-- V4.6.4: Personal daily routine -->
                         <section id="routine-panel" class="sg-routine-panel hidden" aria-labelledby="routine-title">
                             <div class="sg-routine-summary">
                                 <div class="sg-routine-summary__top">
@@ -304,7 +302,7 @@
                             onclick="saveStackProfile()"
                             class="flex items-center justify-center gap-2 bg-slate-100/80 dark:bg-[#1C1C1E] hover:bg-slate-200 dark:hover:bg-[#2C2C2E] text-slate-700 dark:text-slate-200 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
-                            <span>💾</span>
+                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-8h8v8"/></svg></span>
                             <span id="btn-txt-save">Uložit</span>
                         </button>
 
@@ -313,7 +311,7 @@
                             onclick="exportStackText()"
                             class="flex items-center justify-center gap-2 bg-brand-500 text-white hover:bg-brand-600 text-[11px] font-black py-3 rounded-2xl transition-all shadow-lg shadow-brand-500/25 active:scale-95"
                         >
-                            <span>📄</span>
+                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h8"/></svg></span>
                             <span id="btn-txt-export">Export</span>
                         </button>
 
@@ -322,7 +320,7 @@
                             onclick="copyStackToClipboard()"
                             class="flex items-center justify-center gap-2 bg-slate-100/80 dark:bg-[#1C1C1E] hover:bg-slate-200 dark:hover:bg-[#2C2C2E] text-slate-700 dark:text-slate-200 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
-                            <span>📋</span>
+                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8zM16 8V3H3v13h5"/></svg></span>
                             <span id="btn-txt-copy">Kopírovat</span>
                         </button>
 
@@ -331,7 +329,7 @@
                             onclick="shareStack()"
                             class="flex items-center justify-center gap-2 bg-green-50/80 dark:bg-[#1C1C1E] hover:bg-green-100 dark:hover:bg-[#2C2C2E] text-green-700 dark:text-green-300 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
-                            <span>🔗</span>
+                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m4 0 2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></svg></span>
                             <span id="btn-txt-share">Sdílet</span>
                         </button>
 
@@ -340,7 +338,7 @@
                             onclick="exportStackJSON()"
                             class="flex items-center justify-center gap-2 bg-slate-100/80 dark:bg-[#1C1C1E] hover:bg-slate-200 dark:hover:bg-[#2C2C2E] text-slate-700 dark:text-slate-200 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
-                            <span>🧬</span>
+                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h8"/></svg></span>
                             <span id="btn-txt-backup">Backup</span>
                         </button>
 
@@ -349,7 +347,7 @@
                             onclick="triggerImportJSON()"
                             class="flex items-center justify-center gap-2 bg-slate-100/80 dark:bg-[#1C1C1E] hover:bg-slate-200 dark:hover:bg-[#2C2C2E] text-slate-700 dark:text-slate-200 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
-                            <span>📥</span>
+                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4"/></svg></span>
                             <span id="btn-txt-import">Import</span>
                         </button>
                     </div>
@@ -387,13 +385,11 @@
                     <div class="sg-library-stat"><strong id="library-product-count">60</strong><span id="library-products-label">Produkty</span></div>
                     <div class="sg-library-stat"><strong id="library-brand-count">2</strong><span id="library-brands-label">Značky</span></div>
                 </div>
-                <span class="sg-library-hero__orb sg-library-hero__orb--one" aria-hidden="true"></span>
-                <span class="sg-library-hero__orb sg-library-hero__orb--two" aria-hidden="true"></span>
             </div>
 
             <!-- Quick start -->
             <div class="sg-quick-start" role="note">
-                <p id="catalog-review-note">Ingredient information is awaiting review. Use the catalogue to record your own list, not to choose a treatment.</p>
+                <p id="catalog-review-note">Personal tracking, not medical advice.</p>
             </div>
 
             <!-- Unified library toolbar -->
@@ -443,7 +439,7 @@
             <div id="catalog-grid" class="sg-catalog-grid pb-12" aria-label="Knihovna ingrediencí"></div>
             <div id="product-grid" class="sg-catalog-grid pb-12 hidden" aria-label="Knihovna produktů"></div>
         </section>
-    </main>
+    </main><button id="stack-return" type="button" class="sg-stack-return" hidden aria-controls="stack-sidebar"><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 11 6-6 6 6M12 5v14"/></svg><span id="stack-return-label">Můj stack</span></button>
 
     <!-- SUPPLEMENT MODAL -->
     <div
@@ -475,7 +471,7 @@
 
                 <div class="flex items-center gap-5">
                     <div id="m-icon" class="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl shadow-inner border border-white/50 dark:border-white/5 bg-slate-50 dark:bg-[#1C1C1E]">
-                        💊
+                        <svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4a5 5 0 0 0-5 5l8 8a5 5 0 0 0 7-7L10 2M8 13l7-7"/></svg>
                     </div>
                     <div class="flex-grow min-w-0">
                         <div class="flex flex-wrap items-center gap-2 mb-1.5">
@@ -503,22 +499,22 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="bg-green-50/50 dark:bg-green-500/5 p-4 rounded-2xl border border-green-100/50 dark:border-green-500/10">
                         <h3 class="text-[11px] font-black text-green-700 dark:text-green-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                            <span>✅</span> Benefity
+                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span> <span id="detail-benefits-label">Benefity</span>
                         </h3>
                         <ul id="m-benefits" class="text-sm text-green-900 dark:text-green-200/80 space-y-2 font-medium"></ul>
                     </div>
 
                     <div class="bg-brand-50/70 dark:bg-brand-900/20 p-4 rounded-2xl border border-brand-100 dark:border-brand-800">
                         <h3 class="text-[11px] font-black text-brand-700 dark:text-brand-300 uppercase tracking-widest mb-3 flex items-center gap-2">
-                            <span>ℹ️</span> Užívání
+                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5m0-8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg></span> <span id="detail-usage-label">Užívání</span>
                         </h3>
                         <div class="space-y-3">
                             <div class="flex flex-col">
-                                <span class="text-[10px] uppercase text-brand-600 dark:text-brand-400 font-bold tracking-wider">Původní údaj v katalogu</span>
+                                <span class="text-[10px] uppercase text-brand-600 dark:text-brand-400 font-bold tracking-wider"><span id="detail-dose-label">Původní údaj v katalogu</span></span>
                                 <span id="m-dosage" class="text-sm text-brand-900 dark:text-brand-100 font-bold"></span><span id="m-dose-note" class="text-[10px] mt-1 text-amber-700"></span>
                             </div>
                             <div class="flex flex-col">
-                                <span class="text-[10px] uppercase text-blue-400 dark:text-blue-500/60 font-bold tracking-wider">Ideální časování</span>
+                                <span class="text-[10px] uppercase text-blue-400 dark:text-blue-500/60 font-bold tracking-wider"><span id="detail-timing-label">Ideální časování</span></span>
                                 <span id="m-timing" class="text-sm text-blue-900 dark:text-blue-200 font-bold"></span>
                             </div>
                         </div>
@@ -528,14 +524,14 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div class="space-y-3">
                         <h3 class="text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] px-1">
-                            🤝 Synergie
+                            <svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l5-5 4 4 4-4 5 5-9 9z"/></svg> <span id="detail-pairings-label">Synergie</span>
                         </h3>
                         <div id="m-synergy" class="flex flex-wrap gap-2 pl-1"></div>
                     </div>
 
                     <div class="space-y-3">
                         <h3 class="text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] px-1">
-                            ⚠️ Konflikty
+                            <svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 9v5m0 3h.01"/></svg> <span id="detail-conflicts-label">Konflikty</span>
                         </h3>
                         <div id="m-conflict" class="flex flex-wrap gap-2 pl-1"></div>
                     </div>
@@ -545,8 +541,8 @@
                     <details class="group border border-slate-100 dark:border-white/5 rounded-2xl overflow-hidden bg-slate-50/30 dark:bg-white/5 transition-all duration-300">
                         <summary class="flex items-center justify-between p-4 cursor-pointer list-none hover:bg-slate-100/50 dark:hover:bg-white/[0.08] transition-colors">
                             <h3 class="text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                                <span class="text-sm">📚</span>
-                                Vědecké studie a výzkum
+                                <span class="text-sm"><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 3 4v15c3-1 6-1 9 2 3-3 6-3 9-2V4c-2-1-6-1-9 2v15"/></svg></span>
+                                <span id="detail-sources-label">Vědecké studie a výzkum</span>
                             </h3>
                             <svg class="w-4 h-4 text-slate-400 transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
@@ -589,13 +585,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="text-[10px] font-bold tracking-widest text-slate-500 dark:text-slate-400 uppercase text-center sm:text-left">
                 © 2026 <span class="text-slate-900 dark:text-white">Supplement</span><span class="text-brand-600">Guide</span>
-                <span class="text-brand-400 font-extrabold">V4.6.3</span>
+                
             </div>
 
             <div class="hidden md:flex items-center gap-2 px-4 py-1.5 bg-slate-100/50 dark:bg-white/5 rounded-full border border-slate-200/50 dark:border-white/5">
-                <span class="text-[10px] leading-none">⚠️</span>
+                <span class="text-[10px] leading-none"><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 9v5m0 3h.01"/></svg></span>
                 <p class="text-[9px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-tight">
-                    Nenahrazuje lékařskou péči. Konzultujte s odborníkem.
+                    <span id="footer-disclaimer">Nenahrazuje lékařskou péči. Konzultujte s odborníkem.</span>
                 </p>
             </div>
 
@@ -681,12 +677,13 @@
                     </details>
                     <p id="settings-offline-status" class="sg-offline-status" role="status" aria-live="polite"></p>
                 </section>
+                <section class="sg-setting-section" aria-labelledby="settings-data-title"><div class="sg-setting-copy"><h3 id="settings-data-title">Data and backups</h3><p id="settings-data-help">Your data stays in this browser.</p></div><p id="settings-data-status" role="status" class="sg-offline-status"></p><div class="sg-data-actions"><button type="button" id="settings-backup" class="sg-reset-button">Download backup</button><button type="button" id="settings-restore" class="sg-reset-button">Restore backup</button></div></section>
                 <div class="sg-settings-footer">
                     <div>
                         <strong id="settings-local-label">Soukromí na prvním místě</strong>
                         <p id="settings-local-note">Nastavení se ukládá pouze v tomto prohlížeči.</p>
                     </div>
-                    <span id="settings-version" class="sg-version-pill">V4.6.3</span>
+                    <span id="settings-version" class="sg-version-pill">V4.6.4</span>
                 </div>
                 <button id="settings-reset" type="button" class="sg-reset-button">Obnovit výchozí nastavení</button>
             </div>
@@ -710,7 +707,7 @@
             <div class="p-6 border-b border-slate-100 dark:border-white/5">
                 <div class="flex items-center gap-3">
                     <div id="dialog-icon" class="w-11 h-11 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl">
-                        ✨
+                        <svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2 7 8 3-8 3-2 7-2-7-8-3 8-3z"/></svg>
                     </div>
                     <div>
                         <p id="dialog-kicker" class="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 dark:text-slate-500">

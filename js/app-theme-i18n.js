@@ -1,14 +1,6 @@
 (function () {
     const SG = window.SG = window.SG || {};
 
-    const categoryIcons = {
-        All: '✨',
-        Síla: '💪',
-        Zdraví: '🛡️',
-        Spánek: '💤',
-        Energie: '⚡',
-        Nootropika: '🧠'
-    };
 
     function resolveTheme(mode, systemPrefersDark) {
         return mode === 'dark' || (mode === 'system' && !!systemPrefersDark);
@@ -17,7 +9,7 @@
     function applyTheme(animate) {
         const html = document.documentElement;
         const isDark = !!SG.state.darkMode;
-        if (!animate) html.classList.add('theme-no-transition');
+        html.classList.add('theme-no-transition');
         html.classList.toggle('dark', isDark);
         html.dataset.themeMode = SG.state.themeMode || (isDark ? 'dark' : 'light');
         html.dataset.uiDensity = SG.state.density || 'comfortable';
@@ -39,7 +31,7 @@
         }
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) themeMeta.setAttribute('content', isDark ? '#101813' : '#f5f8f5');
-        if (!animate) requestAnimationFrame(function () { html.classList.remove('theme-no-transition'); });
+        requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.remove('theme-no-transition'); }); });
         if (SG.settings && SG.settings.refresh) SG.settings.refresh();
     }
 
@@ -79,6 +71,11 @@
             if (element && value != null) element.innerText = value;
         }
 
+        const cs = SG.state.lang === 'cs';
+        const labels = {'header-subtitle':['Osobní plán doplňků','Personal supplement planner'],'stack-return-label':['Můj stack','My stack'],'detail-benefits-label':['Přínosy','Benefits'],'detail-usage-label':['Užívání','Usage'],'detail-dose-label':['Dávkování','Dosage'],'detail-timing-label':['Časování','Timing'],'detail-pairings-label':['Kombinace','Pairings'],'detail-conflicts-label':['Interakce','Interactions'],'detail-sources-label':['Zdroje a studie','Sources and studies'],'footer-disclaimer':['Nenahrazuje lékařskou péči.','Not a substitute for medical care.'],'product-catalog-disclaimer':['Nezávislý projekt, bez spojení s výrobci.','Independent project, not affiliated with manufacturers.']};
+        Object.keys(labels).forEach(id => setText(id, labels[id][cs ? 0 : 1]));
+        const controls = {'lang-toggle':['Přepnout na angličtinu','Switch to Czech'],'home-top':['Přejít nahoru','Back to top'],'updates-toggle':['Historie verzí','Release notes'],'mobile-stack-fab':['Otevřít můj stack','Open my stack'],'m-close-btn':['Zavřít detail','Close details'],'stack-return':['Přejít na můj stack','Go to my stack'],'catalog-grid':['Knihovna ingrediencí','Ingredient library'],'product-grid':['Knihovna produktů','Product library'],'sort-select':['Seřadit záznamy','Sort entries']};
+        Object.keys(controls).forEach(id => { const el = document.getElementById(id); if (el) { el.setAttribute('aria-label', controls[id][cs ? 0 : 1]); if (el.tagName === 'BUTTON') el.title = controls[id][cs ? 0 : 1]; } });
         setText('lang-toggle', t.langCode);
         setText('ui-stack-title', t.stackTitle);
         setText('ui-empty', t.emptyStack);
@@ -90,7 +87,7 @@
         setText('btn-txt-share', t.share);
         setText('btn-txt-backup', t.backup);
         setText('btn-txt-import', t.import);
-        setText('ui-preset-title', '⚡ ' + t.presetTitle);
+        setText('ui-preset-title', t.presetTitle);
         setText('ui-modal-footer-note', t.modalFooterNote);
         setText('ui-saved-profiles-title', t.savedProfilesTitle);
         setText('ui-insights-title', t.insightsTitle);
@@ -122,7 +119,7 @@
         setText('library-products-label', t.libraryProducts);
         setText('library-brands-label', t.libraryBrands);
         setText('quick-start-hint', t.quickStartHint);
-        setText('catalog-review-note', SG.state.lang === 'cs' ? 'Údaje o složkách čekají na odbornou kontrolu. Katalog slouží k evidenci vlastního seznamu, ne k výběru léčby.' : 'Ingredient information is awaiting review. Use the catalogue to record your own list, not to choose a treatment.');
+        setText('catalog-review-note', SG.state.lang === 'cs' ? 'Osobní evidence doplňků, nikoli zdravotní doporučení.' : 'Personal supplement tracking, not medical advice.');
         setText('ui-layout-grid', t.gridView);
         setText('ui-layout-list', t.listView);
         const setGroupLabel = function (id, value) {
@@ -137,7 +134,7 @@
 
         const searchInput = document.getElementById('search-input');
         if (searchInput) {
-            searchInput.placeholder = '🔎 ' + t.searchPlaceholder;
+            searchInput.placeholder = t.searchPlaceholder;
             searchInput.setAttribute('aria-label', t.librarySearchLabel || t.searchPlaceholder);
         }
         const searchClear = document.getElementById('search-clear');
@@ -146,8 +143,8 @@
         const sortSelect = document.getElementById('sort-select');
         if (sortSelect) {
             const options = sortSelect.options;
-            if (options[0]) options[0].text = '⭐ ' + t.sortRecommended;
-            if (options[1]) options[1].text = '🔠 ' + t.sortAZ;
+            if (options[0]) options[0].text = t.sortRecommended;
+            if (options[1]) options[1].text = t.sortAZ;
             sortSelect.value = SG.state.sort;
         }
 
@@ -165,8 +162,7 @@
         document.querySelectorAll('.filter-btn').forEach(function (btn) {
             const key = btn.dataset.cat;
             if (!key || !t.cats[key]) return;
-            const icon = categoryIcons[key] ? categoryIcons[key] + ' ' : '';
-            btn.innerText = icon + t.cats[key];
+            btn.innerText = t.cats[key];
         });
         if (SG.settings && SG.settings.refresh) SG.settings.refresh();
         if (SG.pwa && SG.pwa.refreshUI) SG.pwa.refreshUI();
@@ -182,7 +178,9 @@
         if (SG.renderCompareBar) SG.renderCompareBar();
         if (SG.renderSavedStacks) SG.renderSavedStacks();
         if (SG.currentModalId && SG.modal && SG.modal.openModal) SG.modal.openModal(SG.currentModalId);
-        SG.helpers.showToast(SG.state.lang === 'cs' ? 'Jazyk: Čeština' : 'Language: English');
+        if (SG.applyTheme) SG.applyTheme(false);
+        const main = document.getElementById('main-content');
+        if (main && main.animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) main.animate([{opacity:.85},{opacity:1}], {duration:160,easing:'ease-out'});
     }
 
     SG.resolveTheme = resolveTheme;
