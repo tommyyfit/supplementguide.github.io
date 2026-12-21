@@ -156,3 +156,12 @@ test('installation is a settings-only action with an accessible fallback', () =>
   assert.match(html, /id="settings-install-status" role="status"/);
   assert.match(read('ui-v460.css'), /#install-app-btn\[hidden\]/);
 });
+
+test('current release number is confined to settings, and display controls use button selectors', () => {
+    const html = read('index.html');
+    const version = JSON.parse(read('package.json')).version;
+    assert.equal((html.match(new RegExp('V' + version.replaceAll('.', '\\.'), 'g')) || []).length, 2); // settings and source comment
+    assert.ok(!html.slice(html.indexOf('<!-- HEADER -->'),html.indexOf('</header>')).includes('V'+version));
+    assert.match(read('js/app-settings.js'), /closest\('button\[data-ui-density\]'\)/);
+    assert.match(read('js/app-settings.js'), /closest\('button\[data-font-scale\]'\)/);
+});

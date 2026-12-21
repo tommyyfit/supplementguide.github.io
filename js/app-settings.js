@@ -57,7 +57,7 @@
         setText('settings-reset', t.reset);
         const cs = SG.state.lang === 'cs';
         setText('settings-data-title', cs ? 'Data a zálohy' : 'Data and backups');
-        setText('settings-data-help', cs ? 'Záloha plánu a historie. Soubor není šifrovaný.' : 'Back up your plan and history. The file is not encrypted.');
+        setText('settings-data-help', cs ? 'Záloha plánu, historie, profilů a nastavení. Soubor není šifrovaný.' : 'Back up your plan, history, profiles and preferences. The file is not encrypted.');
         setText('settings-backup', cs ? 'Stáhnout zálohu' : 'Download backup');
         setText('settings-restore', cs ? 'Obnovit zálohu' : 'Restore backup');
         const available = SG.safeStorage.set('sg-storage-probe', '1');
@@ -189,7 +189,7 @@
         openButton.addEventListener('click', open);
         closeButton.addEventListener('click', close);
         resetButton.addEventListener('click', reset);
-        document.getElementById('settings-backup')?.addEventListener('click', () => SG.storage.exportStackJSON());
+        document.getElementById('settings-backup')?.addEventListener('click', () => SG.storage.exportStackJSON(true));
         document.getElementById('settings-restore')?.addEventListener('click', () => SG.storage.triggerImportJSON());
         backdrop.addEventListener('click', function (event) {
             if (event.target === backdrop) {

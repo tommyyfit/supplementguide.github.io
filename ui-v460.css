@@ -123,3 +123,5 @@ html[data-ui-density="compact"] .sg-catalog-grid{gap:.65rem}html[data-ui-density
 body.updates-open{overflow:hidden}#updates-content{width:min(100%,880px);max-width:880px;max-height:88dvh;background:var(--sg-surface)!important;backdrop-filter:none!important}#updates-body{padding:1.4rem 1.8rem}#updates-modal{z-index:410}#updates-content h3{overflow-wrap:anywhere}
 @media(max-width:520px){#updates-body{padding:1rem}#updates-content{max-height:90dvh}.sg-data-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sg-stack-return{animation:none}.sg-catalog-toolbar,.sg-stack-return .sg-line-icon{transition:none}html{scroll-behavior:auto!important}}
+
+#home-top h1{color:var(--sg-ink)!important}#home-top h1>span{color:var(--sg-accent-strong)!important}.sg-history-note{font-size:.75rem;color:var(--sg-subtle)}

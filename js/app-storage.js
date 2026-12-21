@@ -161,11 +161,11 @@
         SG.helpers.showToast(t.stackDeleted);
     }
 
-    function exportStackJSON() {
+    function exportStackJSON(full) {
         const t = window.uiTranslations[SG.state.lang];
         const routineData = SG.routine && SG.routine.exportData ? SG.routine.exportData() : null;
         const hasRoutineData = !!(routineData && (Object.keys(routineData.entries || {}).length || Object.keys(routineData.logs || {}).length));
-        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length && !hasRoutineData) {
+        if (!full && !(SG.state.stack || []).length && !(SG.state.productStack || []).length && !hasRoutineData) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
             return;
         }
@@ -177,6 +177,11 @@
             lang: SG.state.lang
         };
         if (routineData) payload.routine = routineData;
+        if (full === true) {
+            payload.backupVersion = 1;
+            payload.savedStacks = SG.state.savedStacks;
+            payload.preferences = Object.fromEntries(['lang','themeMode','density','fontScale','catalogLayout'].map(key => [key, SG.state[key]]));
+        }
         SG.helpers.downloadFile(SG.helpers.getFileName('json'), JSON.stringify(payload, null, 2), 'application/json');
         SG.helpers.showToast(t.backupReady);
     }
@@ -191,7 +196,7 @@
         const t = window.uiTranslations[SG.state.lang];
         if (!file) return;
         try {
-            if (file.size > 256 * 1024) throw new Error('Import file is too large.');
+            if (file.size > 512 * 1024) throw new Error('Import file is too large.');
             const text = await file.text();
             const parsed = JSON.parse(text);
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || (parsed.stack != null && !Array.isArray(parsed.stack)) || (parsed.productStack != null && !Array.isArray(parsed.productStack)) || (parsed.stack || []).length > 100 || (parsed.productStack || []).length > 60) {
@@ -206,20 +211,46 @@
                 ? SG.routine.normalizeState(parsed.routine)
                 : null;
             const hasRoutineData = !!(routineData && (Object.keys(routineData.entries || {}).length || Object.keys(routineData.logs || {}).length));
-            if (!stack.length && !productStack.length && !hasRoutineData) throw new Error('No valid items in backup.');
+            if (Object.hasOwn(parsed, 'backupVersion') && parsed.backupVersion !== 1) throw new Error('Unsupported backup version.');
+            const full = parsed.backupVersion === 1;
+            if (full && (!parsed.savedStacks || typeof parsed.savedStacks !== 'object' || Array.isArray(parsed.savedStacks) || Object.keys(parsed.savedStacks).length > 50 || !parsed.preferences || typeof parsed.preferences !== 'object' || Array.isArray(parsed.preferences) || !Array.isArray(parsed.stack) || !Array.isArray(parsed.productStack) || !routineData)) throw new Error('Invalid full backup.');
+            if (!full && !stack.length && !productStack.length && !hasRoutineData) throw new Error('No valid items in backup.');
+            const fullProfiles = Object.create(null);
+            if (full) {
+                for (const [name, profile] of Object.entries(parsed.savedStacks)) {
+                    if (!name || name.length > 48 || ['__proto__','prototype','constructor'].includes(name.toLowerCase()) || !profile || typeof profile !== 'object' || !Array.isArray(profile.stack) || profile.stack.length > 100 || !Array.isArray(profile.productStack) || profile.productStack.length > 60) throw new Error('Invalid profile in backup.');
+                    const ids = [...new Set(profile.stack.map(Number))];
+                    if (ids.some(id => !Number.isSafeInteger(id) || !valid.has(id))) throw new Error('Unknown ingredient in profile.');
+                    const products = SG.products.normalizeProductStack(profile.productStack);
+                    if (products.length !== profile.productStack.length || (!ids.length && !products.length)) throw new Error('Invalid profile items.');
+                    fullProfiles[name] = {stack:ids,productStack:products,date:typeof profile.date === 'string' ? profile.date.slice(0,64) : ''};
+                }
+                const allowed = {lang:['cs','en'],themeMode:['system','light','dark'],density:['comfortable','compact'],fontScale:['normal','large'],catalogLayout:['grid','list']};
+                if (Object.keys(allowed).some(key => !allowed[key].includes(parsed.preferences[key]))) throw new Error('Invalid preferences.');
+                if (stack.length !== parsed.stack.length || productStack.length !== parsed.productStack.length) throw new Error('Invalid plan items.');
+            }
             const previousRoutine = SG.state.routine;
             const hasExisting = (SG.state.stack || []).length || (SG.state.productStack || []).length || (routineData && previousRoutine && (Object.keys(previousRoutine.entries || {}).length || Object.keys(previousRoutine.logs || {}).length));
             const changed = JSON.stringify(SG.state.stack || []) !== JSON.stringify(stack) || JSON.stringify(SG.products.normalizeProductStack(SG.state.productStack)) !== JSON.stringify(productStack) || (routineData && JSON.stringify(previousRoutine) !== JSON.stringify(routineData));
-            if (hasExisting && changed) {
+            if (full || (hasExisting && changed)) {
                 const cs = SG.state.lang === 'cs';
-                const ok = await SG.dialogs.showConfirm({ title: cs ? 'Nahradit seznam?' : 'Replace your list?', message: cs ? 'Import nahradí aktuální seznam a historii, pokud ji záloha obsahuje.' : 'The import replaces your current list and any routine history included in the backup.', confirmText: cs ? 'Importovat' : 'Import' });
+                const ok = await SG.dialogs.showConfirm({ title: cs ? 'Nahradit seznam?' : 'Replace your list?', message: full ? (cs ? 'Obnova nahradí plán, historii, profily a nastavení. Pokračovat?' : 'Restore replaces the plan, history, profiles and preferences. Continue?') : (cs ? 'Import nahradí aktuální seznam a historii, pokud ji záloha obsahuje.' : 'The import replaces your current list and any routine history included in the backup.'), confirmText: cs ? 'Importovat' : 'Import' });
                 if (!ok) return;
             }
             SG.state.stack = stack;
             SG.state.productStack = productStack;
             if (routineData) SG.state.routine = routineData;
+            let profilesSaved = true;
+            if (full) {
+                SG.state.savedStacks = fullProfiles;
+                ['lang','themeMode','density','fontScale','catalogLayout'].forEach(key => { SG.state[key] = parsed.preferences[key]; });
+                SG.setThemeMode(SG.state.themeMode);
+                profilesSaved = persistSavedStacks();
+                SG.updateLanguageUI();
+            }
             SG.syncUI();
-            SG.helpers.showToast(t.importReady);
+            if (profilesSaved && SG.saveState()) SG.helpers.showToast(window.uiTranslations[SG.state.lang].importReady);
+            else SG.helpers.showToast(SG.state.lang === 'cs' ? 'Data jsou načtena, ale nepodařilo se je uložit. Uchovej zálohu.' : 'Data loaded, but could not be saved. Keep your backup.', 'warn');
         } catch (error) {
             console.warn('Supplement Guide import rejected.', error);
             SG.helpers.showToast(t.importInvalid, 'warn');
