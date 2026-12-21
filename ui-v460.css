@@ -81,3 +81,14 @@ html[data-font-scale="large"] .sg-routine-item__copy p{font-size:.64rem}
    and confirmations must also appear above settings (z-index 420). */
 #modal-backdrop { z-index: 350; }
 #app-dialog-backdrop { z-index: 460; }
+/* Keep the mobile close control in its own row, above the moved desktop panel. */
+#mobile-stack-overlay .stack-inner > .stack-close-btn {
+    position: sticky; top: 0; right: auto; margin: 0 0 .75rem auto;
+    z-index: 40; width: 44px; height: 44px;
+}
+#mobile-stack-overlay .stack-inner > div {
+    position: relative; top: auto; max-height: none; z-index: auto;
+}
+#app-dialog-backdrop[aria-hidden="true"], #modal-backdrop[aria-hidden="true"] {
+    pointer-events: none;
+}
