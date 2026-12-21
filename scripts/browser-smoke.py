@@ -71,18 +71,18 @@ with sync_playwright() as p:
             page.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)")
             expect(page.locator('#stack-return')).to_be_visible()
             page.locator('#stack-return').click()
-            page.wait_for_function('window.scrollY < 10')
+            page.wait_for_function('() => window.scrollY < 10')
         expect(cards.first.locator('.sg-ingredient-icon svg')).to_have_count(1)
         page.locator('#lang-toggle').click()
         page.locator('#search-input').fill('creatine')
-        page.wait_for_function("document.querySelectorAll('.sg-ingredient-card').length > 0 && document.querySelectorAll('.sg-ingredient-card').length < 57")
+        page.wait_for_function("() => document.querySelectorAll('.sg-ingredient-card').length > 0 && document.querySelectorAll('.sg-ingredient-card').length < 57")
         cards.first.locator('.sg-icon-action--primary').click()
         page.locator('#search-clear').click()
         expect(cards).to_have_count(57)
         page.locator('#ui-view-products').click()
         expect(page.locator('.sg-product-card')).to_have_count(60)
         page.locator('.sg-add-plan-button').first.click()
-        page.wait_for_function('SG.state.stack.length === 1 && SG.state.productStack.length === 1')
+        page.wait_for_function('() => SG.state.stack.length === 1 && SG.state.productStack.length === 1')
         if width < 1024:
             page.locator('#mobile-stack-fab').click()
         check = page.locator('[data-routine-toggle]').first
@@ -102,7 +102,7 @@ with sync_playwright() as p:
         page.locator('#json-import-input').set_input_files({'name':'changed.json','mimeType':'application/json','buffer':json.dumps(changed).encode()})
         expect(page.locator('#dialog-confirm')).to_be_visible()
         page.locator('#dialog-cancel').click()
-        page.wait_for_function('SG.state.stack.length === 1')
+        page.wait_for_function('() => SG.state.stack.length === 1')
         if width < 1024:
             page.locator('.stack-close-btn').click()
         page.locator('#settings-toggle').click()
@@ -156,7 +156,7 @@ with sync_playwright() as p:
         page.locator('#updates-close').click()
         expect(page.locator('#updates-modal')).to_be_hidden()
         # The app shell must survive an offline reload after installation.
-        page.wait_for_function('!!navigator.serviceWorker.controller')
+        page.wait_for_function('() => !!navigator.serviceWorker.controller')
         # WebKit's setOffline emulation breaks service-worker responses:
         # https://github.com/microsoft/playwright/issues/42775
         # Stop the actual origin instead in CI, for every engine. A direct
@@ -171,7 +171,7 @@ with sync_playwright() as p:
         else:
             context.set_offline(True)
         page.reload(wait_until='load')
-        page.wait_for_function('window.SG && SG.state.stack.length === 1 && SG.state.productStack.length === 1')
+        page.wait_for_function('() => window.SG && SG.state.stack.length === 1 && SG.state.productStack.length === 1')
         assert page.evaluate('Object.values(SG.state.routine.logs).some(x => x.completed.length === 1)')
         assert page.evaluate('Object.values(SG.state.routine.entries).some(x => x.slot === "evening")')
         assert not errors, errors

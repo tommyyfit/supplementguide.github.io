@@ -95,7 +95,7 @@
         document.querySelectorAll('[data-catalog-view]').forEach(function (button) {
             button.setAttribute('aria-pressed', String(button.dataset.catalogView === SG.state.catalogView));
         });
-        document.querySelectorAll('[data-catalog-layout]').forEach(function (button) {
+        document.querySelectorAll('button[data-catalog-layout]').forEach(function (button) {
             button.setAttribute('aria-pressed', String(button.dataset.catalogLayout === layout));
         });
         document.querySelectorAll('[data-brand-filter]').forEach(function (button) {

@@ -2,6 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Supplement Guide | TOMMYY.FIT</title>
     <meta name="description" content="Keep a supplement list, compare label information and track your daily routine. Not medical advice." />
@@ -27,6 +28,7 @@
     <link rel="stylesheet" href="ui-v441.css" />
     <link rel="stylesheet" href="ui-v450.css" />
     <link rel="stylesheet" href="ui-v460.css" />
+    <link rel="stylesheet" href="release.css" />
 
     <script>
         (function () {
@@ -96,7 +98,7 @@
                     </svg>
                 </div>
 
-                <div class="hidden sm:block leading-tight">
+                <div class="sg-brand hidden sm:block leading-tight">
                     <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                         Supplement<span class="text-brand-600">Guide</span>
                         
@@ -249,7 +251,7 @@
                             <ul id="warnings-list" class="text-xs text-red-800/80 dark:text-red-200/80 space-y-1.5 list-none pl-1"></ul>
                         </div>
 
-                        <!-- V4.6.4: Personal daily routine -->
+                        <!-- V4.9.0: Personal daily routine -->
                         <section id="routine-panel" class="sg-routine-panel hidden" aria-labelledby="routine-title">
                             <div class="sg-routine-summary">
                                 <div class="sg-routine-summary__top">
@@ -613,6 +615,7 @@
                 </svg>
             </a>
         </div>
+    <div class="sg-release-footer"><a href="privacy.html">Soukromí a podmínky / Privacy and terms</a></div>
     </footer>
 
     <input type="file" id="json-import-input" accept="application/json" class="hidden" />
@@ -683,7 +686,7 @@
                         <strong id="settings-local-label">Soukromí na prvním místě</strong>
                         <p id="settings-local-note">Nastavení se ukládá pouze v tomto prohlížeči.</p>
                     </div>
-                    <span id="settings-version" class="sg-version-pill">V4.6.4</span>
+                    <span id="settings-version" class="sg-version-pill">V4.9.0</span>
                 </div>
                 <button id="settings-reset" type="button" class="sg-reset-button">Obnovit výchozí nastavení</button>
             </div>
@@ -751,5 +754,6 @@
     
 <script src="translations.js"></script><script src="supplements.js"></script><script src="brands.js"></script><script src="products.js"></script><script src="regulatory-rules.js"></script><script src="updates.js"></script>
 <script type="module" src="js/app-entry.js"></script>
+    <script src="fx.js" defer></script>
 </body>
 </html>
