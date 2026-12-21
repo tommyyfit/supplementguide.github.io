@@ -76,3 +76,8 @@ html[data-font-scale="large"] .sg-routine-item__copy p{font-size:.64rem}
  .sg-routine-progress{background:#eee!important}
  .sg-routine-progress>span,.sg-routine-week-day__bar span{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+/* Dialogs must remain interactive above the mobile stack (z-index 300)
+   and confirmations must also appear above settings (z-index 420). */
+#modal-backdrop { z-index: 350; }
+#app-dialog-backdrop { z-index: 460; }
