@@ -92,3 +92,16 @@ html[data-font-scale="large"] .sg-routine-item__copy p{font-size:.64rem}
 #app-dialog-backdrop[aria-hidden="true"], #modal-backdrop[aria-hidden="true"] {
     pointer-events: none;
 }
+
+/* Install actions belong to settings, never the main toolbar. */
+#install-app-btn[hidden], #settings-install-help[hidden], #network-status[hidden], #app-update-notice[hidden] { display: none !important; }
+.sg-install-button { display: flex; align-items: center; justify-content: center; gap: .55rem; width: 100%; min-height: 44px; padding: .65rem .85rem; border: 1px solid var(--sg-line); border-radius: .85rem; color: #fff; background: #347653; font-size: .82rem; font-weight: 750; }
+.sg-install-button svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.sg-install-button:hover { background: #286044; }
+.sg-install-help { margin-top: .65rem; color: var(--sg-soft); font-size: .8rem; line-height: 1.6; }
+.sg-install-help summary { cursor: pointer; color: var(--sg-accent-strong); min-height: 44px; padding: .6rem 0; font-weight: 750; }
+.sg-install-help p { margin: 0 0 .5rem; overflow-wrap: anywhere; }
+.sg-offline-status { margin: .55rem 0 0; color: var(--sg-subtle); font-size: .75rem; line-height: 1.5; }
+.sg-settings-header { position: sticky; top: 0; z-index: 2; background: var(--sg-surface); }
+.sg-settings-close { min-width: 44px; min-height: 44px; }
+@media (max-width: 520px) { .sg-settings-dialog { max-height: 92dvh; } }

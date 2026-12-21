@@ -4,6 +4,11 @@
 
 const changeLogData = [
     {
+        version: "4.6.3", date: "2026-12-21", title: "V4.6.3 — Settings and installation", badge: "FIX",
+        description: "Installation is now in Settings. Mobile controls and offline status are clearer.",
+        changes: [{ type: "fix", icon: "✓", title: "Changes", items: ["Install from Settings when supported, or view browser instructions.", "Keep the settings close button visible when scrolling.", "Translate mobile stack controls after changing language.", "Hide inactive status and installation controls correctly."] }]
+    },
+    {
         version: "4.6.2", date: "2026-12-21", title: "V4.6.2 — Routine and offline fixes", badge: "FIX",
         description: "Fixes for daily records, offline updates and unreviewed catalogue content.",
         changes: [{ type: "fix", icon: "✓", title: "Changes", items: ["Refresh the daily checklist after midnight.", "Do not offer unreviewed preset plans or search by unreviewed claims.", "Use one cached app version and reload open tabs when an update takes control."] }]

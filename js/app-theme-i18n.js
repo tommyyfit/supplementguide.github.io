@@ -170,6 +170,7 @@
         });
         if (SG.settings && SG.settings.refresh) SG.settings.refresh();
         if (SG.pwa && SG.pwa.refreshUI) SG.pwa.refreshUI();
+        if (SG.refreshMobileLabels) SG.refreshMobileLabels();
     }
 
     function toggleLanguage() {

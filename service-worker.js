@@ -1,4 +1,4 @@
-const APP_VERSION = '4.6.2';
+const APP_VERSION = '4.6.3';
 const CACHE_PREFIX = 'supplement-guide-shell-' + encodeURIComponent(self.registration.scope) + '-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const APP_SHELL = [

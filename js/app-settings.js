@@ -3,7 +3,7 @@
     const COPY = {
         cs: {
             open: 'Otevřít nastavení', close: 'Zavřít nastavení', eyebrow: 'SUPPLEMENT GUIDE',
-            title: 'Nastavení', description: 'Uprav si vzhled aplikace podle sebe.',
+            title: 'Nastavení', description: 'Vzhled, zobrazení a instalace aplikace.',
             theme: 'Vzhled', themeHelp: 'Vyber si světlý, tmavý nebo systémový režim.',
             system: 'Systém', light: 'Světlý', dark: 'Tmavý',
             density: 'Rozložení', densityHelp: 'Zvol si více prostoru nebo kompaktnější zobrazení.',
@@ -16,7 +16,7 @@
         },
         en: {
             open: 'Open settings', close: 'Close settings', eyebrow: 'SUPPLEMENT GUIDE',
-            title: 'Settings', description: 'Personalize the way the app looks and feels.',
+            title: 'Settings', description: 'Appearance, display and app installation.',
             theme: 'Appearance', themeHelp: 'Choose light, dark or follow your system.',
             system: 'System', light: 'Light', dark: 'Dark',
             density: 'Layout density', densityHelp: 'Choose a roomier or more compact layout.',
@@ -55,7 +55,7 @@
         setText('settings-local-label', t.privacy);
         setText('settings-local-note', t.local);
         setText('settings-reset', t.reset);
-        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '4.6.2'));
+        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '4.6.3'));
 
         const settingsButton = document.getElementById('settings-toggle');
         if (settingsButton) {
@@ -107,6 +107,7 @@
         if (!backdrop || !dialog || !backdrop.hidden) return;
         previousFocus = document.activeElement;
         refresh();
+        if (SG.pwa && SG.pwa.refreshUI) SG.pwa.refreshUI();
         backdrop.hidden = false;
         backdrop.setAttribute('aria-hidden', 'false');
         document.body.classList.add('settings-open');
@@ -200,7 +201,9 @@
         });
 
         document.addEventListener('keydown', function (event) {
-            if (backdrop.hidden) return;
+            if (backdrop.hidden || event.defaultPrevented) return;
+            const confirmation = document.getElementById('app-dialog-backdrop');
+            if (confirmation && confirmation.getAttribute('aria-hidden') === 'false') return;
             if (event.key === 'Escape') {
                 event.preventDefault();
                 close();
