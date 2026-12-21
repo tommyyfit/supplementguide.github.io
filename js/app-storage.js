@@ -163,7 +163,9 @@
 
     function exportStackJSON() {
         const t = window.uiTranslations[SG.state.lang];
-        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length) {
+        const routineData = SG.routine && SG.routine.exportData ? SG.routine.exportData() : null;
+        const hasRoutineData = !!(routineData && (Object.keys(routineData.entries || {}).length || Object.keys(routineData.logs || {}).length));
+        if (!(SG.state.stack || []).length && !(SG.state.productStack || []).length && !hasRoutineData) {
             SG.helpers.showToast(t.stackEmpty, 'warn');
             return;
         }
@@ -174,6 +176,7 @@
             productStack: SG.products.normalizeProductStack(SG.state.productStack),
             lang: SG.state.lang
         };
+        if (routineData) payload.routine = routineData;
         SG.helpers.downloadFile(SG.helpers.getFileName('json'), JSON.stringify(payload, null, 2), 'application/json');
         SG.helpers.showToast(t.backupReady);
     }
@@ -199,9 +202,22 @@
                 return Number.isSafeInteger(id) && valid.has(id);
             })));
             const productStack = SG.products.normalizeProductStack(parsed.productStack);
-            if (!stack.length && !productStack.length) throw new Error('No valid items in backup.');
+            const routineData = Object.prototype.hasOwnProperty.call(parsed, 'routine') && SG.routine
+                ? SG.routine.normalizeState(parsed.routine)
+                : null;
+            const hasRoutineData = !!(routineData && (Object.keys(routineData.entries || {}).length || Object.keys(routineData.logs || {}).length));
+            if (!stack.length && !productStack.length && !hasRoutineData) throw new Error('No valid items in backup.');
+            const previousRoutine = SG.state.routine;
+            const hasExisting = (SG.state.stack || []).length || (SG.state.productStack || []).length || (routineData && previousRoutine && (Object.keys(previousRoutine.entries || {}).length || Object.keys(previousRoutine.logs || {}).length));
+            const changed = JSON.stringify(SG.state.stack || []) !== JSON.stringify(stack) || JSON.stringify(SG.products.normalizeProductStack(SG.state.productStack)) !== JSON.stringify(productStack) || (routineData && JSON.stringify(previousRoutine) !== JSON.stringify(routineData));
+            if (hasExisting && changed) {
+                const cs = SG.state.lang === 'cs';
+                const ok = await SG.dialogs.showConfirm({ title: cs ? 'Nahradit seznam?' : 'Replace your list?', message: cs ? 'Import nahradí aktuální seznam a historii, pokud ji záloha obsahuje.' : 'The import replaces your current list and any routine history included in the backup.', confirmText: cs ? 'Importovat' : 'Import' });
+                if (!ok) return;
+            }
             SG.state.stack = stack;
             SG.state.productStack = productStack;
+            if (routineData) SG.state.routine = routineData;
             SG.syncUI();
             SG.helpers.showToast(t.importReady);
         } catch (error) {
@@ -224,6 +240,8 @@
                 productStack: SG.products.normalizeProductStack(SG.state.productStack),
             };
             const url = new URL(location.href);
+            url.search = '';
+            url.hash = '';
             url.searchParams.set('stack', SG.helpers.encodeSharePayload(payload));
             const shareData = {
                 title: 'Supplement Guide',
@@ -257,7 +275,7 @@
         const encoded = params.get('stack');
         if (!encoded) return;
         try {
-            if (encoded.length > 4096) throw new Error('Shared stack URL is too long.');
+            if (encoded.length > 8192) throw new Error('Shared stack URL is too long.');
             const data = SG.helpers.decodeSharePayload(encoded);
             if (!data || typeof data !== 'object' || (data.stack != null && !Array.isArray(data.stack)) || (data.productStack != null && !Array.isArray(data.productStack)) || (data.stack || []).length > 100 || (data.productStack || []).length > 60) {
                 throw new Error('Invalid shared stack.');
@@ -268,15 +286,30 @@
             })));
             const productStack = SG.products.normalizeProductStack(data.productStack);
             if (!stack.length && !productStack.length) throw new Error('Shared stack contains no valid items.');
-            SG.state.stack = stack;
-            SG.state.productStack = productStack;
-            SG.saveState();
-
             if (location.protocol !== 'file:' && window.history && history.replaceState) {
                 params.delete('stack');
                 const query = params.toString();
                 history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
             }
+            const apply = function () {
+                SG.state.stack = stack;
+                SG.state.productStack = productStack;
+                SG.syncUI();
+            };
+            const hasExisting = (SG.state.stack || []).length || (SG.state.productStack || []).length;
+            const differs = JSON.stringify(SG.state.stack || []) !== JSON.stringify(stack) ||
+                JSON.stringify(SG.products.normalizeProductStack(SG.state.productStack)) !== JSON.stringify(productStack);
+            if (hasExisting && differs && SG.dialogs && SG.dialogs.showConfirm) {
+                const cs = SG.state.lang === 'cs';
+                return SG.dialogs.showConfirm({
+                    title: cs ? 'Načíst sdílený plán?' : 'Load shared plan?',
+                    message: cs ? 'Sdílený plán nahradí tvůj aktuální výběr. Tvoje uložené profily a historie rutiny zůstanou zachované.' : 'The shared plan will replace your current selection. Saved profiles and routine history will be retained.',
+                    confirmText: cs ? 'Načíst plán' : 'Load plan'
+                }).then(function (confirmed) { if (confirmed) apply(); });
+            }
+            SG.state.stack = stack;
+            SG.state.productStack = productStack;
+            SG.saveState();
         } catch (error) {
             console.warn('Shared Supplement Guide stack was rejected.', error);
             SG.helpers.showToast(window.uiTranslations[SG.state.lang].invalidLink, 'warn');

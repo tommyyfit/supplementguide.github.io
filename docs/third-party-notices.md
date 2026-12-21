@@ -1,16 +1,8 @@
 # Third-party notices
 
-This file records third-party resources referenced by the current application. It is not a substitute for preserving the full upstream notices in a redistributed bundle.
-
 | Resource | Current use | Licence / notice | Source |
 |---|---|---|---|
-| html2pdf.js 0.10.1 | Browser-side PDF export, loaded from cdnjs | MIT; bundled dependencies may carry additional notices | https://cdnjs.com/libraries/html2pdf.js/0.10.1 |
-| Inter | Web font loaded through Google Fonts | SIL Open Font License 1.1 | https://github.com/google/fonts/tree/main/ofl/inter |
+| Tailwind CSS 4.2.4 | Checked-in generated stylesheet | MIT (stylesheet banner retained); verify upstream copyright and licence before redistribution | https://github.com/tailwindlabs/tailwindcss |
+| Playwright 1.57.0 | Optional development/CI browser tests only | Apache-2.0; not shipped in the app | https://github.com/microsoft/playwright |
 
-## Release requirements
-
-- Preserve html2pdf.js and bundled dependency notices if the bundle is redistributed or self-hosted.
-- Preserve the Inter OFL notice if font files are bundled or modified.
-- Recheck exact CDN versions and upstream licences before each release.
-- Record any additional libraries, icons, fonts or copied assets introduced later.
-- Prefer self-hosting third-party assets only after reviewing licence, update and privacy implications.
+No remote fonts or PDF library are loaded by the current HTML. The print export uses the browser. The legacy html2pdf adapter is dormant unless a host supplies the library. Manufacturer names are factual identifiers; no manufacturer images or logos are bundled. Owner must confirm redistribution rights and preserve required notices before an open-source release.

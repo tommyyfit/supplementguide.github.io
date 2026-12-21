@@ -15,7 +15,7 @@
         'js/app-actions.js',
         'js/app-theme-i18n.js',
         'js/app-render.js',
-        'js/app-analysis.js','js/app-regulatory.js','js/app-products.js',
+        'js/app-analysis.js','js/app-regulatory.js','js/app-products.js','js/app-routine.js',
         'js/app-modal.js',
         'js/app-compare.js',
         'js/app-export.js',
@@ -28,7 +28,7 @@
         if (index >= modules.length) return;
         const path = modules[index++];
         const script = document.createElement('script');
-        script.src = new URL(path + '?v=4.5.0', baseUrl).href;
+        script.src = new URL(path + '?v=4.6.2', baseUrl).href;
         script.async = false;
         script.onload = loadNext;
         script.onerror = function () {

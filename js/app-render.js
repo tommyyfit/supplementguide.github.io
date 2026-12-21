@@ -25,10 +25,8 @@
             if (!term) return true;
             const haystack = []
                 .concat([item.name && item.name[lang], item.name && item.name.cs, item.name && item.name.en])
-                .concat([item.description && item.description[lang], item.description && item.description.cs, item.description && item.description.en])
-                .concat((item.benefits && item.benefits[lang]) || [])
-                .concat((item.benefits && item.benefits.cs) || [])
-                .concat((item.benefits && item.benefits.en) || [])
+                .concat(item.reviewStatus === 'reviewed' ? [item.description && item.description[lang], item.description && item.description.cs, item.description && item.description.en] : [])
+                .concat(item.reviewStatus === 'reviewed' && item.benefits ? (item.benefits[lang] || []).concat(item.benefits.cs || [], item.benefits.en || []) : [])
                 .concat(item.contains || [])
                 .concat(item.category)
                 .concat((((window.uiTranslations || {})[lang] || {}).cats || {})[item.category])

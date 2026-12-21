@@ -2,8 +2,9 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        VERSION: '4.5.0',
+        VERSION: '4.6.2',
         STATE_KEY: 'supplementGuideStateV43',
+        ROUTINE_KEY: 'supplementGuideRoutineV1',
         LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
         SAVED_KEY: 'supplement_saved_stacks_v43',
         LEGACY_SAVED_KEYS: ['supplement_saved_stacks_v42', 'supplement_saved_stacks_v4', 'supplement_saved_stacks_v3', 'supplement_saved_stacks_v2']
@@ -39,6 +40,9 @@
         ? savedThemeMode
         : (savedDarkMode === null ? 'system' : (savedDarkMode === 'true' ? 'dark' : 'light'));
 
+    const browserLanguage = window.navigator && window.navigator.language;
+    const defaultLanguage = /^cs(?:-|$)/i.test(browserLanguage || '') ? 'cs' : 'en';
+
     SG.state = { catalogView: 'ingredients', brandFilter: 'all', stack: [], productStack: [],
         search: '',
         category: 'All',
@@ -48,9 +52,10 @@
         density: 'comfortable',
         fontScale: 'normal',
         catalogLayout: 'grid',
-        lang: 'cs',
+        lang: defaultLanguage,
         savedStacks: Object.create(null),
-        compareList: []
+        compareList: [],
+        routine: { version: 1, entries: Object.create(null), logs: Object.create(null) }
     };
 
     SG.dom = {};
@@ -78,19 +83,34 @@
             raw = SG.safeStorage.get(key);
             if (raw) break;
         }
-        if (!raw || raw.length > 512 * 1024) return;
 
-        try {
-            const parsed = JSON.parse(raw);
-            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
-            ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter','themeMode','density','fontScale','catalogLayout'].forEach(function (key) {
-                if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
-            });
-            if (!Object.prototype.hasOwnProperty.call(parsed, 'themeMode') && typeof parsed.darkMode === 'boolean') {
-                SG.state.themeMode = parsed.darkMode ? 'dark' : 'light';
+        if (raw && raw.length <= 512 * 1024) {
+            try {
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter','themeMode','density','fontScale','catalogLayout'].forEach(function (key) {
+                        if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
+                    });
+                    // Read an embedded routine as a migration fallback from early 4.6.0 builds.
+                    if (Object.prototype.hasOwnProperty.call(parsed, 'routine')) SG.state.routine = parsed.routine;
+                    if (!Object.prototype.hasOwnProperty.call(parsed, 'themeMode') && typeof parsed.darkMode === 'boolean') {
+                        SG.state.themeMode = parsed.darkMode ? 'dark' : 'light';
+                    }
+                }
+            } catch (error) {
+                console.warn('Supplement Guide state could not be restored.', error);
             }
-        } catch (error) {
-            console.warn('Supplement Guide state could not be restored.', error);
+        }
+
+        // Keep routine data in its own local key so older app versions cannot overwrite it.
+        const routineRaw = SG.safeStorage.get(SG.constants.ROUTINE_KEY);
+        if (routineRaw && routineRaw.length <= 256 * 1024) {
+            try {
+                const routine = JSON.parse(routineRaw);
+                if (routine && typeof routine === 'object' && !Array.isArray(routine)) SG.state.routine = routine;
+            } catch (error) {
+                console.warn('Supplement Guide routine could not be restored.', error);
+            }
         }
     };
 
@@ -113,6 +133,7 @@
 
         SG.state.stack = cleanIds(SG.state.stack, validIds.size);
         SG.state.productStack = SG.products ? SG.products.normalizeProductStack(SG.state.productStack) : [];
+        SG.state.routine = SG.routine ? SG.routine.normalizeState(SG.state.routine) : { version: 1, entries: Object.create(null), logs: Object.create(null) };
         SG.state.compareList = cleanIds(SG.state.compareList, 3);
 
         const saved = SG.state.savedStacks;
@@ -133,7 +154,7 @@
             });
         }
 
-        SG.state.lang = SG.state.lang === 'en' ? 'en' : 'cs';
+        SG.state.lang = ['cs', 'en'].includes(SG.state.lang) ? SG.state.lang : defaultLanguage;
         SG.state.themeMode = ['system', 'light', 'dark'].includes(SG.state.themeMode)
             ? SG.state.themeMode
             : (SG.state.darkMode === true ? 'dark' : 'system');
@@ -155,7 +176,10 @@
         const persisted = Object.assign({}, SG.state);
         delete persisted.search;
         delete persisted.category;
-        const saved = SG.safeStorage.set(SG.constants.STATE_KEY, JSON.stringify(persisted));
+        delete persisted.routine;
+        const stateSaved = SG.safeStorage.set(SG.constants.STATE_KEY, JSON.stringify(persisted));
+        const routineSaved = SG.safeStorage.set(SG.constants.ROUTINE_KEY, JSON.stringify(SG.state.routine || { version: 1, entries: {}, logs: {} }));
+        const saved = stateSaved && routineSaved;
         if (saved) SG.constants.LEGACY_STATE_KEYS.forEach(function (key) { SG.safeStorage.remove(key); });
         if (!saved && !SG.storageWarningShown && SG.helpers && SG.helpers.showToast) {
             SG.storageWarningShown = true;
@@ -185,6 +209,7 @@
         if (SG.updateLanguageUI) SG.updateLanguageUI();
         if (SG.setupEvents) SG.setupEvents();
         if (SG.initSettings) SG.initSettings();
+        if (SG.routine && SG.routine.init) SG.routine.init();
         if (SG.renderCatalog) SG.renderCatalog();
         if (SG.analyze) SG.analyze();
         if (SG.renderCompareBar) SG.renderCompareBar();

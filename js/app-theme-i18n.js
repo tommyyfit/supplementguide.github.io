@@ -23,7 +23,6 @@
         html.dataset.uiDensity = SG.state.density || 'comfortable';
         html.dataset.fontScale = SG.state.fontScale || 'normal';
         html.dataset.catalogLayout = SG.state.catalogLayout || 'grid';
-        html.dataset.catalogLayout = SG.state.catalogLayout || 'grid';
         html.style.colorScheme = isDark ? 'dark' : 'light';
         if (document.body) document.body.classList.toggle('dark', isDark);
         const sun = document.getElementById('theme-icon-sun');
@@ -123,6 +122,7 @@
         setText('library-products-label', t.libraryProducts);
         setText('library-brands-label', t.libraryBrands);
         setText('quick-start-hint', t.quickStartHint);
+        setText('catalog-review-note', SG.state.lang === 'cs' ? 'Údaje o složkách čekají na odbornou kontrolu. Katalog slouží k evidenci vlastního seznamu, ne k výběru léčby.' : 'Ingredient information is awaiting review. Use the catalogue to record your own list, not to choose a treatment.');
         setText('ui-layout-grid', t.gridView);
         setText('ui-layout-list', t.listView);
         const setGroupLabel = function (id, value) {

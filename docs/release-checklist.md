@@ -61,3 +61,16 @@
 - [ ] Security and privacy documentation is current.
 - [ ] PR is reviewed and approved.
 - [ ] Merge to main and release are explicitly authorised.
+
+## V4.6.0 routine release checks
+
+- Confirm unreviewed ingredient timing is unassigned; reviewed catalogue timing is not an individual recommendation.
+- Confirm product timing starts as unassigned and no schedule is inferred from manufacturer category.
+- Check off an ingredient and a product; verify today's progress and the seven-day history update.
+- Change a time slot, reload the app and confirm the override persists.
+- Reset today's checks and confirm earlier recorded days remain unchanged.
+- Export a JSON backup, inspect the `routine` section, then import it and verify entries and history.
+- Confirm share links still contain only stack IDs and product serving selections, never routine logs.
+- Print the routine to PDF on desktop and a narrow/mobile viewport.
+- Verify the new module and stylesheet are available offline after a clean service-worker install.
+- Keyboard-test checkboxes, time selectors, reset confirmation and print action; check light/dark and both locales.

@@ -2,9 +2,9 @@
     const SG = window.SG = window.SG || {};
 
     function groupStackByTiming() {
-        const groups = { morning: [], pre: [], intra: [], post: [], evening: [], anytime: [] };
+        const groups = { morning: [], pre: [], intra: [], post: [], evening: [], anytime: [], unassigned: [] };
         SG.helpers.getStackItems().forEach(function (item) {
-            groups[SG.helpers.inferTimingSlot(item)].push(item);
+            groups[item.reviewStatus === 'reviewed' ? SG.helpers.inferTimingSlot(item) : 'unassigned'].push(item);
         });
         return groups;
     }
@@ -12,9 +12,7 @@
     function buildExportHeader(lang) {
         const t = window.uiTranslations[lang];
         return [
-            '╔══════════════════════════════════════════════╗',
-            '║ ' + t.exportTitle.toUpperCase() + ' ║',
-            '╚══════════════════════════════════════════════╝',
+            'Supplement Guide — ' + t.exportTitle,
             '',
             t.exportGenerated + ': ' + SG.helpers.getFormattedDate(),
             t.exportAuthor + ': tommyy.fit',
@@ -32,18 +30,18 @@
             intra: t.intraWorkout,
             post: t.postWorkout,
             evening: t.evening,
-            anytime: t.anytime
+            anytime: t.anytime, unassigned: t.routineUnassigned || (lang === 'cs' ? 'Neurčeno' : 'Unassigned')
         };
         const lines = [];
         Object.keys(groups).forEach(function (key) {
             const items = groups[key];
             if (!items.length) return;
-            lines.push('━━ ' + labels[key] + ' ━━');
+            lines.push(labels[key]);
             items.forEach(function (item) {
-                lines.push(item.icon + ' ' + ((item.name && (item.name[lang] || item.name.cs)) || ''));
+                lines.push('- ' + ((item.name && (item.name[lang] || item.name.cs)) || ''));
                 if (item.reviewStatus !== 'reviewed') { lines.push('   ' + t.reviewPendingShort); lines.push('   ' + t.legacyDoseNote); lines.push(''); return; }
                 lines.push('   ' + t.compareDosage + ': ' + SG.helpers.getDosage(item, lang));
-                lines.push('   ' + t.exportTiming + ': ' + ((item.timing && (item.timing[lang] || item.timing.cs)) || ''));
+                lines.push('   ' + t.exportTiming + ': ' + SG.helpers.getTiming(item, lang));
                 lines.push('   ' + t.exportBenefits + ': ' + (((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(', ')));
                 lines.push('');
             });
@@ -54,7 +52,7 @@
     function buildProductExportLines(lang) {
         const selected = SG.products ? SG.products.getSelectedProducts() : [];
         if (!selected.length) return [];
-        const lines = ['━━ ' + (lang === 'cs' ? 'Produkty v plánu' : 'Products in plan') + ' ━━'];
+        const lines = [lang === 'cs' ? 'Produkty v plánu' : 'Products in plan'];
         selected.forEach(function (selection) {
             const product = selection.product;
             const brand = (window.supplementBrands || []).find(function (entry) { return entry.id === product.brandId; });
@@ -102,7 +100,7 @@
                     '<div style="font-size:10px;color:#64748b;margin-top:3px;">' + SG.helpers.esc(productType) + '</div>' +
                     '<div style="font-size:11px;color:#64748b;margin-top:3px;">' + SG.helpers.esc(variant || '') + ' · ' + SG.helpers.esc(selection.servings + '×') + '</div>' +
                     '<div style="font-size:11px;color:#475569;margin-top:5px;">' + SG.helpers.esc(serving || '') + '</div>' +
-                    (conflict ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Rozpor ve zdrojích · nezapočítáno do ověřených součtů.' : 'Source conflict · excluded from verified totals.') + '</div>' : (!['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus) ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Varianta nepotvrzena · nezapočítáno.' : 'Variant not confirmed · excluded.') + '</div>' : '')) +
+                    (conflict ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Rozpor ve zdrojích · nezapočítáno do součtů z evidovaných etiket.' : 'Source conflict · excluded from label-based totals.') + '</div>' : (!['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus) ? '<div style="font-size:10px;color:#b45309;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Varianta nepotvrzena · nezapočítáno.' : 'Variant not confirmed · excluded.') + '</div>' : '')) +
                     '<div style="font-size:10px;color:#94a3b8;margin-top:5px;">' + SG.helpers.esc(lang === 'cs' ? 'Právní posouzení: neprovedeno.' : 'Regulatory review: not assessed.') + '</div>' +
                 '</div>';
             }).join('') +
@@ -158,7 +156,7 @@
 
     function doTXTExport() {
         const lang = SG.state.lang;
-        const content = buildExportHeader(lang) + buildExportLines(lang).join('\n');
+        const content = buildExportHeader(lang) + '\n\n' + buildExportLines(lang).join('\n');
         SG.helpers.downloadFile(SG.helpers.getFileName('txt'), content, 'text/plain;charset=utf-8');
         closeExportModal();
         SG.helpers.showToast(window.uiTranslations[lang].txtExportReady);
@@ -173,7 +171,7 @@
         wrapper.style.color = '#0f172a';
         wrapper.style.background = '#ffffff';
         const groups = groupStackByTiming();
-        const labels = { morning: t.morning, pre: t.preWorkout, intra: t.intraWorkout, post: t.postWorkout, evening: t.evening, anytime: t.anytime };
+        const labels = { morning: t.morning, pre: t.preWorkout, intra: t.intraWorkout, post: t.postWorkout, evening: t.evening, anytime: t.anytime, unassigned: t.routineUnassigned || (lang === 'cs' ? 'Neurčeno' : 'Unassigned') };
         function renderSection(key) {
             const groupItems = groups[key];
             if (!groupItems.length) return '';
@@ -189,7 +187,7 @@
                                 '</div>' +
                                 '<div style="font-size:11px;color:#475569;line-height:1.7;">' +
                                     '<div><strong>' + SG.helpers.esc(t.compareDosage) + ':</strong> ' + SG.helpers.esc(SG.helpers.getDosage(item, lang)) + '</div>' +
-                                    '<div><strong>' + SG.helpers.esc(t.exportTiming) + ':</strong> ' + SG.helpers.esc((item.timing && (item.timing[lang] || item.timing.cs)) || '') + '</div>' +
+                                    '<div><strong>' + SG.helpers.esc(t.exportTiming) + ':</strong> ' + SG.helpers.esc(SG.helpers.getTiming(item, lang)) + '</div>' +
                                     (item.reviewStatus === 'reviewed' ? '<div><strong>' + SG.helpers.esc(t.exportBenefits) + ':</strong> ' + SG.helpers.esc((((item.benefits && (item.benefits[lang] || item.benefits.cs)) || []).join(' · '))) + '</div>' : '<div>' + SG.helpers.esc(t.reviewPendingShort) + '</div>') +
                                 '</div>' +
                             '</div>';
@@ -207,7 +205,7 @@
                     '<div><strong>' + SG.helpers.esc(t.exportAuthor) + ':</strong> tommyy.fit</div>' +
                 '</div>' +
             '</div>' +
-            ['morning', 'pre', 'intra', 'post', 'evening', 'anytime'].map(renderSection).join('') +
+            ['morning', 'pre', 'intra', 'post', 'evening', 'anytime', 'unassigned'].map(renderSection).join('') +
             renderProductSection(lang) +
             '<div style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:10px;color:#9ca3af;text-align:center;">' + SG.helpers.esc(t.disclaimer) + ' · Supplement Guide ' + SG.constants.VERSION + ' · tommyy.fit</div>';
 
@@ -260,7 +258,7 @@
             return;
         }
         const lang = SG.state.lang;
-        const content = buildExportHeader(lang) + buildExportLines(lang).join('\n');
+        const content = buildExportHeader(lang) + '\n\n' + buildExportLines(lang).join('\n');
         SG.helpers.copyToClipboard(content, function () {
             SG.helpers.showToast(t.copy + ' ✅');
         });

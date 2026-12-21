@@ -3,6 +3,8 @@
     let deferredInstallPrompt = null;
     let registration = null;
     let updateRequested = false;
+    let hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    let reloading = false;
     const installButton = document.getElementById('install-app-btn');
     const installLabel = document.getElementById('install-app-label');
     const networkStatus = document.getElementById('network-status');
@@ -69,9 +71,10 @@
             })
             .catch(function (error) { console.warn('Supplement Guide offline support could not be registered.', error); });
         navigator.serviceWorker.addEventListener('controllerchange', function () {
-            if (!updateRequested) return;
+            const shouldReload = updateRequested || hadController;
+            hadController = !!navigator.serviceWorker.controller;
             updateRequested = false;
-            window.location.reload();
+            if (shouldReload && !reloading) { reloading = true; window.location.reload(); }
         });
     }
     SG.pwa = { refreshUI: refreshUI };

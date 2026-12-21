@@ -10,6 +10,7 @@ import './app-render.js';
 import './app-analysis.js';
 import './app-regulatory.js';
 import './app-products.js';
+import './app-routine.js';
 import './app-modal.js';
 import './app-compare.js';
 import './app-export.js';

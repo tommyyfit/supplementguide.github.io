@@ -87,16 +87,16 @@
         });
         if (conflicted.length) {
             warnings.push(lang === 'cs'
-                ? 'Některé vybrané produkty mají rozpor v údajích výrobce. Jejich hodnoty nejsou zahrnuty do ověřených součtů; zkontroluj přesnou etiketu.'
-                : 'Some selected products have conflicting manufacturer information. Their values are excluded from verified totals; check the exact label.');
+                ? 'Některé vybrané produkty mají rozpor v údajích výrobce. Jejich hodnoty nejsou zahrnuty do součtů z evidovaných etiket; zkontroluj přesnou etiketu.'
+                : 'Some selected products have conflicting manufacturer information. Their values are excluded from label-based totals; check the exact label.');
         }
         const variantPending = selected.filter(function (entry) {
             return entry.product.verification && entry.product.verification.status !== 'source_conflict' && !['exact_variant_url', 'page_selected_variant'].includes(entry.product.variantVerificationStatus);
         });
         if (variantPending.length) {
             warnings.push(lang === 'cs'
-                ? 'U některých produktů není přesně potvrzena konkrétní varianta. Jejich množství proto není zahrnuto do ověřených součtů.'
-                : 'Some product variants are not precisely confirmed. Their amounts are therefore excluded from verified totals.');
+                ? 'U některých produktů není přesně potvrzena konkrétní varianta. Jejich množství proto není zahrnuto do součtů z evidovaných etiket.'
+                : 'Some product variants are not precisely confirmed. Their amounts are therefore excluded from label-based totals.');
         }
         const totals = getContributionTotals();
         const manualIds = new Set((SG.state.stack || []).map(Number));
@@ -277,7 +277,7 @@
         const scope = document.getElementById('product-stack-scope');
         if (scope) scope.textContent = lang === 'cs'
             ? 'Součty zahrnují pouze ověřené příspěvky z vybraných produktů. Nejde o kompletní denní příjem ani o posouzení bezpečnosti či právního souladu.'
-            : 'Totals include only verified contributions from selected products. They are not a complete daily intake or a safety/legal compliance assessment.';
+            : 'Totals include recorded label-based contributions from selected products. They are not a complete daily intake or a safety/legal compliance assessment.';
         const selected = getSelectedProducts();
         if (!selected.length) {
             card.classList.add('hidden');

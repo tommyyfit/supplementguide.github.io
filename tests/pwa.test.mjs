@@ -25,6 +25,8 @@ test('service worker cache list contains existing first-party assets and matches
   assert.ok(assets.includes('./js/app-settings.js'));
   assert.ok(assets.includes('./ui-v441.css'));
   assert.ok(assets.includes('./ui-v450.css'));
+  assert.ok(assets.includes('./ui-v460.css'));
+  assert.ok(assets.includes('./js/app-routine.js'));
   assert.equal(new Set(assets).size, assets.length);
   for (const asset of assets) assert.ok(existsSync(new URL(asset.replace(/^\.\//,'').split('?')[0], root)), 'Missing cached asset: ' + asset);
   const workerVersion = worker.match(/const APP_VERSION = '([^']+)'/);
@@ -39,7 +41,7 @@ test('native module entry preserves the established dependency order', () => {
   assert.deepEqual(imports, [
     'app-core.js','app-helpers.js','app-dialogs.js','app-storage.js','app-actions.js',
     'app-theme-i18n.js','app-settings.js','app-render.js','app-analysis.js','app-regulatory.js',
-    'app-products.js','app-modal.js','app-compare.js','app-export.js','app-mobile.js',
+    'app-products.js','app-routine.js','app-modal.js','app-compare.js','app-export.js','app-mobile.js',
     'app-boot.js','app-pwa.js'
   ]);
   for (const path of imports) assert.ok(existsSync(new URL('js/' + path, root)));

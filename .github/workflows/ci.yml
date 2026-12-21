@@ -15,3 +15,23 @@ jobs:
         with:
           node-version: 26
       - run: npm run verify
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m venv .venv && .venv/bin/pip install playwright==1.57.0
+      - run: .venv/bin/python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Browser acceptance
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          .venv/bin/python scripts/browser-smoke.py http://127.0.0.1:8765/ --browser ${{ matrix.browser }}

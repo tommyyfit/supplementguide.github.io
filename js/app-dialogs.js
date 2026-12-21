@@ -1,6 +1,8 @@
 (function () {
     const SG = window.SG = window.SG || {};
 
+    let closeTimer = null;
+
     function openDialog(config) {
         const t = window.uiTranslations[SG.state.lang];
         const options = config || {};
@@ -15,7 +17,9 @@
         if (!backdrop || !dialog || !titleEl || !messageEl || !confirmBtn || !cancelBtn || !inputWrap || !input) {
             return Promise.resolve(options.mode === 'prompt' ? '' : false);
         }
-        SG.dialogPreviousFocus = document.activeElement;
+        if (typeof SG.dialogResolver === 'function') SG.dialogResolver(false);
+        if (closeTimer !== null) { clearTimeout(closeTimer); closeTimer = null; }
+        if (!SG.dialogPreviousFocus || !SG.dialogPreviousFocus.isConnected) SG.dialogPreviousFocus = document.activeElement;
         titleEl.innerText = options.title || t.confirmTitle;
         messageEl.innerText = options.message || '';
         confirmBtn.innerText = options.confirmText || t.dialogConfirm;
@@ -46,7 +50,9 @@
         backdrop.classList.add('opacity-0');
         backdrop.setAttribute('aria-hidden', 'true');
         dialog.classList.add('translate-y-4', 'scale-[0.98]');
-        setTimeout(function () {
+        if (closeTimer !== null) clearTimeout(closeTimer);
+        closeTimer = setTimeout(function () {
+            closeTimer = null;
             backdrop.classList.add('hidden');
             const previousFocus = SG.dialogPreviousFocus;
             SG.dialogPreviousFocus = null;

@@ -1,5 +1,36 @@
 # Supplement Guide
 
+## V4.6.2 — release candidate
+
+Record supplement selections, compare catalogue entries and track a daily checklist. No account is required. Ingredient claims await review; unreviewed presets are disabled. Product label data is a recorded snapshot, not independent testing.
+
+- Daily checklist refreshes when the local date changes.
+- Import requires confirmation before replacing different existing data.
+- Offline cache installation bypasses stale HTTP caches; open tabs reload on worker activation.
+- Browser CI includes Chromium, Firefox and WebKit. Local unit/static checks pass; browser CI has not yet been run.
+
+See `docs/v4.6.2-release-status.md` for evidence and outstanding release gates.
+
+## V4.6.1 — Public Release Hardening (release candidate)
+
+- Hides unreviewed dosage and timing across detail, comparison and exports; unreviewed ingredients start unassigned in the routine. Manual choices and all catalogue records are preserved.
+- New users get Czech for Czech browser locales and English otherwise. Existing language preferences are retained.
+- Shared plans omit unrelated URL parameters, support the full catalogue and require confirmation before replacing a different current selection.
+- Version-coherent offline HTML, deployment-scoped caches and PNG installation icons.
+- See `docs/v4.6.1-release-status.md` for verified checks and outstanding release gates.
+
+
+## V4.6.0 — Personal Daily Routine & Adherence
+
+- Turns the static stack schedule into an editable daily routine covering selected ingredients and products.
+- Adds per-item time-slot overrides while preserving catalogue timing as the default for ingredients; products remain unassigned until the user chooses.
+- Adds a daily completion checklist, live progress percentage and a confirmation-protected reset for the current day.
+- Adds a seven-day view based only on days actually recorded; unrecorded days are not treated as missed.
+- Keeps routine settings and up to 30 days of completion history in browser-local storage and includes them in JSON backups.
+- Keeps routine history out of share links; sharing still exposes only the selected ingredient and product IDs.
+- Adds a clean print / Save as PDF layout and includes the new module and stylesheet in the offline PWA shell.
+- Preserves the existing 57 ingredient records, 60 product records, provenance, regulatory metadata and prior stack formats.
+
 ## V4.5.0 — Library Experience Redesign
 
 - Rebuilds the library workspace with a clearer hierarchy, a dedicated catalogue hero and live inventory counts.
@@ -44,11 +75,11 @@ A lightweight, privacy-first supplement and nutrition reference. The existing in
 
 The application is a static browser app. Stack data stays in browser storage unless the user exports or shares it. No weight or sex data is collected, stored, exported or included in share links. Share links still disclose selected ingredient and product IDs and may reveal supplement interests.
 
-The first-party app shell can load offline after the service worker has installed successfully. External manufacturer and study links still require a network connection. Browser print-to-PDF uses the operating system's print dialog.
+The first-party app shell can load offline after the service worker has installed successfully. External manufacturer and study links still require a network connection. Browser print-to-PDF uses the operating system's print dialog. Daily routine overrides and up to 30 days of completion history remain in browser-local storage; JSON backups include them, while share links exclude them.
 
 ## Development
 
-Requires Node.js 20 or later. CI currently verifies on Node.js 26 LTS.
+Requires Node.js 20 or later. The CI configuration uses Node.js 26.
 
     npm run check
     npm test
@@ -68,6 +99,7 @@ Read:
 - docs/third-party-notices.md
 - docs/open-source-readiness.md
 - docs/release-checklist.md
+- docs/v4.6.0-daily-routine.md
 - docs/technical-audit-v4.3.0.md
 - docs/v4.4.0-modernization-plan.md
 - LICENSING.md
