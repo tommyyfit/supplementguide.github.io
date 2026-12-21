@@ -94,7 +94,7 @@
     }
 
     function getFocusable(container) {
-        return Array.from(container.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        return Array.from(container.querySelectorAll('button:not([disabled]), summary, a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
             .filter(function (element) {
                 return element.getClientRects().length > 0 && !element.closest('[hidden]');
             });
