@@ -170,7 +170,7 @@
             const nameText = (item.name && (item.name[lang] || item.name.cs)) || '';
             const descText = item.reviewStatus === 'reviewed'
                 ? ((item.description && (item.description[lang] || item.description.cs)) || '')
-                : t.legacyPendingDescription;
+                : '';
             const category = categoryLabels[item.category] || item.category || '';
             const statusText = item.reviewStatus === 'reviewed' ? t.reviewedShort : t.reviewPendingShort;
             const detailLabel = t.detail || (lang === 'cs' ? 'Detail' : 'Details');
@@ -180,20 +180,17 @@
                 '<button type="button" class="sg-ingredient-card__main" onclick="openModal(' + id + ')" aria-label="' +
                     SG.helpers.esc((lang === 'cs' ? 'Otevřít detail: ' : 'Open details: ') + nameText) + '">' +
                     '<div class="sg-card-topline">' +
-                        '<span class="sg-ingredient-icon icon-bg-' + SG.helpers.esc(item.category || 'default') + '">' + SG.helpers.esc(item.icon || '◈') + '</span>' +
+                        '<span class="sg-ingredient-icon icon-bg-' + SG.helpers.esc(item.category || 'default') + '">' + SG.helpers.svgIcon(item.category || 'pill') + '</span>' +
                         '<span class="sg-category-pill">' + SG.helpers.esc(category) + '</span>' +
                     '</div>' +
                     '<span class="sg-ingredient-card__name">' + SG.helpers.esc(nameText) + '</span>' +
-                    '<span class="sg-ingredient-card__description">' + SG.helpers.esc(descText) + '</span>' +
-                    '<span class="sg-review-state ' + (item.reviewStatus === 'reviewed' ? 'is-reviewed' : 'is-pending') + '">' +
-                        '<span class="sg-review-state__dot" aria-hidden="true"></span>' + SG.helpers.esc(statusText) +
-                    '</span>' +
+                    (descText ? '<span class="sg-ingredient-card__description">' + SG.helpers.esc(descText) + '</span>' : '') +
                 '</button>' +
                 '<div class="sg-ingredient-card__footer">' +
                     '<button type="button" class="sg-text-button" onclick="openModal(' + id + ')">' + SG.helpers.esc(detailLabel) + '</button>' +
                     '<div class="sg-card-actions">' +
                         '<button type="button" class="sg-icon-action ' + (inCompare ? 'is-active' : '') + '" onclick="toggleCompare(' + id + ')" aria-label="' + SG.helpers.esc(compareLabel) + '" aria-pressed="' + String(inCompare) + '" title="' + SG.helpers.esc(compareLabel) + '">⇄</button>' +
-                        '<button type="button" class="sg-icon-action sg-icon-action--primary ' + (active ? 'is-active' : '') + '" onclick="toggleItem(' + id + ')" aria-label="' + SG.helpers.esc(addLabel) + '" aria-pressed="' + String(active) + '" title="' + SG.helpers.esc(addLabel) + '">' + (active ? '✓' : '+') + '</button>' +
+                        '<button type="button" class="sg-icon-action sg-icon-action--primary ' + (active ? 'is-active' : '') + '" onclick="toggleItem(' + id + ')" aria-label="' + SG.helpers.esc(addLabel) + '" aria-pressed="' + String(active) + '" title="' + SG.helpers.esc(addLabel) + '">' + SG.helpers.svgIcon(active ? 'check' : 'plus') + '</button>' +
                     '</div>' +
                 '</div>' +
             '</article>';

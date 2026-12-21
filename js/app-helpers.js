@@ -117,7 +117,7 @@
         const kind = type === 'warn' ? 'warn' : 'success';
         toast.className = 'toast flex items-center gap-2 border ' + (kind === 'warn' ? 'border-yellow-500/50' : 'border-brand-500/50');
         const icon = document.createElement('span');
-        icon.textContent = kind === 'warn' ? '⚠️' : '✅';
+        icon.innerHTML = svgIcon(kind === 'warn' ? 'alert' : 'check');
         const copy = document.createElement('span');
         copy.textContent = String(message == null ? '' : message);
         toast.append(icon, copy);
@@ -269,7 +269,15 @@
         }
     }
 
+    const iconPaths = {"pill":"M8 4a5 5 0 0 0-5 5l8 8a5 5 0 0 0 7-7L10 2M8 13l7-7","strength":"M3 9v6m4-8v10m10-10v10m4-8v6M7 12h10","bolt":"m13 2-9 12h7l-1 8 10-12h-7z","shield":"M12 3l8 3v6c0 5-5 8-8 10-3-2-8-5-8-10V6z","moon":"M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z","sun":"M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0","drop":"M12 3C8 9 5 12 5 15a7 7 0 0 0 14 0c0-3-3-6-7-12z","brain":"M12 5a4 4 0 0 0-7 3 4 4 0 0 0 0 7 4 4 0 0 0 7 4 4 4 0 0 0 7-4 4 4 0 0 0 0-7 4 4 0 0 0-7-3v14","check":"m5 12 4 4L19 6","info":"M12 11v5m0-8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0","alert":"M12 3 2 20h20zM12 9v5m0 3h.01","grid":"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","clock":"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0","plus":"M12 5v14M5 12h14","compare":"M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4","search":"M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0m-1 5 5 5"};
+    const iconAliases = {"Síla":"strength","Zdraví":"shield","Spánek":"moon","Energie":"bolt","Nootropika":"brain","🌅":"sun","⚡":"bolt","💧":"drop","💪":"strength","🌙":"moon","◷":"clock","—":"clock","▦":"grid","◈":"pill"};
+    function svgIcon(key) {
+        const name = Object.hasOwn(iconAliases, key) ? iconAliases[key] : key;
+        const path = Object.hasOwn(iconPaths, name) ? iconPaths[name] : iconPaths.pill;
+        return '<svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+    }
     SG.helpers = {
+        svgIcon: svgIcon,
         clamp: clamp,
         capitalize: capitalize,
         esc: esc,

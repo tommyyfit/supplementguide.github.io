@@ -66,7 +66,7 @@
         }
         wrap.classList.remove('hidden');
         list.innerHTML = insights.map(function (insight) {
-            const icon = insight.type === 'caution' ? '⚠️' : '💡';
+            const icon = SG.helpers.svgIcon(insight.type === 'caution' ? 'alert' : 'info');
             return '<li class="flex gap-2 items-start"><span class="shrink-0 mt-0.5">' + icon + '</span><span>' + SG.helpers.esc(insight.text) + '</span></li>';
         }).join('');
         if (insights.some(function (item) { return item.type === 'caution'; })) {

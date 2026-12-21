@@ -1,5 +1,12 @@
 # Supplement Guide
 
+## V4.6.4 — Interface and backups
+
+- Stack return shortcut, calmer sticky search, settings-only version number, SVG interface icons, and wider release notes.
+- Fix settings event delegation, visible density/text-size adjustments, faster theme changes, and expanded bilingual controls.
+- Plan and routine backup actions in Settings; backup files are local and unencrypted.
+- Unreviewed claims remain hidden; review information is available in details instead of repeated on every catalogue card. Historical release notes remain in English.
+
 ## V4.6.3 — Settings and installation
 
 - Moved installation into Settings → Application; the main toolbar never shows an install button.

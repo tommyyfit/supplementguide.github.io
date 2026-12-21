@@ -182,7 +182,7 @@
                         return '' +
                             '<div style="padding:16px;border-top:1px solid #eef2f7;">' +
                                 '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">' +
-                                    '<div style="font-size:20px;">' + item.icon + '</div>' +
+                                    '<div style="font-size:20px;">' + SG.helpers.svgIcon(item.category || 'pill') + '</div>' +
                                     '<div style="font-size:15px;font-weight:800;color:#0f172a;">' + SG.helpers.esc((item.name && (item.name[lang] || item.name.cs)) || '') + '</div>' +
                                 '</div>' +
                                 '<div style="font-size:11px;color:#475569;line-height:1.7;">' +
@@ -260,7 +260,7 @@
         const lang = SG.state.lang;
         const content = buildExportHeader(lang) + '\n\n' + buildExportLines(lang).join('\n');
         SG.helpers.copyToClipboard(content, function () {
-            SG.helpers.showToast(t.copy + ' ✅');
+            SG.helpers.showToast(t.copy);
         });
     }
 

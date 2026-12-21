@@ -213,7 +213,7 @@
                     '<span aria-hidden="true"></span>' +
                 '</label>' +
                 '<div class="sg-routine-item__copy">' +
-                    '<div class="sg-routine-item__title"><span class="sg-routine-item__icon" aria-hidden="true">' + SG.helpers.esc(item.icon) + '</span>' + titleControl + '</div>' +
+                    '<div class="sg-routine-item__title"><span class="sg-routine-item__icon" aria-hidden="true">' + SG.helpers.svgIcon(item.category || item.icon) + '</span>' + titleControl + '</div>' +
                     '<p>' + detail + '</p>' +
                 '</div>' +
                 '<div class="sg-routine-item__actions">' +
@@ -322,7 +322,7 @@
         groupsElement.innerHTML = SLOT_ORDER.filter(function (slot) { return groups[slot].length; }).map(function (slot) {
             const meta = SLOT_META[slot];
             return '<section class="sg-routine-group" aria-labelledby="routine-group-' + slot + '">' +
-                '<h4 id="routine-group-' + slot + '"><span aria-hidden="true">' + meta.icon + '</span><span>' + SG.helpers.esc(t[meta.titleKey]) + '</span><small>' + groups[slot].length + '</small></h4>' +
+                '<h4 id="routine-group-' + slot + '"><span aria-hidden="true">' + SG.helpers.svgIcon(meta.icon) + '</span><span>' + SG.helpers.esc(t[meta.titleKey]) + '</span><small>' + groups[slot].length + '</small></h4>' +
                 '<div class="sg-routine-group__items">' + groups[slot].join('') + '</div>' +
             '</section>';
         }).join('');

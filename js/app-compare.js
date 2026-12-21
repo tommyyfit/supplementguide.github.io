@@ -43,7 +43,7 @@
         const chips = SG.state.compareList.map(function (id) {
             return (window.supplements || []).find(function (item) { return Number(item.id) === Number(id); });
         }).filter(Boolean).map(function (item) {
-            return '<span class="bg-white/20 text-white px-2.5 py-1 rounded-xl text-xs font-bold">' + item.icon + ' ' + SG.helpers.esc((item.name && (item.name[lang] || item.name.cs)) || '') + '</span>';
+            return '<span class="bg-white/20 text-white px-2.5 py-1 rounded-xl text-xs font-bold">' + SG.helpers.svgIcon(item.category || 'pill') + ' ' + SG.helpers.esc((item.name && (item.name[lang] || item.name.cs)) || '') + '</span>';
         }).join('');
         bar.innerHTML = '' +
             '<div class="max-w-7xl mx-auto px-4 flex items-center justify-between gap-3 flex-wrap">' +
@@ -74,7 +74,7 @@
         const headers = items.map(function (item) {
             return '' +
                 '<div class="flex-1 min-w-[180px] text-center p-4 border-r last:border-r-0 border-slate-100 dark:border-white/5">' +
-                    '<div class="text-3xl mb-2">' + item.icon + '</div>' +
+                    '<div class="text-3xl mb-2">' + SG.helpers.svgIcon(item.category || 'pill') + '</div>' +
                     '<div class="font-black text-sm text-slate-900 dark:text-white">' + SG.helpers.esc((item.name && (item.name[lang] || item.name.cs)) || '') + '</div>' +
                     '<div class="text-[9px] uppercase tracking-widest text-slate-400 mt-1">' + SG.helpers.esc((t.cats && t.cats[item.category]) || item.category) + '</div>' +
                 '</div>';

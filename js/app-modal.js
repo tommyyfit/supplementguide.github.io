@@ -29,7 +29,7 @@
             const element = document.getElementById(idName);
             if (element) element.innerText = value;
         };
-        setText('m-icon', item.icon || '💊');
+        const modalIcon = document.getElementById('m-icon'); if (modalIcon) modalIcon.innerHTML = SG.helpers.svgIcon(item.category || 'pill');
         setText('m-title', (item.name && (item.name[lang] || item.name.cs)) || '');
         setText('m-desc', needsReview ? t.legacyPendingDescription : ((item.description && (item.description[lang] || item.description.cs)) || ''));
         setText('m-category', (t.cats && t.cats[item.category]) || item.category);
