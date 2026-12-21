@@ -89,6 +89,9 @@ function makeHarness() {
     querySelector(selector) { return selector === '#routine-panel .sg-routine-progress' ? progressTrack : null; }
   };
   const context = vm.createContext({ window, document, console, Date, Intl, JSON, Set, Map, Number, Object, Array, Math, String });
+  const mockHelpers = SG.helpers;
+  vm.runInContext(read('js/app-helpers.js'), context);
+  SG.helpers = Object.assign(SG.helpers, mockHelpers);
   vm.runInContext(read('js/app-routine.js'), context);
   return { window, SG, document, elements, progressTrack, product };
 }

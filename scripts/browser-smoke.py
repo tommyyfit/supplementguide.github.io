@@ -66,7 +66,7 @@ with sync_playwright() as p:
         expect(page.locator('html')).to_have_attribute('lang','cs' if locale.startswith('cs') else 'en')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'Horizontal overflow'
         page.screenshot(path=str(output / f'library-{width}.png'))
-        assert page.locator('header').inner_text().find('V4.6.4') == -1
+        assert page.locator('header.glass-header').inner_text().find('V4.6.4') == -1
         if width >= 1024:
             page.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)")
             expect(page.locator('#stack-return')).to_be_visible()
