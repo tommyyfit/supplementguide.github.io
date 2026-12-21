@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        VERSION: '4.6.2',
+        VERSION: '4.6.3',
         STATE_KEY: 'supplementGuideStateV43',
         ROUTINE_KEY: 'supplementGuideRoutineV1',
         LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],

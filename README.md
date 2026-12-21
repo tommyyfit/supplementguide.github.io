@@ -1,5 +1,13 @@
 # Supplement Guide
 
+## V4.6.3 — Settings and installation
+
+- Moved installation into Settings → Application; the main toolbar never shows an install button.
+- Browser-native installation when available, manual instructions otherwise, and installed/offline status without claiming installation prematurely.
+- Localized mobile stack controls after switching languages, sticky settings header, clearer touch targets, and hidden-state fixes.
+- Updated browser acceptance tests to cover install placement, prompt cancellation, and settings controls. A simulated prompt is not a native device installation test.
+- Catalogue, evidence status and local plan/backup formats are unchanged. Scientific review, source rights and real-device installation checks remain open.
+
 ## V4.6.2 — release candidate
 
 Record supplement selections, compare catalogue entries and track a daily checklist. No account is required. Ingredient claims await review; unreviewed presets are disabled. Product label data is a recorded snapshot, not independent testing.
@@ -7,7 +15,7 @@ Record supplement selections, compare catalogue entries and track a daily checkl
 - Daily checklist refreshes when the local date changes.
 - Import requires confirmation before replacing different existing data.
 - Offline cache installation bypasses stale HTTP caches; open tabs reload on worker activation.
-- Browser CI includes Chromium, Firefox and WebKit. Local unit/static checks pass; browser CI has not yet been run.
+- Browser CI includes Chromium, Firefox and WebKit. The V4.6.2 merge passed 68 automated checks and nine browser acceptance scenarios on Chromium, Firefox and WebKit.
 
 See `docs/v4.6.2-release-status.md` for evidence and outstanding release gates.
 

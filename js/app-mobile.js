@@ -39,6 +39,7 @@
         function openStack() {
             if (window.innerWidth >= BREAKPOINT || overlay.classList.contains('active')) return;
             previousFocus = document.activeElement;
+            if (SG.refreshMobileLabels) SG.refreshMobileLabels();
             inner.appendChild(content);
             overlay.classList.add('active');
             overlay.setAttribute('aria-hidden', 'false');
@@ -61,6 +62,11 @@
         }
 
         SG.closeMobileStack = closeStack;
+        SG.refreshMobileLabels = function () {
+            const cs = SG.state.lang === 'cs';
+            overlay.setAttribute('aria-label', cs ? 'Zásobník doplňků' : 'Supplement stack');
+            closeBtn.setAttribute('aria-label', cs ? 'Zavřít zásobník' : 'Close stack');
+        };
 
         function onKeydown(event) {
             if (!overlay.classList.contains('active') || event.defaultPrevented) return;

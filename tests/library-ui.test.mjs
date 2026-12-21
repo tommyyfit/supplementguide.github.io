@@ -115,7 +115,10 @@ test('library shell exposes accessible controls and places the plan beside the p
   assert.match(html, /id="category-filters"/);
   assert.match(html, /id="brand-filters"/);
   assert.match(html, /id="stack-sidebar" class="hidden lg:block lg:col-span-4 order-2/);
-  assert.match(html, /V4\.6\.2/);
+  const version = JSON.parse(read('package.json')).version;
+  assert.ok(html.includes('V' + version));
+  assert.ok(read('js/app-core.js').includes("VERSION: '" + version + "'"));
+  assert.ok(read('service-worker.js').includes("APP_VERSION = '" + version + "'"));
 });
 
 test('ingredient cards remain semantic and product provenance stays available in disclosures', () => {
@@ -141,4 +144,15 @@ test('new visual layer covers dark mode, list mode, mobile and reduced motion', 
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /sg-library-hero/);
   assert.match(css, /sg-product-card/);
+});
+
+test('installation is a settings-only action with an accessible fallback', () => {
+  const html = read('index.html');
+  const header = html.slice(html.indexOf('<!-- HEADER -->'), html.indexOf('</header>'));
+  assert.ok(!header.includes('id="install-app-btn"'));
+  assert.equal((html.match(/id="install-app-btn"/g) || []).length, 1);
+  assert.ok(html.indexOf('id="settings-dialog"') < html.indexOf('id="install-app-btn"'));
+  assert.match(html, /<details id="settings-install-help"/);
+  assert.match(html, /id="settings-install-status" role="status"/);
+  assert.match(read('ui-v460.css'), /#install-app-btn\[hidden\]/);
 });

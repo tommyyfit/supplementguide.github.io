@@ -100,7 +100,7 @@
                     <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                         Supplement<span class="text-brand-600">Guide</span>
                         <span class="ml-1.5 text-[10px] font-extrabold bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-1.5 py-0.5 rounded-md border border-brand-200 dark:border-brand-800 align-middle">
-                            V4.6.2
+                            V4.6.3
                         </span>
                     </h1>
                     <p class="text-[10px] font-semibold tracking-wide text-slate-400 dark:text-slate-500 uppercase">
@@ -112,10 +112,6 @@
             <div class="flex items-center gap-2 sm:gap-3">
                 <div class="h-6 w-px bg-slate-200 dark:bg-white/10 mx-1 hidden sm:block"></div>
 
-                <button id="install-app-btn" type="button" hidden class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-2 text-xs font-bold text-brand-800 transition hover:bg-brand-100 dark:border-white/10 dark:bg-white/5 dark:text-white" aria-label="Install Supplement Guide">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
-                    <span id="install-app-label">Install</span>
-                </button>
                 <span id="network-status" hidden class="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200" role="status" aria-live="polite">Offline</span>
 
                 <!-- Language -->
@@ -255,7 +251,7 @@
                             <ul id="warnings-list" class="text-xs text-red-800/80 dark:text-red-200/80 space-y-1.5 list-none pl-1"></ul>
                         </div>
 
-                        <!-- V4.6.2: Personal daily routine -->
+                        <!-- V4.6.3: Personal daily routine -->
                         <section id="routine-panel" class="sg-routine-panel hidden" aria-labelledby="routine-title">
                             <div class="sg-routine-summary">
                                 <div class="sg-routine-summary__top">
@@ -593,7 +589,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="text-[10px] font-bold tracking-widest text-slate-500 dark:text-slate-400 uppercase text-center sm:text-left">
                 © 2026 <span class="text-slate-900 dark:text-white">Supplement</span><span class="text-brand-600">Guide</span>
-                <span class="text-brand-400 font-extrabold">V4.6.2</span>
+                <span class="text-brand-400 font-extrabold">V4.6.3</span>
             </div>
 
             <div class="hidden md:flex items-center gap-2 px-4 py-1.5 bg-slate-100/50 dark:bg-white/5 rounded-full border border-slate-200/50 dark:border-white/5">
@@ -632,7 +628,7 @@
                 <div class="sg-settings-heading">
                     <span class="sg-settings-eyebrow" id="settings-eyebrow">SUPPLEMENT GUIDE</span>
                     <h2 id="settings-title">Nastavení</h2>
-                    <p id="settings-description">Uprav si vzhled aplikace podle sebe.</p>
+                    <p id="settings-description">Vzhled, zobrazení a instalace aplikace.</p>
                 </div>
                 <button id="settings-close" type="button" class="sg-settings-close" aria-label="Zavřít nastavení" title="Zavřít">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
@@ -670,12 +666,27 @@
                         <button type="button" data-font-scale="large" aria-pressed="false">Větší</button>
                     </div>
                 </section>
+                <section id="settings-app-section" class="sg-setting-section" aria-labelledby="settings-app-title">
+                    <div class="sg-setting-copy">
+                        <h3 id="settings-app-title">Application</h3>
+                        <p id="settings-install-status" role="status" aria-live="polite">Installation options depend on your browser.</p>
+                    </div>
+                    <button id="install-app-btn" type="button" class="sg-install-button" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+                        <span id="install-app-label">Install app</span>
+                    </button>
+                    <details id="settings-install-help" class="sg-install-help">
+                        <summary id="settings-install-help-title">How to install</summary>
+                        <p id="settings-install-instructions">Use your browser’s app installation or Add to Home Screen option, if available.</p>
+                    </details>
+                    <p id="settings-offline-status" class="sg-offline-status" role="status" aria-live="polite"></p>
+                </section>
                 <div class="sg-settings-footer">
                     <div>
                         <strong id="settings-local-label">Soukromí na prvním místě</strong>
                         <p id="settings-local-note">Nastavení se ukládá pouze v tomto prohlížeči.</p>
                     </div>
-                    <span id="settings-version" class="sg-version-pill">V4.6.2</span>
+                    <span id="settings-version" class="sg-version-pill">V4.6.3</span>
                 </div>
                 <button id="settings-reset" type="button" class="sg-reset-button">Obnovit výchozí nastavení</button>
             </div>

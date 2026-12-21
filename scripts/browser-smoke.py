@@ -100,6 +100,25 @@ with sync_playwright() as p:
             page.locator('.stack-close-btn').click()
         page.locator('#settings-toggle').click()
         expect(page.locator('#settings-dialog')).to_be_visible()
+        assert page.locator('header #install-app-btn').count() == 0
+        expect(page.locator('#settings-app-section #install-app-btn')).to_have_count(1)
+        expect(page.locator('#settings-app-title')).to_have_text('Application' if locale.startswith('cs') else 'Aplikace')
+        page.locator('#settings-install-help summary').click()
+        expect(page.locator('#settings-install-instructions')).to_be_visible()
+        # Exercise the event-driven install UI without claiming an OS installation.
+        page.evaluate("""() => {
+            const event = new Event('beforeinstallprompt', {cancelable: true});
+            event.prompt = async () => {};
+            event.userChoice = Promise.resolve({outcome: 'dismissed'});
+            window.dispatchEvent(event);
+        }""")
+        expect(page.locator('#install-app-btn')).to_be_visible()
+        page.locator('#install-app-btn').click()
+        expect(page.locator('#install-app-btn')).to_be_hidden()
+        expect(page.locator('#settings-install-instructions')).to_be_visible()
+        page.locator('[data-theme-mode="dark"]').click()
+        expect(page.locator('html')).to_have_class(__import__('re').compile(r'\bdark\b'))
+        page.locator('[data-theme-mode="system"]').click()
         page.locator('#settings-close').click()
         # The app shell must survive an offline reload after installation.
         page.wait_for_function('!!navigator.serviceWorker.controller')
