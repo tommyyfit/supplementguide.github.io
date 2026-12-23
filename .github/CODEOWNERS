@@ -1,0 +1,16 @@
+# Security-sensitive agent and automation configuration.
+# CODEOWNERS is advisory unless branch rules require independent review.
+/.github/ @tommyyfit
+**/.claude/ @tommyyfit
+**/.gemini/ @tommyyfit
+**/.cursor/ @tommyyfit
+**/.vscode/ @tommyyfit
+**/.codex/ @tommyyfit
+**/.agents/ @tommyyfit
+**/AGENTS.md @tommyyfit
+**/CLAUDE.md @tommyyfit
+**/GEMINI.md @tommyyfit
+**/SKILL.md @tommyyfit
+**/.mcp.json @tommyyfit
+**/mcp.json @tommyyfit
+**/.cursorrules @tommyyfit
