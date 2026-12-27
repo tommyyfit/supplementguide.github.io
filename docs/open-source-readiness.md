@@ -9,7 +9,7 @@
 - Issue templates for bugs and feature requests.
 - Data standard v2 and JSON Schema.
 - Source attribution and brand-use policy.
-- Third-party notices for the PDF library and Inter font.
+- Third-party notices for bundled Tailwind CSS and optional Playwright tooling.
 - Release checklist and technical audit.
 
 ## Not yet open-source

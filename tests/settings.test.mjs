@@ -75,7 +75,7 @@ test('invalid appearance settings fall back to safe defaults', () => {
 test('settings dialog is accessible, localized and included in the PWA entry point', () => {
   const html = read('index.html');
   const entry = read('js/app-entry.js');
-  const css = read('ui-v441.css');
+  const css = read('styles/settings.css');
   assert.match(html, /id="settings-toggle"/);
   assert.match(html, /role="dialog" aria-modal="true" aria-labelledby="settings-title"/);
   assert.match(html, /data-theme-mode="system"/);
@@ -83,13 +83,13 @@ test('settings dialog is accessible, localized and included in the PWA entry poi
   assert.match(html, /data-theme-mode="dark"/);
   assert.match(html, /data-ui-density="compact"/);
   assert.match(html, /data-font-scale="large"/);
-  assert.match(entry, /import '\.\/app-settings\.js';/);
+  assert.match(entry, /import '\.\/features\/settings\.js';/);
   assert.match(css, /html\.dark/);
   assert.match(css, /prefers-reduced-motion/);
 });
 
 test('theme resolution correctly handles explicit and system modes', () => {
-  const source = read('js/app-theme-i18n.js');
+  const source = read('js/core/preferences.js');
   const match = source.match(/function resolveTheme\(mode, systemPrefersDark\) \{([\s\S]*?)\n    \}/);
   assert.ok(match);
   const resolve = new Function('mode', 'systemPrefersDark', match[1]);
@@ -101,7 +101,7 @@ test('theme resolution correctly handles explicit and system modes', () => {
 
 
 test('light and dark secondary text tokens meet WCAG AA contrast on their page surfaces', () => {
-  const css = read('ui-v441.css');
+  const css = read('styles/settings.css');
   const light = css.match(/:root\s*\{([\s\S]*?)\n\}/)[1];
   const dark = css.match(/html\.dark body, body\.dark\s*\{([\s\S]*?)\n\}/)[1];
   const token = (block, name) => block.match(new RegExp('--' + name + ':\\s*(#[0-9a-fA-F]{6})'))[1];

@@ -1,19 +1,21 @@
-// Native ES module entry point. Keep this order aligned with the legacy module dependencies.
+// Register feature services before starting the application.
 import './app-core.js';
-import './app-helpers.js';
-import './app-dialogs.js';
-import './app-storage.js';
-import './app-actions.js';
-import './app-theme-i18n.js';
-import './app-settings.js';
-import './app-render.js';
-import './app-analysis.js';
-import './app-regulatory.js';
-import './app-products.js';
-import './app-routine.js';
-import './app-modal.js';
-import './app-compare.js';
-import './app-export.js';
-import './app-mobile.js';
-import './app-boot.js';
+import './shared/helpers.js';
+import './shared/dialogs.js';
+import './core/storage.js';
+import './core/events.js';
+import './core/preferences.js';
+import './features/settings.js';
+import './features/catalogue.js';
+import './features/analysis.js';
+import './features/regulatory.js';
+import './features/products.js';
+import './features/routine.js';
+import './features/ingredient-detail.js';
+import './features/export.js';
+import './features/mobile-stack.js';
+import { boot } from './bootstrap.js';
 import './app-pwa.js';
+import './features/motion.js';
+
+boot(window.SG);

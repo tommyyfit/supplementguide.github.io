@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="">
 <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Supplement Guide | TOMMYY.FIT</title>
     <meta name="description" content="Keep a supplement list, compare label information and track your daily routine. Not medical advice." />
@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <meta name="theme-color" content="#347653" />
+    <meta name="theme-color" content="#08735e" />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:title" content="Supplement Guide | TOMMYY.FIT" />
     <meta property="og:description" content="Keep a supplement list, compare label information and track your daily routine. Not medical advice." />
@@ -24,41 +24,19 @@
     <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
 
     <link rel="stylesheet" href="tailwind.css" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="ui-v441.css" />
-    <link rel="stylesheet" href="ui-v450.css" />
-    <link rel="stylesheet" href="ui-v460.css" />
-    <link rel="stylesheet" href="release.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/settings.css" />
+    <link rel="stylesheet" href="styles/catalogue.css" />
+    <link rel="stylesheet" href="styles/routine.css" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/workspace.css" />
 
-    <script>
-        (function () {
-            var isDark = false;
-            try {
-                var mode = window.localStorage.getItem('themeMode');
-                if (mode === 'dark' || mode === 'light') isDark = mode === 'dark';
-                else if (mode === 'system') isDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-                else {
-                    var legacy = window.localStorage.getItem('darkMode');
-                    isDark = legacy === null
-                        ? !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
-                        : legacy === 'true';
-                }
-            } catch (error) {
-                isDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-            }
-            document.documentElement.classList.toggle('dark', isDark);
-            document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-            window.__SG_DARK__ = isDark;
-            document.addEventListener('DOMContentLoaded', function () {
-                document.body.classList.toggle('dark', isDark);
-            }, { once: true });
-        })();
-    </script>
+    <script src="js/core/appearance.js"></script>
 
 </head>
 
 <body class="antialiased min-h-screen flex flex-col bg-[#F2F2F7] dark:bg-black text-slate-900 dark:text-white transition-colors duration-300 selection:bg-brand-500 selection:text-white pb-20 lg:pb-0">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[999] focus:bg-brand-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-xl">
+    <a id="skip-link" href="#library-section" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[999] focus:bg-brand-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-xl">
         Přeskočit na obsah
     </a>
 
@@ -89,16 +67,14 @@
             <button
                 type="button"
                 class="flex items-center gap-3 group cursor-pointer text-left"
-                onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+                data-action="home"
                 id="home-top" aria-label="Přejít nahoru"
             >
                 <div class="bg-brand-600 text-white p-2 rounded-xl shadow-lg shadow-brand-500/30 transition-transform group-hover:scale-105">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
+                    <span data-icon="pill" aria-hidden="true"></span>
                 </div>
 
-                <div class="sg-brand hidden sm:block leading-tight">
+                <div class="sg-brand leading-tight">
                     <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                         Supplement<span class="text-brand-600">Guide</span>
                         
@@ -133,12 +109,8 @@
                     aria-label="Přepnout tmavý režim"
                     title="Přepnout motiv"
                 >
-                    <svg id="theme-icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                    </svg>
-                    <svg id="theme-icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                    </svg>
+                    <span data-icon="sun" id="theme-icon-sun" aria-hidden="true"></span>
+                    <span data-icon="moon" id="theme-icon-moon" class="hidden" aria-hidden="true"></span>
                 </button>
 
                 <!-- What's New -->
@@ -149,19 +121,14 @@
                     title="Co je nového"
                     aria-label="Zobrazit novinky"
                 >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
+                    <span data-icon="bell" aria-hidden="true"></span>
                     <span class="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white dark:border-[#0A0A0A]" aria-hidden="true"></span>
                 </button>
 
                 <!-- Settings -->
                 <button id="settings-toggle" type="button" class="sg-icon-button" aria-label="Otevřít nastavení" aria-haspopup="dialog" aria-controls="settings-dialog" aria-expanded="false" title="Nastavení">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="3"></circle>
-                        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.78.62l-.05.07h-3.4l-.05-.08a1.7 1.7 0 0 0-1.62-.82 1.7 1.7 0 0 0-.78.2l-.08.04-2.94-1.7.02-.09a1.7 1.7 0 0 0-.62-1.78l-.07-.05v-3.4l.08-.05a1.7 1.7 0 0 0 .82-1.62 1.7 1.7 0 0 0-.2-.78l-.04-.08 1.7-2.94.09.02a1.7 1.7 0 0 0 1.78-.62l.05-.07h3.4l.05.08a1.7 1.7 0 0 0 1.62.82 1.7 1.7 0 0 0 .78-.2l.08-.04 2.94 1.7-.02.09a1.7 1.7 0 0 0 .62 1.78l.07.05v3.4z"></path>
-                    </svg>
-                    <span class="sr-only">Nastavení</span>
+                    <span data-icon="settings" aria-hidden="true"></span>
+                    
                 </button>
             </div>
         </div>
@@ -179,9 +146,7 @@
                 <div class="flex items-center justify-between mb-6 border-b border-slate-100 dark:border-white/5 pb-5 flex-none">
                     <h2 class="text-xl font-extrabold text-slate-800 dark:text-white flex items-center gap-3 tracking-tight">
                         <div class="bg-brand-500/10 p-2 rounded-xl">
-                            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                            </svg>
+                            <span data-icon="stack" aria-hidden="true"></span>
                         </div>
                         <span id="ui-stack-title">Můj Stack</span>
                     </h2>
@@ -190,14 +155,12 @@
                         <span id="stack-count" class="bg-brand-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-lg shadow-brand-500/30">0</span>
                         <button
                             type="button"
-                            onclick="clearStack()"
+                            id="clear-stack" data-action="clearStack"
                             class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-full transition-all"
                             title="Vymazat vše"
                             aria-label="Vymazat celý stack"
                         >
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                            </svg>
+                            <span data-icon="trash" aria-hidden="true"></span>
                         </button>
                     </div>
                 </div>
@@ -207,13 +170,13 @@
                     <!-- Empty state -->
                     <div id="stack-empty" class="text-center py-16 group">
                         <div class="relative w-20 h-20 mx-auto mb-4">
-                            <div class="absolute inset-0 bg-brand-500/10 rounded-full animate-ping group-hover:animate-none"></div>
+                            <div class="absolute inset-0 bg-brand-500/10 rounded-full  group-hover:animate-none"></div>
                             <div class="relative w-20 h-20 bg-slate-50 dark:bg-white/5 rounded-full flex items-center justify-center border-2 border-dashed border-slate-200 dark:border-white/10">
-                                <span class="text-3xl"><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg></span>
+                                <span class="text-3xl"><span data-icon="box" aria-hidden="true"></span></span>
                             </div>
                         </div>
                         <p class="text-sm font-bold text-slate-600 dark:text-slate-300" id="ui-empty">Váš stack zeje prázdnotou</p>
-                        <p class="text-[11px] text-slate-400 mt-2">Začněte přidávat doplňky kliknutím na <span class="text-brand-500 font-bold">+</span></p>
+                        <p id="stack-hint" class="text-[11px] text-slate-400 mt-2">Začněte přidávat doplňky kliknutím na <span class="text-brand-500 font-bold">+</span></p>
                     </div>
 
                     <!-- Analysis -->
@@ -245,18 +208,18 @@
 
                         <!-- Warnings -->
                         <div id="warnings-container" class="hidden p-4 bg-red-500/5 dark:bg-red-500/10 border border-red-500/20 rounded-2xl">
-                            <h3 id="ui-warning-title" class="text-[11px] font-black text-red-600 dark:text-red-400 uppercase tracking-tighter mb-2 flex items-center gap-2">
-                                <svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 9v5m0 3h.01"/></svg> Kritické upozornění
+                            <h3 id="warning-heading" class="text-[11px] font-black text-red-600 dark:text-red-400 uppercase tracking-tighter mb-2 flex items-center gap-2">
+                                <span data-icon="alert" aria-hidden="true"></span> <span id="ui-warning-title">Kritické upozornění</span>
                             </h3>
                             <ul id="warnings-list" class="text-xs text-red-800/80 dark:text-red-200/80 space-y-1.5 list-none pl-1"></ul>
                         </div>
 
-                        <!-- V4.9.0: Personal daily routine -->
+                        <!-- V5.0.0: Personal daily routine -->
                         <section id="routine-panel" class="sg-routine-panel hidden" aria-labelledby="routine-title">
                             <div class="sg-routine-summary">
                                 <div class="sg-routine-summary__top">
                                     <div>
-                                        <span class="sg-routine-eyebrow">SUPPLEMENT GUIDE · DAILY</span>
+                                        <span class="sg-routine-eyebrow"><span id="routine-day"></span></span>
                                         <h3 id="routine-title">Denní rutina</h3>
                                         <p id="routine-progress-label" aria-live="polite">Splněno 0 z 0 položek</p>
                                     </div>
@@ -298,58 +261,58 @@
                         <div id="saved-profiles-list" class="space-y-2 max-h-32 overflow-y-auto pr-1 custom-scrollbar"></div>
                     </div>
 
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="plan-tools">
                         <button
                             type="button"
-                            onclick="saveStackProfile()"
+                            data-action="saveStackProfile"
                             class="flex items-center justify-center gap-2 bg-slate-100/80 dark:bg-[#1C1C1E] hover:bg-slate-200 dark:hover:bg-[#2C2C2E] text-slate-700 dark:text-slate-200 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
-                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-8h8v8"/></svg></span>
+                            <span><span data-icon="save" aria-hidden="true"></span></span>
                             <span id="btn-txt-save">Uložit</span>
                         </button>
 
                         <button
                             type="button"
-                            onclick="exportStackText()"
+                            data-action="exportStackText"
                             class="flex items-center justify-center gap-2 bg-brand-500 text-white hover:bg-brand-600 text-[11px] font-black py-3 rounded-2xl transition-all shadow-lg shadow-brand-500/25 active:scale-95"
                         >
-                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h8"/></svg></span>
+                            <span><span data-icon="download" aria-hidden="true"></span></span>
                             <span id="btn-txt-export">Export</span>
                         </button>
 
                         <button
                             type="button"
-                            onclick="copyStackToClipboard()"
+                            data-action="copyStackToClipboard"
                             class="flex items-center justify-center gap-2 bg-slate-100/80 dark:bg-[#1C1C1E] hover:bg-slate-200 dark:hover:bg-[#2C2C2E] text-slate-700 dark:text-slate-200 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
-                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8zM16 8V3H3v13h5"/></svg></span>
+                            <span><span data-icon="copy" aria-hidden="true"></span></span>
                             <span id="btn-txt-copy">Kopírovat</span>
                         </button>
 
                         <button
                             type="button"
-                            onclick="shareStack()"
+                            data-action="shareStack"
                             class="flex items-center justify-center gap-2 bg-green-50/80 dark:bg-[#1C1C1E] hover:bg-green-100 dark:hover:bg-[#2C2C2E] text-green-700 dark:text-green-300 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
-                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m4 0 2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></svg></span>
+                            <span><span data-icon="share" aria-hidden="true"></span></span>
                             <span id="btn-txt-share">Sdílet</span>
                         </button>
 
                         <button
                             type="button"
-                            onclick="exportStackJSON()"
+                            data-action="exportStackJSON"
                             class="flex items-center justify-center gap-2 bg-slate-100/80 dark:bg-[#1C1C1E] hover:bg-slate-200 dark:hover:bg-[#2C2C2E] text-slate-700 dark:text-slate-200 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
-                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h8"/></svg></span>
+                            <span><span data-icon="file" aria-hidden="true"></span></span>
                             <span id="btn-txt-backup">Backup</span>
                         </button>
 
                         <button
                             type="button"
-                            onclick="triggerImportJSON()"
+                            data-action="triggerImportJSON"
                             class="flex items-center justify-center gap-2 bg-slate-100/80 dark:bg-[#1C1C1E] hover:bg-slate-200 dark:hover:bg-[#2C2C2E] text-slate-700 dark:text-slate-200 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
-                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4"/></svg></span>
+                            <span><span data-icon="upload" aria-hidden="true"></span></span>
                             <span id="btn-txt-import">Import</span>
                         </button>
                     </div>
@@ -366,56 +329,56 @@
             aria-controls="stack-sidebar"
             aria-expanded="false"
         >
-            <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-            </svg>
+            <span data-icon="stack" aria-hidden="true"></span>
+            <span id="fab-label"></span>
             <span id="fab-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center border-2 border-white dark:border-black shadow-md">
                 0
             </span>
         </button>
 
         <!-- CATALOG SECTION -->
-        <section id="library-section" class="lg:col-span-8 order-1 w-full min-w-0">
+        <section id="library-section" tabindex="-1" class="lg:col-span-8 order-1 w-full min-w-0">
             <div class="sg-library-hero">
+                <div class="hero-art" aria-hidden="true"></div>
                 <div class="sg-library-hero__copy">
                     <span id="library-eyebrow" class="sg-library-eyebrow">PŘEHLEDNÁ KNIHOVNA</span>
                     <h2 id="library-title">Knihovna doplňků</h2>
                     <p id="library-description">Procházej ingredience a produkty s jasným původem údajů.</p>
                 </div>
-                <div id="library-stats" class="sg-library-stats" aria-label="Rozsah knihovny">
-                    <div class="sg-library-stat"><strong id="library-ingredient-count">57</strong><span id="library-ingredients-label">Ingredience</span></div>
-                    <div class="sg-library-stat"><strong id="library-product-count">60</strong><span id="library-products-label">Produkty</span></div>
-                    <div class="sg-library-stat"><strong id="library-brand-count">2</strong><span id="library-brands-label">Značky</span></div>
+                <div id="library-stats" role="group" class="sg-library-stats" aria-label="Rozsah knihovny">
+                    <div class="sg-library-stat"><strong id="library-ingredient-count">57</strong><span id="library-ingredients-label">složek</span></div>
+                    <div class="sg-library-stat"><strong id="library-product-count">60</strong><span id="library-products-label">produktů</span></div>
+                    <div class="sg-library-stat"><strong id="library-brand-count">2</strong><span id="library-brands-label">značky</span></div>
                 </div>
             </div>
 
             <!-- Quick start -->
             <div class="sg-quick-start" role="note">
-                <p id="catalog-review-note">Personal tracking, not medical advice.</p>
+                <span data-icon="info"></span><p id="catalog-review-note">Personal tracking, not medical advice.</p>
             </div>
 
             <!-- Unified library toolbar -->
             <div id="catalog-toolbar" class="sg-catalog-toolbar">
                 <div class="sg-toolbar-primary">
-                    <label class="sg-search-field">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path stroke-linecap="round" d="m16 16 5 5"/></svg>
-                        <input type="search" id="search-input" autocomplete="off" aria-keyshortcuts="Control+K Meta+K /" placeholder="Hledat (např. kreatin)" aria-label="Hledat v knihovně" />
+                    <div class="sg-search-field">
+                        <span data-icon="search" aria-hidden="true"></span>
+                        <input type="search" id="search-input" maxlength="160" autocomplete="off" aria-keyshortcuts="Control+K Meta+K /" placeholder="Hledat (např. kreatin)" aria-label="Hledat v knihovně" />
                         <kbd class="sg-search-shortcut" aria-hidden="true">Ctrl K</kbd>
-                        <button id="search-clear" type="button" hidden aria-label="Vymazat hledání" title="Vymazat hledání">×</button>
-                    </label>
+                        <button id="search-clear" type="button" hidden aria-label="Vymazat hledání" title="Vymazat hledání"><span data-icon="close"></span></button>
+                    </div>
                     <label class="sg-sort-field">
-                        <span class="sr-only">Seřadit záznamy</span>
+                        
                         <select id="sort-select" aria-label="Seřadit záznamy">
                             <option value="recommended">Katalogové pořadí</option>
                             <option value="az">A–Z</option>
                         </select>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/></svg>
+                        <span data-icon="down" aria-hidden="true"></span>
                     </label>
                 </div>
                 <div class="sg-toolbar-secondary">
                     <div id="catalog-view-switch" class="sg-view-switch" role="group" aria-label="Typ knihovny">
-                        <button type="button" data-catalog-view="ingredients" id="ui-view-ingredients" aria-pressed="true"><span aria-hidden="true">◈</span> <span id="library-view-ingredients">Složky</span></button>
-                        <button type="button" data-catalog-view="products" id="ui-view-products" aria-pressed="false"><span aria-hidden="true">▦</span> <span id="library-view-products">Produkty</span></button>
+                        <button type="button" data-catalog-view="ingredients" id="ui-view-ingredients" aria-pressed="true"><span data-icon="pill" aria-hidden="true"></span> <span id="library-view-ingredients">Složky</span></button>
+                        <button type="button" data-catalog-view="products" id="ui-view-products" aria-pressed="false"><span data-icon="box" aria-hidden="true"></span> <span id="library-view-products">Produkty</span></button>
                     </div>
                     <div id="brand-filters" class="sg-brand-filters hidden" role="group" aria-label="Filtrovat podle značky">
                         <button type="button" data-brand-filter="all" id="ui-brand-all" aria-pressed="true">Všechny značky</button>
@@ -424,24 +387,25 @@
                     </div>
                 </div>
                 <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie"></div>
-                <div id="product-catalog-note" class="sg-product-note hidden">
+                <details id="product-catalog-note" class="sg-product-note hidden">
+                    <summary id="product-scope"></summary>
                     <div><p id="product-catalog-summary">Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.</p><p id="product-catalog-disclaimer">Nezávislý projekt. Názvy značek slouží pouze k identifikaci výrobků; Supplement Guide není s výrobci spojen ani jimi schválen.</p></div>
-                    <div class="sg-product-note__links"><a href="https://gymbeam.cz/" target="_blank" rel="noopener noreferrer">GymBeam ↗</a><a href="https://vilgain.cz/doplnky-stravy" target="_blank" rel="noopener noreferrer">Vilgain ↗</a></div>
+                    <div class="sg-product-note__links"><a href="https://gymbeam.cz/" target="_blank" rel="noopener noreferrer">GymBeam <span data-icon="external"></span></a><a href="https://vilgain.cz/doplnky-stravy" target="_blank" rel="noopener noreferrer">Vilgain <span data-icon="external"></span></a></div>
                     <span class="sg-product-note__count"><strong id="product-catalog-count">60</strong> <span id="product-catalog-count-label">produktů</span></span>
-                </div>
+                </details>
                 <div class="sg-results-row">
                     <p id="catalog-results-count" aria-live="polite">57 / 57 záznamů</p>
                     <div id="catalog-layout-switch" class="sg-layout-switch" role="group" aria-label="Rozložení knihovny">
-                        <button type="button" data-catalog-layout="grid" aria-pressed="true" title="Mřížka"><span aria-hidden="true">▦</span><span id="ui-layout-grid">Mřížka</span></button>
-                        <button type="button" data-catalog-layout="list" aria-pressed="false" title="Seznam"><span aria-hidden="true">☷</span><span id="ui-layout-list">Seznam</span></button>
+                        <button type="button" data-catalog-layout="grid" aria-pressed="true" title="Mřížka"><span data-icon="grid" aria-hidden="true"></span><span class="sr-only" id="ui-layout-grid">Mřížka</span></button>
+                        <button type="button" data-catalog-layout="list" aria-pressed="false" title="Seznam"><span data-icon="list" aria-hidden="true"></span><span class="sr-only" id="ui-layout-list">Seznam</span></button>
                     </div>
                 </div>
             </div>
 
-            <div id="catalog-grid" class="sg-catalog-grid pb-12" aria-label="Knihovna ingrediencí"></div>
-            <div id="product-grid" class="sg-catalog-grid pb-12 hidden" aria-label="Knihovna produktů"></div>
+            <div id="catalog-grid" role="region" class="sg-catalog-grid pb-12" aria-label="Knihovna ingrediencí"><p role="status">Loading… / Načítání…</p></div>
+            <div id="product-grid" role="region" class="sg-catalog-grid pb-12 hidden" aria-label="Knihovna produktů"></div>
         </section>
-    </main><button id="stack-return" type="button" class="sg-stack-return" hidden aria-controls="stack-sidebar"><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 11 6-6 6 6M12 5v14"/></svg><span id="stack-return-label">Můj stack</span></button>
+    </main><button id="stack-return" type="button" class="sg-stack-return" hidden aria-controls="stack-sidebar"><span data-icon="up" aria-hidden="true"></span><span id="stack-return-label">Můj stack</span></button>
 
     <!-- SUPPLEMENT MODAL -->
     <div
@@ -462,18 +426,16 @@
                 <button
                     id="m-close-btn"
                     type="button"
-                    onclick="closeModal()"
+                    data-action="closeModal"
                     class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#1C1C1E] p-2.5 rounded-xl transition-all duration-200 active:scale-90"
                     aria-label="Zavřít detail doplňku"
                 >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                    <span data-icon="close" aria-hidden="true"></span>
                 </button>
 
                 <div class="flex items-center gap-5">
                     <div id="m-icon" class="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl shadow-inner border border-white/50 dark:border-white/5 bg-slate-50 dark:bg-[#1C1C1E]">
-                        <svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4a5 5 0 0 0-5 5l8 8a5 5 0 0 0 7-7L10 2M8 13l7-7"/></svg>
+                        <span data-icon="pill" aria-hidden="true"></span>
                     </div>
                     <div class="flex-grow min-w-0">
                         <div class="flex flex-wrap items-center gap-2 mb-1.5">
@@ -501,14 +463,14 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="bg-green-50/50 dark:bg-green-500/5 p-4 rounded-2xl border border-green-100/50 dark:border-green-500/10">
                         <h3 class="text-[11px] font-black text-green-700 dark:text-green-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span> <span id="detail-benefits-label">Benefity</span>
+                            <span><span data-icon="info" aria-hidden="true"></span></span> <span id="detail-benefits-label">Benefity</span>
                         </h3>
                         <ul id="m-benefits" class="text-sm text-green-900 dark:text-green-200/80 space-y-2 font-medium"></ul>
                     </div>
 
                     <div class="bg-brand-50/70 dark:bg-brand-900/20 p-4 rounded-2xl border border-brand-100 dark:border-brand-800">
                         <h3 class="text-[11px] font-black text-brand-700 dark:text-brand-300 uppercase tracking-widest mb-3 flex items-center gap-2">
-                            <span><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5m0-8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg></span> <span id="detail-usage-label">Užívání</span>
+                            <span><span data-icon="clock" aria-hidden="true"></span></span> <span id="detail-usage-label">Užívání</span>
                         </h3>
                         <div class="space-y-3">
                             <div class="flex flex-col">
@@ -526,14 +488,14 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div class="space-y-3">
                         <h3 class="text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] px-1">
-                            <svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l5-5 4 4 4-4 5 5-9 9z"/></svg> <span id="detail-pairings-label">Synergie</span>
+                            <span data-icon="link" aria-hidden="true"></span> <span id="detail-pairings-label">Synergie</span>
                         </h3>
                         <div id="m-synergy" class="flex flex-wrap gap-2 pl-1"></div>
                     </div>
 
                     <div class="space-y-3">
                         <h3 class="text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] px-1">
-                            <svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 9v5m0 3h.01"/></svg> <span id="detail-conflicts-label">Konflikty</span>
+                            <span data-icon="alert" aria-hidden="true"></span> <span id="detail-conflicts-label">Konflikty</span>
                         </h3>
                         <div id="m-conflict" class="flex flex-wrap gap-2 pl-1"></div>
                     </div>
@@ -543,12 +505,10 @@
                     <details class="group border border-slate-100 dark:border-white/5 rounded-2xl overflow-hidden bg-slate-50/30 dark:bg-white/5 transition-all duration-300">
                         <summary class="flex items-center justify-between p-4 cursor-pointer list-none hover:bg-slate-100/50 dark:hover:bg-white/[0.08] transition-colors">
                             <h3 class="text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                                <span class="text-sm"><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 3 4v15c3-1 6-1 9 2 3-3 6-3 9-2V4c-2-1-6-1-9 2v15"/></svg></span>
+                                <span class="text-sm"><span data-icon="book" aria-hidden="true"></span></span>
                                 <span id="detail-sources-label">Vědecké studie a výzkum</span>
                             </h3>
-                            <svg class="w-4 h-4 text-slate-400 transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                            </svg>
+                            <span data-icon="down" aria-hidden="true"></span>
                         </summary>
                         <div id="m-studies" class="p-4 pt-2 space-y-2 border-t border-slate-100 dark:border-white/5 bg-white/50 dark:bg-black/20"></div>
                     </details>
@@ -591,7 +551,7 @@
             </div>
 
             <div class="hidden md:flex items-center gap-2 px-4 py-1.5 bg-slate-100/50 dark:bg-white/5 rounded-full border border-slate-200/50 dark:border-white/5">
-                <span class="text-[10px] leading-none"><svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 9v5m0 3h.01"/></svg></span>
+                <span class="text-[10px] leading-none"><span data-icon="shield" aria-hidden="true"></span></span>
                 <p class="text-[9px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-tight">
                     <span id="footer-disclaimer">Nenahrazuje lékařskou péči. Konzultujte s odborníkem.</span>
                 </p>
@@ -610,12 +570,10 @@
                 <span class="text-[10px] font-extrabold text-slate-800 dark:text-white tracking-tighter transition-all group-hover:tracking-normal group-hover:text-brand-600">
                     tommyyfit
                 </span>
-                <svg class="w-2.5 h-2.5 text-slate-300 dark:text-slate-600 transition-colors group-hover:text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
+                <span data-icon="external" aria-hidden="true"></span>
             </a>
         </div>
-    <div class="sg-release-footer"><a href="privacy.html">Soukromí a podmínky / Privacy and terms</a></div>
+    <div class="sg-release-footer"><a id="privacy-link" href="privacy.html">Soukromí a podmínky / Privacy and terms</a></div>
     </footer>
 
     <input type="file" id="json-import-input" accept="application/json" class="hidden" />
@@ -630,7 +588,7 @@
                     <p id="settings-description">Vzhled, zobrazení a instalace aplikace.</p>
                 </div>
                 <button id="settings-close" type="button" class="sg-settings-close" aria-label="Zavřít nastavení" title="Zavřít">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+                    <span data-icon="close" aria-hidden="true"></span>
                 </button>
             </header>
             <div class="sg-settings-content">
@@ -671,7 +629,7 @@
                         <p id="settings-install-status" role="status" aria-live="polite">Installation options depend on your browser.</p>
                     </div>
                     <button id="install-app-btn" type="button" class="sg-install-button" hidden>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+                        <span data-icon="download" aria-hidden="true"></span>
                         <span id="install-app-label">Install app</span>
                     </button>
                     <details id="settings-install-help" class="sg-install-help">
@@ -686,7 +644,7 @@
                         <strong id="settings-local-label">Soukromí na prvním místě</strong>
                         <p id="settings-local-note">Nastavení se ukládá pouze v tomto prohlížeči.</p>
                     </div>
-                    <span id="settings-version" class="sg-version-pill">V4.9.0</span>
+                    <span id="settings-version" class="sg-version-pill">V5.0.0</span>
                 </div>
                 <button id="settings-reset" type="button" class="sg-reset-button">Obnovit výchozí nastavení</button>
             </div>
@@ -710,7 +668,7 @@
             <div class="p-6 border-b border-slate-100 dark:border-white/5">
                 <div class="flex items-center gap-3">
                     <div id="dialog-icon" class="w-11 h-11 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl">
-                        <svg class="sg-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2 7 8 3-8 3-2 7-2-7-8-3 8-3z"/></svg>
+                        <span data-icon="info" aria-hidden="true"></span>
                     </div>
                     <div>
                         <p id="dialog-kicker" class="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 dark:text-slate-500">
@@ -725,7 +683,7 @@
                 <p id="dialog-message" class="text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed"></p>
                 <div id="dialog-input-wrap" class="hidden">
                     <input
-                        id="dialog-input"
+                        id="dialog-input" maxlength="48" aria-labelledby="dialog-title"
                         type="text"
                         class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#1C1C1E] text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/50"
                     />
@@ -752,8 +710,8 @@
     </div>
 
     
-<script src="translations.js"></script><script src="supplements.js"></script><script src="brands.js"></script><script src="products.js"></script><script src="regulatory-rules.js"></script><script src="updates.js"></script>
+<script src="translations.js"></script><script src="supplements.js"></script><script src="brands.js"></script><script src="products.js"></script><script src="regulatory-rules.js"></script>
 <script type="module" src="js/app-entry.js"></script>
-    <script src="fx.js" defer></script>
+
 </body>
 </html>

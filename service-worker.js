@@ -1,17 +1,57 @@
-const APP_VERSION = '4.9.0';
+const APP_VERSION = '5.0.0';
 const CACHE_PREFIX = 'supplement-guide-shell-' + encodeURIComponent(self.registration.scope) + '-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const APP_SHELL = [
-    './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
-    './tailwind.css', './style.css', './ui-v441.css', './ui-v450.css', './ui-v460.css', './release.css', './fx.js', './translations.js', './supplements.js',
-    './brands.js', './products.js', './regulatory-rules.js', './updates.js',
-    './script.js', './js/app-entry.js', './js/app-pwa.js', './js/app-core.js',
-    './js/app-helpers.js', './js/app-dialogs.js', './js/app-storage.js',
-    './js/app-actions.js', './js/app-theme-i18n.js', './js/app-settings.js', './js/app-render.js',
-    './js/app-analysis.js', './js/app-regulatory.js', './js/app-products.js', './js/app-routine.js',
-    './js/app-modal.js', './js/app-compare.js', './js/app-export.js',
-    './js/app-mobile.js', './js/app-boot.js'
+    './index.html',
+    './manifest.webmanifest',
+    './icons/icon.svg',
+    './icons/icon-192.png',
+    './icons/icon-512.png',
+    './icons/library.svg',
+    './privacy.html',
+    './tailwind.css',
+    './script.js',
+    './translations.js',
+    './supplements.js',
+    './brands.js',
+    './products.js',
+    './regulatory-rules.js',
+    './updates.js',
+    './styles/base.css',
+    './styles/catalogue.css',
+    './styles/routine.css',
+    './styles/settings.css',
+    './styles/tokens.css',
+    './styles/workspace.css',
+    './js/app-core.js',
+    './js/app-entry.js',
+    './js/app-pwa.js',
+    './js/bootstrap.js',
+    './js/core/appearance.js',
+    './js/core/commands.js',
+    './js/core/events.js',
+    './js/core/preferences.js',
+    './js/core/storage.js',
+    './js/features/analysis.js',
+    './js/features/catalogue.js',
+    './js/features/comparison.js',
+    './js/features/export.js',
+    './js/features/ingredient-detail.js',
+    './js/features/mobile-stack.js',
+    './js/features/motion.js',
+    './js/features/products.js',
+    './js/features/regulatory.js',
+    './js/features/routine.js',
+    './js/features/settings.js',
+    './js/features/updates.js',
+    './js/shared/components.js',
+    './js/shared/dialogs.js',
+    './js/shared/helpers.js',
+    './js/shared/icons.js',
+    './js/shared/overlays.js',
 ];
+
+const paths = new Map(APP_SHELL.map(path => [new URL(path, self.registration.scope).pathname, path]));
 
 self.addEventListener('install', event => {
     event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })))));
@@ -31,6 +71,10 @@ self.addEventListener('fetch', event => {
     if (url.origin !== self.location.origin) return;
 
     if (request.mode === 'navigate') {
+        if (paths.get(url.pathname) === './privacy.html') {
+            event.respondWith(caches.open(CACHE_NAME).then(async cache => await cache.match('./privacy.html') || Response.error()));
+            return;
+        }
         const root = new URL('./', self.registration.scope).pathname;
         const index = new URL('./index.html', self.registration.scope).pathname;
         if (url.pathname !== root && url.pathname !== index) return;
@@ -42,11 +86,10 @@ self.addEventListener('fetch', event => {
         })());
         return;
     }
-    const isShellAsset = APP_SHELL.some(path => new URL(path, self.registration.scope).pathname === url.pathname);
-    if (!isShellAsset) return;
+    const shellPath = paths.get(url.pathname);
+    if (!shellPath) return;
     event.respondWith((async () => {
         const cache = await caches.open(CACHE_NAME);
-        const shellPath = APP_SHELL.find(path => new URL(path, self.registration.scope).pathname === url.pathname);
         const cached = await cache.match(shellPath);
         if (cached) return cached;
         // A missing shell asset must not be fetched from a different deployment.

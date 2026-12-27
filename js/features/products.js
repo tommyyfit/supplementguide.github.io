@@ -5,6 +5,35 @@
         return value && typeof value === 'object' ? (value[lang] || value.cs || '') : (value || '');
     }
 
+    // Hold calculations without changing the historical label or its provenance.
+    const reviewHolds = new Map([
+        ['gb-zinc-bisglycinate-100tabs', {
+            cs: 'Na stránce jsou jiné velikosti balení a kapsle. Obal se 100 tabletami vyžaduje kontrolu.',
+            en: 'The page lists other pack sizes and capsules. Check the 100-tablet label.'
+        }],
+        ['gb-beta-alanine-unflavoured', {
+            cs: 'Tabulka uvádí více velikostí porce. Množství beta-alaninu nelze jednoznačně přiřadit.',
+            en: 'Multiple serving sizes appear in the table. The amount of beta-alanine per serving is unclear.'
+        }],
+        ['gb-l-carnitine-tabs', {
+            cs: 'Pokyny uvádějí jednu tabletu na užití. Uložená porce obsahuje dvě. Ověř přesné balení.',
+            en: 'Directions mention one tablet at a time. The recorded serving is two. Check the exact pack.'
+        }]
+    ]);
+
+    function hasConflict(product) {
+        return reviewHolds.has(product.id) || product.verification?.status === 'source_conflict';
+    }
+
+    function sourceNote(product, lang) {
+        if (product.id === 'gb-vegan-blend-chocolate-1kg') {
+            return lang === 'cs'
+                ? 'Bílkoviny jsou nutriční údaj. Původní vazba na syrovátkový protein není potvrzená, proto se nepoužívá.'
+                : 'Protein is a nutrition fact. The original link to whey protein is unconfirmed and is ignored.';
+        }
+        return tx(reviewHolds.get(product.id) || product.verification?.note, lang);
+    }
+
     function getProductMap() {
         return new Map((window.supplementProducts || []).map(function (product) {
             return [String(product.id), product];
@@ -18,8 +47,9 @@
         const result = [];
         (Array.isArray(input) ? input : []).slice(0, 60).forEach(function (entry) {
             if (!entry || typeof entry !== 'object') return;
-            const rawId = String(entry.productId || entry.id || '');
-            const productId = aliases[rawId] || rawId;
+            const rawId = entry.productId || entry.id;
+            if (typeof rawId !== 'string' || !['number', 'string'].includes(typeof entry.servings)) return;
+            const productId = Object.hasOwn(aliases, rawId) ? aliases[rawId] : rawId;
             if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(productId) || !products.has(productId) || seen.has(productId)) return;
             const servings = Number(entry.servings);
             if (!Number.isFinite(servings) || servings <= 0) return;
@@ -46,6 +76,7 @@
         const totals = new Map();
         getSelectedProducts().forEach(function (selection) {
             const product = selection.product;
+            if (hasConflict(product)) return;
             const productStatus = product.verification && product.verification.status;
             if (!['manufacturer_page_checked', 'label_checked', 'independently_verified'].includes(productStatus)) return;
             if (!['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus)) return;
@@ -55,16 +86,21 @@
             (product.contributions || []).forEach(function (contribution) {
                 if (!contribution || !['manufacturer_page_checked', 'label_checked', 'independently_verified'].includes(contribution.verificationStatus)) return;
                 if (contribution.basis !== 'per_manufacturer_serving' || !sourceIds.has(contribution.sourceId)) return;
+                const fields = ['sourceId', 'sourceField', 'basis', 'unit', 'amount'];
+                if (!product.facts?.some(fact => fields.every(field => fact[field] === contribution[field]))) return;
                 const amount = Number(contribution.amount);
-                const ingredientRef = Number(contribution.ingredientRef);
-                if (!Number.isFinite(amount) || amount <= 0 || !Number.isSafeInteger(ingredientRef)) return;
-                if (!(window.supplements || []).some(function (item) { return Number(item.id) === ingredientRef; })) return;
+                const reference = Number(contribution.ingredientRef);
+                if (!Number.isFinite(amount) || amount <= 0 || !Number.isSafeInteger(reference)) return;
+                if (!(window.supplements || []).some(function (item) { return Number(item.id) === reference; })) return;
                 const componentKey = String(contribution.componentKey || '');
                 const unit = String(contribution.unit || '').trim();
                 const amountKind = String(contribution.amountKind || '');
                 if (!/^[a-z0-9_-]{1,64}$/.test(componentKey) || !unit || !amountKind) return;
                 const contributionType = String(contribution.contributionType || '');
                 if (!['supplement_active', 'nutrition'].includes(contributionType)) return;
+                // A nutrition label can specify protein without identifying whey.
+                const ingredientRef = product.ingredientRefs?.includes(reference) ? reference : null;
+                if (ingredientRef === null && contributionType !== 'nutrition') return;
                 const key = [ingredientRef, componentKey, unit, amountKind, contributionType].join('|');
                 const current = totals.get(key) || {
                     ingredientRef: ingredientRef, componentKey: componentKey, label: contribution.label || {},
@@ -83,7 +119,7 @@
         const selected = getSelectedProducts();
         const warnings = [];
         const conflicted = selected.filter(function (entry) {
-            return entry.product.verification && entry.product.verification.status === 'source_conflict';
+            return hasConflict(entry.product);
         });
         if (conflicted.length) {
             warnings.push(lang === 'cs'
@@ -91,7 +127,7 @@
                 : 'Some selected products have conflicting manufacturer information. Their values are excluded from label-based totals; check the exact label.');
         }
         const variantPending = selected.filter(function (entry) {
-            return entry.product.verification && entry.product.verification.status !== 'source_conflict' && !['exact_variant_url', 'page_selected_variant'].includes(entry.product.variantVerificationStatus);
+            return !hasConflict(entry.product) && !['exact_variant_url', 'page_selected_variant'].includes(entry.product.variantVerificationStatus);
         });
         if (variantPending.length) {
             warnings.push(lang === 'cs'
@@ -108,8 +144,12 @@
         return warnings;
     }
 
+    const formatters = new Map();
     function formatNumber(value, lang) {
-        return Number(value).toLocaleString(lang === 'cs' ? 'cs-CZ' : 'en-US', { maximumFractionDigits: 2 });
+        if (!formatters.has(lang)) {
+            formatters.set(lang, new Intl.NumberFormat(lang, { maximumFractionDigits: 10 }));
+        }
+        return formatters.get(lang).format(value);
     }
 
     function getFilteredProducts() {
@@ -140,7 +180,7 @@
                 tx(product.variant, lang), tx(product.variant, 'cs'), tx(product.variant, 'en'),
                 brand && brand.name, product.category, categoryLabels[product.category], typeLabel,
                 tx(product.manufacturerCategoryLabel, lang),
-                tx(product.verification && product.verification.note, lang),
+                sourceNote(product, lang),
                 facts
             ].filter(Boolean).map(SG.helpers.normalizeText).join(' ');
             return haystack.includes(term);
@@ -175,11 +215,12 @@
             return;
         }
 
-        grid.innerHTML = list.map(function (product) {
+        const selections = new Map(normalizeProductStack(SG.state.productStack).map(entry => [entry.productId, entry]));
+        SG.ui.reconcile(grid, list, function (product) {
             const brand = brandMap.get(product.brandId);
             const productId = /^[a-z0-9][a-z0-9-]{0,79}$/.test(String(product.id)) ? String(product.id) : '';
-            const selection = productId ? getSelection(productId) : null;
-            const sourceConflict = product.verification && product.verification.status === 'source_conflict';
+            const selection = selections.get(productId);
+            const sourceConflict = hasConflict(product);
             const variantConfirmed = ['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus);
             const status = sourceConflict
                 ? t.productSourceConflict
@@ -200,34 +241,26 @@
             const factsRemainder = facts.slice(3).join('');
             const serving = tx(product.manufacturerServing && product.manufacturerServing.text, lang);
             const manufacturerCategory = tx(product.manufacturerCategoryLabel, lang);
-            const verificationNote = tx(product.verification && product.verification.note, lang);
+            const verificationNote = sourceNote(product, lang);
             const checkedAt = product.verification && product.verification.checkedAt || '';
             const productUrl = SG.helpers.safeExternalUrl(product.productUrl);
             const sourceLinks = (product.sources || []).map(function (source) {
                 const url = SG.helpers.safeExternalUrl(source.url);
                 if (!url) return '';
                 return '<a href="' + SG.helpers.esc(url) + '" target="_blank" rel="noopener noreferrer">' +
-                    SG.helpers.esc(source.publisher || source.type || (lang === 'cs' ? 'Zdroj výrobce' : 'Manufacturer source')) + ' ↗</a>';
+                    SG.helpers.esc(source.publisher || source.type || (lang === 'cs' ? 'Zdroj výrobce' : 'Manufacturer source')) + ' ' + SG.ui.icon('external') + '</a>';
             }).filter(Boolean).join('');
             const regulatoryNote = t.regulatoryNotAssessed || (lang === 'cs' ? 'Právní posouzení nebylo nezávisle provedeno.' : 'Regulatory review has not been independently assessed.');
             const detailsLabel = t.productDetails || (lang === 'cs' ? 'Podrobnosti a zdroje' : 'Details & sources');
             const servingLabel = t.productManufacturerServing || (lang === 'cs' ? 'Porce výrobce' : 'Manufacturer serving');
             const officialLabel = t.productOfficialPage || (lang === 'cs' ? 'Stránka výrobce' : 'Manufacturer page');
-            let action = '';
-            if (selection) {
-                action = '<div class="sg-product-selection">' +
-                    '<span class="sg-plan-state"><span aria-hidden="true">✓</span> ' + SG.helpers.esc(t.inPlan || (lang === 'cs' ? 'V plánu' : 'In plan')) + '</span>' +
-                    '<div class="sg-serving-stepper">' +
-                        '<button type="button" onclick="changeProductServings(\'' + SG.helpers.esc(productId) + '\',-0.25)" aria-label="' + SG.helpers.esc(t.decreaseServing || (lang === 'cs' ? 'Snížit porci' : 'Decrease serving')) + '" ' + (selection.servings <= 0.25 ? 'disabled' : '') + '>−</button>' +
-                        '<span>' + SG.helpers.esc(formatNumber(selection.servings, lang)) + '×</span>' +
-                        '<button type="button" onclick="changeProductServings(\'' + SG.helpers.esc(productId) + '\',0.25)" aria-label="' + SG.helpers.esc(t.increaseServing || (lang === 'cs' ? 'Zvýšit porci' : 'Increase serving')) + '" ' + (selection.servings >= 10 ? 'disabled' : '') + '>+</button>' +
-                    '</div>' +
-                '</div>';
-            } else if (productId) {
-                action = '<button type="button" class="sg-add-plan-button" onclick="addProductToStack(\'' + SG.helpers.esc(productId) + '\')">' +
-                    '<span aria-hidden="true">+</span> ' + SG.helpers.esc(t.addToPlan || (lang === 'cs' ? 'Přidat do plánu' : 'Add to plan')) + '</button>';
-            }
-            return '<article class="sg-product-card card-hover">' +
+            const name = tx(product.name, lang);
+            const compare = SG.ui.button('compareProduct', productId, 'compare', t.compareBtn + ' · ' + name,
+                { pressed: SG.state.productCompare.includes(productId) });
+            const action = selection
+                ? SG.ui.stepper(productId, name, selection.servings, lang, t, true)
+                : SG.ui.button('addProduct', productId, 'plus', t.addToPlan + ' · ' + name, { primary: true, text: t.addToPlan });
+            return '<article class="sg-product-card">' +
                 '<div class="sg-product-card__top">' +
                     '<div class="sg-product-card__labels">' +
                         '<span class="sg-brand-pill">' + SG.helpers.esc(brand ? brand.name : product.brandId) + '</span>' +
@@ -249,7 +282,7 @@
                     '<ul class="sg-product-facts">' + factsPreview + '</ul>' +
                 '</div>' +
                 '<details class="sg-product-details">' +
-                    '<summary>' + SG.helpers.esc(detailsLabel) + '</summary>' +
+                    '<summary>' + SG.helpers.esc(detailsLabel) + SG.ui.icon('down') + '</summary>' +
                     '<div class="sg-product-details__body">' +
                         (factsRemainder ? '<ul class="sg-product-facts sg-product-facts--extra">' + factsRemainder + '</ul>' : '') +
                         '<div><span class="sg-section-label">' + SG.helpers.esc(t.productManufacturerCategory || (lang === 'cs' ? 'Kategorie výrobce' : 'Manufacturer category')) + '</span><p>' + SG.helpers.esc(manufacturerCategory || '—') + '</p></div>' +
@@ -260,14 +293,15 @@
                     '</div>' +
                 '</details>' +
                 '<div class="sg-product-card__footer">' +
-                    (productUrl ? '<a class="sg-official-link" href="' + SG.helpers.esc(productUrl) + '" target="_blank" rel="noopener noreferrer">' + SG.helpers.esc(officialLabel) + ' ↗</a>' : '<span></span>') +
-                    action +
+                    (productUrl ? '<a class="sg-official-link" href="' + SG.helpers.esc(productUrl) + '" target="_blank" rel="noopener noreferrer">' + SG.helpers.esc(officialLabel) + ' ' + SG.ui.icon('external') + '</a>' : '<span></span>') +
+                    '<div class="sg-card-actions">' + compare + action + '</div>' +
                 '</div>' +
             '</article>';
-        }).join('');
+        });
     }
 
     function renderProductStack() {
+        const t = window.uiTranslations[SG.state.lang];
         const card = document.getElementById('product-stack-card');
         const list = document.getElementById('product-stack-list');
         if (!card || !list) return;
@@ -276,7 +310,7 @@
         if (title) title.textContent = lang === 'cs' ? 'Produkty v plánu' : 'Products in plan';
         const scope = document.getElementById('product-stack-scope');
         if (scope) scope.textContent = lang === 'cs'
-            ? 'Součty zahrnují pouze ověřené příspěvky z vybraných produktů. Nejde o kompletní denní příjem ani o posouzení bezpečnosti či právního souladu.'
+            ? 'Součty zahrnují pouze množství podle údajů výrobců z vybraných produktů. Nejde o kompletní denní příjem ani o posouzení bezpečnosti či právního souladu.'
             : 'Totals include recorded label-based contributions from selected products. They are not a complete daily intake or a safety/legal compliance assessment.';
         const selected = getSelectedProducts();
         if (!selected.length) {
@@ -299,7 +333,7 @@
                     ? (lang === 'cs' ? 'Doplněk stravy · označení výrobce' : 'Food supplement · manufacturer label')
                     : (lang === 'cs' ? 'Klasifikace neověřena' : 'Classification not verified');
             const variantConfirmed = ['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus);
-            const status = product.verification && product.verification.status === 'source_conflict'
+            const status = hasConflict(product)
                 ? (lang === 'cs' ? 'Rozpor ve zdrojích · nezapočítáno' : 'Source conflict · excluded')
                 : variantConfirmed
                     ? (lang === 'cs' ? 'Údaj výrobce' : 'Manufacturer data')
@@ -312,15 +346,11 @@
                         '<div class="text-xs font-black text-slate-800 dark:text-white mt-1">' + SG.helpers.esc(tx(product.name, lang)) + '</div>' +
                         '<div class="text-[10px] text-slate-500 mt-0.5">' + SG.helpers.esc(tx(product.variant, lang)) + '</div>' +
                         '<div class="text-[10px] text-slate-500 mt-1">' + SG.helpers.esc(formatNumber(selection.servings, lang) + '× ' + (lang === 'cs' ? 'porce výrobce' : 'manufacturer serving')) + '</div>' +
-                        '<div class="text-[9px] mt-1 ' + (product.verification && product.verification.status === 'source_conflict' ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400') + '">' + SG.helpers.esc(status) + '</div>' +
+                        '<div class="text-[9px] mt-1 ' + (hasConflict(product) ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400') + '">' + SG.helpers.esc(status) + '</div>' +
                         '<div class="text-[9px] text-slate-400 mt-1">' + (lang === 'cs' ? 'Právní posouzení: neprovedeno' : 'Regulatory review: not assessed') + '</div>' +
                         '<div class="text-[10px] text-slate-500 mt-1">' + SG.helpers.esc(serving) + '</div>' +
                     '</div>' +
-                    '<div class="flex items-center gap-1 shrink-0">' +
-                        '<button type="button" onclick="changeProductServings(\'' + SG.helpers.esc(id) + '\',-0.25)" aria-label="' + (lang === 'cs' ? 'Snížit množství' : 'Decrease servings') + '" class="w-7 h-7 rounded-lg bg-white dark:bg-white/10 font-black" ' + (selection.servings <= 0.25 ? 'disabled' : '') + '>−</button>' +
-                        '<button type="button" onclick="changeProductServings(\'' + SG.helpers.esc(id) + '\',0.25)" aria-label="' + (lang === 'cs' ? 'Zvýšit množství' : 'Increase servings') + '" class="w-7 h-7 rounded-lg bg-white dark:bg-white/10 font-black" ' + (selection.servings >= 10 ? 'disabled' : '') + '>+</button>' +
-                        '<button type="button" onclick="removeProductFromStack(\'' + SG.helpers.esc(id) + '\')" aria-label="' + (lang === 'cs' ? 'Odebrat produkt' : 'Remove product') + '" class="w-7 h-7 rounded-lg text-red-500 bg-white dark:bg-white/10 font-black">×</button>' +
-                    '</div>' +
+                    SG.ui.stepper(id, tx(product.name, lang), selection.servings, lang, t, true) +
                 '</div>' +
             '</div>';
         }).join('');
@@ -392,6 +422,7 @@
     }
 
     SG.products = {
+        hasConflict, sourceNote,
         normalizeProductStack: normalizeProductStack,
         getSelection: getSelection,
         getSelectedProducts: getSelectedProducts,

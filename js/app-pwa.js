@@ -67,7 +67,14 @@
         if (updateMessage) updateMessage.textContent = lang === 'cs' ? 'Je připravena nová verze aplikace.' : 'A new app version is ready.';
         if (updateButton) updateButton.textContent = lang === 'cs' ? 'Aktualizovat' : 'Update';
     }
-    function showUpdateNotice() { if (updateNotice) updateNotice.hidden = false; refreshUI(); }
+    function syncUpdateNotice() {
+        const waiting = registration?.waiting;
+        const controller = navigator.serviceWorker.controller;
+        // First installation can acquire control before its final statechange is delivered.
+        const ready = waiting && controller && waiting !== controller && waiting.state === 'installed';
+        if (updateNotice) updateNotice.hidden = !ready;
+        refreshUI();
+    }
 
     if (installButton) installButton.addEventListener('click', async function () {
         if (!deferredInstallPrompt || installing || isInstalled()) return;
@@ -123,22 +130,21 @@
         navigator.serviceWorker.register(workerUrl.href, { scope: scopeUrl.href })
             .then(function (activeRegistration) {
                 registration = activeRegistration;
-                if (registration.waiting && navigator.serviceWorker.controller) showUpdateNotice();
-                registration.addEventListener('updatefound', function () {
-                    const installing = registration.installing;
+                syncUpdateNotice();
+                // Attach to in-progress updates too. Navigation may have started one already.
+                function observeInstall(installing) {
                     if (!installing) return;
-                    installing.addEventListener('statechange', function () {
-                        if (installing.state === 'installed' && navigator.serviceWorker.controller) showUpdateNotice();
-                    });
-                });
-                registration.update().catch(function () {});
+                    installing.addEventListener('statechange', syncUpdateNotice);
+                }
+                observeInstall(registration.installing);
+                registration.addEventListener('updatefound', () => observeInstall(registration.installing));
             })
             .catch(function (error) { registrationFailed = true; refreshUI(); console.warn('Supplement Guide offline support could not be registered.', error); });
         navigator.serviceWorker.addEventListener('controllerchange', function () {
             const shouldReload = updateRequested || hadController;
             hadController = !!navigator.serviceWorker.controller;
             updateRequested = false;
-            refreshUI();
+            syncUpdateNotice();
             if (shouldReload && !reloading) { reloading = true; window.location.reload(); }
         });
     }

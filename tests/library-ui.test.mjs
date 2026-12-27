@@ -50,7 +50,7 @@ test('product library filters by brand, category and normalized full-text search
       }
     }
   };
-  vm.runInContext(read('js/app-products.js'), context);
+  vm.runInContext(read('js/features/products.js'), context);
   const api = window.SG.products;
   assert.equal(api.getFilteredProducts().length, 60);
 
@@ -71,7 +71,7 @@ test('product library filters by brand, category and normalized full-text search
 
   window.SG.state.catalogView = 'products';
   window.SG.state.search = '';
-  vm.runInContext(read('js/app-render.js'), context);
+  vm.runInContext(read('js/features/catalogue.js'), context);
   const productCategories = window.SG.getLibraryCategories();
   assert.equal(productCategories.length, 10);
   assert.ok(productCategories.includes('Hydratace'));
@@ -91,7 +91,7 @@ test('ingredient library filters by category and diacritic-insensitive search', 
       }
     }
   };
-  vm.runInContext(read('js/app-render.js'), context);
+  vm.runInContext(read('js/features/catalogue.js'), context);
   assert.equal(window.SG.getFilteredIngredients().length, 57);
   window.SG.state.category = 'Síla';
   const strength = window.SG.getFilteredIngredients();
@@ -122,8 +122,8 @@ test('library shell exposes accessible controls and places the plan beside the p
 });
 
 test('ingredient cards remain semantic and product provenance stays available in disclosures', () => {
-  const render = read('js/app-render.js');
-  const products = read('js/app-products.js');
+  const render = read('js/features/catalogue.js') + read('js/shared/components.js');
+  const products = read('js/features/products.js');
   assert.match(render, /<article class="sg-ingredient-card/);
   assert.match(render, /sg-ingredient-card__main/);
   assert.match(render, /aria-pressed=/);
@@ -137,7 +137,7 @@ test('ingredient cards remain semantic and product provenance stays available in
 });
 
 test('new visual layer covers dark mode, list mode, mobile and reduced motion', () => {
-  const css = read('ui-v450.css');
+  const css = read('styles/catalogue.css');
   assert.match(css, /html\.dark/);
   assert.match(css, /data-catalog-layout="list"/);
   assert.match(css, /@media \(max-width:767px\)/);
@@ -154,7 +154,7 @@ test('installation is a settings-only action with an accessible fallback', () =>
   assert.ok(html.indexOf('id="settings-dialog"') < html.indexOf('id="install-app-btn"'));
   assert.match(html, /<details id="settings-install-help"/);
   assert.match(html, /id="settings-install-status" role="status"/);
-  assert.match(read('ui-v460.css'), /#install-app-btn\[hidden\]/);
+  assert.match(read('styles/routine.css'), /#install-app-btn\[hidden\]/);
 });
 
 test('current release number is confined to settings, and display controls use button selectors', () => {
@@ -162,6 +162,6 @@ test('current release number is confined to settings, and display controls use b
     const version = JSON.parse(read('package.json')).version;
     assert.equal((html.match(new RegExp('V' + version.replaceAll('.', '\\.'), 'g')) || []).length, 2); // settings and source comment
     assert.ok(!html.slice(html.indexOf('<!-- HEADER -->'),html.indexOf('</header>')).includes('V'+version));
-    assert.match(read('js/app-settings.js'), /closest\('button\[data-ui-density\]'\)/);
-    assert.match(read('js/app-settings.js'), /closest\('button\[data-font-scale\]'\)/);
+    assert.match(read('js/features/settings.js'), /closest\('button\[data-ui-density\]'\)/);
+    assert.match(read('js/features/settings.js'), /closest\('button\[data-font-scale\]'\)/);
 });

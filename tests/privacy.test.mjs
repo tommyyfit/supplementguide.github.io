@@ -33,7 +33,7 @@ function loadStorageModule() {
     dialogs: { showConfirm: async () => true }, saveState() {}, syncUI() {}
   };
   const context = vm.createContext({ window, location, history, URL, URLSearchParams, console, Date, JSON, Set, Array, Object });
-  vm.runInContext(readFileSync(new URL('../js/app-storage.js', import.meta.url), 'utf8'), context);
+  vm.runInContext(readFileSync(new URL('../js/core/storage.js', import.meta.url), 'utf8'), context);
   return { window, SG, storage, copied, downloads, location };
 }
 test('legacy local state migration drops demographics and removes old keys', () => {
@@ -63,7 +63,7 @@ test('JSON backups contain only the selected stack and product plan, not demogra
 });
 test('new share links do not encode demographics', () => {
   const { SG, copied } = loadStorageModule(); SG.storage.shareStack();
-  const payload = JSON.parse(new URL(copied[0]).searchParams.get('stack'));
+  const payload = JSON.parse(new URLSearchParams(new URL(copied[0]).hash.slice(1)).get('stack'));
   assert.equal('weight' in payload, false); assert.equal('gender' in payload, false);
   assert.deepEqual(payload.stack, [1]); assert.deepEqual(payload.productStack, [{ productId: 'test-product', servings: 1 }]);
 });
@@ -101,7 +101,7 @@ test('60-product plans can be imported and loaded from shared links', async () =
   exported.SG.state.productStack = productStack;
   await exported.SG.storage.shareStack();
   const url = new URL(exported.copied[0]);
-  const sharedPayload = JSON.parse(url.searchParams.get('stack'));
+  const sharedPayload = JSON.parse(new URLSearchParams(url.hash.slice(1)).get('stack'));
   assert.equal(sharedPayload.productStack.length, 60);
 });
 
@@ -122,7 +122,7 @@ test('routine settings and local history are included in JSON backups but exclud
   assert.deepEqual(backup.routine, routineBackup);
 
   await SG.storage.shareStack();
-  const shared = JSON.parse(new URL(copied[0]).searchParams.get('stack'));
+  const shared = JSON.parse(new URLSearchParams(new URL(copied[0]).hash.slice(1)).get('stack'));
   assert.equal(Object.hasOwn(shared, 'routine'), false);
 
   const importPayload = JSON.stringify({ stack: [1], productStack: [{ productId: 'test-product', servings: 1 }], routine: routineBackup });
@@ -155,8 +155,9 @@ test('shared URLs omit unrelated query parameters and fragments', () => {
   location.href='https://example.test/guide/?keep=1&private=secret#local';
   SG.storage.shareStack();
   const url=new URL(copied[0]);
-  assert.deepEqual(Array.from(url.searchParams.keys()),['stack']);
-  assert.equal(url.hash,'');
+  assert.equal(url.search, '');
+  assert.deepEqual([...new URLSearchParams(url.hash.slice(1)).keys()], ['stack']);
+  assert.ok(!url.href.includes('secret') && !url.href.includes('local'));
 });
 
 test('opening a different shared stack cannot silently replace an existing plan', async () => {
@@ -178,4 +179,42 @@ test('a different backup cannot replace an existing plan without confirmation', 
   SG.dialogs.showConfirm=async()=>true;
   await SG.storage.handleImportJSON({target:{files:[{size:raw.length,text:async()=>raw}],value:''}});
   assert.equal(SG.state.stack.length,0);assert.equal(SG.state.productStack[0].productId,'new-product');
+});
+
+test('a later quota failure rolls back preceding storage writes', () => {
+  const storage = makeStorage(), SG = loadCore(storage);
+  storage.setItem('plan', 'old');
+  const write = storage.setItem.bind(storage);
+  storage.setItem = (key, value) => {
+    if (key === 'profiles') throw new Error('quota');
+    write(key, value);
+  };
+  assert.equal(SG.safeStorage.writeBatch([['plan','new'],['log','changed'],['profiles','fail']]), false);
+  assert.deepEqual([...storage.data], [['plan','old']]);
+});
+
+test('corrupt local state survives hydration and ordinary autosave', () => {
+  const storage = makeStorage(), SG = loadCore(storage);
+  storage.setItem(SG.constants.STATE_KEY, '{broken');
+  SG.hydrateState();
+  SG.sanitizeState();
+  assert.equal(SG.safeStorage.recoveryNeeded, true);
+  assert.equal(SG.saveState(), false);
+  assert.equal(storage.getItem(SG.constants.STATE_KEY), '{broken');
+});
+
+test('invalid plans and future backup versions are rejected before confirmation', async () => {
+  const {SG} = loadStorageModule();
+  let asked = 0, rejected = 0;
+  SG.helpers.showToast = () => rejected++;
+  SG.dialogs.showConfirm = () => { asked++; return true; };
+  const original = JSON.stringify(SG.state);
+  for (const source of ['{', '{"stack":[999]}', '{"stack":[1],"backupVersion":2}',
+    '{"productStack":[{"productId":"test-product","servings":0.1}]}',
+    '{"productStack":[{"productId":"test-product","servings":11}]}']) {
+    await SG.storage.handleImportJSON({target:{files:[{size:source.length,text:async()=>source}]}});
+    assert.equal(JSON.stringify(SG.state), original);
+  }
+  assert.equal(asked, 0);
+  assert.equal(rejected, 5);
 });

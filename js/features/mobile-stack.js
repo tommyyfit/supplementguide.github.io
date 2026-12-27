@@ -27,7 +27,7 @@
         closeBtn.type = 'button';
         closeBtn.className = 'stack-close-btn';
         closeBtn.setAttribute('aria-label', SG.state.lang === 'cs' ? 'Zavřít zásobník' : 'Close stack');
-        closeBtn.textContent = '✕';
+        closeBtn.innerHTML = SG.ui.icon('close');
         inner.appendChild(closeBtn);
         overlay.appendChild(inner);
         document.body.appendChild(overlay);
@@ -77,21 +77,7 @@
                 return;
             }
             if (event.key !== 'Tab') return;
-            const focusable = Array.from(inner.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (element) { return element.getClientRects().length > 0 && !element.closest('[hidden], .hidden'); });
-            if (!focusable.length) {
-                event.preventDefault();
-                closeBtn.focus();
-                return;
-            }
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-                event.preventDefault();
-                last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first.focus();
-            }
+            SG.ui.trapTabFocus(inner, event);
         }
 
         fab.addEventListener('click', function () {
@@ -132,8 +118,7 @@
         window.addEventListener('scroll', schedule, {passive:true});
         window.addEventListener('resize', schedule);
         button.addEventListener('click', function () {
-            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            window.scrollTo({top:0, behavior:reduced ? 'instant' : 'smooth'});
+            window.scrollTo({top:0, behavior:'instant'});
             const heading = document.getElementById('ui-stack-title');
             if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
         });

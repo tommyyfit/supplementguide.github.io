@@ -13,7 +13,7 @@
                 delete SG.state.savedStacks[name];
                 return;
             }
-            entry.stack = Array.from(new Set((Array.isArray(entry.stack) ? entry.stack : []).map(Number).filter(function (id) {
+            entry.stack = Array.from(new Set((Array.isArray(entry.stack) ? entry.stack : []).filter(id => ['number', 'string'].includes(typeof id)).map(Number).filter(function (id) {
                 return Number.isSafeInteger(id) && valid.has(id);
             })));
             entry.productStack = SG.products.normalizeProductStack(entry.productStack);
@@ -37,6 +37,9 @@
             const raw = keys.map(function (key) { return SG.safeStorage.get(key); }).find(Boolean);
             if (raw && raw.length > 256 * 1024) throw new Error('Saved profiles exceed the storage limit.');
             const parsed = raw ? JSON.parse(raw) : fallback;
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || Object.keys(parsed).length > 50) {
+                throw new Error('Invalid profile collection');
+            }
             const safe = Object.create(null);
             if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
                 Object.keys(parsed).slice(0, 50).forEach(function (name) {
@@ -46,11 +49,15 @@
             }
             SG.state.savedStacks = safe;
         } catch (error) {
+            SG.safeStorage.protect(SG.constants.SAVED_KEY);
+            SG.helpers.showToast(SG.state.lang === 'cs' ? 'Nepodařilo se načíst všechny profily. Původní záznam zůstal uložený.' :
+                'Could not load all profiles. The original record has been preserved.', 'warn');
             SG.state.savedStacks = fallback && typeof fallback === 'object' && !Array.isArray(fallback)
                 ? Object.assign(Object.create(null), fallback)
                 : Object.create(null);
         }
         cleanupSavedStacks();
+        if (typeof document !== "undefined") renderSavedStacks();
     }
 
     function renderSavedStacks() {
@@ -75,9 +82,10 @@
                     '<span class="block font-bold truncate">' + SG.helpers.esc(name) + '</span>' +
                     '<span class="block text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">' + SG.helpers.formatSavedDate(SG.state.savedStacks[name] && SG.state.savedStacks[name].date) + '</span>' +
                 '</button>' +
-                '<button type="button" class="text-red-400 hover:text-red-600 ml-2 font-bold">✕</button>';
+                '<button type="button" class="text-red-400 hover:text-red-600 ml-2 font-bold">' + SG.ui.icon('trash') + '</button>';
             const buttons = row.querySelectorAll('button');
             buttons[0].onclick = function () { loadSavedStack(name); };
+            buttons[1].setAttribute('aria-label', (SG.state.lang === 'cs' ? 'Smazat profil ' : 'Delete profile ') + name);
             buttons[1].onclick = function () { deleteSavedStack(name); };
             list.appendChild(row);
         });
@@ -97,8 +105,15 @@
         });
         if (!name || !name.trim()) return;
         name = name.trim().slice(0, 48);
-        if (!name || ['__proto__', 'prototype', 'constructor'].includes(name.toLowerCase())) return;
+        if (['__proto__', 'prototype', 'constructor'].includes(name.toLowerCase())) {
+            SG.helpers.showToast(SG.state.lang === 'cs' ? 'Zvol jiný název profilu.' : 'Choose a different profile name.', 'warn');
+            return;
+        }
         const exists = !!SG.state.savedStacks[name];
+        if (!exists && Object.keys(SG.state.savedStacks).length >= 50) {
+            SG.helpers.showToast(SG.state.lang === 'cs' ? 'Limit je 50 profilů.' : 'You can save up to 50 profiles.', 'warn');
+            return;
+        }
         if (exists) {
             const overwrite = await SG.dialogs.showConfirm({
                 title: t.confirmOverwriteTitle,
@@ -182,13 +197,50 @@
             payload.savedStacks = SG.state.savedStacks;
             payload.preferences = Object.fromEntries(['lang','themeMode','density','fontScale','catalogLayout'].map(key => [key, SG.state[key]]));
         }
-        SG.helpers.downloadFile(SG.helpers.getFileName('json'), JSON.stringify(payload, null, 2), 'application/json');
+        SG.helpers.downloadFile(SG.helpers.getFileName('json'), JSON.stringify(payload), 'application/json');
         SG.helpers.showToast(t.backupReady);
     }
 
     function triggerImportJSON() {
         const input = document.getElementById('json-import-input');
         if (input) input.click();
+    }
+
+    function validatePlan(input, valid) {
+        const ids = input.stack ?? [];
+        const products = input.productStack ?? [];
+        if (!Array.isArray(ids) || !Array.isArray(products) || ids.length > 100 || products.length > 60) throw new TypeError('Invalid plan');
+        for (const id of ids) {
+            if (!['string', 'number'].includes(typeof id) || !valid.has(Number(id))) throw new TypeError('Invalid ingredient');
+        }
+        for (const entry of products) {
+            if (!entry || typeof (entry.productId ?? entry.id) !== 'string' ||
+                !['number', 'string'].includes(typeof entry.servings)) throw new TypeError('Invalid selection');
+            const value = Number(entry.servings);
+            if (value < 0.25 || value > 10 || !Number.isInteger(value * 4)) throw new RangeError('Invalid servings');
+        }
+        const productStack = SG.products.normalizeProductStack(products);
+        if (products.length !== productStack.length) throw new TypeError('Unknown or duplicate product');
+        return { stack: [...new Set(ids.map(Number))], productStack };
+    }
+
+    function validateRoutine(source) {
+        const record = value => value && typeof value === 'object' && !Array.isArray(value);
+        if (!record(source) || source.version !== 1 || !record(source.entries) || !record(source.logs)) {
+            throw new TypeError('Invalid routine');
+        }
+        const normalized = SG.routine.normalizeState(source);
+        for (const key of Object.keys(source.entries)) {
+            if (!Object.hasOwn(normalized.entries, key)) throw new TypeError('Unknown routine selection');
+        }
+        for (const [day, data] of Object.entries(source.logs)) {
+            const log = normalized.logs[day];
+            if (!log || !['planned', 'completed'].every(field => Array.isArray(data[field]) &&
+                data[field].length === log[field].length && data[field].every(key => typeof key === 'string'))) {
+                throw new TypeError('Invalid routine log');
+            }
+        }
+        return normalized;
     }
 
     async function handleImportJSON(event) {
@@ -203,13 +255,8 @@
                 throw new Error('Invalid stack backup.');
             }
             const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
-            const stack = Array.from(new Set((parsed.stack || []).map(Number).filter(function (id) {
-                return Number.isSafeInteger(id) && valid.has(id);
-            })));
-            const productStack = SG.products.normalizeProductStack(parsed.productStack);
-            const routineData = Object.prototype.hasOwnProperty.call(parsed, 'routine') && SG.routine
-                ? SG.routine.normalizeState(parsed.routine)
-                : null;
+            const { stack, productStack } = validatePlan(parsed, valid);
+            const routineData = Object.hasOwn(parsed, 'routine') ? validateRoutine(parsed.routine) : null;
             const hasRoutineData = !!(routineData && (Object.keys(routineData.entries || {}).length || Object.keys(routineData.logs || {}).length));
             if (Object.hasOwn(parsed, 'backupVersion') && parsed.backupVersion !== 1) throw new Error('Unsupported backup version.');
             const full = parsed.backupVersion === 1;
@@ -219,9 +266,7 @@
             if (full) {
                 for (const [name, profile] of Object.entries(parsed.savedStacks)) {
                     if (!name || name.length > 48 || ['__proto__','prototype','constructor'].includes(name.toLowerCase()) || !profile || typeof profile !== 'object' || !Array.isArray(profile.stack) || profile.stack.length > 100 || !Array.isArray(profile.productStack) || profile.productStack.length > 60) throw new Error('Invalid profile in backup.');
-                    const ids = [...new Set(profile.stack.map(Number))];
-                    if (ids.some(id => !Number.isSafeInteger(id) || !valid.has(id))) throw new Error('Unknown ingredient in profile.');
-                    const products = SG.products.normalizeProductStack(profile.productStack);
+                    const { stack: ids, productStack: products } = validatePlan(profile, valid);
                     if (products.length !== profile.productStack.length || (!ids.length && !products.length)) throw new Error('Invalid profile items.');
                     fullProfiles[name] = {stack:ids,productStack:products,date:typeof profile.date === 'string' ? profile.date.slice(0,64) : ''};
                 }
@@ -237,22 +282,29 @@
                 const ok = await SG.dialogs.showConfirm({ title: cs ? 'Nahradit seznam?' : 'Replace your list?', message: full ? (cs ? 'Obnova nahradí plán, historii, profily a nastavení. Pokračovat?' : 'Restore replaces the plan, history, profiles and preferences. Continue?') : (cs ? 'Import nahradí aktuální seznam a historii, pokud ji záloha obsahuje.' : 'The import replaces your current list and any routine history included in the backup.'), confirmText: cs ? 'Importovat' : 'Import' });
                 if (!ok) return;
             }
+            const previous = { ...SG.state };
             SG.state.stack = stack;
             SG.state.productStack = productStack;
             if (routineData) SG.state.routine = routineData;
-            let profilesSaved = true;
             if (full) {
                 SG.state.savedStacks = fullProfiles;
-                ['lang','themeMode','density','fontScale','catalogLayout'].forEach(key => { SG.state[key] = parsed.preferences[key]; });
-                SG.setThemeMode(SG.state.themeMode);
-                profilesSaved = persistSavedStacks();
+                for (const key of ['lang','themeMode','density','fontScale','catalogLayout']) SG.state[key] = parsed.preferences[key];
+                SG.state.darkMode = SG.resolveTheme(SG.state.themeMode, window.matchMedia('(prefers-color-scheme: dark)').matches);
+            }
+            if (SG.saveState(full) === false) {
+                Object.assign(SG.state, previous);
+                SG.helpers.showToast(SG.state.lang === 'cs' ? 'Obnova se nezdařila. Zkontroluj úložiště.' :
+                    'Restore failed. Check browser storage.', 'warn');
+                return;
+            }
+            if (full) {
+                SG.applyTheme(false);
                 SG.updateLanguageUI();
             }
-            SG.syncUI();
-            if (profilesSaved && SG.saveState()) SG.helpers.showToast(window.uiTranslations[SG.state.lang].importReady);
-            else SG.helpers.showToast(SG.state.lang === 'cs' ? 'Data jsou načtena, ale nepodařilo se je uložit. Uchovej zálohu.' : 'Data loaded, but could not be saved. Keep your backup.', 'warn');
+            SG.syncUI(false);
+            SG.helpers.showToast(window.uiTranslations[SG.state.lang].importReady);
         } catch (error) {
-            console.warn('Supplement Guide import rejected.', error);
+            console.warn('Supplement Guide import rejected.');
             SG.helpers.showToast(t.importInvalid, 'warn');
         } finally {
             if (event.target) event.target.value = '';
@@ -272,8 +324,8 @@
             };
             const url = new URL(location.href);
             url.search = '';
-            url.hash = '';
-            url.searchParams.set('stack', SG.helpers.encodeSharePayload(payload));
+            // Fragments stay out of HTTP requests and hosting access logs.
+            url.hash = new URLSearchParams({ stack: SG.helpers.encodeSharePayload(payload) }).toString();
             const shareData = {
                 title: 'Supplement Guide',
                 text: SG.state.lang === 'cs' ? 'Můj plán doplňků stravy' : 'My supplement plan',
@@ -303,7 +355,8 @@
 
     function loadSharedStack() {
         const params = new URLSearchParams(location.search);
-        const encoded = params.get('stack');
+        const fragment = new URLSearchParams(location.hash.slice(1));
+        const encoded = fragment.get('stack') || params.get('stack');
         if (!encoded) return;
         try {
             if (encoded.length > 8192) throw new Error('Shared stack URL is too long.');
@@ -312,15 +365,13 @@
                 throw new Error('Invalid shared stack.');
             }
             const valid = new Set((window.supplements || []).map(function (item) { return Number(item.id); }));
-            const stack = Array.from(new Set((data.stack || []).map(Number).filter(function (id) {
-                return Number.isSafeInteger(id) && valid.has(id);
-            })));
-            const productStack = SG.products.normalizeProductStack(data.productStack);
+            const { stack, productStack } = validatePlan(data, valid);
             if (!stack.length && !productStack.length) throw new Error('Shared stack contains no valid items.');
             if (location.protocol !== 'file:' && window.history && history.replaceState) {
                 params.delete('stack');
                 const query = params.toString();
-                history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+                const hash = fragment.has('stack') ? '' : location.hash;
+                history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + hash);
             }
             const apply = function () {
                 SG.state.stack = stack;
@@ -342,7 +393,7 @@
             SG.state.productStack = productStack;
             SG.saveState();
         } catch (error) {
-            console.warn('Shared Supplement Guide stack was rejected.', error);
+            console.warn('Shared Supplement Guide stack was rejected.');
             SG.helpers.showToast(window.uiTranslations[SG.state.lang].invalidLink, 'warn');
         }
     }

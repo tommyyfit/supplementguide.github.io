@@ -1,3 +1,4 @@
+import * as icons from '../js/shared/icons.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -89,10 +90,11 @@ function makeHarness() {
     querySelector(selector) { return selector === '#routine-panel .sg-routine-progress' ? progressTrack : null; }
   };
   const context = vm.createContext({ window, document, console, Date, Intl, JSON, Set, Map, Number, Object, Array, Math, String });
+  SG.ui = icons;
   const mockHelpers = SG.helpers;
-  vm.runInContext(read('js/app-helpers.js'), context);
+  vm.runInContext(read('js/shared/helpers.js'), context);
   SG.helpers = Object.assign(SG.helpers, mockHelpers);
-  vm.runInContext(read('js/app-routine.js'), context);
+  vm.runInContext(read('js/features/routine.js'), context);
   return { window, SG, document, elements, progressTrack, product };
 }
 
@@ -222,7 +224,7 @@ test('routine configuration and history survive reload through the existing loca
   vm.runInContext(read('js/app-core.js'), firstContext);
   firstWindow.SG.products = { normalizeProductStack: value => Array.isArray(value) ? value : [] };
   firstWindow.SG.helpers = { showToast() {} };
-  vm.runInContext(read('js/app-routine.js'), firstContext);
+  vm.runInContext(read('js/features/routine.js'), firstContext);
   firstWindow.SG.state.stack = [1];
   firstWindow.SG.state.routine = {
     version: 1,
@@ -239,7 +241,7 @@ test('routine configuration and history survive reload through the existing loca
   vm.runInContext(read('js/app-core.js'), secondContext);
   secondWindow.SG.products = { normalizeProductStack: value => Array.isArray(value) ? value : [] };
   secondWindow.SG.helpers = { showToast() {} };
-  vm.runInContext(read('js/app-routine.js'), secondContext);
+  vm.runInContext(read('js/features/routine.js'), secondContext);
   secondWindow.SG.hydrateState();
   secondWindow.SG.sanitizeState();
   const restored = JSON.parse(JSON.stringify(secondWindow.SG.state.routine));

@@ -1,5 +1,16 @@
 # Supplement Guide
 
+## V5.0.0 · Release candidate
+
+A bilingual, local-first ingredient library, product comparison tool and daily checklist. No account, backend or application package installation is required. Serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/. Use HTTPS for non-loopback hosting. Opening index.html directly is unsupported.
+
+- Compare up to three ingredients or three product variants. Filter by brand and category, search in Czech and English and switch between lists and cards.
+- The stack preserves existing identifiers. Use Settings to back up profiles, preferences and routine history before an upgrade. A shared link contains only the plan. It remains readable by anyone who receives it.
+- Label totals now enforce field-level matches and hold three additional products for manual checks. All 57 legacy ingredient records remain pending review. The underlying data files match 4.9.0.
+- The shell uses native modules, local SVGs and scoped offline caching. Historical notes remain below and in updates.js.
+
+Read the [release report](docs/v5.0.0-release-status.md), [architecture](docs/v5-architecture.md), [component inventory](docs/v5-components.md) and [data review](docs/v5-data-review.md) before distribution.
+
 ## V4.6.4 — Interface and backups
 
 - Stack return shortcut, calmer sticky search, settings-only version number, SVG interface icons, and wider release notes.
@@ -100,7 +111,7 @@ Requires Node.js 20 or later. The CI configuration uses Node.js 26.
     npm test
     npm run verify
 
-The app is published as a static GitHub Pages site. No account or application backend is required.
+The app can run on a static host including GitHub Pages. No account or application backend is required.
 
 ## Data, legal status and licensing
 

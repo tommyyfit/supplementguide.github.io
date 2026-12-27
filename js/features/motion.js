@@ -1,9 +1,9 @@
-/* 4.8.0 motion layer. No dependencies; safe to remove. */
+/* Optional plan visualisation. Pause after settling and while outside the viewport. */
 (function () {
   'use strict';
   var still = matchMedia('(prefers-reduced-motion: reduce)');
-  var fine = matchMedia('(hover: hover) and (pointer: fine)');
-  var hero = document.querySelector('.sg-library-hero');
+
+  var hero = document.querySelector('.hero-art');
   function count() {
     var s = window.SG && window.SG.state;
     return s ? (s.stack || []).length + (s.productStack || []).length : 0;
@@ -13,7 +13,7 @@
   var cv = document.createElement('canvas');
   cv.className = 'sg-orbit';
   cv.setAttribute('aria-hidden', 'true');
-  var ctx = hero && cv.getContext('2d');
+  var ctx = hero && window.ResizeObserver && window.IntersectionObserver && cv.getContext('2d');
   if (ctx) {
     hero.appendChild(cv);
     var W = 0, H = 0, spin = 0.6, speed = 0.004, frame = 0, visible = true, dragX = null, shown = -1, born = 0;
@@ -56,20 +56,23 @@
         ctx.globalAlpha = 1;
       });
     };
+    var animateUntil = 0;
     var run = function (now) {
       frame = 0;
       spin += speed; speed += (0.004 - speed) * 0.04;
       draw(now);
-      wake();
+      if (now < animateUntil) wake();
     };
     var wake = function () {
-      if (!frame && visible && !document.hidden && !still.matches) frame = requestAnimationFrame(run);
+      if (!frame && visible && !document.hidden && !cv.hidden && !still.matches) frame = requestAnimationFrame(run);
     };
     cv.addEventListener('pointerdown', function (e) { dragX = e.clientX; cv.setPointerCapture(e.pointerId); });
     cv.addEventListener('pointermove', function (e) {
       if (dragX === null) return;
       speed = (e.clientX - dragX) * 0.008; spin += speed; dragX = e.clientX;
+      animateUntil = performance.now() + 1200;
       if (still.matches) draw(performance.now());
+      else wake();
     });
     cv.addEventListener('pointerup', function () { dragX = null; });
     cv.addEventListener('pointercancel', function () { dragX = null; });
@@ -77,27 +80,20 @@
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(cv);
     document.addEventListener('visibilitychange', wake);
     if (still.addEventListener) still.addEventListener('change', wake);
-    /* keeps the number right when motion is off */
-    document.addEventListener('click', function () { setTimeout(function () { draw(performance.now()); }, 50); });
-    setTimeout(function () { draw(performance.now()); wake(); }, 600);
   }
-
-  /* Nothing to save, export, copy or share yet: grey those out. */
-  var actions = document.querySelectorAll('[onclick="saveStackProfile()"],[onclick="exportStackText()"],[onclick="copyStackToClipboard()"],[onclick="shareStack()"]');
-  var last = null;
-  (function sync() {
-    var n = count();
-    if (n !== last) {
-      last = n;
-      actions.forEach(function (b) { b.disabled = !n; });
-      cv.hidden = !n;
+  document.addEventListener('planchange', function (event) {
+    var n = event.detail;
+    cv.hidden = !n;
+    if (ctx && n && n !== shown) {
+      animateUntil = performance.now() + 1800;
+      size();
+      wake();
     }
-    setTimeout(sync, 250);
-  })();
+  });
 
   /* A dot flies from the pressed button to the plan when something is added. */
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest && e.target.closest('button');
+    var btn = e.target.closest && e.target.closest('[data-action="toggle"],[data-action="addProduct"],#m-toggle-btn');
     if (!btn || still.matches || !document.body.animate) return;
     var before = count(), from = btn.getBoundingClientRect();
     setTimeout(function () {
@@ -119,16 +115,4 @@
     }, 0);
   }, true);
 
-  /* Cards lean towards the mouse. */
-  var card = null;
-  function reset() { if (card) card.style.transform = ''; card = null; }
-  document.addEventListener('pointermove', function (e) {
-    if (!fine.matches || still.matches) return reset();
-    var el = e.target.closest && e.target.closest('.sg-ingredient-card,.sg-product-card');
-    if (el !== card) reset();
-    if (!el) return;
-    card = el;
-    var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = 'perspective(800px) rotateX(' + (-y * 4) + 'deg) rotateY(' + (x * 4) + 'deg) translateY(-2px)';
-  }, { passive: true });
 })();

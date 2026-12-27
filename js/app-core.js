@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        VERSION: '4.9.0',
+        VERSION: '5.0.0',
         STATE_KEY: 'supplementGuideStateV43',
         ROUTINE_KEY: 'supplementGuideRoutineV1',
         LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
@@ -10,12 +10,40 @@
         LEGACY_SAVED_KEYS: ['supplement_saved_stacks_v42', 'supplement_saved_stacks_v4', 'supplement_saved_stacks_v3', 'supplement_saved_stacks_v2']
     };
 
+    // Never replace an unreadable local record with an empty startup default.
+    const protectedKeys = new Set();
     SG.safeStorage = {
+        protect(key) { protectedKeys.add(key); },
+        get recoveryNeeded() { return protectedKeys.size > 0; },
+        writeBatch(entries, restore = false) {
+            if (!restore && entries.some(([key]) => protectedKeys.has(key))) return false;
+            const written = [];
+            try {
+                for (const [key, value] of entries) {
+                    const previous = window.localStorage.getItem(key);
+                    if (previous === value) continue;
+                    window.localStorage.setItem(key, value);
+                    written.push([key, previous]);
+                }
+                if (restore) protectedKeys.clear();
+                return true;
+            } catch {
+                // localStorage has no transactions. Undo completed writes on quota errors.
+                for (const [key, previous] of written.reverse()) {
+                    try {
+                        if (previous === null) window.localStorage.removeItem(key);
+                        else window.localStorage.setItem(key, previous);
+                    } catch { protectedKeys.add(key); }
+                }
+                return false;
+            }
+        },
         get(key) {
             try { return window.localStorage.getItem(key); }
             catch (error) { return null; }
         },
         set(key, value) {
+            if (protectedKeys.has(key)) return false;
             try {
                 window.localStorage.setItem(key, String(value));
                 return true;
@@ -55,6 +83,7 @@
         lang: defaultLanguage,
         savedStacks: Object.create(null),
         compareList: [],
+        productCompare: [],
         routine: { version: 1, entries: Object.create(null), logs: Object.create(null) }
     };
 
@@ -84,11 +113,13 @@
             if (raw) break;
         }
 
-        if (raw && raw.length <= 512 * 1024) {
+        if (raw) {
             try {
+                if (raw.length > 512 * 1024) throw new RangeError('State limit exceeded');
                 const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new TypeError('Invalid state');
                 if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-                    ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','catalogView','brandFilter','themeMode','density','fontScale','catalogLayout'].forEach(function (key) {
+                    ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','productCompare','catalogView','brandFilter','themeMode','density','fontScale','catalogLayout'].forEach(function (key) {
                         if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
                     });
                     // Read an embedded routine as a migration fallback from early 4.6.0 builds.
@@ -98,18 +129,23 @@
                     }
                 }
             } catch (error) {
-                console.warn('Supplement Guide state could not be restored.', error);
+                SG.safeStorage.protect(SG.constants.STATE_KEY);
+                console.warn('Supplement Guide state could not be restored.');
             }
         }
 
         // Keep routine data in its own local key so older app versions cannot overwrite it.
         const routineRaw = SG.safeStorage.get(SG.constants.ROUTINE_KEY);
-        if (routineRaw && routineRaw.length <= 256 * 1024) {
+        if (routineRaw) {
             try {
+                if (routineRaw.length > 256 * 1024) throw new RangeError('Routine limit exceeded');
                 const routine = JSON.parse(routineRaw);
+                if (!routine || typeof routine !== 'object' || Array.isArray(routine) ||
+                    (routine.version !== undefined && routine.version !== 1)) throw new TypeError('Invalid routine');
                 if (routine && typeof routine === 'object' && !Array.isArray(routine)) SG.state.routine = routine;
             } catch (error) {
-                console.warn('Supplement Guide routine could not be restored.', error);
+                SG.safeStorage.protect(SG.constants.ROUTINE_KEY);
+                console.warn('Supplement Guide routine could not be restored.');
             }
         }
     };
@@ -123,6 +159,7 @@
             const seen = new Set();
             const result = [];
             (Array.isArray(value) ? value : []).forEach(function (raw) {
+                if (!['string','number'].includes(typeof raw)) return;
                 const id = Number(raw);
                 if (!Number.isSafeInteger(id) || !validIds.has(id) || seen.has(id)) return;
                 seen.add(id);
@@ -135,6 +172,10 @@
         SG.state.productStack = SG.products ? SG.products.normalizeProductStack(SG.state.productStack) : [];
         SG.state.routine = SG.routine ? SG.routine.normalizeState(SG.state.routine) : { version: 1, entries: Object.create(null), logs: Object.create(null) };
         SG.state.compareList = cleanIds(SG.state.compareList, 3);
+
+        const productIds = new Set((window.supplementProducts || []).map(product => product.id));
+        const compared = Array.isArray(SG.state.productCompare) ? SG.state.productCompare : [];
+        SG.state.productCompare = [...new Set(compared.filter(id => productIds.has(id)))].slice(0, 3);
 
         const saved = SG.state.savedStacks;
         SG.state.savedStacks = Object.create(null);
@@ -172,14 +213,20 @@
         SG.saveState();
     };
 
-    SG.saveState = function saveState() {
+    SG.saveState = function saveState(restore = false) {
         const persisted = Object.assign({}, SG.state);
         delete persisted.search;
         delete persisted.category;
         delete persisted.routine;
-        const stateSaved = SG.safeStorage.set(SG.constants.STATE_KEY, JSON.stringify(persisted));
-        const routineSaved = SG.safeStorage.set(SG.constants.ROUTINE_KEY, JSON.stringify(SG.state.routine || { version: 1, entries: {}, logs: {} }));
-        const saved = stateSaved && routineSaved;
+        const entries = [
+            [SG.constants.STATE_KEY, JSON.stringify(persisted)],
+            [SG.constants.ROUTINE_KEY, JSON.stringify(SG.state.routine || { version: 1, entries: {}, logs: {} })]
+        ];
+        if (restore) {
+            entries.push([SG.constants.SAVED_KEY, JSON.stringify(SG.state.savedStacks)],
+                ['themeMode', SG.state.themeMode], ['darkMode', String(SG.state.darkMode)]);
+        }
+        const saved = SG.safeStorage.writeBatch(entries, restore);
         if (saved) SG.constants.LEGACY_STATE_KEYS.forEach(function (key) { SG.safeStorage.remove(key); });
         if (!saved && !SG.storageWarningShown && SG.helpers && SG.helpers.showToast) {
             SG.storageWarningShown = true;
@@ -191,8 +238,8 @@
         return saved;
     };
 
-    SG.syncUI = function syncUI() {
-        SG.saveState();
+    SG.syncUI = function syncUI(persist = true) {
+        if (persist) SG.saveState();
         if (SG.renderCatalog) SG.renderCatalog();
         if (SG.analyze) SG.analyze();
         if (SG.renderCompareBar) SG.renderCompareBar();

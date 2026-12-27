@@ -98,6 +98,7 @@
                 SG.state.sort = ['recommended', 'az'].includes(event.target.value) ? event.target.value : 'recommended';
                 event.target.value = SG.state.sort;
                 SG.saveState();
+                if (SG.renderCompareBar) SG.renderCompareBar();
                 if (SG.renderCatalog) SG.renderCatalog();
             });
         }
@@ -106,8 +107,11 @@
         if (themeToggle) themeToggle.addEventListener('click', SG.toggleDarkMode);
         document.querySelectorAll('[data-catalog-view]').forEach(function (button) {
             button.addEventListener('click', function () {
+                if (button.dataset.catalogView === SG.state.catalogView) return;
+                SG.state.category = 'All';
                 SG.state.catalogView = button.dataset.catalogView === 'products' ? 'products' : 'ingredients';
                 SG.saveState();
+                if (SG.renderCompareBar) SG.renderCompareBar();
                 if (SG.renderCatalog) SG.renderCatalog();
             });
         });
@@ -135,6 +139,7 @@
                 SG.state.search = '';
                 SG.state.category = 'All';
                 SG.state.brandFilter = 'all';
+                SG.saveState();
                 if (searchInput) searchInput.value = '';
                 const sortSelect = document.getElementById('sort-select');
                 if (sortSelect) sortSelect.value = SG.state.sort || 'recommended';
@@ -155,6 +160,12 @@
             });
         }
 
+        window.addEventListener('hashchange', async () => {
+            if (!location.hash.startsWith('#stack=')) return;
+            await SG.storage.loadSharedStack();
+            SG.syncUI(false);
+        });
+
         const jsonInput = document.getElementById('json-import-input');
         if (jsonInput) jsonInput.addEventListener('change', SG.storage.handleImportJSON);
 
@@ -169,23 +180,23 @@
         const confirmBtn = document.getElementById('dialog-confirm');
         if (confirmBtn) confirmBtn.addEventListener('click', function () { SG.dialogs.resolveDialog(true); });
 
-        function trapTabFocus(container, event) {
-            const focusable = Array.from(container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
-                .filter(function (element) { return element.getClientRects().length > 0 && !element.closest('[hidden], .hidden'); });
-            if (!focusable.length) { event.preventDefault(); if (container.focus) container.focus(); return; }
-            const first = focusable[0], last = focusable[focusable.length - 1];
-            if (event.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
-            else if (!event.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
-        }
         document.addEventListener('keydown', function (event) {
             const target = event.target;
+            if (event.defaultPrevented) return;
+            if (event.key === 'Enter' && target.id === 'dialog-input' && !event.isComposing) {
+                event.preventDefault();
+                SG.dialogs.resolveDialog(true);
+                return;
+            }
+            const overlayOpen = Array.from(document.querySelectorAll('[aria-modal=true]'))
+                .some(el => !el.closest('[hidden],.hidden,[aria-hidden=true]'));
             const editing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-            if (!editing && event.key === '/' && searchInput) {
+            if (!overlayOpen && !editing && event.key === '/' && searchInput) {
                 event.preventDefault();
                 searchInput.focus();
                 return;
             }
-            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            if (!overlayOpen && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
                 event.preventDefault();
                 if (searchInput) { searchInput.focus(); searchInput.select(); }
                 return;
@@ -194,11 +205,16 @@
             const dialogOpen = dialogBackdrop && !dialogBackdrop.classList.contains('hidden');
             const modalBackdrop = document.getElementById('modal-backdrop');
             const modalOpen = modalBackdrop && !modalBackdrop.classList.contains('hidden');
-            if (event.key === 'Tab' && dialogOpen) { trapTabFocus(dialogBackdrop, event); return; }
-            if (event.key === 'Tab' && modalOpen) { trapTabFocus(modalBackdrop, event); return; }
+            if (event.key === 'Tab') {
+                const top = ['app-dialog-backdrop', 'modal-backdrop', 'export-modal-overlay', 'compare-modal-overlay', 'updates-modal']
+                    .map(id => document.getElementById(id))
+                    .find(el => el && !el.hidden && !el.classList.contains('hidden'));
+                if (top) SG.ui.trapTabFocus(top, event);
+                return;
+            }
             if (event.key !== 'Escape') return;
-            if (dialogOpen) { SG.dialogs.resolveDialog(false); return; }
-            if (modalOpen) SG.modal.closeModal();
+            if (dialogOpen) { event.preventDefault(); SG.dialogs.resolveDialog(false); return; }
+            if (modalOpen) { event.preventDefault(); SG.modal.closeModal(); }
             if (SG.exporter) SG.exporter.closeExportModal();
         });
     }

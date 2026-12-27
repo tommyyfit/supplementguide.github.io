@@ -59,7 +59,7 @@
             lines.push((brand ? brand.name : product.brandId) + ' · ' + ((product.name && (product.name[lang] || product.name.cs)) || ''));
             lines.push('   ' + ((product.variant && (product.variant[lang] || product.variant.cs)) || ''));
             lines.push('   ' + selection.servings + '× ' + ((product.manufacturerServing && product.manufacturerServing.text && (product.manufacturerServing.text[lang] || product.manufacturerServing.text.cs)) || ''));
-            if (product.verification && product.verification.status === 'source_conflict') {
+            if (SG.products.hasConflict(product)) {
                 lines.push('   ' + (lang === 'cs' ? 'Rozpor ve zdrojích · hodnoty nejsou započítány.' : 'Source conflict · values are not counted.'));
             } else if (!['exact_variant_url', 'page_selected_variant'].includes(product.variantVerificationStatus)) {
                 lines.push('   ' + (lang === 'cs' ? 'Varianta nepotvrzena · hodnoty nejsou započítány.' : 'Variant not confirmed · values are not counted.'));
@@ -93,7 +93,7 @@
                 const name = product.name && (product.name[lang] || product.name.cs);
                 const variant = product.variant && (product.variant[lang] || product.variant.cs);
                 const serving = product.manufacturerServing && product.manufacturerServing.text && (product.manufacturerServing.text[lang] || product.manufacturerServing.text.cs);
-                const conflict = product.verification && product.verification.status === 'source_conflict';
+                const conflict = SG.products.hasConflict(product);
                 const productType = product.productType === 'food' ? (lang === 'cs' ? 'Potravina' : 'Food') : product.productType === 'food_supplement' ? (lang === 'cs' ? 'Doplněk stravy' : 'Food supplement') : (lang === 'cs' ? 'Klasifikace neověřena' : 'Classification not verified');
                 return '<div style="padding:14px 16px;border-top:1px solid #eef2f7;">' +
                     '<div style="font-size:13px;font-weight:800;color:#0f172a;">' + SG.helpers.esc((brand ? brand.name : product.brandId) + ' · ' + (name || '')) + '</div>' +
@@ -113,7 +113,7 @@
     }
 
     function closeExportModal() {
-        if (SG.exportModalEl) SG.exportModalEl.remove();
+        if (SG.exportModalEl) SG.ui.dismiss(SG.exportModalEl);
         SG.exportModalEl = null;
     }
 
@@ -138,7 +138,7 @@
                 '</div>' +
             '</div>';
         overlay.addEventListener('click', function (event) { if (event.target === overlay) closeExportModal(); });
-        document.body.appendChild(overlay);
+        SG.ui.present(overlay, t.exportTitle, closeExportModal);
         SG.exportModalEl = overlay;
         overlay.querySelector('#btn-export-close').addEventListener('click', closeExportModal);
         overlay.querySelector('#btn-export-txt').addEventListener('click', doTXTExport);
@@ -182,7 +182,7 @@
                         return '' +
                             '<div style="padding:16px;border-top:1px solid #eef2f7;">' +
                                 '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">' +
-                                    '<div style="font-size:20px;">' + SG.helpers.svgIcon(item.category || 'pill') + '</div>' +
+                                    '<div style="font-size:20px;">' + SG.helpers.svgIcon(SG.ui.itemIcon(item)) + '</div>' +
                                     '<div style="font-size:15px;font-weight:800;color:#0f172a;">' + SG.helpers.esc((item.name && (item.name[lang] || item.name.cs)) || '') + '</div>' +
                                 '</div>' +
                                 '<div style="font-size:11px;color:#475569;line-height:1.7;">' +

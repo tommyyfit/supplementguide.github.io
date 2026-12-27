@@ -22,11 +22,11 @@ test('service worker cache list contains existing first-party assets and matches
   assert.ok(assets.includes('./index.html'));
   assert.ok(assets.includes('./js/app-entry.js'));
   assert.ok(assets.includes('./js/app-pwa.js'));
-  assert.ok(assets.includes('./js/app-settings.js'));
-  assert.ok(assets.includes('./ui-v441.css'));
-  assert.ok(assets.includes('./ui-v450.css'));
-  assert.ok(assets.includes('./ui-v460.css'));
-  assert.ok(assets.includes('./js/app-routine.js'));
+  assert.ok(assets.includes('./js/features/settings.js'));
+  assert.ok(assets.includes('./styles/settings.css'));
+  assert.ok(assets.includes('./styles/catalogue.css'));
+  assert.ok(assets.includes('./styles/routine.css'));
+  assert.ok(assets.includes('./js/features/routine.js'));
   assert.equal(new Set(assets).size, assets.length);
   for (const asset of assets) assert.ok(existsSync(new URL(asset.replace(/^\.\//,'').split('?')[0], root)), 'Missing cached asset: ' + asset);
   const workerVersion = worker.match(/const APP_VERSION = '([^']+)'/);
@@ -37,14 +37,15 @@ test('service worker cache list contains existing first-party assets and matches
 
 test('native module entry preserves the established dependency order', () => {
   const entry = read('js/app-entry.js');
-  const imports = Array.from(entry.matchAll(/^import ['"]\.\/([^'"]+)['"];$/gm), item => item[1]);
+  const imports = Array.from(entry.matchAll(/^import (?:.* from )?['"]\.\/([^'"]+)['"];$/gm), item => item[1]);
   assert.deepEqual(imports, [
-    'app-core.js','app-helpers.js','app-dialogs.js','app-storage.js','app-actions.js',
-    'app-theme-i18n.js','app-settings.js','app-render.js','app-analysis.js','app-regulatory.js',
-    'app-products.js','app-routine.js','app-modal.js','app-compare.js','app-export.js','app-mobile.js',
-    'app-boot.js','app-pwa.js'
+    'app-core.js','shared/helpers.js','shared/dialogs.js','core/storage.js','core/events.js',
+    'core/preferences.js','features/settings.js','features/catalogue.js','features/analysis.js','features/regulatory.js',
+    'features/products.js','features/routine.js','features/ingredient-detail.js','features/export.js','features/mobile-stack.js',
+    'bootstrap.js','app-pwa.js','features/motion.js'
   ]);
   for (const path of imports) assert.ok(existsSync(new URL('js/' + path, root)));
+  assert.ok(read('js/bootstrap.js').includes("from './features/comparison.js'"));
   const html = read('index.html');
   assert.match(html, /<script type="module" src="js\/app-entry\.js"><\/script>/);
   assert.doesNotMatch(html, /<script src="script\.js"><\/script>/);

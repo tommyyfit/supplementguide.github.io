@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright, expect
 
 parser = argparse.ArgumentParser()
 parser.add_argument('url')
+parser.add_argument('--executable', help='Optional path to an installed browser executable')
 parser.add_argument('--browser', choices=['chromium','firefox','webkit'], default='chromium')
 parser.add_argument('--screenshots', default='browser-smoke-output')
 parser.add_argument('--local-root', type=Path, help='Serve this directory on the loopback URL and stop its origin for the offline test.')
@@ -52,14 +53,16 @@ def start_origin():
     raise RuntimeError('Local origin did not start')
 
 with sync_playwright() as p:
-    browser = getattr(p, args.browser).launch()
+    browser = getattr(p, args.browser).launch(executable_path=args.executable)
     for width, height, locale in [(1440,900,'en-US'),(390,844,'cs-CZ'),(320,700,'en-US')]:
         origin = start_origin() if args.local_root else None
         context = browser.new_context(viewport={'width': width, 'height': height}, locale=locale, accept_downloads=True)
         page = context.new_page()
         page.set_default_timeout(15000)
         errors = []
+        page.on('console', lambda msg: errors.append((msg.text, msg.location)) if msg.type == 'error' else None)
         page.on('pageerror', lambda error: errors.append(str(error)))
+        page.on('requestfailed', lambda req: print('Request failed', req.url, req.failure))
         page.goto(args.url, wait_until='load')
         cards = page.locator('.sg-ingredient-card')
         expect(cards).to_have_count(57)
@@ -83,6 +86,10 @@ with sync_playwright() as p:
         expect(page.locator('.sg-product-card')).to_have_count(60)
         page.locator('.sg-add-plan-button').first.click()
         page.wait_for_function('() => SG.state.stack.length === 1 && SG.state.productStack.length === 1')
+        expect(page.locator('#stack-count')).to_have_text('2')
+        expect(page.locator('#product-stack-list > div')).to_have_count(1)
+        page.wait_for_function('() => !!navigator.serviceWorker.controller')
+        expect(page.locator('#app-update-notice')).to_be_hidden()
         if width < 1024:
             page.locator('#mobile-stack-fab').click()
         check = page.locator('[data-routine-toggle]').first

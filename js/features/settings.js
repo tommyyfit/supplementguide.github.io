@@ -60,10 +60,10 @@
         setText('settings-data-help', cs ? 'Záloha plánu, historie, profilů a nastavení. Soubor není šifrovaný.' : 'Back up your plan, history, profiles and preferences. The file is not encrypted.');
         setText('settings-backup', cs ? 'Stáhnout zálohu' : 'Download backup');
         setText('settings-restore', cs ? 'Obnovit zálohu' : 'Restore backup');
-        const available = SG.safeStorage.set('sg-storage-probe', '1');
+        const available = !SG.safeStorage.recoveryNeeded && SG.safeStorage.set('sg-storage-probe', '1');
         if (available) SG.safeStorage.remove('sg-storage-probe');
         setText('settings-data-status', available ? (cs ? 'Místní úložiště dostupné' : 'Local storage available') : (cs ? 'Úložiště nedostupné. Stáhni zálohu.' : 'Storage unavailable. Download a backup.'));
-        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '4.9.0'));
+        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '5.0.0'));
 
         const settingsButton = document.getElementById('settings-toggle');
         if (settingsButton) {

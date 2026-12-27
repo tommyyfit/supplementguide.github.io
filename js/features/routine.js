@@ -4,13 +4,13 @@
     const MANUAL_SLOTS = ['morning', 'pre', 'intra', 'post', 'evening', 'anytime'];
     const SLOT_ORDER = MANUAL_SLOTS.concat('unassigned');
     const SLOT_META = {
-        morning: { icon: '🌅', titleKey: 'morning' },
-        pre: { icon: '⚡', titleKey: 'preWorkout' },
-        intra: { icon: '💧', titleKey: 'intraWorkout' },
-        post: { icon: '💪', titleKey: 'postWorkout' },
-        evening: { icon: '🌙', titleKey: 'evening' },
-        anytime: { icon: '◷', titleKey: 'anytime' },
-        unassigned: { icon: '—', titleKey: 'routineUnassigned' }
+        morning: { icon: 'sun', titleKey: 'morning' },
+        pre: { icon: 'bolt', titleKey: 'preWorkout' },
+        intra: { icon: 'drop', titleKey: 'intraWorkout' },
+        post: { icon: 'strength', titleKey: 'postWorkout' },
+        evening: { icon: 'moon', titleKey: 'evening' },
+        anytime: { icon: 'clock', titleKey: 'anytime' },
+        unassigned: { icon: 'clock', titleKey: 'routineUnassigned' }
     };
     const VALID_SLOTS = new Set(['auto'].concat(MANUAL_SLOTS));
     const MAX_LOG_DAYS = 30;
@@ -51,7 +51,8 @@
         const seen = new Set();
         const result = [];
         (Array.isArray(value) ? value : []).slice(0, MAX_ROUTINE_ITEMS).forEach(function (raw) {
-            const key = String(raw || '');
+            if (typeof raw !== 'string') return;
+            const key = raw;
             if (!validKeys.has(key) || seen.has(key)) return;
             seen.add(key);
             result.push(key);
@@ -102,7 +103,7 @@
                 type: 'ingredient',
                 id: id,
                 name: name,
-                icon: item.icon || '◈',
+                icon: 'pill',
                 detail: reviewed
                     ? (SG.helpers.getDosage ? SG.helpers.getDosage(item, lang) : (item.dosage || ''))
                     : (lang === 'cs' ? 'Ověřit aktuální etiketu' : 'Check the current label'),
@@ -127,7 +128,7 @@
                 type: 'product',
                 id: String(product.id),
                 name: name,
-                icon: '▦',
+                icon: 'box',
                 detail: [brand && brand.name, variant, serving ? servingCountLabel + '× ' + serving : ''].filter(Boolean).join(' · '),
                 defaultSlot: 'unassigned',
                 defaultLabel: lang === 'cs' ? 'Neurčeno' : 'Unassigned',
@@ -213,7 +214,7 @@
                     '<span aria-hidden="true"></span>' +
                 '</label>' +
                 '<div class="sg-routine-item__copy">' +
-                    '<div class="sg-routine-item__title"><span class="sg-routine-item__icon" aria-hidden="true">' + SG.helpers.svgIcon(item.category || item.icon) + '</span>' + titleControl + '</div>' +
+                    '<div class="sg-routine-item__title"><span class="sg-routine-item__icon" aria-hidden="true">' + SG.helpers.svgIcon(item.type === 'ingredient' ? SG.ui.itemIcon(item) : item.icon) + '</span>' + titleControl + '</div>' +
                     '<p>' + detail + '</p>' +
                 '</div>' +
                 '<div class="sg-routine-item__actions">' +
@@ -222,7 +223,7 @@
                             getSlotOptions(item, selectedSlot, lang) +
                         '</select>' +
                     '</label>' +
-                    '<button type="button" class="sg-routine-item__remove" data-routine-remove="' + SG.helpers.esc(item.key) + '" aria-label="' + SG.helpers.esc(t.routineRemove + ': ' + item.name) + '" title="' + SG.helpers.esc(t.routineRemove) + '">×</button>' +
+                    '<button type="button" class="sg-routine-item__remove" data-routine-remove="' + SG.helpers.esc(item.key) + '" aria-label="' + SG.helpers.esc(t.routineRemove + ': ' + item.name) + '" title="' + SG.helpers.esc(t.routineRemove) + '">' + SG.ui.icon('close') + '</button>' +
                 '</div>' +
             '</article>';
     }

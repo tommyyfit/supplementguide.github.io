@@ -4,6 +4,7 @@
 
 const uiTranslations = {
   cs: {
+    reviewStatusLabel: "Stav kontroly",
     // Header / profile
     genderMale:    "Muž ",
     genderFemale:  "Žena ",
@@ -97,9 +98,9 @@ const uiTranslations = {
     libraryEyebrow: "KATALOG",
     libraryTitle: "Knihovna doplňků",
     libraryDescription: "Doplňky stravy a produkty na jednom místě.",
-    libraryIngredients: "Ingredience",
-    libraryProducts: "Produkty",
-    libraryBrands: "Značky",
+    libraryIngredients: "složek",
+    libraryProducts: "produktů",
+    libraryBrands: "značky",
     quickStartHint: "Začni podle svého cíle.",
     librarySearchLabel: "Hledat v knihovně",
     clearSearch: "Vymazat hledání",

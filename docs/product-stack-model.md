@@ -10,8 +10,8 @@ Product selections are stored separately:
 
 - One product ID can appear only once.
 - Serving count is normalised to quarter-serving increments, from 0.25 to 10.
-- Maximum 40 selected product records.
-- Unknown product IDs and invalid amounts are discarded during hydration/import. The earlier pre-release Omega 3 ID is migrated to the corrected 240-capsule record.
+- Maximum 60 selected product records.
+- Hydration filters unknown IDs and normalizes amounts. Import rejects unknown products, duplicates and invalid increments before replacement. The earlier pre-release Omega 3 ID is migrated to the corrected 240-capsule record.
 - Existing ingredient-only local storage, saved profiles, backups and share links remain backward-compatible.
 
 ## User flow
@@ -25,7 +25,7 @@ Product selections are stored separately:
 
 ## What is counted
 
-Only explicit contributions with matching product source, known ingredient reference, verified product and verified exact/page-selected variant are included. Source-conflicted products and ambiguous/family-only variants remain visible but are excluded from verified totals.
+Only explicit contributions with a known record ID and matching fact, field, source, basis, quantity and unit can contribute. Product and contribution checks must pass. Family-only, ambiguous or conflicted records and additional review holds are excluded. A generic nutrient with an unsupported ingredient association is displayed separately without an ingredient overlap. For example, vegan protein must never imply whey. See [data review](v5-data-review.md).
 
 Contributions are grouped by ingredient reference, component key, unit, amount kind and contribution type (nutrition versus supplement-active). Different units or chemical forms are not silently converted or merged.
 

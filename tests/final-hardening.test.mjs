@@ -7,12 +7,12 @@ const read = f => readFileSync(new URL('../'+f, import.meta.url), 'utf8');
 test('unreviewed claims are not searchable and legacy presets do not replace a plan', () => {
   const item = {id: 1,name:{en:'Sample',cs:'Vzorek'},category:'Other',reviewStatus:'needs_review',description:{en:'unreviewed claim'},benefits:{en:['magic benefit']}};
   const window = {supplements:[item],SG:{state:{lang:'en',stack:[1],sort:'az',category:'All',search:'magic benefit'},helpers:{normalizeText:s=>String(s||'').toLowerCase(),showToast(){}}}};
-  vm.runInNewContext(read('js/app-render.js'),{window});
+  vm.runInNewContext(read('js/features/catalogue.js'),{window});
   assert.equal(window.SG.getFilteredIngredients().length,0);
   window.SG.state.search='unreviewed claim'; assert.equal(window.SG.getFilteredIngredients().length,0);
   item.reviewStatus='reviewed'; assert.equal(window.SG.getFilteredIngredients().length,1);
   window.SG.state.search='sample'; assert.equal(window.SG.getFilteredIngredients().length,1);
-  vm.runInNewContext(read('js/app-actions.js'),{window});
+  vm.runInNewContext(read('js/core/events.js'),{window});
   assert.equal(window.SG.actions.loadPreset('sleep'),false);
   assert.deepEqual(window.SG.state.stack,[1]);
   assert.doesNotMatch(read('index.html'),/onclick="loadPreset/);

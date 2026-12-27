@@ -6,15 +6,15 @@ const read = f => readFileSync(new URL('../'+f, import.meta.url), 'utf8');
 
 test('unreviewed dose and timing cannot leak through display helpers', () => {
   const window = { SG: {state: {lang:'en',stack:[]}} };
-  vm.runInNewContext(read('js/app-helpers.js'),{window,URL,URLSearchParams,console});
+  vm.runInNewContext(read('js/shared/helpers.js'),{window,URL,URLSearchParams,console});
   const h=window.SG.helpers;
   const pending={reviewStatus:'needs_review',dosage:'99 g',timing:{en:'Before bed',cs:'Večer'}};
   assert.equal(h.getDosage(pending,'en'),'Pending review');
   assert.equal(h.getTiming(pending,'cs'),'Čeká na kontrolu');
   assert.equal(h.getDosage({...pending,reviewStatus:'reviewed'},'en'),'99 g');
   assert.equal(h.getTiming({...pending,reviewStatus:'reviewed'},'en'),'Before bed');
-  for(const file of ['app-modal.js','app-compare.js']) assert.match(read('js/'+file),/SG\.helpers\.getTiming\(item, lang\)/);
-  assert.match(read('js/app-export.js'),/item\.reviewStatus === 'reviewed' \? SG\.helpers\.inferTimingSlot\(item\) : 'unassigned'/);
+  for(const file of ['features/ingredient-detail.js','features/comparison.js']) assert.match(read('js/'+file),/SG\.helpers\.getTiming\(item, lang\)/);
+  assert.match(read('js/features/export.js'),/item\.reviewStatus === 'reviewed' \? SG\.helpers\.inferTimingSlot\(item\) : 'unassigned'/);
 });
 
 function core(locale,saved){
@@ -59,12 +59,12 @@ test('full actual catalog can be encoded in the supported share payload size',()
  const window={SG:{state:{lang:'en',stack:[]}}};
  const context=vm.createContext({window,URL,URLSearchParams,console,TextEncoder,TextDecoder,Uint8Array,btoa,atob});
  vm.runInContext(read('products.js'),context);vm.runInContext(read('supplements.js'),context);
- vm.runInContext(read('js/app-helpers.js'),context);
+ vm.runInContext(read('js/shared/helpers.js'),context);
  const payload={stack:vm.runInContext('supplements.map(x=>x.id)',context),productStack:window.supplementProducts.map(p=>({productId:p.id,servings:10}))};
  const encoded=window.SG.helpers.encodeSharePayload(payload);
  assert.ok(encoded.length<=8192);assert.equal(JSON.stringify(window.SG.helpers.decodeSharePayload(encoded)),JSON.stringify(payload));
- assert.match(read('js/app-storage.js'),/encoded\.length > 8192/);
+ assert.match(read('js/core/storage.js'),/encoded\.length > 8192/);
 });
 test('PDF includes unassigned items and uses the guarded timing display',()=>{
- const source=read('js/app-export.js');assert.match(source,/'anytime', 'unassigned'\]\.map\(renderSection\)/);assert.doesNotMatch(source,/item\.timing/);assert.match(source,/SG\.helpers\.esc\(SG\.helpers\.getTiming\(item, lang\)\)/);
+ const source=read('js/features/export.js');assert.match(source,/'anytime', 'unassigned'\]\.map\(renderSection\)/);assert.doesNotMatch(source,/item\.timing/);assert.match(source,/SG\.helpers\.esc\(SG\.helpers\.getTiming\(item, lang\)\)/);
 });

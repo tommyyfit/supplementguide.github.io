@@ -5,7 +5,7 @@ import vm from 'node:vm';
 function loadHelpers() {
   const window = { SG: { state: { lang: 'cs', stack: [] } } };
   const context = vm.createContext({ window, URL, URLSearchParams, console });
-  vm.runInContext(readFileSync(new URL('../js/app-helpers.js', import.meta.url), 'utf8'), context);
+  vm.runInContext(readFileSync(new URL('../js/shared/helpers.js', import.meta.url), 'utf8'), context);
   return window.SG.helpers;
 }
 test('unknown or vague timing defaults to anytime, not morning', () => {

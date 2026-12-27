@@ -8,7 +8,7 @@ The application does not collect weight or sex. These fields were removed becaus
 
 ## Sharing
 
-A new share link contains selected legacy ingredient IDs and selected product IDs with serving multipliers. It does not contain weight, sex, name, email or account identifier. When a shared stack is loaded, the stack query parameter is removed from the visible browser URL after it is applied.
+A new share link contains selected legacy ingredient IDs and selected product IDs with serving multipliers. It does not contain weight, sex, name, email or account identifier. Version 5 places this payload in the URL fragment so the initial HTTP request omits it. Legacy query links are still readable and can appear in the hosting provider's request logs. The app removes a successfully parsed payload from the current history entry before asking about replacement. Other copies of the URL can persist in browser history, clipboard managers, chat and link previews.
 
 A shared stack can still reveal supplement interests or health context. Treat it as potentially sensitive information and share it deliberately.
 
@@ -18,7 +18,7 @@ JSON, TXT and PDF exports do not include demographic fields. JSON import continu
 
 ## Third-party requests
 
-The page uses third-party hosted resources for typography and PDF generation. Loading those resources can disclose ordinary connection metadata such as IP address and browser request details to the respective providers. Recheck the exact resource versions and privacy notices before release.
+The shell uses local assets and system fonts. PDF output uses the browser print dialog. Following a manufacturer or study link opens an external site under its own privacy policy. The main page sets a no-referrer policy. The service worker caches public shell assets only. It never writes shared URLs or exported files to the shell cache.
 
 ## User controls
 

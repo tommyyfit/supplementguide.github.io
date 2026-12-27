@@ -49,8 +49,6 @@
 .sg-routine-week-day small{color:var(--sg-ink);font-size:.55rem;font-weight:800;font-variant-numeric:tabular-nums}
 .sg-routine-note{margin:0;padding:.65rem .72rem;border-left:2px solid var(--sg-accent);border-radius:0 .55rem .55rem 0;background:var(--sg-muted);color:var(--sg-subtle);font-size:.57rem;line-height:1.55}
 .sg-routine-print-meta{display:none}
-html[data-ui-density="compact"] .sg-routine-panel{gap:.7rem;padding:.75rem}
-html[data-ui-density="compact"] .sg-routine-item{padding:.43rem .5rem}
 html[data-font-scale="large"] .sg-routine-item__title strong{font-size:.75rem}
 html[data-font-scale="large"] .sg-routine-item__copy p{font-size:.64rem}
 @media(max-width:420px){.sg-routine-item{grid-template-columns:1.4rem minmax(0,1fr);gap:.45rem}.sg-routine-item__actions{grid-column:2;width:100%}.sg-routine-slot-label{flex:1;min-width:0}.sg-routine-slot-label select{max-width:100%;width:100%;min-height:2rem}.sg-routine-week__heading{flex-direction:column}.sg-routine-week__heading p{max-width:none;text-align:left}}
@@ -58,8 +56,8 @@ html[data-font-scale="large"] .sg-routine-item__copy p{font-size:.64rem}
 @media print{
  @page{margin:14mm}
  html,body{min-height:0!important;background:#fff!important;color:#111!important;background-image:none!important}
- body>*:not(#main-content){display:none!important}
- #main-content{display:block!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+ body>*:not(#main-content,#pdf-print-root){display:none!important}
+ body:not(:has(#pdf-print-root)) #main-content{display:block!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
  #main-content>*:not(#stack-sidebar){display:none!important}
  #stack-sidebar{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
  #stack-sidebar>div{position:static!important;display:block!important;max-height:none!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
@@ -81,13 +79,22 @@ html[data-font-scale="large"] .sg-routine-item__copy p{font-size:.64rem}
    and confirmations must also appear above settings (z-index 420). */
 #modal-backdrop { z-index: 350; }
 #app-dialog-backdrop { z-index: 460; }
+#mobile-stack-overlay {
+    padding: max(.75rem, env(safe-area-inset-top)) .75rem max(.75rem, env(safe-area-inset-bottom));
+    overflow: hidden;
+}
+#mobile-stack-overlay .stack-inner {
+    display: flex; flex-direction: column; min-height: 0; height: 100%;
+}
 /* Keep the mobile close control in its own row, above the moved desktop panel. */
 #mobile-stack-overlay .stack-inner > .stack-close-btn {
-    position: sticky; top: 0; right: auto; margin: 0 0 .75rem auto;
+    position: static; flex: none; margin: 0 0 .5rem auto;
     z-index: 40; width: 44px; height: 44px;
 }
 #mobile-stack-overlay .stack-inner > div {
     position: relative; top: auto; max-height: none; z-index: auto;
+    overflow-y: auto; min-height: 0; overscroll-behavior: contain;
+    display: block;
 }
 #app-dialog-backdrop[aria-hidden="true"], #modal-backdrop[aria-hidden="true"] {
     pointer-events: none;
@@ -109,16 +116,11 @@ html[data-font-scale="large"] .sg-routine-item__copy p{font-size:.64rem}
 /* V4.6.4 */
 .sg-line-icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.15em;flex:none}
 .sg-ingredient-icon .sg-line-icon,#m-icon .sg-line-icon{width:1.55em;height:1.55em}
-.sg-library-hero{background:#24553e;box-shadow:0 6px 20px rgba(27,73,46,.10);min-height:160px}
-.sg-library-hero__orb{display:none}
-.glass-header,.sg-catalog-toolbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--sg-surface)!important}
-.glass-header>div{min-height:4rem}
 .sg-catalog-toolbar{transition:box-shadow .16s ease,border-color .16s ease}
 .sg-catalog-toolbar.is-docked{box-shadow:0 8px 25px rgba(0,0,0,.12);border-color:color-mix(in srgb,var(--sg-accent) 25%,var(--sg-line))}
 .sg-stack-return[hidden]{display:none!important}.sg-stack-return{position:fixed;right:max(1.3rem,calc((100vw - 1440px)/2 + 1.3rem));bottom:1.4rem;z-index:140;display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.7rem 1rem;border-radius:999px;background:#347653;color:white;box-shadow:0 6px 20px #0003;font-weight:750;animation:sg-return-in .2s ease-out}.sg-stack-return:hover .sg-line-icon{transform:translateY(-2px)}.sg-stack-return .sg-line-icon{transition:transform .15s ease}
 @keyframes sg-return-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 html[data-font-scale="large"]{font-size:18px!important}html[data-font-scale="large"] .sg-ingredient-card__description,html[data-font-scale="large"] .sg-product-card__identity>p{font-size:.87rem}
-html[data-ui-density="compact"] .sg-catalog-grid{gap:.65rem}html[data-ui-density="compact"] .sg-ingredient-card,html[data-ui-density="compact"] .sg-product-card{padding:.68rem!important}html[data-ui-density="compact"] .sg-card-topline{margin-bottom:.55rem}html[data-ui-density="compact"] .sg-ingredient-card__footer{margin-top:.65rem;padding-top:.45rem}html[data-ui-density="compact"] .sg-catalog-toolbar{gap:.5rem;padding:.65rem}
 .sg-data-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.7rem}
 body.updates-open{overflow:hidden}#updates-content{width:min(100%,880px);max-width:880px;max-height:88dvh;background:var(--sg-surface)!important;backdrop-filter:none!important}#updates-body{padding:1.4rem 1.8rem}#updates-modal{z-index:410}#updates-content h3{overflow-wrap:anywhere}
 @media(max-width:520px){#updates-body{padding:1rem}#updates-content{max-height:90dvh}.sg-data-actions{grid-template-columns:1fr}}

@@ -86,7 +86,12 @@
         if (SG.products) SG.products.renderProductStack();
         const totalCount = items.length + selectedProducts.length;
         const countEl = document.getElementById('stack-count');
-        if (countEl) countEl.innerText = String(totalCount);
+        if (countEl) countEl.textContent = String(totalCount);
+        document.querySelectorAll('.plan-tools button, #clear-stack').forEach(button => {
+            const availableWhenEmpty = ['triggerImportJSON', 'exportStackJSON'].includes(button.dataset.action);
+            button.disabled = !totalCount && !availableWhenEmpty;
+        });
+        document.dispatchEvent(new CustomEvent('planchange', { detail: totalCount }));
         const emptyEl = document.getElementById('stack-empty');
         const analysisEl = document.getElementById('stack-analysis');
 

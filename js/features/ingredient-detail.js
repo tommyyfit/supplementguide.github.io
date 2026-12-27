@@ -29,7 +29,7 @@
             const element = document.getElementById(idName);
             if (element) element.innerText = value;
         };
-        const modalIcon = document.getElementById('m-icon'); if (modalIcon) modalIcon.innerHTML = SG.helpers.svgIcon(item.category || 'pill');
+        const modalIcon = document.getElementById('m-icon'); if (modalIcon) modalIcon.innerHTML = SG.helpers.svgIcon(SG.ui.itemIcon(item));
         setText('m-title', (item.name && (item.name[lang] || item.name.cs)) || '');
         setText('m-desc', needsReview ? t.legacyPendingDescription : ((item.description && (item.description[lang] || item.description.cs)) || ''));
         setText('m-category', (t.cats && t.cats[item.category]) || item.category);
@@ -78,7 +78,7 @@
                     return '' +
                         '<a href="' + SG.helpers.esc(link) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between group/study bg-white dark:bg-white/5 p-3 rounded-xl border border-slate-100 dark:border-white/5 hover:border-brand-500 transition-all">' +
                             '<span class="text-xs font-bold text-slate-700 dark:text-slate-300">' + SG.helpers.esc(t.legacySourceLabel || t.studyLabel) + ' #' + (index + 1) + '</span>' +
-                            '<svg class="w-3 h-3 text-slate-400 group-hover/study:text-brand-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10v-4M14 4h6m0 0v6m0-6L10 14" stroke-width="2.5"/></svg>' +
+                            SG.ui.icon('external') +
                         '</a>';
                 }).join('');
             } else {
@@ -91,7 +91,9 @@
         if (compareBtn) {
             const inCompare = (SG.state.compareList || []).includes(item.id);
             const full = (SG.state.compareList || []).length >= 3 && !inCompare;
-            compareBtn.innerText = inCompare ? ('✓ ' + t.compareBtn) : t.compareBtn;
+            compareBtn.innerHTML = SG.ui.icon(inCompare ? 'check' : 'compare') + ' ' + SG.helpers.esc(t.compareBtn);
+            compareBtn.disabled = full;
+            compareBtn.setAttribute('aria-pressed', String(inCompare));
             compareBtn.className = 'text-xs font-black px-4 py-3.5 rounded-2xl transition active:scale-95 border ' + (inCompare
                 ? 'bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 border-brand-200 dark:border-brand-800'
                 : 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 border-transparent hover:bg-brand-500 hover:text-white') + (full ? ' opacity-40 cursor-not-allowed' : '');
@@ -112,6 +114,7 @@
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
         requestAnimationFrame(function () {
+            if (modal.classList.contains('hidden')) return;
             modal.classList.remove('opacity-0');
             const content = document.getElementById('modal-content');
             if (content) content.classList.remove('scale-95');
@@ -126,18 +129,21 @@
         modal.setAttribute('aria-hidden', 'true');
         const content = document.getElementById('modal-content');
         if (content) content.classList.add('scale-95');
-        setTimeout(function () {
-            modal.classList.add('hidden');
-            document.body.style.overflow = '';
-            SG.currentModalId = null;
-            const previousFocus = SG.modalPreviousFocus;
-            SG.modalPreviousFocus = null;
-            if (previousFocus && previousFocus !== document.body && previousFocus.isConnected && typeof previousFocus.focus === 'function') previousFocus.focus({ preventScroll: true });
-        }, 280);
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+        const id = SG.currentModalId;
+        SG.currentModalId = null;
+        const previous = SG.modalPreviousFocus;
+        SG.modalPreviousFocus = null;
+        // Toggling a selection can replace the calling card.
+        const opener = previous?.isConnected && previous !== document.body
+            ? previous : document.querySelector(`#catalog-grid [data-action="detail"][data-id="${id}"]`);
+        (opener || SG.dom.searchInput)?.focus({ preventScroll: true });
     }
 
     SG.modal = {
         openModal: openModal,
+        getReviewedRelationLabels,
         closeModal: closeModal
     };
 })();

@@ -1,0 +1,278 @@
+Supplement Guide 5.0.0 · local validation output
+Node.js 24.22.3 · Python Playwright 1.62.0 · synthetic test data
+The rejected-import and corrupt-state warnings below are intentional negative tests.
+npm version notices omitted. Browser runs used separate temporary profiles.
+
+npm run check
+
+> supplement-guide@5.0.0 check
+> node scripts/check-project.mjs
+
+Checks passed: 57 ingredient records, 60 product records, 20 Czech screening rules, 47 JS files.
+
+npm test
+
+> supplement-guide@5.0.0 test
+> node --test
+
+✔ unknown or vague timing defaults to anytime, not morning (43.937992ms)
+✔ legacy text labels never create a reviewed synergy (2.643654ms)
+✔ only explicit reviewed, sourced relations count as pairings or interactions (2.697524ms)
+✔ shared ingredient overlap requires a canonical ingredient reference, not matching names (2.257052ms)
+✔ legacy ingredient records retain an explicit review status (6.681301ms)
+✔ brand identifiers and official domains are unique and explicit (0.826948ms)
+✔ every product has an explicit brand, variant verification and field-level provenance (15.022393ms)
+✔ product classifications and nutrition contributions remain distinct (4.519649ms)
+✔ legacy confidence and text-only relations remain unverified metadata (41.786751ms)
+✔ Vilgain whey classification conflict stays separate from its nutrition fact (0.892851ms)
+✔ V4.4.0 product catalogue contains exactly 30 GymBeam and 30 Vilgain products (1.149499ms)
+✔ product pages, serving values, facts and contributions have official field-level provenance (1.385077ms)
+✔ unreviewed claims are not searchable and legacy presets do not replace a plan (43.434623ms)
+✔ shell install bypasses stale HTTP cache and query variants resolve to the installed asset (146.753134ms)
+✔ release metadata matches and no medical presets are marketed (10.328677ms)
+✔ library layout preference is restored and invalid values safely fall back to grid (13.881786ms)
+✔ product library filters by brand, category and normalized full-text search (25.53026ms)
+✔ ingredient library filters by category and diacritic-insensitive search (6.520378ms)
+✔ library shell exposes accessible controls and places the plan beside the primary library (5.004364ms)
+✔ ingredient cards remain semantic and product provenance stays available in disclosures (2.873918ms)
+✔ new visual layer covers dark mode, list mode, mobile and reduced motion (0.661287ms)
+✔ installation is a settings-only action with an accessible fallback (1.120376ms)
+✔ current release number is confined to settings, and display controls use button selectors (1.061307ms)
+Supplement Guide state could not be restored.
+Supplement Guide import rejected.
+Supplement Guide import rejected.
+Supplement Guide import rejected.
+Supplement Guide import rejected.
+Supplement Guide import rejected.
+✔ legacy local state migration drops demographics and removes old keys (50.461633ms)
+✔ saved profile cleanup strips legacy demographics and purges the old profile key (51.481738ms)
+✔ JSON backups contain only the selected stack and product plan, not demographics (22.315047ms)
+✔ new share links do not encode demographics (3.77384ms)
+✔ legacy imports and shared links ignore previously exported demographics (70.84117ms)
+✔ 60-product plans can be imported and loaded from shared links (34.011692ms)
+✔ routine settings and local history are included in JSON backups but excluded from share links (2.785173ms)
+✔ routine history can be backed up and restored even after the active stack is cleared (3.580452ms)
+✔ shared URLs omit unrelated query parameters and fragments (8.468962ms)
+✔ opening a different shared stack cannot silently replace an existing plan (6.893844ms)
+✔ a different backup cannot replace an existing plan without confirmation (33.221238ms)
+✔ a later quota failure rolls back preceding storage writes (4.953847ms)
+✔ corrupt local state survives hydration and ordinary autosave (16.342801ms)
+✔ invalid plans and future backup versions are rejected before confirmation (16.750386ms)
+✔ product selections reject unknown IDs and duplicates and normalize serving steps (28.431452ms)
+✔ only source-backed, non-conflicted and precisely identified variants contribute to totals (14.304177ms)
+✔ conflicts and ingredient/product overlap are surfaced instead of silently combined (49.760449ms)
+✔ product stack accepts the full 60-product catalogue (32.621208ms)
+✔ unresolved pack or serving discrepancies cannot contribute to totals (9.172459ms)
+✔ malformed stored selections cannot break hydration through coercion (10.089754ms)
+✔ plant protein retains its nutrient amount without a false whey overlap (42.61502ms)
+✔ reject a contribution that no longer agrees with the recorded fact (8.186961ms)
+✔ PWA manifest is installable and uses the first-party icon (4.063193ms)
+✔ service worker cache list contains existing first-party assets and matches app version (7.578638ms)
+✔ native module entry preserves the established dependency order (2.444607ms)
+✔ first paint no longer depends on remote fonts or an eager PDF script (0.968113ms)
+✔ Czech annex dataset has 20 entries and effective date (3.492617ms)
+✔ all 20 Annex 1 maxima match the official amendment text (2.307668ms)
+✔ taurine compares only the correct active-substance mass basis (1.578075ms)
+✔ wrong plant part or missing amount basis requires manual review (0.456414ms)
+✔ no rule is not treated as legal clearance (0.291062ms)
+✔ unreviewed dose and timing cannot leak through display helpers (12.273196ms)
+✔ new global users get English, Czech users get Czech and saved preferences win (49.892339ms)
+✔ navigation uses the active cached HTML for shared links and ignores unrelated paths (128.082641ms)
+✔ cache activation only deletes previous releases under this deployment scope (11.501055ms)
+✔ manifest includes 192 and 512 pixel PNG icons and uses first-party cache entries (1.430168ms)
+✔ full actual catalog can be encoded in the supported share payload size (58.894296ms)
+✔ PDF includes unassigned items and uses the guarded timing display (0.89279ms)
+✔ routine state normalization rejects unknown IDs, invalid slots and malformed dates (21.562483ms)
+✔ only reviewed ingredient timing defaults are retained; unreviewed ingredients and products start unassigned (120.855552ms)
+✔ daily completion creates a local-day snapshot and updates only the selected item (69.413913ms)
+✔ seven-day history distinguishes unrecorded days from recorded zero-progress days (19.552168ms)
+✔ render exposes progress, editable time slots and bilingual item labels (61.135337ms)
+✔ daily reset clears only the current day and history is bounded to 30 days (52.515878ms)
+✔ routine configuration and history survive reload through the existing local-state key (56.127768ms)
+✔ routine controls preserve ingredient details and allow removing either item type (14.502848ms)
+✔ seven-day summary averages recorded days equally and ignores unrecorded days (18.785116ms)
+✔ new visitors follow the operating-system theme by default (8.771229ms)
+✔ legacy saved dark-mode preferences migrate to an explicit theme mode (2.649315ms)
+✔ appearance settings are sanitized without touching saved supplement data (38.458912ms)
+✔ invalid appearance settings fall back to safe defaults (3.855962ms)
+✔ settings dialog is accessible, localized and included in the PWA entry point (3.015787ms)
+✔ theme resolution correctly handles explicit and system modes (6.167483ms)
+✔ light and dark secondary text tokens meet WCAG AA contrast on their page surfaces (3.316664ms)
+✔ entry reaches every application module, with no cycles or offline omissions (12.170896ms)
+✔ shell only executes local scripts and has no inline event handlers (6.837242ms)
+✔ all local symbols resolve to unique, inert stroked geometry (17.296046ms)
+✔ shared controls escape text and reflect selection and serving limits (140.890164ms)
+✔ English and Czech dictionaries expose matching keys (9.172687ms)
+✔ 4.9 catalogue bytes, variant identities and review status remain intact (32.847973ms)
+✔ each mapped amount has a matching manufacturer fact and source (1.552216ms)
+✔ regulatory limits reject coercible objects and booleans (55.768829ms)
+✔ PWA shows an update only for a distinct waiting worker and reloads once (25.184276ms)
+ℹ tests 86
+ℹ suites 0
+ℹ pass 86
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6420.066071
+
+npm run verify
+
+> supplement-guide@5.0.0 verify
+> npm run check && npm test
+
+
+> supplement-guide@5.0.0 check
+> node scripts/check-project.mjs
+
+Checks passed: 57 ingredient records, 60 product records, 20 Czech screening rules, 47 JS files.
+
+> supplement-guide@5.0.0 test
+> node --test
+
+✔ unknown or vague timing defaults to anytime, not morning (17.683883ms)
+✔ legacy text labels never create a reviewed synergy (6.150646ms)
+✔ only explicit reviewed, sourced relations count as pairings or interactions (6.612107ms)
+✔ shared ingredient overlap requires a canonical ingredient reference, not matching names (4.334394ms)
+✔ legacy ingredient records retain an explicit review status (3.870611ms)
+✔ brand identifiers and official domains are unique and explicit (0.635757ms)
+✔ every product has an explicit brand, variant verification and field-level provenance (10.216406ms)
+✔ product classifications and nutrition contributions remain distinct (1.201835ms)
+✔ legacy confidence and text-only relations remain unverified metadata (0.397064ms)
+✔ Vilgain whey classification conflict stays separate from its nutrition fact (3.764912ms)
+✔ V4.4.0 product catalogue contains exactly 30 GymBeam and 30 Vilgain products (0.400451ms)
+✔ product pages, serving values, facts and contributions have official field-level provenance (0.83366ms)
+✔ unreviewed claims are not searchable and legacy presets do not replace a plan (58.84655ms)
+✔ shell install bypasses stale HTTP cache and query variants resolve to the installed asset (309.092479ms)
+✔ release metadata matches and no medical presets are marketed (7.777811ms)
+✔ library layout preference is restored and invalid values safely fall back to grid (54.821092ms)
+✔ product library filters by brand, category and normalized full-text search (131.182259ms)
+✔ ingredient library filters by category and diacritic-insensitive search (76.884015ms)
+✔ library shell exposes accessible controls and places the plan beside the primary library (5.607638ms)
+✔ ingredient cards remain semantic and product provenance stays available in disclosures (1.40554ms)
+✔ new visual layer covers dark mode, list mode, mobile and reduced motion (0.774354ms)
+✔ installation is a settings-only action with an accessible fallback (2.114843ms)
+✔ current release number is confined to settings, and display controls use button selectors (3.372775ms)
+Supplement Guide state could not be restored.
+Supplement Guide import rejected.
+Supplement Guide import rejected.
+Supplement Guide import rejected.
+Supplement Guide import rejected.
+Supplement Guide import rejected.
+✔ legacy local state migration drops demographics and removes old keys (43.39193ms)
+✔ saved profile cleanup strips legacy demographics and purges the old profile key (56.08479ms)
+✔ JSON backups contain only the selected stack and product plan, not demographics (14.385425ms)
+✔ new share links do not encode demographics (9.995021ms)
+✔ legacy imports and shared links ignore previously exported demographics (27.17762ms)
+✔ 60-product plans can be imported and loaded from shared links (9.726744ms)
+✔ routine settings and local history are included in JSON backups but excluded from share links (9.734584ms)
+✔ routine history can be backed up and restored even after the active stack is cleared (6.548195ms)
+✔ shared URLs omit unrelated query parameters and fragments (9.690624ms)
+✔ opening a different shared stack cannot silently replace an existing plan (12.980804ms)
+✔ a different backup cannot replace an existing plan without confirmation (8.187496ms)
+✔ a later quota failure rolls back preceding storage writes (4.313472ms)
+✔ corrupt local state survives hydration and ordinary autosave (43.760094ms)
+✔ invalid plans and future backup versions are rejected before confirmation (1.986232ms)
+✔ product selections reject unknown IDs and duplicates and normalize serving steps (14.761557ms)
+✔ only source-backed, non-conflicted and precisely identified variants contribute to totals (13.945536ms)
+✔ conflicts and ingredient/product overlap are surfaced instead of silently combined (4.700254ms)
+✔ product stack accepts the full 60-product catalogue (36.040435ms)
+✔ unresolved pack or serving discrepancies cannot contribute to totals (10.904205ms)
+✔ malformed stored selections cannot break hydration through coercion (7.515828ms)
+✔ plant protein retains its nutrient amount without a false whey overlap (8.051869ms)
+✔ reject a contribution that no longer agrees with the recorded fact (4.098102ms)
+✔ PWA manifest is installable and uses the first-party icon (1.179567ms)
+✔ service worker cache list contains existing first-party assets and matches app version (10.678907ms)
+✔ native module entry preserves the established dependency order (3.455053ms)
+✔ first paint no longer depends on remote fonts or an eager PDF script (1.247299ms)
+✔ Czech annex dataset has 20 entries and effective date (21.064141ms)
+✔ all 20 Annex 1 maxima match the official amendment text (1.022484ms)
+✔ taurine compares only the correct active-substance mass basis (3.866632ms)
+✔ wrong plant part or missing amount basis requires manual review (0.36473ms)
+✔ no rule is not treated as legal clearance (0.20772ms)
+✔ unreviewed dose and timing cannot leak through display helpers (79.58295ms)
+✔ new global users get English, Czech users get Czech and saved preferences win (31.939063ms)
+✔ navigation uses the active cached HTML for shared links and ignores unrelated paths (361.944362ms)
+✔ cache activation only deletes previous releases under this deployment scope (7.18252ms)
+✔ manifest includes 192 and 512 pixel PNG icons and uses first-party cache entries (1.522924ms)
+✔ full actual catalog can be encoded in the supported share payload size (78.68939ms)
+✔ PDF includes unassigned items and uses the guarded timing display (0.928952ms)
+✔ routine state normalization rejects unknown IDs, invalid slots and malformed dates (17.632302ms)
+✔ only reviewed ingredient timing defaults are retained; unreviewed ingredients and products start unassigned (121.647988ms)
+✔ daily completion creates a local-day snapshot and updates only the selected item (20.738412ms)
+✔ seven-day history distinguishes unrecorded days from recorded zero-progress days (1.733173ms)
+✔ render exposes progress, editable time slots and bilingual item labels (19.823165ms)
+✔ daily reset clears only the current day and history is bounded to 30 days (21.597141ms)
+✔ routine configuration and history survive reload through the existing local-state key (10.053876ms)
+✔ routine controls preserve ingredient details and allow removing either item type (7.227512ms)
+✔ seven-day summary averages recorded days equally and ignores unrecorded days (46.310575ms)
+✔ new visitors follow the operating-system theme by default (15.219885ms)
+✔ legacy saved dark-mode preferences migrate to an explicit theme mode (51.52931ms)
+✔ appearance settings are sanitized without touching saved supplement data (4.202486ms)
+✔ invalid appearance settings fall back to safe defaults (2.303873ms)
+✔ settings dialog is accessible, localized and included in the PWA entry point (2.653207ms)
+✔ theme resolution correctly handles explicit and system modes (3.845975ms)
+✔ light and dark secondary text tokens meet WCAG AA contrast on their page surfaces (2.376284ms)
+✔ entry reaches every application module, with no cycles or offline omissions (63.236337ms)
+✔ shell only executes local scripts and has no inline event handlers (16.863823ms)
+✔ all local symbols resolve to unique, inert stroked geometry (73.576418ms)
+✔ shared controls escape text and reflect selection and serving limits (123.153657ms)
+✔ English and Czech dictionaries expose matching keys (2.289597ms)
+✔ 4.9 catalogue bytes, variant identities and review status remain intact (14.156576ms)
+✔ each mapped amount has a matching manufacturer fact and source (6.70822ms)
+✔ regulatory limits reject coercible objects and booleans (4.460675ms)
+✔ PWA shows an update only for a distinct waiting worker and reloads once (85.313342ms)
+ℹ tests 86
+ℹ suites 0
+ℹ pass 86
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8144.331818
+
+Chromium smoke
+PASS chromium 1440x900 en-US: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline
+PASS chromium 390x844 cs-CZ: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline
+PASS chromium 320x700 en-US: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline
+
+WebKit smoke
+PASS webkit 1440x900 en-US: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline
+PASS webkit 390x844 cs-CZ: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline
+PASS webkit 320x700 en-US: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline
+
+Firefox smoke
+PASS firefox 1440x900 en-US: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline
+PASS firefox 390x844 cs-CZ: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline
+PASS firefox 320x700 en-US: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline
+
+Chromium extended journeys
+light 42 SVG paths
+dark 42 SVG paths
+PASS search, sorting, filters, keyboard, dialogs, comparisons, serving step
+PASS profile, reload, shared URL, TXT, print content and PDF rendering
+PASS large text layout and update hit target 320
+PASS large text layout and update hit target 390
+PASS large text layout and update hit target 430
+PASS large text layout and update hit target 768
+PASS large text layout and update hit target 1024
+PASS large text layout and update hit target 1280
+PASS large text layout and update hit target 1440
+PASS large text layout and update hit target 1920
+PASS mobile routine print, reset, clear, profile restore and deletion
+
+Chromium upgrades
+Chromium installability {'installabilityErrors': []}
+PASS V5 mobile update notice and click with a synthetic successor worker
+PASS 4.9.0 to 5.0.0, plan, routine, profile, cache cleanup, offline reload and privacy
+
+axe-core 4.14.1 sampled violations
+library []
+modal []
+product []
+dark []
+settings []
+notes []
+
+Chromium native installation attempt (not passed)
+playwright._impl._errors.Error: CDPSession.send: Protocol error (PWA.install): Failed to install http://127.0.0.1:8760/: kWebAppDisabled

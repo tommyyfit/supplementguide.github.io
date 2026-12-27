@@ -30,7 +30,7 @@
             themeToggle.title = label;
         }
         const themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.setAttribute('content', isDark ? '#101813' : '#f5f8f5');
+        if (themeMeta) themeMeta.setAttribute('content', isDark ? '#182726' : '#08735e');
         requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.remove('theme-no-transition'); }); });
         if (SG.settings && SG.settings.refresh) SG.settings.refresh();
     }
@@ -72,11 +72,23 @@
         }
 
         const cs = SG.state.lang === 'cs';
+        setText('stack-hint', cs ? 'Tlačítkem + přidej první složku nebo produkt.' : 'Use the + button to add an ingredient or product.');
+        setText('fab-label', t.stackTitle);
+        setText('routine-day', cs ? 'Dnes' : 'Today');
+        setText('privacy-link', cs ? 'Soukromí a podmínky' : 'Privacy and terms');
+        setText('skip-link', cs ? 'Přeskočit na katalog' : 'Skip to catalogue');
+        setText('product-scope', cs ? 'Údaje výrobců a rozsah katalogu' : 'Manufacturer data and catalogue scope');
+        document.querySelector('button[data-catalog-layout="grid"]').title = t.gridView;
+        document.querySelector('button[data-catalog-layout="list"]').title = t.listView;
         const labels = {'header-subtitle':['Osobní plán doplňků','Personal supplement planner'],'stack-return-label':['Můj stack','My stack'],'detail-benefits-label':['Přínosy','Benefits'],'detail-usage-label':['Užívání','Usage'],'detail-dose-label':['Dávkování','Dosage'],'detail-timing-label':['Časování','Timing'],'detail-pairings-label':['Kombinace','Pairings'],'detail-conflicts-label':['Interakce','Interactions'],'detail-sources-label':['Zdroje a studie','Sources and studies'],'footer-disclaimer':['Nenahrazuje lékařskou péči.','Not a substitute for medical care.'],'product-catalog-disclaimer':['Nezávislý projekt, bez spojení s výrobci.','Independent project, not affiliated with manufacturers.']};
         Object.keys(labels).forEach(id => setText(id, labels[id][cs ? 0 : 1]));
-        const controls = {'lang-toggle':['Přepnout na angličtinu','Switch to Czech'],'home-top':['Přejít nahoru','Back to top'],'updates-toggle':['Historie verzí','Release notes'],'mobile-stack-fab':['Otevřít můj stack','Open my stack'],'m-close-btn':['Zavřít detail','Close details'],'stack-return':['Přejít na můj stack','Go to my stack'],'catalog-grid':['Knihovna ingrediencí','Ingredient library'],'product-grid':['Knihovna produktů','Product library'],'sort-select':['Seřadit záznamy','Sort entries']};
+        const controls = {'clear-stack':['Vymazat celý stack','Clear stack'],'compare-bar':['Porovnání','Comparison'],'lang-toggle':['CZ · Přepnout na angličtinu','EN · Switch to Czech'],'home-top':['Přejít nahoru','Back to top'],'updates-toggle':['Historie verzí','Release notes'],'mobile-stack-fab':['Otevřít můj stack','Open my stack'],'m-close-btn':['Zavřít detail','Close details'],'stack-return':['Přejít na můj stack','Go to my stack'],'catalog-grid':['Knihovna ingrediencí','Ingredient library'],'product-grid':['Knihovna produktů','Product library'],'sort-select':['Seřadit záznamy','Sort entries']};
         Object.keys(controls).forEach(id => { const el = document.getElementById(id); if (el) { el.setAttribute('aria-label', controls[id][cs ? 0 : 1]); if (el.tagName === 'BUTTON') el.title = controls[id][cs ? 0 : 1]; } });
         setText('lang-toggle', t.langCode);
+        const home = document.getElementById('home-top');
+        home.removeAttribute('aria-label');
+        home.title = cs ? 'Přejít nahoru' : 'Back to top';
+        document.getElementById('mobile-stack-fab').setAttribute('aria-label', t.stackTitle);
         setText('ui-stack-title', t.stackTitle);
         setText('ui-empty', t.emptyStack);
         setText('ui-user-label', t.userLabel);

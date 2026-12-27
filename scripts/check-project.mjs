@@ -192,10 +192,13 @@ for (const match of html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)) {
   if (!/^https?:/.test(match[1])) assert.ok(existsSync(join(repoRoot, match[1])), 'Missing local script ' + match[1]);
 }
 const loader = readFileSync(join(repoRoot, 'script.js'), 'utf8');
-const moduleBlock = loader.match(/const modules = \[([\s\S]*?)\];/);
-assert.ok(moduleBlock, 'Missing dynamic module manifest in script.js');
-for (const match of moduleBlock[1].matchAll(/["'](js\/[^"']+\.js)["']/g)) {
-  assert.ok(existsSync(join(repoRoot, match[1])), 'Missing dynamically loaded module ' + match[1]);
+assert.match(loader, /import\('\.\/js\/app-entry\.js'\)/);
+const shell = readFileSync(join(repoRoot, 'service-worker.js'), 'utf8');
+for (const path of jsFiles.filter(path => path.includes('/js/'))) {
+  assert.ok(shell.includes("'" + path.replace(repoRoot, '.') + "'"), 'Module missing from offline cache: ' + path);
+}
+for (const [, path] of html.matchAll(/<link[^>]*href="([^"]+)"/g)) {
+  assert.ok(existsSync(join(repoRoot, path)) && shell.includes("'./" + path + "'"), 'Missing local asset: ' + path);
 }
 
 console.log('Checks passed: ' + legacy.length + ' ingredient records, ' + products.length + ' product records, ' + rules.rules.length + ' Czech screening rules, ' + jsFiles.length + ' JS files.');
