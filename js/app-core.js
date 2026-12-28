@@ -79,7 +79,7 @@
         darkMode: initialThemeMode === 'system' ? prefersDarkMode : initialThemeMode === 'dark',
         density: 'comfortable',
         fontScale: 'normal',
-        catalogLayout: 'grid',
+        catalogLayout: 'list',
         lang: defaultLanguage,
         savedStacks: Object.create(null),
         compareList: [],
@@ -120,7 +120,7 @@
                 if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new TypeError('Invalid state');
                 if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
                     ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','productCompare','brandFilter','themeMode','density','fontScale','catalogLayout'].forEach(function (key) {
-                        if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
+                        if (Object.prototype.hasOwnProperty.call(parsed, key) && (key !== 'catalogLayout' || parsed.productIndexLayout === true)) SG.state[key] = parsed[key];
                     });
                     // Read an embedded routine as a migration fallback from early 4.6.0 builds.
                     if (Object.prototype.hasOwnProperty.call(parsed, 'routine')) SG.state.routine = parsed.routine;
@@ -204,17 +204,17 @@
             : SG.state.themeMode === 'dark';
         SG.state.density = ['comfortable', 'compact'].includes(SG.state.density) ? SG.state.density : 'comfortable';
         SG.state.fontScale = ['normal', 'large'].includes(SG.state.fontScale) ? SG.state.fontScale : 'normal';
-        SG.state.catalogLayout = ['grid', 'list'].includes(SG.state.catalogLayout) ? SG.state.catalogLayout : 'grid';
+        SG.state.catalogLayout = ['grid', 'list'].includes(SG.state.catalogLayout) ? SG.state.catalogLayout : 'list';
         SG.state.search = '';
         SG.state.category = 'All';
         SG.state.sort = ['recommended','az','za'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
-        SG.state.catalogView = SG.state.catalogView === 'ingredients' ? 'ingredients' : 'products';
+        SG.state.catalogView = 'products';
         SG.state.brandFilter = ['all','gymbeam','vilgain'].includes(SG.state.brandFilter) ? SG.state.brandFilter : 'all';
         SG.saveState();
     };
 
     SG.saveState = function saveState(restore = false) {
-        const persisted = Object.assign({}, SG.state);
+        const persisted = Object.assign({}, SG.state, { productIndexLayout: true });
         delete persisted.search;
         delete persisted.category;
         delete persisted.catalogView;

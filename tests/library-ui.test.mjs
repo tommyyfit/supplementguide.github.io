@@ -34,7 +34,7 @@ test('library layout preference is restored and invalid values safely fall back 
 
   window.SG.state.catalogLayout = 'masonry';
   window.SG.sanitizeState();
-  assert.equal(window.SG.state.catalogLayout, 'grid');
+  assert.equal(window.SG.state.catalogLayout, 'list');
 });
 
 test('product library filters by brand, category and normalized full-text search', () => {
@@ -108,8 +108,8 @@ test('library shell exposes accessible controls and places the plan beside the p
   assert.match(html, /id="library-title"/);
   assert.match(html, /id="catalog-results-count" aria-live="polite"/);
   assert.match(html, /id="search-clear"/);
-  assert.match(html, /data-catalog-view="ingredients"/);
-  assert.match(html, /data-catalog-view="products"/);
+  assert.doesNotMatch(html, /data-catalog-view="ingredients"/);
+  assert.match(html, /id="catalog-index-heading"/);
   assert.match(html, /data-catalog-layout="grid"/);
   assert.match(html, /data-catalog-layout="list"/);
   assert.match(html, /id="category-filters"/);

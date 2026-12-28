@@ -5,7 +5,7 @@ export const changeLogData = [
         description: 'A clearer product catalogue, expanded filters and a refreshed settings and footer experience.',
         descriptionCs: 'Přehledný katalog konkrétních produktů, rozšířené filtry, nové nastavení a patička.',
         changes: [
-            {type:'new',title:'Product discovery',titleCs:'Orientace v produktech',items:['Products open first; ingredient references are separate.','Filter by type, label-data status and personal plan; sort A–Z or Z–A.'],itemsCs:['Katalog začíná produkty; rejstřík složek je oddělený.','Filtruj podle typu, stavu údajů a vlastního plánu; řaď A–Z nebo Z–A.']},
+            {type:'new',title:'Product discovery',titleCs:'Orientace v produktech',items:['Only products are listed, with label facts and linked ingredient references in their details.','Filter by type, label-data status and personal plan; sort A–Z or Z–A.'],itemsCs:['V rejstříku jsou pouze konkrétní produkty; údaje o složkách jsou v jejich detailu.','Filtruj podle typu, stavu údajů a vlastního plánu; řaď A–Z nebo Z–A.']},
             {type:'design',title:'Glass interface',titleCs:'Moderní skleněné rozhraní',items:['Refined personal plan, SVG settings controls, adaptive cards and useful footer navigation.','Short, responsive transitions respect reduced motion.'],itemsCs:['Doladěný osobní plán, SVG ikony v nastavení, adaptivní karty a užitečná navigace v patičce.','Krátké plynulé přechody respektují omezený pohyb.']},
             {type:'fix',title:'Preservation',titleCs:'Zachování dat',items:['Existing catalogue records, plans and routines are retained; no new scientific review claims.'],itemsCs:['Stávající záznamy, plány a rutina zůstávají zachovány; bez nových tvrzení o vědecké kontrole.']}
         ]

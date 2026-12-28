@@ -114,7 +114,7 @@
             'footer-local-badge':['Místní úložiště','Local-first'], 'footer-trust-title':['Informace a soukromí','Information & privacy'],
             'product-filter-title':['Další filtry','More filters'], 'product-type-label':['Typ produktu','Product type'],
             'product-source-label':['Stav údajů','Data status'], 'product-plan-label':['Můj plán','My plan'],
-            'catalog-reset-label':['Vymazat filtry','Clear filters']
+            'catalog-reset-label':['Vymazat filtry','Clear filters'], 'catalog-index-heading':['Rejstřík produktů','Product index']
         };
         for (const [id, pair] of Object.entries(ui502)) setText(id,pair[cs ? 0 : 1]);
         const advancedOptions = {

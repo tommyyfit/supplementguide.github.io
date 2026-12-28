@@ -247,8 +247,7 @@
                 return '<li><span>' + SG.helpers.esc(tx(fact.label, lang)) + '</span><strong>' +
                     (fact.qualifier === 'minimum' ? '≥' : '') + SG.helpers.esc(formatNumber(fact.amount, lang) + ' ' + fact.unit) + '</strong></li>';
             });
-            const factsPreview = facts.slice(0, 3).join('') || '<li class="sg-fact-empty">' + SG.helpers.esc(t.productNoFacts || (lang === 'cs' ? 'Číselné údaje nejsou uvedeny.' : 'No numeric facts listed.')) + '</li>';
-            const factsRemainder = facts.slice(3).join('');
+            const factsPreview = facts.join('') || '<li class="sg-fact-empty">' + SG.helpers.esc(t.productNoFacts || (lang === 'cs' ? 'Číselné údaje nejsou uvedeny.' : 'No numeric facts listed.')) + '</li>';
             const serving = tx(product.manufacturerServing && product.manufacturerServing.text, lang);
             const manufacturerCategory = tx(product.manufacturerCategoryLabel, lang);
             const verificationNote = sourceNote(product, lang);
@@ -265,6 +264,15 @@
             const servingLabel = t.productManufacturerServing || (lang === 'cs' ? 'Porce výrobce' : 'Manufacturer serving');
             const officialLabel = t.productOfficialPage || (lang === 'cs' ? 'Stránka výrobce' : 'Manufacturer page');
             const name = tx(product.name, lang);
+            // Reference links expose the underlying legacy record only for a matching
+            // confirmed label contribution. They are not medical or efficacy claims.
+            const refs = sourceConflict || !variantConfirmed ? [] : [...new Set((product.contributions || [])
+                .filter(c => c.contributionType === 'supplement_active' && product.ingredientRefs?.includes(c.ingredientRef)
+                    && product.facts?.some(f => ['sourceId','sourceField','basis','unit','amount'].every(k => f[k] === c[k])))
+                .map(c => Number(c.ingredientRef)))];
+            const referenceLinks = refs.map(id => (window.supplements || []).find(item => Number(item.id) === id)).filter(Boolean)
+                .map(item => '<button type="button" class="sg-reference-detail" data-action="detail" data-id="' + Number(item.id) + '">' +
+                    SG.ui.icon('book') + SG.helpers.esc(tx(item.name, lang)) + '</button>').join('');
             const compare = SG.ui.button('compareProduct', productId, 'compare', t.compareBtn + ' · ' + name,
                 { pressed: SG.state.productCompare.includes(productId) });
             const action = selection
@@ -285,16 +293,16 @@
                     '<h3>' + SG.helpers.esc(tx(product.name, lang)) + '</h3>' +
                     '<p>' + SG.helpers.esc(tx(product.variant, lang)) + '</p>' +
                 '</div>' +
-                '<div class="sg-product-card__serving">' +
-                    '<div class="sg-section-label">' + SG.helpers.esc(servingLabel) + '</div>' +
-                    '<p class="sg-serving-description">' + SG.helpers.esc(serving || '—') + '</p>' +
-                    '<div class="sg-section-label sg-facts-label">' + SG.helpers.esc(t.productAmountsPerServing || (lang === 'cs' ? 'Množství na porci' : 'Amounts per serving')) + '</div>' +
-                    '<ul class="sg-product-facts">' + factsPreview + '</ul>' +
-                '</div>' +
                 '<details class="sg-product-details">' +
                     '<summary>' + SG.helpers.esc(detailsLabel) + SG.ui.icon('down') + '</summary>' +
                     '<div class="sg-product-details__body">' +
-                        (factsRemainder ? '<ul class="sg-product-facts sg-product-facts--extra">' + factsRemainder + '</ul>' : '') +
+                        '<div class="sg-product-card__serving">' +
+                            '<div class="sg-section-label">' + SG.helpers.esc(servingLabel) + '</div>' +
+                            '<p class="sg-serving-description">' + SG.helpers.esc(serving || '—') + '</p>' +
+                            '<div class="sg-section-label sg-facts-label">' + SG.helpers.esc(t.productAmountsPerServing || (lang === 'cs' ? 'Množství na porci' : 'Amounts per serving')) + '</div>' +
+                            '<ul class="sg-product-facts">' + factsPreview + '</ul>' +
+                        '</div>' +
+                        (referenceLinks ? '<div class="sg-reference-links"><span class="sg-section-label">' + (lang === 'cs' ? 'Referenční složky · odborně neověřeno' : 'Ingredient reference · scientific review pending') + '</span>' + referenceLinks + '</div>' : '') +
                         '<div><span class="sg-section-label">' + SG.helpers.esc(t.productManufacturerCategory || (lang === 'cs' ? 'Kategorie výrobce' : 'Manufacturer category')) + '</span><p>' + SG.helpers.esc(manufacturerCategory || '—') + '</p></div>' +
                         '<p class="sg-regulatory-note">' + SG.helpers.esc(regulatoryNote) + '</p>' +
                         (verificationNote ? '<p>' + SG.helpers.esc(verificationNote) + '</p>' : '') +

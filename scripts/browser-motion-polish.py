@@ -31,7 +31,7 @@ with sync_playwright() as pw:
      };
    })()""")
  page.goto(f'http://127.0.0.1:{server.server_port}')
- page.wait_for_selector('.sg-ingredient-card')
+ page.evaluate("SG.state.catalogView='ingredients'; SG.renderCatalog()"); page.wait_for_selector('.sg-ingredient-card')
  l=page.locator
  assert l('.sg-orbit').is_hidden()
  l('[data-action=toggle]').first.click()

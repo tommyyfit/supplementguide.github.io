@@ -314,3 +314,29 @@ html.dark {
     }
     @keyframes sg502-reveal { from { opacity:.5;translate:0 -4px; } to { opacity:1;translate:0 0; } }
 }
+
+/* Product index: name, variant, label status and actions at a glance;
+   composition and provenance expand only on request. */
+.sg-index-heading { grid-area:1/1/2/3;display:flex;align-items:center;gap:.45rem;color:var(--sg-ink);font-weight:750;font-size:.95rem; }
+.sg-index-heading svg { color:var(--sg-accent-strong); }
+html[data-catalog-layout="list"] #product-grid { gap:.6rem; }
+html[data-catalog-layout="list"] .sg-product-card {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);
+    grid-template-areas:"status status" "identity actions" "detail detail";
+    gap:.55rem .85rem;padding:1rem 1.1rem;align-items:center;
+}
+html[data-catalog-layout="list"] .sg-product-card__top { grid-area:status; }
+html[data-catalog-layout="list"] .sg-product-card__identity { grid-area:identity; }
+html[data-catalog-layout="list"] .sg-product-card__footer { grid-area:actions;border:0;padding:0;margin:0;justify-content:flex-end; }
+html[data-catalog-layout="list"] .sg-product-details { grid-area:detail;padding-top:.45rem; }
+html[data-catalog-layout="list"] .sg-product-card__identity h3 { font-size:1.04rem; }
+html[data-catalog-layout="list"] .sg-product-details__body .sg-product-card__serving { grid-area:auto; }
+.sg-reference-links { display:flex;gap:.4rem;flex-wrap:wrap;align-items:center; }
+.sg-reference-links>.sg-section-label { width:100%; }
+.sg-reference-detail { display:flex;align-items:center;gap:.35rem;min-height:44px;padding:.3rem .6rem;border:1px solid var(--sg-line);border-radius:.5rem;color:var(--sg-accent-strong);font-weight:650; }
+.sg-reference-detail svg { width:.95rem;height:.95rem; }
+@media(max-width:600px) {
+    .sg-index-heading { grid-area:1/1;min-width:0;font-size:.82rem; }
+    html[data-catalog-layout="list"] .sg-product-card { grid-template-columns: minmax(0,1fr);grid-template-areas:"status" "identity" "actions" "detail";padding:.8rem; }
+    html[data-catalog-layout="list"] .sg-product-card__footer { justify-content:space-between; }
+}

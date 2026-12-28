@@ -106,7 +106,7 @@
         const cs = lang === 'cs';
         const title = document.getElementById('library-title');
         const desc = document.getElementById('library-description');
-        if (title) title.textContent = isProducts ? (cs ? 'Katalog produktů' : 'Product catalogue') : (cs ? 'Rejstřík složek' : 'Ingredient reference');
+        if (title) title.textContent = isProducts ? (cs ? 'Rejstřík produktů' : 'Product index') : (cs ? 'Rejstřík složek' : 'Ingredient reference');
         if (desc) desc.textContent = isProducts ? (cs ? 'Vyber konkrétní produkty a sestav si vlastní přehled.' : 'Explore real products and build your own plan.') : (cs ? 'Samostatná referenční databáze; původní údaje čekají na odbornou kontrolu.' : 'Separate reference library; legacy evidence awaits scientific review.');
         for (const [id, hidden] of [['library-ingredient-stat',isProducts],['library-product-stat',!isProducts],['library-brand-stat',!isProducts]]) {
             const el = document.getElementById(id);

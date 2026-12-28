@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     page.goto(args.url)
     el = page.locator
     expect(el(".sg-product-card")).to_have_count(60)
-    el("#ui-view-ingredients").click()
+    page.evaluate("SG.state.catalogView='ingredients'; SG.state.category='All'; SG.renderCatalog(); SG.renderCompareBar()")
     expect(el(".sg-ingredient-card")).to_have_count(57)
     for mode in ("light", "dark"):
         page.emulate_media(color_scheme=mode)
@@ -94,7 +94,7 @@ with sync_playwright() as pw:
     compare(page, "compare")
     el("[data-action=toggle]").first.click()
     el("button[data-catalog-layout=grid]").click()
-    el("#ui-view-products").click()
+    page.evaluate("SG.state.catalogView='products'; SG.state.category='All'; SG.renderCatalog(); SG.renderCompareBar()")
     el("[data-brand-filter=vilgain]").click()
     expect(el(".sg-product-card")).to_have_count(30)
     el("[data-brand-filter=all]").click()
@@ -153,7 +153,7 @@ with sync_playwright() as pw:
     for width in (320,390,430,768,1024,1280,1440,1920):
         page.set_viewport_size({"width":width,"height":800})
         for view in ("ingredients","products"):
-            el("#ui-view-" + view).click()
+            page.evaluate("view => {SG.state.catalogView=view; SG.state.category='All'; SG.renderCatalog(); SG.renderCompareBar()}", view)
             assert_layout(page, view)
         el("#settings-toggle").click()
         assert_layout(page, "settings")
