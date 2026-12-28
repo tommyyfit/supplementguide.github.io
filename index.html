@@ -199,7 +199,7 @@
                             <ul id="warnings-list" class="text-xs text-red-800/80 dark:text-red-200/80 space-y-1.5 list-none pl-1"></ul>
                         </div>
 
-                        <!-- V5.0.5: Personal daily routine -->
+                        <!-- V5.0.6: Personal daily routine -->
                         <section id="routine-panel" class="sg-routine-panel hidden" aria-labelledby="routine-title">
                             <div class="sg-routine-summary">
                                 <div class="sg-routine-summary__top">
@@ -362,8 +362,8 @@
                         <span data-icon="down" aria-hidden="true"></span>
                     </label>
                     <div id="catalog-layout-switch" class="sg-layout-switch" role="group" aria-label="Rozložení knihovny">
-                            <button type="button" data-catalog-layout="grid" aria-pressed="false" title="Mřížka"><span data-icon="grid" aria-hidden="true"></span><span class="sr-only" id="ui-layout-grid">Mřížka</span></button>
-                            <button type="button" data-catalog-layout="list" aria-pressed="true" title="Seznam"><span data-icon="list" aria-hidden="true"></span><span class="sr-only" id="ui-layout-list">Seznam</span></button>
+                            <button type="button" data-catalog-layout="grid" aria-pressed="true" title="Mřížka"><span data-icon="grid" aria-hidden="true"></span><span id="ui-layout-grid">Karty</span></button>
+                            <button type="button" data-catalog-layout="list" aria-pressed="false" title="Seznam"><span data-icon="list" aria-hidden="true"></span><span id="ui-layout-list">Seznam</span></button>
                         </div>
                 </div>
                 <div class="sg-toolbar-secondary">
@@ -373,7 +373,6 @@
                     <div class="sg-category-nav__intro"><strong id="category-nav-title">Vyber kategorii</strong><a id="category-results-jump" class="sg-category-results-jump" href="#product-grid">60 produktů ↓</a><span id="category-nav-note">Počty v katalogu · barvy označují kategorii, nikoli účinnost.</span></div>
                     <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie"></div>
                     <div id="active-catalog-filters" class="sg-active-filters" hidden></div>
-                    <div class="sg-status-legend" id="catalog-status-legend"></div>
                 </div>
                 <details id="product-filters" class="sg-more-filters">
                     <summary><span data-icon="settings" aria-hidden="true"></span><span id="product-filter-title">Filtry</span><span id="product-filter-count" class="sg-filter-count" hidden></span><span data-icon="down" aria-hidden="true"></span></summary>
@@ -393,6 +392,7 @@
                 </details>
                 <details id="product-catalog-note" class="sg-product-note hidden">
                     <summary id="product-scope"></summary>
+                    <div class="sg-status-legend" id="catalog-status-legend"></div>
                     <div><p id="product-catalog-summary">Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.</p><p id="product-catalog-disclaimer">Nezávislý projekt. Názvy značek slouží pouze k identifikaci výrobků; Supplement Guide není s výrobci spojen ani jimi schválen.</p></div>
                     <div class="sg-product-note__links"><a href="https://gymbeam.cz/" target="_blank" rel="noopener noreferrer">GymBeam <span data-icon="external"></span></a><a href="https://vilgain.cz/doplnky-stravy" target="_blank" rel="noopener noreferrer">Vilgain <span data-icon="external"></span></a></div>
                     <span class="sg-product-note__count"><strong id="product-catalog-count">60</strong> <span id="product-catalog-count-label">produktů</span></span>
@@ -578,7 +578,7 @@
         <section id="settings-dialog" class="sg-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-describedby="settings-description" tabindex="-1">
             <header class="sg-settings-header">
                 <div class="sg-settings-heading">
-                    <div class="sg-settings-kicker"><span class="sg-settings-eyebrow" id="settings-eyebrow">SUPPLEMENT GUIDE</span><span id="settings-version" class="sg-version-pill">V5.0.5</span></div>
+                    <div class="sg-settings-kicker"><span class="sg-settings-eyebrow" id="settings-eyebrow">SUPPLEMENT GUIDE</span><span id="settings-version" class="sg-version-pill">V5.0.6</span></div>
                     <h2 id="settings-title">Nastavení</h2>
                     <p id="settings-description">Vzhled, zobrazení a instalace aplikace.</p>
                 </div>

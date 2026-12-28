@@ -1,4 +1,4 @@
-const APP_VERSION = '5.0.5';
+const APP_VERSION = '5.0.6';
 const CACHE_PREFIX = 'supplement-guide-shell-' + encodeURIComponent(self.registration.scope) + '-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION + '-compact';
 const APP_SHELL = [

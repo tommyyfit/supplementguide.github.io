@@ -353,12 +353,41 @@
                     && source.supports?.includes(fact.sourceField)));
             // Source order is a display order, never an assertion of ingredient dominance.
             // Nutrition labels may only identify "protein", not a specific protein source.
-            const labels = [...new Set(backed.map(fact => tx(fact.label, lang)))];
-            const preview = labels.slice(0, 2).join(' · ') + (labels.length > 2 ? ' …' : '');
             const facts = backed.map(fact => '<li><span>' + esc(tx(fact.label, lang)) + '</span><strong>' +
                 (fact.qualifier === 'minimum' ? '≥' : '') + esc(formatNumber(fact.amount, lang) + ' ' + displayUnit(fact.unit, lang)) + '</strong></li>');
             const factsPreview = facts.join('') || '<li class="sg-fact-empty">' + esc(t.productNoFacts || (cs ? 'Číselné údaje nejsou uvedeny.' : 'No numeric facts listed.')) + '</li>';
             const serving = tx(product.manufacturerServing && product.manufacturerServing.text, lang);
+            const gridView = SG.state.catalogLayout === 'grid';
+            // Source-listed per-serving facts only, never recommendations. Hold disputed records.
+            const allowedSource = ['manufacturer_page_checked','label_checked','independently_verified'].includes(product.verification?.status);
+            const cardFacts = !sourceConflict && variantConfirmed && allowedSource
+                ? backed.filter(fact => fact.basis === 'per_manufacturer_serving').slice(0, 2) : [];
+            const servingRecord = product.manufacturerServing || {};
+            const servingAmount = Number(servingRecord.amount);
+            const servingUnit = servingRecord.unit;
+            const validServing = Number.isFinite(servingAmount) && servingAmount > 0 &&
+                sources.some(({source}) => source.id === servingRecord.sourceId && source.supports?.includes(servingRecord.sourceField));
+            const shortUnit = ['capsules','kapsle'].includes(servingUnit)
+                ? (cs ? (servingAmount > 4 ? 'kapslí' : 'kapsle') : (servingAmount === 1 ? 'capsule' : 'capsules'))
+                : ['tableta','tablety','tablets'].includes(servingUnit)
+                  ? (cs ? (servingAmount === 1 ? 'tableta' : servingAmount < 5 ? 'tablety' : 'tablet') : (servingAmount === 1 ? 'tablet' : 'tablets'))
+                  : ['g','ml'].includes(servingUnit) ? servingUnit : '';
+            const shortServing = validServing && shortUnit ? formatNumber(servingAmount, lang) + ' ' + shortUnit : '';
+            const perServingLabel = (cs ? 'Na porci' : 'Per serving') + (shortServing ? ' · ' + shortServing : '');
+            const cardMetrics = !gridView ? '' : cardFacts.length
+                ? '<section class="sg-product-metrics"><span class="sg-metrics-kicker">' + esc(perServingLabel) + '</span>' +
+                    '<div class="sg-metrics-values">' + cardFacts.map(fact =>
+                      '<div class="sg-metric-value"><strong>' + (fact.qualifier === 'minimum' ? '≥' : '') +
+                      esc(formatNumber(fact.amount, lang)) + ' <small>' + esc(displayUnit(fact.unit, lang)) +
+                      '</small></strong><span>' + esc(tx(fact.label, lang)) + '</span></div>').join('') + '</div>' +
+                  '</section>'
+                : sourceConflict || !variantConfirmed
+                  ? '' : '<section class="sg-product-metrics is-unavailable"><p>' +
+                    esc(cs ? 'Množství není uvedeno.' : 'Amount not recorded.') + '</p></section>';
+            const compactPreview = gridView ? '' : cardFacts.length
+                ? '<p class="sg-product-preview sg-compact-metrics"><span>' + esc(perServingLabel) + '</span> ' +
+                    cardFacts.map(fact => esc((fact.qualifier === 'minimum' ? '≥' : '') + formatNumber(fact.amount, lang) + ' ' + displayUnit(fact.unit,lang) + ' ' + tx(fact.label,lang))).join(' · ') + '</p>'
+                : '';
             const manufacturerCategory = tx(product.manufacturerCategoryLabel, lang);
             const verificationNote = sourceNote(product, lang);
             const checkedAt = product.verification && product.verification.checkedAt || '';
@@ -390,27 +419,27 @@
                 .map(item => '<button type="button" class="sg-reference-detail" data-action="detail" data-id="' + Number(item.id) + '">' +
                     SG.ui.icon('book') + SG.helpers.esc(tx(item.name, lang)) + '</button>').join('');
             const compare = SG.ui.button('compareProduct', productId, 'compare', t.compareBtn + ' · ' + name,
-                { pressed: SG.state.productCompare.includes(productId) });
+                { pressed: SG.state.productCompare.includes(productId), text: SG.state.catalogLayout === 'grid' ? (cs ? 'Porovnat' : 'Compare') : undefined });
             const action = selection
                 ? SG.ui.stepper(productId, name, selection.servings, lang, t, true)
-                : SG.ui.button('addProduct', productId, 'plus', t.addToPlan + ' · ' + name, { primary: true, text: t.addToPlan });
+                : SG.ui.button('addProduct', productId, 'plus', t.addToPlan + ' · ' + name, { primary: true, text: SG.state.catalogLayout === 'grid' ? (cs ? 'Přidat' : 'Add') : t.addToPlan });
             return '<article class="sg-product-card" data-category="' + esc(product.category) + '">' +
                 '<div class="sg-product-card__identity">' +
+                    (gridView ? '<div class="sg-card-hero"><span class="sg-card-watermark">' + SG.ui.icon(categoryIcon(product.category), 96) + '</span>' +
+                      '<div class="sg-card-visual-header"><span class="sg-card-visual-icon">' + SG.ui.icon(categoryIcon(product.category), 26) + '</span>' +
+                      '<div>' + (!grouped ? '<span class="sg-card-visual-category">' + esc(categoryLabel) + '</span>' : '') +
+                      '<strong>' + esc(brand ? brand.name : product.brandId) + '</strong></div></div>' : '') +
                     '<h3' + (grouped ? ' aria-level="4"' : '') + '>' + (productId ? '<a class="sg-product-title" href="products/' + productId + (cs ? '.html' : '.html#en') + '">' +
                         esc(name) + SG.ui.icon('right') + '</a>' : esc(name)) + '</h3>' +
-                    '<div class="sg-product-card__top">' +
-                        '<div class="sg-product-card__labels">' +
-                            '<span class="sg-brand-pill">' + SG.helpers.esc(brand ? brand.name : product.brandId) + '</span>' +
-                            '<span class="sg-category-pill">' + SG.helpers.esc(categoryLabel) + '</span>' +
-                        '</div>' +
-                        '<p class="sg-product-variant">' + esc(tx(product.variant, lang)) + '</p>' +
-                    '</div>' +
-                    (preview ? '<p class="sg-product-preview"><span>' + esc(copy.label) + ':</span> ' + esc(preview) + '</p>' : '') +
-                    warning +
+                    (gridView ? '</div>' : '<div class="sg-product-card__top"><div class="sg-product-card__labels">' +
+                        '<span class="sg-brand-pill">' + esc(brand ? brand.name : product.brandId) + '</span>' +
+                        '<span class="sg-category-pill">' + esc(categoryLabel) + '</span></div></div>') +
+                    compactPreview + cardMetrics + warning +
                 '</div>' +
                 '<details class="sg-product-details">' +
                     '<summary' + (warning ? ' aria-describedby="note-' + productId + '"' : '') + ' aria-label="' + esc(copy.details) + '">' + '<span class="sg-detail-short">' + (cs ? 'Detail' : 'Details') + '</span>' + SG.ui.icon('down') + '</summary>' +
                     '<div class="sg-product-details__body">' +
+                        '<p class="sg-variant-record"><strong>' + (cs ? 'Evidovaná varianta: ' : 'Recorded variant: ') + '</strong>' + esc(tx(product.variant,lang)) + '</p>' +
                         (checkedAt ? '<p class="sg-checked-date">' + esc((cs ? 'Kontrola stránky: ' : 'Page checked: ') + checkedAt) + '</p>' : '') +
                         (verificationNote ? '<p>' + esc(verificationNote) + '</p>' : '') +
                         '<div class="sg-product-card__serving">' +

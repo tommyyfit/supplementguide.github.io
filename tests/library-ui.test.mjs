@@ -17,7 +17,7 @@ function makeStorage(initial = {}) {
 test('library layout preference is restored and invalid values safely fall back to grid', () => {
   const window = {
     localStorage: makeStorage({
-      supplementGuideStateV43: JSON.stringify({ catalogLayout: 'list', search: 'must not persist' })
+      supplementGuideStateV43: JSON.stringify({ catalogLayout: 'list', productIndexLayout: true, search: 'must not persist' })
     }),
     supplements: [{ id: 1 }],
     matchMedia: () => ({ matches: false })
@@ -34,7 +34,7 @@ test('library layout preference is restored and invalid values safely fall back 
 
   window.SG.state.catalogLayout = 'masonry';
   window.SG.sanitizeState();
-  assert.equal(window.SG.state.catalogLayout, 'list');
+  assert.equal(window.SG.state.catalogLayout, 'grid');
 });
 
 test('product library filters by brand, category and normalized full-text search', () => {

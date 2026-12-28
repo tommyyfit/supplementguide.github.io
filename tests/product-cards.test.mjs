@@ -5,10 +5,10 @@ import { readFileSync } from 'node:fs';
 import { escapeText, button, stepper } from '../js/shared/components.js';
 import { icon } from '../js/shared/icons.js';
 
-function fixtures(lang) {
+function fixtures(lang, layout = 'list') {
     const cards = new Map(), headings = new Map(), grid = {};
     const window = { SG: {
-        state: { lang, sort:'recommended', productStack: [], productCompare: [], stack: [] },
+        state: { lang, catalogLayout:layout, sort:'recommended', productStack: [], productCompare: [], stack: [] },
         ui: { icon, button, stepper, escapeText,
             reconcile(_grid, list, draw) { cards.clear(); headings.clear(); list.forEach(p => (p.isCategoryHeading ? headings : cards).set(p.id, draw(p))); }
         }
@@ -31,8 +31,13 @@ test('each product has a distinct navigable title and provenance only in a nativ
             assert.ok(front.includes('href="products/' + p.id + (lang === 'cs' ? '.html' : '.html#en') + '">' + escapeText(p.name[lang])), p.id);
             assert.match(front, /sg-brand-pill[^>]*>[^<]+/);
             assert.match(front, /sg-category-pill[^>]*>[^<]+/);
-            assert.equal(front.includes('sg-product-preview'),p.facts.length > 0,p.id);
-            if (p.facts.length) assert.ok(front.includes(escapeText(p.facts[0].label[lang])),p.id);
+            const canPreview = !/sg-product-status (?:is-conflict|is-pending)/.test(front)
+                && ['manufacturer_page_checked','label_checked','independently_verified'].includes(p.verification.status)
+                && p.facts.some(f => f.basis === 'per_manufacturer_serving');
+            assert.equal(front.includes('sg-product-preview'),canPreview,p.id);
+            if (canPreview) assert.ok(front.includes(escapeText(p.facts.find(f => f.basis === 'per_manufacturer_serving').label[lang])),p.id);
+            assert.doesNotMatch(front, /sg-variant-record|sg-checked-date|Label record:|Údaje podle výrobce/);
+            assert.match(detail, /sg-variant-record/);
             assert.doesNotMatch(front, /sg-product-facts|sg-serving-description|href="https?:/);
             assert.ok(detail.includes(escapeText(p.manufacturerServing.text[lang])),p.id);
             for (const f of p.facts) assert.ok(detail.includes(escapeText(f.label[lang])),p.id);
@@ -58,7 +63,7 @@ test('visible amber notices distinguish product holds from unresolved classifica
     assert.match(whey,/Classification unresolved.*both a food and a food supplement/);
     assert.doesNotMatch(whey,/excluded from totals|Source conflict/);
     assert.doesNotMatch(beforeDetails('gb-vitamin-b-complex-120tabs'),/sg-product-preview/);
-    assert.match(beforeDetails('gb-vegan-blend-chocolate-1kg'),/Label record:<\/span> Protein</);
+    assert.match(beforeDetails('gb-vegan-blend-chocolate-1kg'),/Per serving · 30 g<\/span> 22 g Protein/);
     assert.doesNotMatch(beforeDetails('gb-vegan-blend-chocolate-1kg'),/whey/i);
 });
 
@@ -111,5 +116,27 @@ test('category sections have exactly one heading per matching category, accurate
         state.sort='recommended'; state.search='nonexistent-do-not-match'; render();
         // Empty markup bypasses reconcile, so verify filtered model directly.
         assert.equal(api.categoryRows(api.getFilteredProducts(),'recommended').length,0);
+    }
+});
+
+test('Atlas grid is concise, holds disputed amounts, and keeps provenance accessible', () => {
+    for (const lang of ['cs','en']) {
+        const { cards, products } = fixtures(lang, 'grid');
+        assert.equal(cards.size,60);
+        for (const p of products) {
+            const [front, detail] = cards.get(p.id).split('<details class="sg-product-details">');
+            assert.match(front, /sg-card-hero/);
+            assert.match(front, /sg-card-visual-header/);
+            assert.doesNotMatch(front, /sg-variant-record|sg-checked-date|sg-card-visual-category|sg-product-preview|Label record:|Údaje podle výrobce/);
+            const count = (front.match(/class="sg-metric-value"/g)||[]).length;
+            assert.ok(count <= 2,p.id);
+            if (/sg-product-status (?:is-conflict|is-pending)/.test(front)) assert.equal(count,0,p.id);
+            if (count) assert.match(front, /Na porci|Per serving/);
+            assert.ok(detail.includes(escapeText(p.manufacturerServing.text[lang])),p.id);
+            assert.ok(detail.includes(p.verification.checkedAt),p.id);
+            assert.match(detail,/sg-variant-record/);
+            assert.match(detail,/data-action="compareProduct"/);
+            assert.match(detail,/data-action="addProduct"/);
+        }
     }
 });

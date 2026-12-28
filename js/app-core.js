@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        VERSION: '5.0.5',
+        VERSION: '5.0.6',
         STATE_KEY: 'supplementGuideStateV43',
         ROUTINE_KEY: 'supplementGuideRoutineV1',
         LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
@@ -79,7 +79,7 @@
         darkMode: initialThemeMode === 'system' ? prefersDarkMode : initialThemeMode === 'dark',
         density: 'comfortable',
         fontScale: 'normal',
-        catalogLayout: 'list',
+        catalogLayout: 'grid',
         lang: defaultLanguage,
         savedStacks: Object.create(null),
         compareList: [],
@@ -204,7 +204,7 @@
             : SG.state.themeMode === 'dark';
         SG.state.density = ['comfortable', 'compact'].includes(SG.state.density) ? SG.state.density : 'comfortable';
         SG.state.fontScale = ['normal', 'large'].includes(SG.state.fontScale) ? SG.state.fontScale : 'normal';
-        SG.state.catalogLayout = ['grid', 'list'].includes(SG.state.catalogLayout) ? SG.state.catalogLayout : 'list';
+        SG.state.catalogLayout = ['grid', 'list'].includes(SG.state.catalogLayout) ? SG.state.catalogLayout : 'grid';
         SG.state.search = '';
         SG.state.category = 'All';
         SG.state.sort = ['recommended','az','za','brand','checked'].includes(SG.state.sort) ? SG.state.sort : 'recommended';

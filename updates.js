@@ -1,5 +1,15 @@
 export const changeLogData = [
     {
+        version: '5.0.6', date: '2026-12-28',
+        title: 'Atlas product cards', titleCs: 'Produktové karty Atlas',
+        description: 'A cleaner category-colored catalogue with only the essentials at a glance.',
+        descriptionCs: 'Přehledný barevný katalog, na první pohled jen to podstatné.',
+        changes: [
+            {type:'design',title:'Atlas cards',titleCs:'Karty Atlas',items:['Distinct category colors, clear product names and brands, and up to two recorded per-serving facts.','Cards are the default for new users; existing layout preferences are preserved.'],itemsCs:['Výrazné barvy kategorií, čitelné názvy a značky, nejvýše dva doložené údaje na porci.','Karty jsou výchozí pro nové uživatele; uložená volba zobrazení zůstává zachována.']},
+            {type:'improvement',title:'Less clutter',titleCs:'Méně rušivých údajů',items:['Flavor, full source context and check dates are available in details. Source and classification warnings remain visible; disputed amounts are excluded from previews.'],itemsCs:['Příchuť, zdroje a datum kontroly jsou v detailu. Upozornění zůstávají viditelná; sporná množství se nezobrazují v náhledu.']}
+        ]
+    },
+    {
         version: '5.0.5', date: '2026-12-28',
         title: 'Color-coded product catalogue', titleCs: 'Přehledný katalog podle kategorií',
         description: 'Distinct category sections, faster category navigation and more readable product identities.',

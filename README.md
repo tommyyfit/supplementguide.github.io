@@ -1,5 +1,11 @@
 # Supplement Guide
 
+## V5.0.6 · Atlas product cards
+
+- A category-colored card catalogue with clear product identity and up to two recorded per-serving facts.
+- Flavor, full source context and check dates remain in expandable details; safety and classification warnings remain visible.
+- Grid is the fresh-install default, existing preferences and personal data are preserved.
+
 ## V5.0.5 · Category-first catalogue
 
 - Clearly separated category sections, consistent category colors and icons, visible quick category filters on phones and desktop.

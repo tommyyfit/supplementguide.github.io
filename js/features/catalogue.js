@@ -148,7 +148,7 @@
         const categoryTitle = document.getElementById('category-nav-title');
         if (categoryTitle) categoryTitle.textContent = cs ? 'Vyber kategorii' : 'Explore categories';
         const categoryNote = document.getElementById('category-nav-note');
-        if (categoryNote) categoryNote.textContent = cs ? 'Počty v katalogu · barvy označují kategorii, ne účinnost.' : 'Catalogue counts · colors identify categories, not effectiveness.';
+        if (categoryNote) categoryNote.textContent = cs ? 'Kategorie slouží k orientaci.' : 'Categories help you browse.';
         const legend = document.getElementById('catalog-status-legend');
         if (legend) {
             legend.innerHTML = '<span class="sg-legend-item is-source-conflict">' + SG.ui.icon('alert',16) +
@@ -160,7 +160,7 @@
         const title = document.getElementById('library-title');
         const desc = document.getElementById('library-description');
         if (title) title.textContent = isProducts ? (cs ? 'Rejstřík produktů' : 'Product index') : (cs ? 'Rejstřík složek' : 'Ingredient reference');
-        if (desc) desc.textContent = isProducts ? (cs ? 'Vyber konkrétní produkty a sestav si vlastní přehled.' : 'Explore real products and build your own plan.') : (cs ? 'Samostatná referenční databáze; původní údaje čekají na odbornou kontrolu.' : 'Separate reference library; legacy evidence awaits scientific review.');
+        if (desc) desc.textContent = isProducts ? (cs ? 'Vyber suplementy a sestav si vlastní přehled.' : 'Explore supplements and build your own plan.') : (cs ? 'Samostatná referenční databáze; původní údaje čekají na odbornou kontrolu.' : 'Separate reference library; legacy evidence awaits scientific review.');
         for (const [id, hidden] of [['library-ingredient-stat',isProducts],['library-product-stat',!isProducts],['library-brand-stat',!isProducts]]) {
             const el = document.getElementById(id);
             if (el) el.hidden = hidden;
