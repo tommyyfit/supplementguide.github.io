@@ -198,6 +198,14 @@ with sync_playwright() as p:
         expect(page.locator('#settings-dialog')).to_be_visible()
         page.locator('#settings-close').click()
         expect(page.locator('#footer-settings')).to_be_focused()
+        if width >= 1024:
+            page.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)")
+            expect(page.locator('#stack-return')).to_be_visible()
+            assert page.evaluate("""() => {
+                const a=document.querySelector('.sg-footer-bottom a').getBoundingClientRect();
+                const b=document.querySelector('#stack-return').getBoundingClientRect();
+                return a.right<=b.left || a.left>=b.right || a.bottom<=b.top || a.top>=b.bottom;
+            }"""), 'Floating plan button covers footer link'
         page.screenshot(path=str(output / f'footer-{width}.png'))
         page.locator('#footer-updates').click()
         expect(page.locator('#updates-content')).to_be_visible()

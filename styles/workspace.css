@@ -272,6 +272,7 @@ html.dark {
 .sg-footer-bottom { display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;grid-column:1/-1;padding-top:1rem;border-top:1px solid var(--sg-line);color:var(--sg-subtle);font-size:.76rem; }
 .sg-footer-bottom a { display:flex;align-items:center;min-height:44px;gap:.35rem;color:var(--sg-ink); }
 .sg-footer-bottom svg { width:.85rem;height:.85rem; }
+@media (min-width:1024px) { .sg-footer-bottom { padding-inline-end:9rem; } }
 .sg-footer-version { border:1px solid var(--sg-line);border-radius:99px;padding:.35rem .7rem;font-weight:700; }
 @media (max-width:600px) {
     .sg-library-hero__copy { max-width:82%; }
