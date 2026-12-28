@@ -379,7 +379,7 @@
                 esc(sourceConflict ? copy.conflict : copy.variant) + '.</strong> ' + esc(copy.excluded) });
             if (unresolved) notices.push({ tone: 'is-classification', text: '<strong>' + esc(copy.classification) + '.</strong> ' + esc(classificationConflict ? copy.divergent : copy.unknown) });
             const warning = notices.length ? '<div class="sg-product-warning" id="note-' + productId + '">' + SG.ui.icon('alert') +
-                '<div>' + notices.map(note => '<p class="' + note.tone + '">' + note.text + '</p>').join('') + '</div></div>' : '';
+                '<div>' + notices.map(note => '<p class="' + note.tone + '">' + SG.ui.icon(note.tone === 'is-source-conflict' ? 'alert' : 'info',16) + '<span>' + note.text + '</span></p>').join('') + '</div></div>' : '';
             // Reference links expose the underlying legacy record only for a matching
             // confirmed label contribution. They are not medical or efficacy claims.
             const refs = sourceConflict || !variantConfirmed ? [] : [...new Set((product.contributions || [])

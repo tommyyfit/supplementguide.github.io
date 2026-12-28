@@ -538,4 +538,6 @@ html.dark :is(.sg-legend-item,.sg-product-warning p).is-classification { --statu
 #product-grid .sg-product-warning > svg { display:none; }
 #product-grid .sg-product-warning > div { width:100%;display:grid;gap:.3rem; }
 #product-grid .sg-product-warning p { padding:.42rem .6rem;border-inline-start:3px solid var(--status-line);border-radius:.3rem;background:var(--status-tint); }
-#product-grid .sg-product-warning p strong::before { content:"⚠ "; }
+#product-grid .sg-product-warning p { display:flex;align-items:flex-start;gap:.35rem; }
+#product-grid .sg-product-warning p svg { flex:none;width:1em;height:1em;margin-top:.25em; }
+#product-grid .sg-product-warning p span { min-width:0; }
