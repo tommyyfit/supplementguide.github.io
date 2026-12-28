@@ -1,5 +1,11 @@
 # Supplement Guide
 
+## V5.0.4 · Compact catalogue
+
+- Stable footer link to the brand-grouped, alphabetical static directory; offline directory and stylesheet.
+- More compact interactive product rows with accessible quick actions, expandable label facts and visible warnings.
+- Existing product, clinical review and local data remain unchanged.
+
 ## V5.0.3 · Search, discovery and accessibility
 
 - Multi-word bilingual search, accessible suggestions, label-based product form/status/type filters and category/brand/check-date ordering.

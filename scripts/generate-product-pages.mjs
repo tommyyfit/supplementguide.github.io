@@ -108,13 +108,13 @@ ${section(p, policy, 'en', held)}</section></main>
 
 function directory(products, brands) {
     const groups = brands.map(b => {
-        const rows = products.filter(p => p.brandId === b.id).sort((a,b) => a.id < b.id ? -1 : 1);
-        return `<section><h2>${esc(b.name)}</h2><ul class="directory">${rows.map(p => `<li><a href="${esc(p.id)}.html">${esc(p.name.cs)}</a></li>`).join('\n')}</ul></section>`;
+        const rows = products.filter(p => p.brandId === b.id).sort((a,b) => a.name.cs.localeCompare(b.name.cs, 'cs', {numeric:true}) || a.id.localeCompare(b.id));
+        return `<section class="directory-brand" id="brand-${esc(b.id)}"><header><h2>${esc(b.name)}</h2><span>${rows.length} produktů</span></header><ul class="directory">${rows.map(p => `<li><a href="${esc(p.id)}.html"><span class="directory-name">${esc(p.name.cs)}</span><span class="directory-meta">${esc(p.category)} · ${esc(p.variant.cs)}</span><span class="directory-arrow" aria-hidden="true">›</span></a></li>`).join('\n')}</ul></section>`;
     }).join('\n');
     return head('Seznam produktů podle značek | Supplement Guide', 'Statický seznam produktů podle značek. Každý záznam uvádí evidovanou variantu, zdroje a omezení údajů v češtině i angličtině.', 'products/') + `
-<body><a class="skip" href="#main">Přeskočit na obsah</a><nav aria-label="Navigace"><a href="../">Supplement Guide</a></nav>
-<main id="main"><div class="eyebrow">Supplement Guide</div><h1>Seznam produktů</h1><p>Vyber produkt podle značky. Na každé stránce najdeš také anglickou verzi.</p><p lang="en">Browse by brand. Each product page includes an English section.</p>
-${groups}</main><footer><a href="../">Otevřít aplikaci</a><a href="../privacy.html">Soukromí a podmínky</a></footer></body></html>
+<body class="directory-page"><a class="skip" href="#main">Přeskočit na obsah</a><nav aria-label="Navigace"><a href="../">← Supplement Guide</a></nav>
+<main id="main"><div class="directory-intro"><div class="eyebrow">SUPPLEMENT GUIDE · REJSTŘÍK</div><h1>Seznam produktů</h1><p>${products.length} konkrétních produktů · ${brands.length} značky. Vyber produkt podle značky; každý detail má také anglickou verzi.</p><div class="directory-nav"><a class="directory-primary" href="../#library-section">Otevřít interaktivní katalog</a>${brands.map(b=>`<a href="#brand-${esc(b.id)}">${esc(b.name)}</a>`).join('')}</div><p class="directory-note">Offline? Podrobnosti najdeš v aplikaci. <span lang="en">Use the interactive catalogue for product details when offline.</span></p></div>
+<div class="directory-groups">${groups}</div></main><footer><a href="../#library-section">Otevřít aplikaci</a><a href="../privacy.html">Soukromí a podmínky</a></footer></body></html>
 `;
 }
 

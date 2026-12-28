@@ -155,7 +155,7 @@ with sync_playwright() as p:
             page.locator('.stack-close-btn').click()
         page.locator('#settings-toggle').click()
         expect(page.locator('#settings-dialog')).to_be_visible()
-        expect(page.locator('#settings-version')).to_have_text('V5.0.3')
+        expect(page.locator('#settings-version')).to_have_text('V5.0.4')
         assert page.evaluate("document.querySelector('#settings-version').getBoundingClientRect().bottom <= document.querySelector('.sg-settings-header').getBoundingClientRect().bottom"), 'Version is not in the settings heading'
         expect(page.locator('.sg-setting-section .sg-setting-icon svg')).to_have_count(5)
         expect(page.locator('button[data-theme-mode="system"] svg')).to_have_count(1)
@@ -221,6 +221,13 @@ with sync_playwright() as p:
         expect(page.locator('#updates-body h3').first).not_to_contain_text('4.6.4')
         page.locator('#updates-close').click()
         expect(page.locator('#updates-modal')).to_be_hidden()
+        # Footer opens the dedicated static list, not a fragile relative folder route.
+        page.locator('#footer-product-list').click()
+        expect(page.locator('.directory-brand .directory a')).to_have_count(60)
+        expect(page.locator('.directory-brand')).to_have_count(2)
+        page.locator('.directory-primary').click()
+        expect(page.locator('.sg-product-card')).to_have_count(60)
+        assert page.evaluate('SG.state.stack.length === 1 && SG.state.productStack.length === 1')
         # The app shell must survive an offline reload after installation.
         page.wait_for_function('() => !!navigator.serviceWorker.controller')
         # WebKit's setOffline emulation breaks service-worker responses:
@@ -240,6 +247,15 @@ with sync_playwright() as p:
         page.wait_for_function('() => window.SG && SG.state.stack.length === 1 && SG.state.productStack.length === 1')
         assert page.evaluate('Object.values(SG.state.routine.logs).some(x => x.completed.length === 1)')
         assert page.evaluate('Object.values(SG.state.routine.entries).some(x => x.slot === "evening")')
+        # The exact footer link still opens the dedicated directory offline.
+        page.locator('#footer-product-list').click()
+        expect(page.locator('.directory-brand .directory a')).to_have_count(60)
+        expect(page.locator('.directory-brand')).to_have_count(2)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        page.screenshot(path=str(output / f'directory-{width}.png'))
+        page.locator('.directory-primary').click()
+        expect(page.locator('.sg-product-card')).to_have_count(60)
+        assert page.evaluate('SG.state.stack.length === 1 && SG.state.productStack.length === 1')
         assert not errors, errors
         context.close()
         print(f'PASS {args.browser} {width}x{height} {locale}: catalogue, locale, search, stack, routine, backup, cancel import, settings, offline')

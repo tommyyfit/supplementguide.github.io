@@ -1,5 +1,15 @@
 export const changeLogData = [
     {
+        version: '5.0.4', date: '2026-12-28',
+        title: 'Compact catalogue and reliable footer navigation', titleCs: 'Kompaktní rejstřík a funkční patička',
+        description: 'Scan products more quickly and open the product directory directly from the footer, even offline.',
+        descriptionCs: 'Rychlejší orientace v produktech a spolehlivé otevření seznamu produktů z patičky i offline.',
+        changes: [
+            {type:'fix',title:'Catalogue navigation',titleCs:'Navigace katalogu',items:['Footer opens the dedicated product directory at an explicit stable path.','The static product directory has a clearer brand layout and is available offline after installation.'],itemsCs:['Seznam produktů v patičce vede přímo do samostatného rejstříku.','Statický rejstřík má přehlednější uspořádání podle značek a po instalaci funguje offline.']},
+            {type:'design',title:'Compact product list',titleCs:'Kompaktní výpis produktů',items:['Compact grouped rows with name, brand, variant, label preview and quick actions. Details and source warnings remain accessible.'],itemsCs:['Kompaktní řádky s názvem, značkou, variantou, náhledem a rychlými akcemi. Podrobnosti i upozornění zůstávají dostupné.']}
+        ]
+    },
+    {
         version: '5.0.3', date: '2026-12-28',
         title: 'Search, discovery and accessibility', titleCs: 'Vyhledávání, přístupnost a samostatné produktové stránky',
         description: 'Find real products faster, with accessible search, label-based filters and public product references.',

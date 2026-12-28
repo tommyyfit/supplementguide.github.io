@@ -81,6 +81,7 @@
         setText('fab-label', t.stackTitle);
         setText('routine-day', cs ? 'Dnes' : 'Today');
         setText('footer-product-directory', cs ? 'Seznam produktů' : 'Product directory');
+        setText('static-product-directory', cs ? 'Statický rejstřík (bez JavaScriptu)' : 'Static directory (no JavaScript)');
         setText('privacy-link', cs ? 'Soukromí a podmínky' : 'Privacy and terms');
         setText('skip-link', cs ? 'Přeskočit na katalog' : 'Skip to catalogue');
         setText('product-scope', cs ? 'Údaje výrobců a rozsah katalogu' : 'Manufacturer data and catalogue scope');

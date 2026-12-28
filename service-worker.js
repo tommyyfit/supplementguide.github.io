@@ -1,6 +1,6 @@
-const APP_VERSION = '5.0.3';
+const APP_VERSION = '5.0.4';
 const CACHE_PREFIX = 'supplement-guide-shell-' + encodeURIComponent(self.registration.scope) + '-';
-const CACHE_NAME = CACHE_PREFIX + APP_VERSION + '-discovery';
+const CACHE_NAME = CACHE_PREFIX + APP_VERSION + '-compact';
 const APP_SHELL = [
     './index.html',
     './manifest.webmanifest',
@@ -9,6 +9,8 @@ const APP_SHELL = [
     './icons/icon-512.png',
     './icons/library.svg',
     './privacy.html',
+    './products/index.html',
+    './styles/product-sheet.css',
     './tailwind.css',
     './script.js',
     './translations.js',
@@ -73,6 +75,12 @@ self.addEventListener('fetch', event => {
     if (request.mode === 'navigate') {
         if (paths.get(url.pathname) === './privacy.html') {
             event.respondWith(caches.open(CACHE_NAME).then(async cache => await cache.match('./privacy.html') || Response.error()));
+            return;
+        }
+        const directory = new URL('./products/', self.registration.scope).pathname;
+        const directoryIndex = new URL('./products/index.html', self.registration.scope).pathname;
+        if (url.pathname === directory || url.pathname === directoryIndex) {
+            event.respondWith(caches.open(CACHE_NAME).then(async cache => await cache.match('./products/index.html') || Response.error()));
             return;
         }
         const root = new URL('./', self.registration.scope).pathname;

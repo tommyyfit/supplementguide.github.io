@@ -356,13 +356,13 @@
                 ? SG.ui.stepper(productId, name, selection.servings, lang, t, true)
                 : SG.ui.button('addProduct', productId, 'plus', t.addToPlan + ' · ' + name, { primary: true, text: t.addToPlan });
             return '<article class="sg-product-card">' +
+                '<div class="sg-product-card__identity">' +
                 '<div class="sg-product-card__top">' +
                     '<div class="sg-product-card__labels">' +
                         '<span class="sg-brand-pill">' + SG.helpers.esc(brand ? brand.name : product.brandId) + '</span>' +
                         '<span class="sg-category-pill">' + SG.helpers.esc(categoryLabel) + '</span>' +
                     '</div>' +
                 '</div>' +
-                '<div class="sg-product-card__identity">' +
                     '<h3>' + (productId ? '<a class="sg-product-title" href="products/' + productId + (cs ? '.html' : '.html#en') + '">' +
                         esc(name) + SG.ui.icon('right') + '</a>' : esc(name)) + '</h3>' +
                     '<p class="sg-product-variant">' + esc(tx(product.variant, lang)) + '</p>' +
@@ -370,7 +370,7 @@
                     warning +
                 '</div>' +
                 '<details class="sg-product-details">' +
-                    '<summary' + (warning ? ' aria-describedby="note-' + productId + '"' : '') + '>' + esc(copy.details) + SG.ui.icon('down') + '</summary>' +
+                    '<summary' + (warning ? ' aria-describedby="note-' + productId + '"' : '') + ' aria-label="' + esc(copy.details) + '">' + '<span class="sg-detail-short">' + (cs ? 'Detail' : 'Details') + '</span>' + SG.ui.icon('down') + '</summary>' +
                     '<div class="sg-product-details__body">' +
                         (checkedAt ? '<p class="sg-checked-date">' + esc((cs ? 'Kontrola stránky: ' : 'Page checked: ') + checkedAt) + '</p>' : '') +
                         (verificationNote ? '<p>' + esc(verificationNote) + '</p>' : '') +

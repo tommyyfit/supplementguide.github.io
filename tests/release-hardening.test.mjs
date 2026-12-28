@@ -30,7 +30,7 @@ test('new global users get English, Czech users get Czech and saved preferences 
 
 function worker(scope='https://example.test/guide/'){
  const handlers={},opened=[],deleted=[];let networkCalls=0;
- const cache={match:async key=>key==='./index.html'?'cached-index':undefined,addAll:async()=>{},put:async()=>{}};
+ const cache={match:async key=>key==='./index.html'?'cached-index':key==='./products/index.html'?'cached-directory':undefined,addAll:async()=>{},put:async()=>{}};
  const caches={open:async k=>{opened.push(k);return cache},keys:async()=>['supplement-guide-shell-old','supplement-guide-shell-'+encodeURIComponent(scope)+'-old','other-app'],delete:async k=>deleted.push(k)};
  const self={registration:{scope},location:{origin:new URL(scope).origin},clients:{claim:async()=>{}},addEventListener:(k,v)=>handlers[k]=v};
  vm.runInNewContext(read('service-worker.js'),{self,caches,URL,Response,fetch:async()=>{networkCalls++;return {ok:true,clone(){return this}}}});
@@ -40,6 +40,9 @@ function worker(scope='https://example.test/guide/'){
 test('navigation uses the active cached HTML for shared links and ignores unrelated paths',async()=>{
  const w=worker();assert.equal(await w.nav('https://example.test/guide/?stack=abc'),'cached-index');
  assert.equal(await w.nav('https://example.test/guide/index.html'),'cached-index');
+ assert.equal(await w.nav('https://example.test/guide/products/'),'cached-directory');
+ assert.equal(await w.nav('https://example.test/guide/products/index.html'),'cached-directory');
+ assert.equal(w.nav('https://example.test/guide/products/one.html'),undefined);
  assert.equal(w.nav('https://example.test/guide/other.html'),undefined);
  assert.equal(w.nav('https://example.test/another/'),undefined);assert.equal(w.networkCalls(),0);
 });
