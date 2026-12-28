@@ -200,7 +200,7 @@ html.dark {
 .sg-library-stat + .sg-library-stat { margin-left:0;border-left:1px solid #ffffff3b;padding-left:.67rem; }
 .sg-catalog-toolbar {
     grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content;
-    gap:.7rem;position:relative!important;
+    gap:.7rem;position:relative!important;top:auto!important;
     background:linear-gradient(145deg,var(--sg-glass-sheen),transparent 50%),var(--sg-surface);
     box-shadow:inset 0 1px 0 var(--sg-glass-edge),var(--sg-shadow);
 }
@@ -239,6 +239,9 @@ html.dark {
 .sg-settings-dialog { width:min(100%,46rem);max-height:min(90dvh,52rem);border-radius:1.65rem!important;background:var(--sg-page);border:1px solid var(--sg-line);box-shadow:var(--sg-shadow-dialog),inset 0 1px 0 var(--sg-glass-edge); }
 .sg-settings-header { padding:1.4rem 1.5rem 1.1rem;background:var(--sg-surface); }
 .sg-settings-heading h2 { font-size:1.65rem; }
+.sg-settings-kicker { display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .7rem;margin-bottom:.3rem; }
+.sg-settings-kicker .sg-settings-eyebrow { margin-bottom:0; }
+.sg-settings-kicker .sg-version-pill { color:var(--sg-accent-strong);background:var(--sg-accent-soft); }
 .sg-settings-close { width:44px;height:44px; }
 .sg-settings-content { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;padding:1rem 1.5rem 1.5rem; }
 .sg-setting-section { min-width:0;padding:1rem;border:1px solid var(--sg-line);border-radius:1rem;background:linear-gradient(145deg,var(--sg-glass-sheen),transparent 58%),var(--sg-surface);box-shadow:inset 0 1px 0 var(--sg-glass-edge),0 4px 16px #163a2b08; }

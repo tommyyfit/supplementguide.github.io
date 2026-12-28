@@ -77,7 +77,7 @@
         }
 
         const cs = SG.state.lang === 'cs';
-        setText('stack-hint', cs ? 'Tlačítkem + přidej první složku nebo produkt.' : 'Use the + button to add an ingredient or product.');
+        setText('stack-hint', cs ? 'Vyber produkt v katalogu a přidej ho do plánu.' : 'Choose a product from the catalogue and add it to your plan.');
         setText('fab-label', t.stackTitle);
         setText('routine-day', cs ? 'Dnes' : 'Today');
         setText('privacy-link', cs ? 'Soukromí a podmínky' : 'Privacy and terms');

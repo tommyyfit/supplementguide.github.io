@@ -71,7 +71,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     expect(page.locator("#stack-count")).to_have_text("2")
     expect(page.locator("#saved-profiles-list")).to_contain_text("Plán A")
     caches = page.evaluate("caches.keys()")
-    assert len(caches) == 1 and caches[0].endswith("5.0.2-glass"), caches
+    assert len(caches) == 1 and caches[0].endswith("5.0.2-glass2"), caches
     cdp = context.new_cdp_session(page)
     cdp.send("Page.enable")
     manifest = cdp.send("Page.getAppManifest")
@@ -91,7 +91,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     assert page.evaluate(snapshot) == before
     expect(page.locator("#app-update-notice")).to_be_hidden()
     caches = page.evaluate("caches.keys()")
-    assert len(caches) == 1 and caches[0].endswith("5.0.2-test-glass"), caches
+    assert len(caches) == 1 and caches[0].endswith("5.0.2-test-glass2"), caches
     print("PASS V5 mobile update notice and click with a synthetic successor worker")
     server.shutdown()
     server.server_close()
@@ -100,5 +100,5 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     assert page.goto(url + "privacy.html").ok
     assert page.locator("body").inner_text().strip()
     assert not errors, errors
-    print(f"PASS {baseline_version} to 5.0.2-glass, plan, routine, profile, cache cleanup, offline reload and privacy")
+    print(f"PASS {baseline_version} to 5.0.2-glass2, plan, routine, profile, cache cleanup, offline reload and privacy")
     context.close()
