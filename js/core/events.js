@@ -240,6 +240,30 @@
         });
 
         document.addEventListener('click', function (event) {
+            const clearFilter = event.target.closest && event.target.closest('[data-clear-filter]');
+            if (clearFilter) {
+                const key = clearFilter.dataset.clearFilter;
+                if (key === 'search') {
+                    SG.state.search = '';
+                    SG.productSearchChoice = null;
+                    closeSuggestions();
+                    if (searchInput) searchInput.value = '';
+                    if (searchClear) searchClear.hidden = true;
+                } else if (key === 'category') SG.state.category = 'All';
+                else if (key === 'brand') SG.state.brandFilter = 'all';
+                else if (['type','form','source','plan'].includes(key)) {
+                    SG.state.productFilters = Object.assign({}, SG.state.productFilters, { [key]: 'all' });
+                } else return;
+                const focused = document.activeElement === clearFilter;
+                SG.saveState();
+                if (SG.renderCatalog) SG.renderCatalog();
+                if (focused && !clearFilter.isConnected) {
+                    const next = document.querySelector('#active-catalog-filters button') ||
+                        (key === 'search' ? searchInput : document.querySelector('#category-filters [data-cat="All"]'));
+                    next?.focus({ preventScroll: true });
+                }
+                return;
+            }
             const resetButton = event.target.closest && event.target.closest('[data-reset-library-filters]');
             if (resetButton) {
                 SG.productSearchChoice = null;

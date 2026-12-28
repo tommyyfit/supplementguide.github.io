@@ -375,11 +375,11 @@
             const regulatoryNote = t.regulatoryNotAssessed || (cs ? 'Právní posouzení nebylo nezávisle provedeno.' : 'Regulatory review has not been independently assessed.');
             const name = tx(product.name, lang);
             const notices = [];
-            if (sourceConflict || !variantConfirmed) notices.push('<strong class="sg-product-status ' + (sourceConflict ? 'is-conflict' : 'is-pending') + '">' +
-                esc(sourceConflict ? copy.conflict : copy.variant) + '.</strong> ' + esc(copy.excluded));
-            if (unresolved) notices.push('<strong>' + esc(copy.classification) + '.</strong> ' + esc(classificationConflict ? copy.divergent : copy.unknown));
+            if (sourceConflict || !variantConfirmed) notices.push({ tone: sourceConflict ? 'is-source-conflict' : 'is-classification', text: '<strong class="sg-product-status ' + (sourceConflict ? 'is-conflict' : 'is-pending') + '">' +
+                esc(sourceConflict ? copy.conflict : copy.variant) + '.</strong> ' + esc(copy.excluded) });
+            if (unresolved) notices.push({ tone: 'is-classification', text: '<strong>' + esc(copy.classification) + '.</strong> ' + esc(classificationConflict ? copy.divergent : copy.unknown) });
             const warning = notices.length ? '<div class="sg-product-warning" id="note-' + productId + '">' + SG.ui.icon('alert') +
-                '<div>' + notices.map(text => '<p>' + text + '</p>').join('') + '</div></div>' : '';
+                '<div>' + notices.map(note => '<p class="' + note.tone + '">' + note.text + '</p>').join('') + '</div></div>' : '';
             // Reference links expose the underlying legacy record only for a matching
             // confirmed label contribution. They are not medical or efficacy claims.
             const refs = sourceConflict || !variantConfirmed ? [] : [...new Set((product.contributions || [])

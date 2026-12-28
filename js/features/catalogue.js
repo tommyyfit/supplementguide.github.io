@@ -76,6 +76,37 @@
         });
     }
 
+    function renderActiveFilters() {
+        const host = document.getElementById('active-catalog-filters');
+        if (!host) return;
+        const cs = SG.state.lang === 'cs';
+        const criteria = [];
+        const labels = Object.assign({}, window.uiTranslations[SG.state.lang].cats, window.uiTranslations[SG.state.lang].productCats);
+        if (SG.state.search) criteria.push(['search', SG.state.search]);
+        if (SG.state.category && SG.state.category !== 'All') criteria.push(['category', labels[SG.state.category] || SG.state.category]);
+        if (SG.state.brandFilter && SG.state.brandFilter !== 'all') {
+            const brand = (window.supplementBrands || []).find(b => b.id === SG.state.brandFilter);
+            if (brand) criteria.push(['brand', brand.name]);
+        }
+        for (const [key,id] of [['form','product-form-filter'],['type','product-type-filter'],['source','product-source-filter'],['plan','product-plan-filter']]) {
+            if (SG.state.productFilters?.[key] && SG.state.productFilters[key] !== 'all') {
+                const select = document.getElementById(id);
+                const label = select?.selectedOptions?.[0]?.textContent;
+                const field = document.getElementById(id.replace('-filter','-label'))?.textContent;
+                if (label) criteria.push([key, (field ? field + ': ' : '') + label]);
+            }
+        }
+        const esc = SG.helpers.esc;
+        const signature = JSON.stringify([cs,criteria]);
+        host.hidden = criteria.length === 0;
+        if (host.dataset.signature === signature) return;
+        host.dataset.signature = signature;
+        host.innerHTML = '<strong>' + (cs ? 'Aktivní filtry' : 'Active filters') + '</strong>' +
+            criteria.map(([key,label]) => '<button type="button" class="sg-active-filter" data-clear-filter="' + key +
+              '" aria-label="' + esc((cs ? 'Odstranit filtr: ' : 'Remove filter: ') + label) + '">' +
+              '<span>' + esc(label) + '</span>' + SG.ui.icon('close',16) + '</button>').join('');
+    }
+
     function updateLibraryChrome() {
         const lang = SG.state.lang;
         const isProducts = SG.state.catalogView === 'products';
@@ -109,7 +140,15 @@
         const categoryTitle = document.getElementById('category-nav-title');
         if (categoryTitle) categoryTitle.textContent = cs ? 'Procházet podle kategorie' : 'Browse by category';
         const categoryNote = document.getElementById('category-nav-note');
-        if (categoryNote) categoryNote.textContent = cs ? 'Zařazení v katalogu, nikoli potvrzení účinku.' : 'Catalogue grouping, not a claim of effectiveness.';
+        if (categoryNote) categoryNote.textContent = cs ? 'Barvy označují kategorie, nikoli účinnost.' : 'Colors identify categories, not effectiveness.';
+        const legend = document.getElementById('catalog-status-legend');
+        if (legend) {
+            legend.innerHTML = '<span class="sg-legend-item is-source-conflict">' + SG.ui.icon('alert',16) +
+                (cs ? 'Rozpor ve zdrojích · vyloučeno ze součtů' : 'Source conflict · excluded from totals') + '</span>' +
+                '<span class="sg-legend-item is-classification">' + SG.ui.icon('info',16) +
+                (cs ? 'Nejasná klasifikace nebo varianta · ověř etiketu' : 'Classification or variant unresolved · check label') + '</span>';
+        }
+        renderActiveFilters();
         const title = document.getElementById('library-title');
         const desc = document.getElementById('library-description');
         if (title) title.textContent = isProducts ? (cs ? 'Rejstřík produktů' : 'Product index') : (cs ? 'Rejstřík složek' : 'Ingredient reference');

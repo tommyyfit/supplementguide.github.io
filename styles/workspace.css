@@ -453,13 +453,13 @@ html[data-catalog-layout="list"] .sg-product-details[open] summary { justify-con
 }
 html.dark :is([data-category],[data-cat]) { --category-ink:var(--category-dark,var(--sg-accent-strong)); }
 .sg-category-nav {
-    display:grid;gap:.65rem;margin:0 0 1.15rem;padding:.85rem 1rem;
+    display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;margin:0 0 1.15rem;padding:.85rem 1rem;
     border:1px solid var(--sg-line);border-radius:1rem;background:var(--sg-surface);
 }
 .sg-category-nav__intro { display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem .7rem; }
 .sg-category-nav__intro strong { color:var(--sg-ink);font-size:.92rem;font-weight:750; }
 .sg-category-nav__intro span { font-size:.75rem;color:var(--sg-soft); }
-.sg-category-nav .sg-category-filters { display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible;padding:0; }
+.sg-category-nav .sg-category-filters { grid-area:auto;display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible;padding:0; }
 .sg-category-nav .filter-btn[data-cat] {
     display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;
     padding:.45rem .7rem;border-radius:.68rem;color:var(--category-ink)!important;
@@ -511,3 +511,31 @@ html[data-catalog-layout="list"] #product-grid {
     .sg-category-heading h3 { font-size:1.04rem; }
     .sg-category-heading__count { font-size:.72rem; }
 }
+@media(max-width:365px) {
+    html[data-catalog-layout="list"] #product-grid .sg-product-details:not([open]) summary {
+        white-space:nowrap;padding-inline:.25rem;gap:.12rem;
+    }
+    html[data-catalog-layout="list"] #product-grid .sg-product-details:not([open]) summary svg {
+        width:13px;height:13px;flex-shrink:0;
+    }
+    html[data-catalog-layout="list"] #product-grid .sg-add-plan-button { padding-inline:.42rem; }
+}
+/* Status is visually separate from category color. No status is portrayed as a medical approval. */
+.sg-active-filters { display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;border-top:1px solid var(--sg-line);padding-top:.6rem; }
+.sg-active-filters[hidden] { display:none; }
+.sg-active-filters strong { color:var(--sg-soft);font-size:.77rem; }
+.sg-active-filter { display:inline-flex;min-height:44px;min-width:44px;max-width:100%;align-items:center;gap:.4rem;padding:.4rem .65rem;border:1px solid var(--sg-line);border-radius:.5rem;background:var(--sg-muted);color:var(--sg-ink);font-size:.8rem;text-align:left; }
+.sg-active-filter span { overflow-wrap:anywhere; }
+.sg-active-filter svg { flex:none; }
+.sg-status-legend { display:flex;flex-wrap:wrap;gap:.35rem .85rem;font-size:.73rem;color:var(--sg-soft);border-top:1px solid var(--sg-line);padding-top:.55rem; }
+.sg-legend-item { display:inline-flex;align-items:center;gap:.32rem; }
+.sg-legend-item svg { flex:none; }
+:is(.sg-legend-item,.sg-product-warning p).is-source-conflict { --status-ink:#8f2736;--status-tint:#fff0f2;--status-line:#b24554;color:var(--status-ink); }
+:is(.sg-legend-item,.sg-product-warning p).is-classification { --status-ink:#70440a;--status-tint:#fff3d4;--status-line:#aa670d;color:var(--status-ink); }
+html.dark :is(.sg-legend-item,.sg-product-warning p).is-source-conflict { --status-ink:#ffc1ca;--status-tint:#382327;--status-line:#fd91a1; }
+html.dark :is(.sg-legend-item,.sg-product-warning p).is-classification { --status-ink:#ffe3a3;--status-tint:#392c18;--status-line:#ffc66b; }
+#product-grid .sg-product-warning { padding:0;background:transparent;border:0;gap:0; }
+#product-grid .sg-product-warning > svg { display:none; }
+#product-grid .sg-product-warning > div { width:100%;display:grid;gap:.3rem; }
+#product-grid .sg-product-warning p { padding:.42rem .6rem;border-inline-start:3px solid var(--status-line);border-radius:.3rem;background:var(--status-tint); }
+#product-grid .sg-product-warning p strong::before { content:"⚠ "; }
