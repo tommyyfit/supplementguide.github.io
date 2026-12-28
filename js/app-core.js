@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        VERSION: '5.0.2',
+        VERSION: '5.0.3',
         STATE_KEY: 'supplementGuideStateV43',
         ROUTINE_KEY: 'supplementGuideRoutineV1',
         LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
@@ -207,7 +207,7 @@
         SG.state.catalogLayout = ['grid', 'list'].includes(SG.state.catalogLayout) ? SG.state.catalogLayout : 'list';
         SG.state.search = '';
         SG.state.category = 'All';
-        SG.state.sort = ['recommended','az','za'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
+        SG.state.sort = ['recommended','az','za','brand','checked'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
         SG.state.catalogView = 'products';
         SG.state.brandFilter = ['all','gymbeam','vilgain'].includes(SG.state.brandFilter) ? SG.state.brandFilter : 'all';
         SG.saveState();

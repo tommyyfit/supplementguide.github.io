@@ -70,22 +70,103 @@
 
         const searchInput = document.getElementById('search-input');
         const searchClear = document.getElementById('search-clear');
+        const suggestions = document.getElementById('product-search-suggestions');
+        let choices = [], activeChoice = -1;
+        function closeSuggestions() {
+            choices = [];
+            activeChoice = -1;
+            if (suggestions) {
+                suggestions.hidden = true;
+                suggestions.replaceChildren();
+            }
+            searchInput?.setAttribute('aria-expanded', 'false');
+            searchInput?.removeAttribute('aria-activedescendant');
+        }
+        function showSuggestions() {
+            closeSuggestions();
+            if (!suggestions || !searchInput?.value.trim() || !SG.products || SG.state.catalogView !== 'products') return;
+            const lang = SG.state.lang;
+            const brands = new Map((window.supplementBrands || []).map(brand => [brand.id, brand.name]));
+            choices = SG.products.getFilteredProducts(true).slice(0,5).map((product, index) => {
+                const name = product.name?.[lang] || product.name?.cs || '';
+                const brand = brands.get(product.brandId) || '';
+                const option = document.createElement('li');
+                const variant = product.variant?.[lang] || product.variant?.cs || '';
+                option.id = 'product-suggestion-' + index;
+                option.setAttribute('role','option');
+                option.setAttribute('aria-selected','false');
+                option.dataset.index = String(index);
+                const title = document.createElement('strong');
+                title.textContent = name;
+                const detail = document.createElement('span');
+                detail.textContent = [brand, variant].filter(Boolean).join(' · ');
+                option.append(title, detail);
+                suggestions.append(option);
+                return {id: product.id, label: [brand, name].filter(Boolean).join(' ')};
+            });
+            suggestions.hidden = !choices.length;
+            searchInput.setAttribute('aria-expanded', String(Boolean(choices.length)));
+        }
+        function acceptSuggestion(index) {
+            const choice = choices[index];
+            if (!choice) return;
+            SG.productSearchChoice = choice; // UI-only: never persisted or shared.
+            SG.state.search = searchInput.value = choice.label;
+            closeSuggestions();
+            if (SG.renderCatalog) SG.renderCatalog();
+        }
         if (searchInput) {
             const renderSearch = debounce(function () {
                 if (SG.renderCatalog) SG.renderCatalog();
             }, 120);
             searchInput.addEventListener('input', function (event) {
+                SG.productSearchChoice = null;
                 SG.state.search = event.target.value || '';
                 if (searchClear) searchClear.hidden = !SG.state.search;
+                if (event.isComposing) closeSuggestions(); else showSuggestions();
                 renderSearch();
             });
+            searchInput.addEventListener('blur', closeSuggestions);
+            searchInput.addEventListener('keydown', function (event) {
+                if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+                if (['ArrowDown','ArrowUp'].includes(event.key)) {
+                    if (!choices.length) showSuggestions();
+                    if (!choices.length) return;
+                    event.preventDefault();
+                    const step = event.key === 'ArrowDown' ? 1 : -1;
+                    activeChoice = activeChoice === -1 && step === -1 ? choices.length - 1
+                        : (activeChoice + step + choices.length) % choices.length;
+                    const option = suggestions.children[activeChoice];
+                    for (const child of suggestions.children) child.setAttribute('aria-selected', String(child === option));
+                    searchInput.setAttribute('aria-activedescendant', option.id);
+                    option.scrollIntoView({block:'nearest'});
+                } else if (choices.length && event.key === 'Enter') {
+                    event.preventDefault();
+                    if (activeChoice !== -1) acceptSuggestion(activeChoice);
+                    else closeSuggestions();
+                } else if (choices.length && event.key === 'Escape') {
+                    event.preventDefault(); // Keep the search; Escape only dismisses this popup.
+                    closeSuggestions();
+                } else if (event.key === 'Tab') {
+                    closeSuggestions(); // Keep ordinary focus navigation.
+                }
+            });
         }
+        suggestions?.addEventListener('pointerdown', event => {
+            if (event.button === 0) event.preventDefault(); // Input retains combobox focus.
+        });
+        suggestions?.addEventListener('click', event => {
+            const option = event.target.closest('[role="option"]');
+            if (option) acceptSuggestion(Number(option.dataset.index));
+        });
         if (searchClear) {
             searchClear.addEventListener('click', function () {
                 if (searchInput) {
                     searchInput.value = '';
                     searchInput.focus();
                 }
+                SG.productSearchChoice = null;
+                closeSuggestions();
                 SG.state.search = '';
                 searchClear.hidden = true;
                 if (SG.renderCatalog) SG.renderCatalog();
@@ -95,7 +176,7 @@
         const sortSelect = document.getElementById('sort-select');
         if (sortSelect) {
             sortSelect.addEventListener('change', function (event) {
-                SG.state.sort = ['recommended', 'az', 'za'].includes(event.target.value) ? event.target.value : 'recommended';
+                SG.state.sort = ['recommended', 'az', 'za', 'brand', 'checked'].includes(event.target.value) ? event.target.value : 'recommended';
                 event.target.value = SG.state.sort;
                 SG.saveState();
                 if (SG.renderCompareBar) SG.renderCompareBar();
@@ -104,6 +185,7 @@
         }
 
         for (const [key, id, allowed] of [
+            ['form','product-form-filter',['all','capsule','tablet','powder','spray','liquid','multiple','unknown']],
             ['type','product-type-filter',['all','food','food_supplement','unknown']],
             ['source','product-source-filter',['all','confirmed','pending','conflict']],
             ['plan','product-plan-filter',['all','selected','unselected']]
@@ -160,6 +242,8 @@
         document.addEventListener('click', function (event) {
             const resetButton = event.target.closest && event.target.closest('[data-reset-library-filters]');
             if (resetButton) {
+                SG.productSearchChoice = null;
+                closeSuggestions();
                 SG.state.search = '';
                 SG.state.category = 'All';
                 SG.state.brandFilter = 'all';

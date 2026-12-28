@@ -80,6 +80,7 @@
         setText('stack-hint', cs ? 'Vyber produkt v katalogu a přidej ho do plánu.' : 'Choose a product from the catalogue and add it to your plan.');
         setText('fab-label', t.stackTitle);
         setText('routine-day', cs ? 'Dnes' : 'Today');
+        setText('footer-product-directory', cs ? 'Seznam produktů' : 'Product directory');
         setText('privacy-link', cs ? 'Soukromí a podmínky' : 'Privacy and terms');
         setText('skip-link', cs ? 'Přeskočit na katalog' : 'Skip to catalogue');
         setText('product-scope', cs ? 'Údaje výrobců a rozsah katalogu' : 'Manufacturer data and catalogue scope');
@@ -112,12 +113,13 @@
             'footer-nav-title':['Aplikace','App'], 'footer-top-label':['Zpět nahoru','Back to top'],
             'footer-settings-label':['Nastavení','Settings'], 'footer-updates-label':['Historie verzí','Release notes'],
             'footer-local-badge':['Místní úložiště','Local-first'], 'footer-trust-title':['Informace a soukromí','Information & privacy'],
-            'product-filter-title':['Další filtry','More filters'], 'product-type-label':['Typ produktu','Product type'],
+            'product-filter-title':['Filtry','Filters'], 'product-form-label':['Forma podle záznamu','Recorded form'], 'product-type-label':['Typ produktu','Product type'],
             'product-source-label':['Stav údajů','Data status'], 'product-plan-label':['Můj plán','My plan'],
             'catalog-reset-label':['Vymazat filtry','Clear filters'], 'catalog-index-heading':['Rejstřík produktů','Product index']
         };
         for (const [id, pair] of Object.entries(ui502)) setText(id,pair[cs ? 0 : 1]);
         const advancedOptions = {
+            'product-form-filter':[['Všechny','All'],['Kapsle','Capsules'],['Tablety','Tablets'],['Prášek','Powder'],['Sprej / pumpička','Spray / pump'],['Tekutina / kapky','Liquid / drops'],['Více forem','Multiple forms'],['Neurčeno','Not established']],
             'product-type-filter':[['Všechny','All'],['Doplňky stravy','Food supplements'],['Potraviny','Foods'],['Neurčeno','Unresolved']],
             'product-source-filter':[['Všechny','All'],['Varianta doložena','Variant documented'],['Nutno ověřit variantu','Variant pending'],['Rozpor v údajích','Source conflict']],
             'product-plan-filter':[['Všechny','All'],['V mém plánu','In my plan'],['Mimo můj plán','Not in my plan']]
@@ -177,18 +179,21 @@
 
         const searchInput = document.getElementById('search-input');
         if (searchInput) {
-            searchInput.placeholder = t.searchPlaceholder;
-            searchInput.setAttribute('aria-label', t.librarySearchLabel || t.searchPlaceholder);
+            searchInput.placeholder = cs ? 'Hledat název, značku nebo složku' : 'Search by name, brand or ingredient';
+            searchInput.setAttribute('aria-label', cs ? 'Hledat produkty podle názvu, značky nebo složky' : 'Search products by name, brand or ingredient');
         }
+        setGroupLabel('product-search-suggestions', cs ? 'Návrhy produktů' : 'Product suggestions');
         const searchClear = document.getElementById('search-clear');
         if (searchClear) { searchClear.setAttribute('aria-label', t.clearSearch || 'Clear search'); searchClear.title = t.clearSearch || 'Clear search'; }
 
         const sortSelect = document.getElementById('sort-select');
         if (sortSelect) {
             const options = sortSelect.options;
-            if (options[0]) options[0].text = t.sortRecommended;
+            if (options[0]) options[0].text = cs ? 'Kategorie (výchozí)' : 'Category (default)';
             if (options[1]) options[1].text = t.sortAZ;
             if (options[2]) options[2].text = 'Z–A';
+            if (options[3]) options[3].text = cs ? 'Značka' : 'Brand';
+            if (options[4]) options[4].text = cs ? 'Naposledy zkontrolováno' : 'Last checked';
             sortSelect.value = SG.state.sort;
         }
 

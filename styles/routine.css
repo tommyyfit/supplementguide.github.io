@@ -126,7 +126,7 @@ body.updates-open{overflow:hidden}#updates-content{width:min(100%,880px);max-wid
 @media(max-width:520px){#updates-body{padding:1rem}#updates-content{max-height:90dvh}.sg-data-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sg-stack-return{animation:none}.sg-catalog-toolbar,.sg-stack-return .sg-line-icon{transition:none}html{scroll-behavior:auto!important}}
 
-#home-top h1{color:var(--sg-ink)!important}#home-top h1>span{color:var(--sg-accent-strong)!important}.sg-history-note{font-size:.75rem;color:var(--sg-subtle)}
+.sg-history-note{font-size:.75rem;color:var(--sg-subtle)}
 
 /* Keep identity, assigned time and removal separate, including at the former
    420px breakpoint where all three previously squeezed onto one row. */

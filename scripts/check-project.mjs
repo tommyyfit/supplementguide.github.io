@@ -197,7 +197,12 @@ const shell = readFileSync(join(repoRoot, 'service-worker.js'), 'utf8');
 for (const path of jsFiles.filter(path => path.includes('/js/'))) {
   assert.ok(shell.includes("'" + path.replace(repoRoot, '.') + "'"), 'Module missing from offline cache: ' + path);
 }
-for (const [, path] of html.matchAll(/<link[^>]*href="([^"]+)"/g)) {
+for (const [tag, path] of html.matchAll(/<link[^>]*href="([^"]+)"/g)) {
+  // A canonical link identifies this document; it is not an offline dependency.
+  if (/\brel="canonical"/.test(tag)) {
+    assert.equal(path, 'https://tommyyfit.github.io/supplementguide.github.io/');
+    continue;
+  }
   assert.ok(existsSync(join(repoRoot, path)) && shell.includes("'./" + path + "'"), 'Missing local asset: ' + path);
 }
 

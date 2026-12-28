@@ -1,8 +1,34 @@
 (function () {
     const SG = window.SG = window.SG || {};
 
+    // The same native disclosure owns every filter. On wider screens it becomes a
+    // permanently open group, not a clickable summary that can hide the controls.
+    function initFilterDisclosure() {
+        const panel = document.getElementById('product-filters');
+        const summary = panel?.querySelector('summary');
+        if (!summary || !window.matchMedia) return;
+        const wide = window.matchMedia('(min-width: 768px)');
+        let previousWide, mobileOpen = panel.open;
+        function sync() {
+            if (previousWide === false) mobileOpen = panel.open;
+            const priorFocus = document.activeElement;
+            panel.open = wide.matches || mobileOpen;
+            summary.hidden = wide.matches;
+            if (wide.matches && priorFocus === summary) {
+                panel.querySelector('button:enabled,select:enabled')?.focus();
+            } else if (!panel.open && panel.contains(priorFocus)) {
+                summary.focus();
+            }
+            previousWide = wide.matches;
+        }
+        sync();
+        if (wide.addEventListener) wide.addEventListener('change', sync);
+        else wide.addListener(sync);
+    }
+
     function initMobileStack() {
         if (SG.mobileInitialized) return;
+        initFilterDisclosure();
         const BREAKPOINT = 1024;
         const fab = document.getElementById('mobile-stack-fab');
         const sidebar = document.getElementById('stack-sidebar');

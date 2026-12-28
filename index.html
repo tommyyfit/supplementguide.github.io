@@ -5,7 +5,8 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Supplement Guide | TOMMYY.FIT</title>
-    <meta name="description" content="Keep a supplement list, compare label information and track your daily routine. Not medical advice." />
+    <meta name="description" content="Porovnej údaje z etiket produktů GymBeam a Vilgain, zobraz jejich zdroje a sestav si vlastní plán. Katalog neslouží jako zdravotní doporučení." />
+    <link rel="canonical" href="https://tommyyfit.github.io/supplementguide.github.io/" />
     <meta name="author" content="tommyyfit" />
     <meta name="referrer" content="no-referrer" />
     <meta name="twitter:card" content="summary" />
@@ -18,7 +19,7 @@
     <meta name="theme-color" content="#08735e" />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:title" content="Supplement Guide | TOMMYY.FIT" />
-    <meta property="og:description" content="Keep a supplement list, compare label information and track your daily routine. Not medical advice." />
+    <meta property="og:description" content="Porovnej údaje z etiket produktů GymBeam a Vilgain, zobraz jejich zdroje a sestav si vlastní plán. Katalog neslouží jako zdravotní doporučení." />
     <meta property="og:type" content="website" />
 
     <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
@@ -40,7 +41,7 @@
         Přeskočit na obsah
     </a>
 
-    <noscript><p style="padding:16px;text-align:center">Supplement Guide requires JavaScript. / Supplement Guide vyžaduje JavaScript.</p></noscript>
+    <noscript><p style="padding:16px;text-align:center"><a href="products/">Otevřít katalog bez JavaScriptu / <span lang="en">Browse the catalogue without JavaScript</span></a></p></noscript>
 
     <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
@@ -64,26 +65,15 @@
     <!-- HEADER -->
     <header class="bg-white/80 dark:bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-white/5 sticky top-0 z-[100] transition-colors duration-300 glass-header">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <button
-                type="button"
-                class="flex items-center gap-3 group cursor-pointer text-left"
-                data-action="home"
-                id="home-top" aria-label="Přejít nahoru"
-            >
-                <div class="bg-brand-600 text-white p-2 rounded-xl shadow-lg shadow-brand-500/30 transition-transform group-hover:scale-105">
-                    <span data-icon="pill" aria-hidden="true"></span>
-                </div>
-
-                <div class="sg-brand leading-tight">
-                    <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        Supplement<span class="text-brand-600">Guide</span>
-                        
-                    </h1>
-                    <p class="text-[10px] font-semibold tracking-wide text-slate-400 dark:text-slate-500 uppercase">
-                        <span id="header-subtitle">Katalog a osobní plán</span>
-                    </p>
-                </div>
-            </button>
+            <h1 class="sg-site-heading">
+                <button type="button" class="flex items-center gap-3 group cursor-pointer text-left" data-action="home" id="home-top" title="Přejít nahoru">
+                    <span class="sg-brand-icon bg-brand-600 text-white p-2 rounded-xl" aria-hidden="true"><span data-icon="pill"></span></span>
+                    <span class="sg-brand leading-tight">
+                        <span class="sg-brand-name">Supplement<span>Guide</span></span>
+                        <span id="header-subtitle" aria-hidden="true">Katalog a osobní plán</span>
+                    </span>
+                </button>
+            </h1>
 
             <div class="flex items-center gap-2 sm:gap-3">
                 <div class="h-6 w-px bg-slate-200 dark:bg-white/10 mx-1 hidden sm:block"></div>
@@ -110,7 +100,7 @@
 
                 <!-- What's New -->
                 <button
-                    id="updates-toggle"
+                    id="updates-toggle" aria-haspopup="dialog" aria-controls="updates-modal"
                     type="button"
                     class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition dark:bg-[#1C1C1E] dark:hover:bg-[#2C2C2E] dark:text-yellow-400 active:scale-95 border border-transparent dark:border-white/5 relative"
                     title="Co je nového"
@@ -209,7 +199,7 @@
                             <ul id="warnings-list" class="text-xs text-red-800/80 dark:text-red-200/80 space-y-1.5 list-none pl-1"></ul>
                         </div>
 
-                        <!-- V5.0.2: Personal daily routine -->
+                        <!-- V5.0.3: Personal daily routine -->
                         <section id="routine-panel" class="sg-routine-panel hidden" aria-labelledby="routine-title">
                             <div class="sg-routine-summary">
                                 <div class="sg-routine-summary__top">
@@ -320,7 +310,7 @@
             id="mobile-stack-fab"
             type="button"
             class="fixed bottom-20 right-6 lg:hidden w-14 h-14 bg-brand-600 text-white rounded-full shadow-2xl flex items-center justify-center z-[200] active:scale-90 transition-all duration-200 border-2 border-white/20 backdrop-blur-md"
-            aria-label="Otevřít můj stack"
+            aria-label="Otevřít můj stack" aria-haspopup="dialog"
             aria-controls="stack-sidebar"
             aria-expanded="false"
         >
@@ -332,7 +322,7 @@
         </button>
 
         <!-- CATALOG SECTION -->
-        <section id="library-section" tabindex="-1" class="lg:col-span-8 order-1 w-full min-w-0">
+        <section id="library-section" aria-labelledby="library-title" tabindex="-1" class="lg:col-span-8 order-1 w-full min-w-0">
             <div class="sg-library-hero">
                 <div class="hero-art" aria-hidden="true"></div>
                 <div class="sg-library-hero__copy">
@@ -349,7 +339,7 @@
 
             <!-- Quick start -->
             <div class="sg-quick-start" role="note">
-                <span data-icon="info"></span><p id="catalog-review-note">Personal tracking, not medical advice.</p>
+                <span data-icon="info" aria-hidden="true"></span><p id="catalog-review-note">Personal tracking, not medical advice.</p>
             </div>
 
             <!-- Unified library toolbar -->
@@ -357,31 +347,36 @@
                 <div class="sg-toolbar-primary">
                     <div class="sg-search-field">
                         <span data-icon="search" aria-hidden="true"></span>
-                        <input type="search" id="search-input" maxlength="160" autocomplete="off" aria-keyshortcuts="Control+K Meta+K /" placeholder="Hledat (např. kreatin)" aria-label="Hledat v knihovně" />
+                        <input type="search" id="search-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="product-search-suggestions" maxlength="160" autocomplete="off" aria-keyshortcuts="Control+K Meta+K /" placeholder="Hledat název, značku nebo složku" aria-label="Hledat produkty podle názvu, značky nebo složky" />
                         <kbd class="sg-search-shortcut" aria-hidden="true">Ctrl K</kbd>
                         <button id="search-clear" type="button" hidden aria-label="Vymazat hledání" title="Vymazat hledání"><span data-icon="close"></span></button>
+                        <ul id="product-search-suggestions" role="listbox" aria-label="Návrhy produktů" hidden></ul>
                     </div>
                     <label class="sg-sort-field">
                         
                         <select id="sort-select" aria-label="Seřadit záznamy">
-                            <option value="recommended">Výchozí pořadí</option>
+                            <option value="recommended">Kategorie (výchozí)</option>
                             <option value="az">A–Z</option><option value="za">Z–A</option>
+                            <option value="brand">Značka</option><option value="checked">Naposledy zkontrolováno</option>
                         </select>
                         <span data-icon="down" aria-hidden="true"></span>
                     </label>
                 </div>
                 <div class="sg-toolbar-secondary">
                     <div class="sg-index-heading"><span data-icon="box" aria-hidden="true"></span><span id="catalog-index-heading">Rejstřík produktů</span></div>
-                    <div id="brand-filters" class="sg-brand-filters hidden" role="group" aria-label="Filtrovat podle značky">
-                        <button type="button" data-brand-filter="all" id="ui-brand-all" aria-pressed="true">Všechny značky</button>
-                        <button type="button" data-brand-filter="gymbeam" aria-pressed="false">GymBeam</button>
-                        <button type="button" data-brand-filter="vilgain" aria-pressed="false">Vilgain</button>
-                    </div>
                 </div>
-                <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie"></div>
                 <details id="product-filters" class="sg-more-filters">
-                    <summary><span data-icon="settings" aria-hidden="true"></span><span id="product-filter-title">Další filtry</span><span id="product-filter-count" class="sg-filter-count" hidden></span><span data-icon="down" aria-hidden="true"></span></summary>
+                    <summary><span data-icon="settings" aria-hidden="true"></span><span id="product-filter-title">Filtry</span><span id="product-filter-count" class="sg-filter-count" hidden></span><span data-icon="down" aria-hidden="true"></span></summary>
+                    <div class="sg-filter-groups">
+                        <div id="brand-filters" class="sg-brand-filters hidden" role="group" aria-label="Filtrovat podle značky">
+                            <button type="button" data-brand-filter="all" id="ui-brand-all" aria-pressed="true">Všechny značky</button>
+                            <button type="button" data-brand-filter="gymbeam" aria-pressed="false">GymBeam</button>
+                            <button type="button" data-brand-filter="vilgain" aria-pressed="false">Vilgain</button>
+                        </div>
+                        <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie"></div>
+                    </div>
                     <div class="sg-filter-fields">
+                        <label><span id="product-form-label">Forma podle záznamu</span><select id="product-form-filter"><option value="all">Všechny</option><option value="capsule">Kapsle</option><option value="tablet">Tablety</option><option value="powder">Prášek</option><option value="spray">Sprej / pumpička</option><option value="liquid">Tekutina / kapky</option><option value="multiple">Více forem</option><option value="unknown">Neurčeno</option></select></label>
                         <label><span id="product-type-label">Typ produktu</span><select id="product-type-filter"><option value="all">Všechny</option><option value="food_supplement">Doplňky stravy</option><option value="food">Potraviny</option><option value="unknown">Neurčeno</option></select></label>
                         <label><span id="product-source-label">Stav údajů</span><select id="product-source-filter"><option value="all">Všechny</option><option value="confirmed">Varianta doložena</option><option value="pending">Nutno ověřit variantu</option><option value="conflict">Rozpor v údajích</option></select></label>
                         <label><span id="product-plan-label">Můj plán</span><select id="product-plan-filter"><option value="all">Všechny</option><option value="selected">V mém plánu</option><option value="unselected">Mimo můj plán</option></select></label>
@@ -554,6 +549,7 @@
                 <h3 id="footer-nav-title">Aplikace</h3>
                 <button type="button" id="footer-top"><span data-icon="up" aria-hidden="true"></span><span id="footer-top-label">Zpět nahoru</span></button>
                 <button type="button" id="footer-settings"><span data-icon="settings" aria-hidden="true"></span><span id="footer-settings-label">Nastavení</span></button>
+                <a href="products/"><span data-icon="book" aria-hidden="true"></span><span id="footer-product-directory">Seznam produktů</span></a>
                 <button type="button" id="footer-updates"><span data-icon="clock" aria-hidden="true"></span><span id="footer-updates-label">Historie verzí</span></button>
             </nav>
             <section class="sg-footer-trust">
@@ -576,7 +572,7 @@
         <section id="settings-dialog" class="sg-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-describedby="settings-description" tabindex="-1">
             <header class="sg-settings-header">
                 <div class="sg-settings-heading">
-                    <div class="sg-settings-kicker"><span class="sg-settings-eyebrow" id="settings-eyebrow">SUPPLEMENT GUIDE</span><span id="settings-version" class="sg-version-pill">V5.0.2</span></div>
+                    <div class="sg-settings-kicker"><span class="sg-settings-eyebrow" id="settings-eyebrow">SUPPLEMENT GUIDE</span><span id="settings-version" class="sg-version-pill">V5.0.3</span></div>
                     <h2 id="settings-title">Nastavení</h2>
                     <p id="settings-description">Vzhled, zobrazení a instalace aplikace.</p>
                 </div>
@@ -651,7 +647,7 @@
         class="fixed inset-0 bg-black/60 backdrop-blur-md z-[280] hidden opacity-0 transition-all duration-300 p-4"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="dialog-title"
+        aria-labelledby="dialog-title" aria-describedby="dialog-message"
     >
         <div
             id="app-dialog"

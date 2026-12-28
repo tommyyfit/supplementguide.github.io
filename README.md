@@ -1,5 +1,12 @@
 # Supplement Guide
 
+## V5.0.3 · Search, discovery and accessibility
+
+- Multi-word bilingual search, accessible suggestions, label-based product form/status/type filters and category/brand/check-date ordering.
+- Enhanced product index with source-backed previews, clearer warning states and responsive desktop/mobile filters.
+- 60 generated product pages, no-JavaScript directory, canonical metadata, truthful Product JSON-LD and sitemap. [Architecture and limitations](docs/v5.0.3-product-pages.md).
+- Lazy release history, versioned offline shell, and unchanged source data. [Performance measurements](docs/v5.0.3-static-performance.md).
+
 ## V5.0.2 · Product-first workspace
 
 - Product-only index, linked ingredient references in product details, additional type, source-status and plan filters.

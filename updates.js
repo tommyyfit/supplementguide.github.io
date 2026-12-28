@@ -1,5 +1,17 @@
 export const changeLogData = [
     {
+        version: '5.0.3', date: '2026-12-28',
+        title: 'Search, discovery and accessibility', titleCs: 'Vyhledávání, přístupnost a samostatné produktové stránky',
+        description: 'Find real products faster, with accessible search, label-based filters and public product references.',
+        descriptionCs: 'Rychlejší orientace v konkrétních produktech, přístupné hledání, filtry podle doložených údajů a vlastní produktové stránky.',
+        changes: [
+            {type:'new',title:'Discover products',titleCs:'Orientace v produktech',items:['Multilingual multi-word search and keyboard-accessible suggestions.','Form, category, brand, data status and plan filters; brand and latest-check sorting. Unknown forms remain unknown.'],itemsCs:['Víceslovné dvojjazyčné hledání a našeptávač ovladatelný klávesnicí.','Filtr formy, kategorie, značky, stavu údajů a plánu; řazení podle značky a kontroly. Neurčené formy zůstávají neurčené.']},
+            {type:'design',title:'Accessible index',titleCs:'Přístupný rejstřík',items:['Label-backed component previews, distinct amber warning states and visible desktop / collapsible mobile filters.','Clear focus indicators, better text contrast and existing system theme support.'],itemsCs:['Náhled doložených složek, rozlišená upozornění a viditelné filtry na desktopu, rozbalovací na mobilu.','Zřetelný fokus, lepší kontrast textu a zachovaný systémový motiv.']},
+            {type:'new',title:'Public references',titleCs:'Produktové stránky',items:['60 real product pages with unique metadata, crawlable links and truthful Product structured data.','Sitemap and a no-JavaScript directory; no invented prices, images or ratings.'],itemsCs:['60 skutečných produktových stránek s vlastními metadaty, odkazy a pravdivými strukturovanými daty Product.','Mapa webu a rejstřík bez JavaScriptu; bez smyšlených cen, obrázků nebo hodnocení.']},
+            {type:'improvement',title:'Efficiency and preservation',titleCs:'Výkon a zachování dat',items:['Release history loads on request and remains usable offline after installation.','Source records, scientific-review holds, existing plan and data formats remain unchanged.'],itemsCs:['Historie verzí se načítá na vyžádání a po instalaci funguje offline.','Zdrojové záznamy, omezení vědeckého posouzení, plán i formát dat zůstávají beze změny.']}
+        ]
+    },
+    {
         version: '5.0.2', date: '2026-12-28',
         title: 'Product-first workspace', titleCs: 'Produktový katalog a osobní plán',
         description: 'A clearer product catalogue, expanded filters and a refreshed settings and footer experience.',

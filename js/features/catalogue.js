@@ -94,11 +94,12 @@
         const advanced = document.getElementById('product-filters');
         if (advanced) advanced.hidden = !isProducts;
         const filters = SG.state.productFilters || {};
-        for (const [key, id] of [['type','product-type-filter'],['source','product-source-filter'],['plan','product-plan-filter']]) {
+        for (const [key, id] of [['form','product-form-filter'],['type','product-type-filter'],['source','product-source-filter'],['plan','product-plan-filter']]) {
             const control = document.getElementById(id);
             if (control) control.value = filters[key] || 'all';
         }
-        const filterCount = Object.values(filters).filter(value => value && value !== 'all').length;
+        const extraCount = Object.values(filters).filter(value => value && value !== 'all').length;
+        const filterCount = extraCount + Number(Boolean(SG.state.brandFilter && SG.state.brandFilter !== 'all')) + Number(Boolean(SG.state.category && SG.state.category !== 'All'));
         const badge = document.getElementById('product-filter-count');
         if (badge) { badge.textContent = String(filterCount); badge.hidden = !filterCount; }
         const reset = document.getElementById('catalog-reset');

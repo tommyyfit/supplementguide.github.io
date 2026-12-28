@@ -74,7 +74,7 @@
             lines.push(lang === 'cs' ? 'Známá množství z vybraných produktů:' : 'Known amounts from selected products:');
             totals.forEach(function (item) {
                 const label = item.label && (item.label[lang] || item.label.cs);
-                lines.push('   ' + (item.contributionType === 'nutrition' ? (lang === 'cs' ? '[Výživa] ' : '[Nutrition] ') : (lang === 'cs' ? '[Doplněk] ' : '[Supplement] ')) + (label || item.componentKey) + ': ' + item.amount + ' ' + item.unit);
+                lines.push('   ' + (item.contributionType === 'nutrition' ? (lang === 'cs' ? '[Výživa] ' : '[Nutrition] ') : (lang === 'cs' ? '[Doplněk] ' : '[Supplement] ')) + (label || item.componentKey) + ': ' + item.amount + ' ' + SG.products.displayUnit(item.unit, lang));
             });
         }
         return lines;
@@ -107,7 +107,7 @@
             (SG.products.getContributionTotals().length ? '<div style="padding:14px 16px;border-top:1px solid #eef2f7;background:#f8fafc;"><div style="font-size:11px;font-weight:800;color:#475569;margin-bottom:8px;">' + SG.helpers.esc(lang === 'cs' ? 'Známá množství z vybraných produktů' : 'Known amounts from selected products') + '</div>' + SG.products.getContributionTotals().map(function (item) {
                 const label = item.label && (item.label[lang] || item.label.cs);
                 const kind = item.contributionType === 'nutrition' ? (lang === 'cs' ? 'Výživa' : 'Nutrition') : (lang === 'cs' ? 'Doplněk' : 'Supplement');
-                return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#334155;padding:3px 0;"><span>' + SG.helpers.esc(kind + ' · ' + (label || item.componentKey)) + '</span><b>' + SG.helpers.esc(item.amount + ' ' + item.unit) + '</b></div>';
+                return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#334155;padding:3px 0;"><span>' + SG.helpers.esc(kind + ' · ' + (label || item.componentKey)) + '</span><b>' + SG.helpers.esc(item.amount + ' ' + SG.products.displayUnit(item.unit, lang)) + '</b></div>';
             }).join('') + '</div>' : '') +
         '</div>';
     }

@@ -10,7 +10,7 @@ function productRows(SG, lang, t) {
         [cs ? 'Varianta' : 'Variant', p => local(p.variant)],
         [t.productManufacturerServing, p => local(p.manufacturerServing.text)],
         [t.productAmountsPerServing, p => p.facts.map(f =>
-            local(f.label) + ' · ' + (f.qualifier === 'minimum' ? '≥' : '') + numbers.format(f.amount) + ' ' + f.unit
+            local(f.label) + ' · ' + (f.qualifier === 'minimum' ? '≥' : '') + numbers.format(f.amount) + ' ' + SG.products.displayUnit(f.unit, lang)
         ).join('\n') || t.productNoFacts],
         [t.productManufacturerCategory, p => local(p.manufacturerCategoryLabel)],
         [t.reviewStatusLabel, p => SG.products.hasConflict(p) ? t.productSourceConflict :

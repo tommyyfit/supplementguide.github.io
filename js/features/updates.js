@@ -1,4 +1,3 @@
-import { changeLogData } from '../../updates.js';
 import { icon } from '../shared/icons.js';
 
 export function initUpdatesModal() {
@@ -40,7 +39,7 @@ export function initUpdatesModal() {
     const closeBtn = document.getElementById('updates-close');
     const okBtn = document.getElementById('updates-ok-btn');
 
-    if (window.SG.safeStorage.get('sgSeenVersion') === changeLogData[0].version) {
+    if (window.SG.safeStorage.get('sgSeenVersion') === window.SG.constants.VERSION) {
         toggleBtn?.lastElementChild?.setAttribute('hidden', '');
     }
     if (toggleBtn) {
@@ -59,12 +58,16 @@ export function initUpdatesModal() {
 }
 
 let updatesReturnFocus = null;
-function openUpdates(modal, backdrop, content) {
+let openGeneration = 0;
+async function openUpdates(modal, backdrop, content) {
     updatesReturnFocus = document.activeElement;
-    renderUpdatesContent();
-    document.getElementById('updates-body').scrollTop = 0;
-    document.querySelector('#updates-toggle > span:last-child')?.setAttribute('hidden', '');
-    window.SG.safeStorage.set('sgSeenVersion', changeLogData[0].version);
+    const generation = ++openGeneration;
+    const body = document.getElementById('updates-body');
+    const cs = window.SG.state.lang === 'cs';
+    localizeUpdates(cs);
+    body.textContent = cs ? 'Načítání historie…' : 'Loading release notes…';
+    body.setAttribute('aria-busy', 'true');
+    body.scrollTop = 0;
     modal.classList.remove('hidden');
     // Animation frame for transition
     requestAnimationFrame(() => {
@@ -74,14 +77,29 @@ function openUpdates(modal, backdrop, content) {
     });
     document.body.classList.add('updates-open');
     document.getElementById('updates-close')?.focus();
+    // The full archive is in the offline shell, but not in the boot module graph.
+    try {
+        const { changeLogData } = await import('../../updates.js');
+        if (generation !== openGeneration) return;
+        renderUpdatesContent(body, cs, changeLogData);
+        document.getElementById('updates-toggle')?.lastElementChild?.setAttribute('hidden', '');
+        window.SG.safeStorage.set('sgSeenVersion', changeLogData[0].version);
+    } catch {
+        if (generation !== openGeneration) return;
+        body.textContent = cs ? 'Historii se nepodařilo načíst. Obnov stránku a zkus to znovu.' : 'Release notes could not load. Reload the page and try again.';
+    } finally {
+        if (generation === openGeneration) body.removeAttribute('aria-busy');
+    }
 }
 
 function closeUpdates(modal, backdrop, content) {
+    const generation = ++openGeneration;
     backdrop.classList.add('opacity-0');
     content.classList.remove('scale-100', 'opacity-100');
     content.classList.add('scale-95', 'opacity-0');
 
     setTimeout(() => {
+        if (generation !== openGeneration) return;
         modal.classList.add('hidden');
         document.body.classList.remove('updates-open');
         (updatesReturnFocus?.isConnected ? updatesReturnFocus : document.getElementById('updates-toggle'))?.focus({preventScroll:true});
@@ -89,14 +107,13 @@ function closeUpdates(modal, backdrop, content) {
     }, 300);
 }
 
-function renderUpdatesContent() {
-    const container = document.getElementById('updates-body');
-    if (!container) return;
-
-    const cs = window.SG?.state?.lang === 'cs';
+function localizeUpdates(cs) {
     const title = document.getElementById('updates-title'); if (title) title.textContent = cs ? 'Historie verzí' : 'Release notes';
     const close = document.getElementById('updates-close'); if (close) close.setAttribute('aria-label', cs ? 'Zavřít' : 'Close');
     const ok = document.getElementById('updates-ok-btn'); if (ok) ok.textContent = cs ? 'Zavřít' : 'Close';
+}
+
+function renderUpdatesContent(container, cs, changeLogData) {
     container.innerHTML = (cs ? '<p class="sg-history-note">Starší poznámky k vydání jsou v angličtině.</p>' : '') + changeLogData.map(log => `
         <div class="space-y-4">
             <div class="flex items-center justify-between">

@@ -67,7 +67,10 @@ with sync_playwright() as p:
         expect(page.locator('.sg-product-card')).to_have_count(60)
         expect(page.locator('#library-ingredient-stat')).to_be_hidden()
         assert page.evaluate("document.querySelector('#catalog-toolbar').getBoundingClientRect().bottom <= document.querySelector('.sg-product-card').getBoundingClientRect().top + 1"), 'Toolbar overlaps products'
-        page.locator('#product-filters summary').click()
+        if width < 768:
+            page.locator('#product-filters summary').click()
+        else:
+            expect(page.locator('#product-filters')).to_have_attribute('open','')
         page.locator('#product-source-filter').select_option('conflict')
         expect(page.locator('.sg-product-card')).to_have_count(7)
         expect(page.locator('#product-filter-count')).to_have_text('1')
@@ -80,7 +83,10 @@ with sync_playwright() as p:
         page.locator('#sort-select').select_option('za')
         assert page.evaluate("SG.products.getFilteredProducts().map(p=>p.name[SG.state.lang]).every((v,i,a)=>!i||a[i-1].localeCompare(v,SG.state.lang)>=0)")
         page.locator('#sort-select').select_option('recommended')
-        page.locator('#product-filters summary').click()
+        if width < 768:
+            page.locator('#product-filters summary').click()
+        else:
+            expect(page.locator('#product-filters')).to_have_attribute('open','')
         page.screenshot(path=str(output / f'products-{width}.png'))
         expect(page.locator('#ui-view-ingredients')).to_have_count(0)
         expect(page.locator('.sg-ingredient-card')).to_have_count(0)
@@ -149,7 +155,7 @@ with sync_playwright() as p:
             page.locator('.stack-close-btn').click()
         page.locator('#settings-toggle').click()
         expect(page.locator('#settings-dialog')).to_be_visible()
-        expect(page.locator('#settings-version')).to_have_text('V5.0.2')
+        expect(page.locator('#settings-version')).to_have_text('V5.0.3')
         assert page.evaluate("document.querySelector('#settings-version').getBoundingClientRect().bottom <= document.querySelector('.sg-settings-header').getBoundingClientRect().bottom"), 'Version is not in the settings heading'
         expect(page.locator('.sg-setting-section .sg-setting-icon svg')).to_have_count(5)
         expect(page.locator('button[data-theme-mode="system"] svg')).to_have_count(1)

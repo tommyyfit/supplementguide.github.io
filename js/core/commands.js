@@ -1,6 +1,9 @@
 export function bindCommands(SG) {
     const commands = {
-        home: () => window.scrollTo({ top: 0 }),
+        home: () => {
+            window.scrollTo({ top: 0 });
+            document.getElementById('home-top')?.focus({ preventScroll: true });
+        },
         clearStack: SG.actions.clearStack,
         saveStackProfile: SG.storage.saveStackProfile,
         exportStackText: SG.exporter.exportStackText,
