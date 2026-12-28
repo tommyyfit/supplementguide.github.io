@@ -252,7 +252,10 @@ with sync_playwright() as p:
         expect(page.locator('.directory-brand .directory a')).to_have_count(60)
         expect(page.locator('.directory-brand')).to_have_count(2)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
-        page.screenshot(path=str(output / f'directory-{width}.png'))
+        # Playwright's screenshot helper injects inline styles in WebKit.
+        # Keep the directory's strict CSP and all functional/console assertions.
+        if args.browser == 'chromium':
+            page.screenshot(path=str(output / f'directory-{width}.png'))
         page.locator('.directory-primary').click()
         expect(page.locator('.sg-product-card')).to_have_count(60)
         assert page.evaluate('SG.state.stack.length === 1 && SG.state.productStack.length === 1')
