@@ -147,7 +147,7 @@ with sync_playwright() as p:
         expect(page.locator('#settings-dialog')).to_be_visible()
         expect(page.locator('#settings-version')).to_have_text('V5.0.2')
         expect(page.locator('.sg-setting-section .sg-setting-icon svg')).to_have_count(5)
-        expect(page.locator('[data-theme-mode="system"] svg')).to_have_count(1)
+        expect(page.locator('button[data-theme-mode="system"] svg')).to_have_count(1)
         page.screenshot(path=str(output / f'settings-{width}.png'))
         assert page.locator('header #install-app-btn').count() == 0
         expect(page.locator('#settings-app-section #install-app-btn')).to_have_count(1)
@@ -190,7 +190,7 @@ with sync_playwright() as p:
         page.locator('button[data-ui-density="comfortable"]').click()
         page.locator('button[data-theme-mode="dark"]').click()
         expect(page.locator('html')).to_have_class(__import__('re').compile(r'\bdark\b'))
-        page.locator('[data-theme-mode="system"]').click()
+        page.locator('button[data-theme-mode="system"]').click()
         page.locator('#settings-close').click()
         page.locator('#footer-settings').click()
         expect(page.locator('#settings-dialog')).to_be_visible()
