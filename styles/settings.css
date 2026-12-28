@@ -169,3 +169,8 @@ html[data-font-scale="large"] { font-size: 17px; }
 @media (prefers-reduced-motion: reduce) {
     .sg-settings-backdrop, .sg-settings-dialog, .sg-icon-button, .sg-segmented button { transition: none !important; }
 }
+
+@media screen and (max-width: 600px) {
+    .sg-segmented button, .sg-reset-button { min-height: 44px; font-size: .8125rem; }
+    .sg-setting-copy p { font-size: .875rem; line-height: 1.5; }
+}

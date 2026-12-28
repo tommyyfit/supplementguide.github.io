@@ -102,22 +102,22 @@ function renderUpdatesContent() {
                         <span class="text-xs font-bold px-2 py-0.5 rounded text-brand-700 bg-brand-100 dark:text-brand-300 dark:bg-brand-900/40 border border-brand-200 dark:border-brand-800">v${log.version}</span>
                         <span class="text-xs text-slate-400 font-medium">${log.date}</span>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">${(cs && log.titleCs || log.title).replace(/^V?[\d.]+\s*[—–-]\s*/i, '')}</h3>
+                    <h3 lang="${cs && log.titleCs ? 'cs' : 'en'}" class="text-xl font-bold text-slate-900 dark:text-white">${(cs && log.titleCs || log.title).replace(/^V?[\d.]+\s*[—–-]\s*/i, '')}</h3>
                 </div>
-                ${log.badge ? `<span class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-1 rounded bg-slate-900 text-white dark:bg-white dark:text-black">${log.badge}</span>` : ''}
+                ${log.badge ? `<span lang="en" class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-1 rounded bg-slate-900 text-white dark:bg-white dark:text-black">${log.badge}</span>` : ''}
             </div>
             
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-100 dark:bg-white/5 p-3 rounded-xl border border-slate-200 dark:border-white/5">
+            <p lang="${cs && log.descriptionCs ? 'cs' : 'en'}" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-100 dark:bg-white/5 p-3 rounded-xl border border-slate-200 dark:border-white/5">
                 ${cs && log.descriptionCs || log.description}
             </p>
 
             <div class="space-y-4 pt-2">
                 ${log.changes.map(section => `
                     <div>
-                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <h4 lang="${cs && section.titleCs ? 'cs' : 'en'}" class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2">
                             ${window.SG.helpers.svgIcon(section.type === 'fix' ? 'check' : section.type === 'design' ? 'grid' : 'plus')} ${cs && section.titleCs || section.title}
                         </h4>
-                        <ul class="space-y-2">
+                        <ul lang="${cs && section.itemsCs ? 'cs' : 'en'}" class="space-y-2">
                             ${(cs && section.itemsCs || section.items).map(item => `
                                 <li class="text-sm text-slate-700 dark:text-slate-300 flex items-start gap-2.5">
                                     <span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mt-2 shrink-0"></span>

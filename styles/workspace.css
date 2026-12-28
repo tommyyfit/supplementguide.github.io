@@ -157,3 +157,17 @@ html[lang="en"] #lang-toggle::before { transform: translateX(100%) }
     .glass-header button:not(#home-top,[data-language]) { transition: translate var(--sg-fast), background-color var(--sg-fast) }
     .glass-header button:not(#home-top,[data-language]):active { translate: 0 2px }
 }
+
+@media screen and (max-width: 600px) {
+    /* Independent hit areas; the active-language pill can still move on its rail. */
+    #home-top, .glass-header button:not(#home-top,[data-language]) { min-width: 44px; min-height: 44px; }
+    #lang-toggle { grid-template-columns: repeat(2, 44px); }
+    #lang-toggle button, .compare-selection button, .plan-tools button { min-height: 44px; }
+    #mobile-stack-fab #fab-count { background: white; color: var(--sg-solid); box-shadow: none; }
+    #clear-stack, .compare-sheet header button { min-width: 44px; min-height: 44px; }
+    body:has(#compare-bar:not(.hidden)) { padding-bottom: calc(9rem + env(safe-area-inset-bottom, 0px)); }
+    body:has(#compare-bar:not(.hidden)) #toast-container { bottom: calc(8rem + env(safe-area-inset-bottom, 0px)); }
+}
+@media screen and (min-width: 422px) and (max-width: 28rem) {
+    html:not([data-font-scale="large"]) .sg-brand { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}

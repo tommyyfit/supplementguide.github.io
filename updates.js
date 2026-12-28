@@ -1,5 +1,16 @@
 export const changeLogData = [
     {
+        version: '5.0.1', date: '2026-12-28',
+        title: 'Mobile experience, motion and evidence clarity', titleCs: 'Mobilní rozhraní, animace a důvěryhodnost',
+        description: 'Refined everyday interactions, consistent bilingual controls and a clear separation of legacy references from reviewed evidence.',
+        descriptionCs: 'Pohodlnější každodenní ovládání, jednotné dvojjazyčné popisky a oddělení historických odkazů od ověřených důkazů.',
+        changes: [
+            { type: 'design', title: 'Interface refinement', titleCs: 'Doladění rozhraní', items: ['Larger touch targets, compact filters and readable routine controls on phones.', 'Subtle, bounded feedback respects reduced-motion preferences.'], itemsCs: ['Větší dotykové plochy, kompaktní filtry a čitelnější ovládání rutiny na mobilu.', 'Jemná a krátká zpětná vazba respektuje omezení pohybu.'] },
+            { type: 'fix', title: 'Localization and updates', titleCs: 'Lokalizace a aktualizace', items: ['Consistent Czech and English backup, import and restore controls.', 'Versioned offline update preserves the existing plan, routine and profiles.'], itemsCs: ['Jednotné české a anglické popisky záloh, importu a obnovy.', 'Verzovaná offline aktualizace zachovává plán, rutinu a profily.'] },
+            { type: 'fix', title: 'Evidence safeguards', titleCs: 'Ochrana vědecké integrity', items: ['Historical references without verified claim linkage are not shown as evidence.', 'All 57 legacy ingredients remain pending scientific review; source data is preserved.'], itemsCs: ['Historické odkazy bez ověřené vazby na tvrzení se nezobrazují jako důkaz.', 'Všech 57 původních složek nadále čeká na odborné posouzení; zdrojová data jsou zachována.'] }
+        ]
+    },
+    {
         version: '5.0.0', date: '2026-12-27',
         title: 'Library and product comparison', titleCs: 'Knihovna a porovnání produktů',
         description: 'Explore the revised library and compare up to three product variants side by side.',

@@ -106,6 +106,11 @@
         setText('btn-txt-share', t.share);
         setText('btn-txt-backup', t.backup);
         setText('btn-txt-import', t.import);
+        setText('footer-byline', t.byline);
+        [['exportStackJSON', t.backupHint], ['triggerImportJSON', t.importHint]].forEach(([action, hint]) => {
+            const button = document.querySelector('button[data-action="' + action + '"]');
+            if (button) button.title = hint;
+        });
         setText('ui-preset-title', t.presetTitle);
         setText('ui-modal-footer-note', t.modalFooterNote);
         setText('ui-saved-profiles-title', t.savedProfilesTitle);

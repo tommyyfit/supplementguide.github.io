@@ -127,3 +127,25 @@ body.updates-open{overflow:hidden}#updates-content{width:min(100%,880px);max-wid
 @media(prefers-reduced-motion:reduce){.sg-stack-return{animation:none}.sg-catalog-toolbar,.sg-stack-return .sg-line-icon{transition:none}html{scroll-behavior:auto!important}}
 
 #home-top h1{color:var(--sg-ink)!important}#home-top h1>span{color:var(--sg-accent-strong)!important}.sg-history-note{font-size:.75rem;color:var(--sg-subtle)}
+
+/* Keep identity, assigned time and removal separate, including at the former
+   420px breakpoint where all three previously squeezed onto one row. */
+@media screen and (max-width: 600px) {
+    .sg-routine-panel { padding: .65rem; }
+    .sg-routine-item { grid-template-columns: 44px minmax(0,1fr); gap: .35rem .45rem; }
+    .sg-routine-check,.sg-routine-item__remove { width: 44px; height: 44px; }
+    .sg-routine-item__actions { grid-column: 1 / -1; width: 100%; }
+    .sg-routine-slot-label { flex: 1; min-width: 0; }
+    .sg-routine-slot-label select { width: 100%; max-width: none; min-height: 44px; font-size: max(16px,.875rem); }
+    .sg-routine-item__open { min-height: 44px; }
+    .sg-routine-item__title :is(strong,button), .sg-routine-item__copy p {
+        white-space: normal; overflow-wrap: anywhere; text-overflow: clip; line-height: 1.4;
+    }
+    .sg-routine-panel .sg-routine-item__title :is(strong,button) { font-size: .875rem; }
+    .sg-routine-panel .sg-routine-item__copy p,.sg-routine-summary__top p,.sg-routine-note,.sg-routine-week__heading p { font-size: .78rem; }
+    .sg-routine-group>h4,.sg-routine-week__heading h4 { font-size: .88rem; }
+    .sg-routine-week__heading { flex-direction: column; gap: .25rem; }
+    .sg-routine-week__heading p { max-width: none; text-align: start; }
+    .sg-routine-week-day :is(strong,small) { font-size: .64rem; }
+    .sg-routine-summary__actions button { min-height: 44px; font-size: .78rem; }
+}

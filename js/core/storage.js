@@ -278,8 +278,11 @@
             const hasExisting = (SG.state.stack || []).length || (SG.state.productStack || []).length || (routineData && previousRoutine && (Object.keys(previousRoutine.entries || {}).length || Object.keys(previousRoutine.logs || {}).length));
             const changed = JSON.stringify(SG.state.stack || []) !== JSON.stringify(stack) || JSON.stringify(SG.products.normalizeProductStack(SG.state.productStack)) !== JSON.stringify(productStack) || (routineData && JSON.stringify(previousRoutine) !== JSON.stringify(routineData));
             if (full || (hasExisting && changed)) {
-                const cs = SG.state.lang === 'cs';
-                const ok = await SG.dialogs.showConfirm({ title: cs ? 'Nahradit seznam?' : 'Replace your list?', message: full ? (cs ? 'Obnova nahradí plán, historii, profily a nastavení. Pokračovat?' : 'Restore replaces the plan, history, profiles and preferences. Continue?') : (cs ? 'Import nahradí aktuální seznam a historii, pokud ji záloha obsahuje.' : 'The import replaces your current list and any routine history included in the backup.'), confirmText: cs ? 'Importovat' : 'Import' });
+                const ok = await SG.dialogs.showConfirm({
+                    title: full ? t.restoreTitle : t.loadPlanTitle,
+                    message: full ? t.restoreMessage : t.loadPlanMessage,
+                    confirmText: full ? t.restoreAction : t.loadPlanAction
+                });
                 if (!ok) return;
             }
             const previous = { ...SG.state };
@@ -302,7 +305,8 @@
                 SG.updateLanguageUI();
             }
             SG.syncUI(false);
-            SG.helpers.showToast(window.uiTranslations[SG.state.lang].importReady);
+            const savedLocale = window.uiTranslations[SG.state.lang];
+            SG.helpers.showToast(full ? savedLocale.restoreDone : savedLocale.importReady);
         } catch (error) {
             console.warn('Supplement Guide import rejected.');
             SG.helpers.showToast(t.importInvalid, 'warn');

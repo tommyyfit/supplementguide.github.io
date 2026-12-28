@@ -1,6 +1,12 @@
 # Supplement Guide
 
-## V5.0.0 · Release candidate
+## V5.0.1 · Mobile, motion and evidence clarity
+
+- Improved mobile touch targets, filters and routine controls; refined reduced-motion-aware feedback.
+- Consistent Czech/English labels for backups, imports and restore confirmations. Historical references without reviewed claim linkage are not displayed as evidence. All 57 legacy records remain pending review.
+- Versioned offline cache update preserves existing state and profiles. See [UI3 candidate verification](docs/v5.0.0-ui3-validation.md) and [clinical review boundary](docs/clinical-review-boundary-5.0.0.md).
+
+## V5.0.0 · Library and product comparison
 
 A bilingual, local-first ingredient library, product comparison tool and daily checklist. No account, backend or application package installation is required. Serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/. Use HTTPS for non-loopback hosting. Opening index.html directly is unsupported.
 

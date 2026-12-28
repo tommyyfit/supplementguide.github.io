@@ -71,20 +71,12 @@
         const studiesContainer = document.getElementById('m-studies-container');
         const studiesList = document.getElementById('m-studies');
         if (studiesContainer && studiesList) {
-            const safeStudies = (item.studies || []).map(SG.helpers.safeExternalUrl).filter(Boolean);
-            if (safeStudies.length) {
-                studiesContainer.classList.remove('hidden');
-                studiesList.innerHTML = safeStudies.map(function (link, index) {
-                    return '' +
-                        '<a href="' + SG.helpers.esc(link) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between group/study bg-white dark:bg-white/5 p-3 rounded-xl border border-slate-100 dark:border-white/5 hover:border-brand-500 transition-all">' +
-                            '<span class="text-xs font-bold text-slate-700 dark:text-slate-300">' + SG.helpers.esc(t.legacySourceLabel || t.studyLabel) + ' #' + (index + 1) + '</span>' +
-                            SG.ui.icon('external') +
-                        '</a>';
-                }).join('');
-            } else {
-                studiesContainer.classList.add('hidden');
-                studiesList.innerHTML = '';
-            }
+            // The ingredient snapshot contains only bare historical URLs, not reviewed
+            // claim-to-source mappings. A record-wide status (even "reviewed") is
+            // not evidence for any individual link. Keep the originals in the data.
+            const hasArchivedReferences = Array.isArray(item.studies) && item.studies.length > 0;
+            studiesContainer.classList.toggle('hidden', !hasArchivedReferences);
+            studiesList.textContent = hasArchivedReferences ? t.archivedReferencesNote : '';
         }
 
         const compareBtn = document.getElementById('m-compare-btn');

@@ -20,6 +20,8 @@ export function boot(SG) {
         console.error('Supplement Guide could not start', error);
         const grid = document.getElementById('catalog-grid');
         grid.classList.remove('hidden');
-        grid.textContent = 'Could not load the library. Reload the page. / Knihovnu nelze načíst. Obnov stránku.';
+        const lang = SG.state?.lang || document.documentElement.lang;
+        document.documentElement.lang = lang;
+        grid.textContent = lang === 'cs' ? 'Knihovnu nelze načíst. Obnov stránku.' : 'Could not load the library. Reload the page.';
     }
 }

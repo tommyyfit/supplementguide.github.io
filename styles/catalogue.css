@@ -224,3 +224,30 @@ html[data-catalog-layout="list"] .sg-card-link { display: none }
     html[data-font-scale="large"] .sg-view-switch button { padding-inline:.25rem; font-size:.7rem }
     html[data-font-scale="large"] .sg-layout-switch button { width:1.75rem }
 }
+
+/* A single scrollable filter rail leaves the first result in sight on a phone.
+   Keep the scrollbar and native keyboard scrolling; never clip focus rings. */
+@media screen and (max-width: 600px) {
+    .sg-catalog-toolbar { grid-template-columns: minmax(0, 1fr) max-content; }
+    .sg-category-filters {
+        flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+        padding: 3px 2px; min-width: 0; scrollbar-width: thin;
+    }
+    .sg-category-filters button.filter-btn { flex: 0 0 auto; min-width: 44px; min-height: 44px; }
+    .sg-catalog-toolbar:not(:has(.sg-brand-filters:not(.hidden))) .sg-category-filters { grid-row: 3; }
+    .sg-catalog-toolbar:not(:has(.sg-brand-filters:not(.hidden))) :is(.sg-sort-field, #catalog-results-count) { grid-row: 4; }
+    .sg-view-switch { min-width: 0; }
+    :is(.sg-view-switch,.sg-brand-filters,.sg-layout-switch) button,
+    html[data-font-scale="large"] .sg-layout-switch button { min-width: 44px; min-height: 44px; }
+    .sg-brand-filters { justify-self: stretch; }
+    .sg-sort-field { width: auto; min-height: 44px; grid-column: 1; }
+    #catalog-results-count { grid-column: 2; align-self: center; max-width: 8rem; text-align: end; }
+    .sg-search-field input,.sg-sort-field select { font-size: max(16px, .875rem); }
+    #search-clear { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-inline-end: -.6rem; }
+    .sg-icon-action:not(.sg-add-plan-button),.sg-serving-stepper button { width: 44px; height: 44px; }
+    .sg-add-plan-button, .sg-secondary-button { min-height: 44px; }
+    .sg-product-note summary { display: list-item; align-content: center; min-height: 44px; }
+    .sg-product-details summary { min-height: 44px; }
+    .sg-source-links a,.sg-product-note__links a { display: inline-flex; align-items: center; min-height: 44px; }
+    .sg-ingredient-card__main { min-height: 44px; justify-content: center; }
+}

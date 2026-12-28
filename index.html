@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="">
+<html lang="cs" class="">
 <head>
     <meta charset="UTF-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
@@ -47,9 +47,9 @@
     <div id="app-update-notice" hidden class="fixed bottom-4 right-4 z-[360] w-[min(92vw,26rem)] rounded-2xl border border-brand-200 bg-white p-4 shadow-2xl dark:border-white/10 dark:bg-[#17221B]" role="status" aria-live="polite">
         <div class="flex items-start gap-3">
             <div class="min-w-0 flex-1">
-                <p id="app-update-message" class="text-sm font-semibold text-slate-800 dark:text-white">A new app version is ready.</p>
+                <p id="app-update-message" class="text-sm font-semibold text-slate-800 dark:text-white">Je připravena nová verze aplikace.</p>
             </div>
-            <button id="app-update-button" type="button" class="shrink-0 rounded-xl bg-brand-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-brand-700">Update</button>
+            <button id="app-update-button" type="button" class="shrink-0 rounded-xl bg-brand-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-brand-700">Aktualizovat</button>
         </div>
     </div>
 
@@ -80,7 +80,7 @@
                         
                     </h1>
                     <p class="text-[10px] font-semibold tracking-wide text-slate-400 dark:text-slate-500 uppercase">
-                        <span id="header-subtitle">Personal stack planner</span>
+                        <span id="header-subtitle">Osobní plán doplňků</span>
                     </p>
                 </div>
             </button>
@@ -143,7 +143,7 @@
                         <div class="bg-brand-500/10 p-2 rounded-xl">
                             <span data-icon="stack" aria-hidden="true"></span>
                         </div>
-                        <span id="ui-stack-title">Můj Stack</span>
+                        <span id="ui-stack-title">Můj stack</span>
                     </h2>
 
                     <div class="flex items-center gap-3">
@@ -209,7 +209,7 @@
                             <ul id="warnings-list" class="text-xs text-red-800/80 dark:text-red-200/80 space-y-1.5 list-none pl-1"></ul>
                         </div>
 
-                        <!-- V5.0.0: Personal daily routine -->
+                        <!-- V5.0.1: Personal daily routine -->
                         <section id="routine-panel" class="sg-routine-panel hidden" aria-labelledby="routine-title">
                             <div class="sg-routine-summary">
                                 <div class="sg-routine-summary__top">
@@ -224,7 +224,7 @@
                                     <span id="routine-progress-bar"></span>
                                 </div>
                                 <div class="sg-routine-summary__actions">
-                                    <button type="button" id="routine-reset-today" data-routine-reset>Reset dneška</button>
+                                    <button type="button" id="routine-reset-today" data-routine-reset>Vymazat dnešní označení</button>
                                     <button type="button" id="routine-print" data-routine-print>Tisk / PDF</button>
                                 </div>
                             </div>
@@ -234,7 +234,7 @@
                             <section class="sg-routine-week" aria-labelledby="routine-week-title">
                                 <div class="sg-routine-week__heading">
                                     <h4 id="routine-week-title">Posledních 7 dní</h4>
-                                    <p id="routine-week-summary">Historie se začne tvořit při používání checklistu.</p>
+                                    <p id="routine-week-summary">Historie se zobrazí, až začneš označovat splněné položky.</p>
                                 </div>
                                 <div id="routine-week-grid" class="sg-routine-week__grid" aria-label="Přehled zaznamenané rutiny za posledních sedm dní"></div>
                             </section>
@@ -272,7 +272,7 @@
                             class="flex items-center justify-center gap-2 bg-brand-500 text-white hover:bg-brand-600 text-[11px] font-black py-3 rounded-2xl transition-all shadow-lg shadow-brand-500/25 active:scale-95"
                         >
                             <span><span data-icon="download" aria-hidden="true"></span></span>
-                            <span id="btn-txt-export">Export</span>
+                            <span id="btn-txt-export">Exportovat</span>
                         </button>
 
                         <button
@@ -295,20 +295,20 @@
 
                         <button
                             type="button"
-                            data-action="exportStackJSON"
+                            data-action="exportStackJSON" title="Stáhnout plán a denní rutinu jako soubor JSON"
                             class="flex items-center justify-center gap-2 bg-slate-100/80 dark:bg-[#1C1C1E] hover:bg-slate-200 dark:hover:bg-[#2C2C2E] text-slate-700 dark:text-slate-200 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
                             <span><span data-icon="file" aria-hidden="true"></span></span>
-                            <span id="btn-txt-backup">Backup</span>
+                            <span id="btn-txt-backup">Zálohovat</span>
                         </button>
 
                         <button
                             type="button"
-                            data-action="triggerImportJSON"
+                            data-action="triggerImportJSON" title="Vybrat soubor JSON s plánem nebo zálohou"
                             class="flex items-center justify-center gap-2 bg-slate-100/80 dark:bg-[#1C1C1E] hover:bg-slate-200 dark:hover:bg-[#2C2C2E] text-slate-700 dark:text-slate-200 text-[11px] font-black py-3 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-white/5 shadow-sm"
                         >
                             <span><span data-icon="upload" aria-hidden="true"></span></span>
-                            <span id="btn-txt-import">Import</span>
+                            <span id="btn-txt-import">Načíst ze souboru</span>
                         </button>
                     </div>
                 </div>
@@ -364,7 +364,7 @@
                     <label class="sg-sort-field">
                         
                         <select id="sort-select" aria-label="Seřadit záznamy">
-                            <option value="recommended">Katalogové pořadí</option>
+                            <option value="recommended">Výchozí pořadí</option>
                             <option value="az">A–Z</option>
                         </select>
                         <span data-icon="down" aria-hidden="true"></span>
@@ -397,7 +397,7 @@
                 </div>
             </div>
 
-            <div id="catalog-grid" role="region" class="sg-catalog-grid pb-12" aria-label="Knihovna ingrediencí"><p role="status">Loading… / Načítání…</p></div>
+            <div id="catalog-grid" role="region" class="sg-catalog-grid pb-12" aria-label="Knihovna ingrediencí"><p role="status">Načítání katalogu…</p></div>
             <div id="product-grid" role="region" class="sg-catalog-grid pb-12 hidden" aria-label="Knihovna produktů"></div>
         </section>
     </main><button id="stack-return" type="button" class="sg-stack-return" hidden aria-controls="stack-sidebar"><span data-icon="up" aria-hidden="true"></span><span id="stack-return-label">Můj stack</span></button>
@@ -473,7 +473,7 @@
                                 <span id="m-dosage" class="text-sm text-brand-900 dark:text-brand-100 font-bold"></span><span id="m-dose-note" class="text-[10px] mt-1 text-amber-700"></span>
                             </div>
                             <div class="flex flex-col">
-                                <span class="text-[10px] uppercase text-blue-400 dark:text-blue-500/60 font-bold tracking-wider"><span id="detail-timing-label">Ideální časování</span></span>
+                                <span class="text-[10px] uppercase text-blue-400 dark:text-blue-500/60 font-bold tracking-wider"><span id="detail-timing-label">Časování</span></span>
                                 <span id="m-timing" class="text-sm text-blue-900 dark:text-blue-200 font-bold"></span>
                             </div>
                         </div>
@@ -501,7 +501,7 @@
                         <summary class="flex items-center justify-between p-4 cursor-pointer list-none hover:bg-slate-100/50 dark:hover:bg-white/[0.08] transition-colors">
                             <h3 class="text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
                                 <span class="text-sm"><span data-icon="book" aria-hidden="true"></span></span>
-                                <span id="detail-sources-label">Vědecké studie a výzkum</span>
+                                <span id="detail-sources-label">Zdroje a studie</span>
                             </h3>
                             <span data-icon="down" aria-hidden="true"></span>
                         </summary>
@@ -514,7 +514,7 @@
             <div class="p-5 border-t border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-[#1C1C1E]/50 sticky bottom-0 z-10 flex items-center justify-between rounded-b-[2.5rem] backdrop-blur-md">
                 <div class="hidden sm:block">
                     <p id="ui-modal-footer-note" class="text-[10px] text-slate-400 font-bold uppercase tracking-tight">
-                        Ověřeno vědeckými daty
+                        Orientační přehled, ne osobní doporučení. Zdroje a interakce nemusí být úplné; absence upozornění neznamená, že je kombinace bezpečná.
                     </p>
                 </div>
                 <div class="flex gap-2 w-full sm:w-auto">
@@ -557,10 +557,9 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group relative flex items-center gap-2 px-3 py-1.5 rounded-xl transition-all duration-300 hover:bg-brand-500/10 active:scale-95"
-                aria-label="Created by tommyyfit"
             >
-                <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest transition-colors group-hover:text-brand-600">
-                    Created by
+                <span id="footer-byline" class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest transition-colors group-hover:text-brand-600">
+                    Autor:
                 </span>
                 <span class="text-[10px] font-extrabold text-slate-800 dark:text-white tracking-tighter transition-all group-hover:tracking-normal group-hover:text-brand-600">
                     tommyyfit
@@ -568,7 +567,7 @@
                 <span data-icon="external" aria-hidden="true"></span>
             </a>
         </div>
-    <div class="sg-release-footer"><a id="privacy-link" href="privacy.html">Soukromí a podmínky / Privacy and terms</a></div>
+    <div class="sg-release-footer"><a id="privacy-link" href="privacy.html">Soukromí a podmínky</a></div>
     </footer>
 
     <input type="file" id="json-import-input" accept="application/json" class="hidden" />
@@ -620,26 +619,26 @@
                 </section>
                 <section id="settings-app-section" class="sg-setting-section" aria-labelledby="settings-app-title">
                     <div class="sg-setting-copy">
-                        <h3 id="settings-app-title">Application</h3>
-                        <p id="settings-install-status" role="status" aria-live="polite">Installation options depend on your browser.</p>
+                        <h3 id="settings-app-title">Aplikace</h3>
+                        <p id="settings-install-status" role="status" aria-live="polite">Možnosti instalace závisí na prohlížeči.</p>
                     </div>
                     <button id="install-app-btn" type="button" class="sg-install-button" hidden>
                         <span data-icon="download" aria-hidden="true"></span>
-                        <span id="install-app-label">Install app</span>
+                        <span id="install-app-label">Nainstalovat aplikaci</span>
                     </button>
                     <details id="settings-install-help" class="sg-install-help">
-                        <summary id="settings-install-help-title">How to install</summary>
-                        <p id="settings-install-instructions">Use your browser’s app installation or Add to Home Screen option, if available.</p>
+                        <summary id="settings-install-help-title">Jak nainstalovat</summary>
+                        <p id="settings-install-instructions">Pokud to prohlížeč umožňuje, zvol instalaci aplikace nebo přidání na plochu.</p>
                     </details>
                     <p id="settings-offline-status" class="sg-offline-status" role="status" aria-live="polite"></p>
                 </section>
-                <section class="sg-setting-section" aria-labelledby="settings-data-title"><div class="sg-setting-copy"><h3 id="settings-data-title">Data and backups</h3><p id="settings-data-help">Your data stays in this browser.</p></div><p id="settings-data-status" role="status" class="sg-offline-status"></p><div class="sg-data-actions"><button type="button" id="settings-backup" class="sg-reset-button">Download backup</button><button type="button" id="settings-restore" class="sg-reset-button">Restore backup</button></div></section>
+                <section class="sg-setting-section" aria-labelledby="settings-data-title"><div class="sg-setting-copy"><h3 id="settings-data-title">Data a zálohy</h3><p id="settings-data-help">Záloha plánu, historie, profilů a nastavení. Soubor není šifrovaný.</p></div><p id="settings-data-status" role="status" class="sg-offline-status"></p><div class="sg-data-actions"><button type="button" id="settings-backup" class="sg-reset-button">Stáhnout zálohu</button><button type="button" id="settings-restore" class="sg-reset-button">Obnovit zálohu</button></div></section>
                 <div class="sg-settings-footer">
                     <div>
                         <strong id="settings-local-label">Soukromí na prvním místě</strong>
                         <p id="settings-local-note">Nastavení se ukládá pouze v tomto prohlížeči.</p>
                     </div>
-                    <span id="settings-version" class="sg-version-pill">V5.0.0</span>
+                    <span id="settings-version" class="sg-version-pill">V5.0.1</span>
                 </div>
                 <button id="settings-reset" type="button" class="sg-reset-button">Obnovit výchozí nastavení</button>
             </div>
@@ -669,7 +668,7 @@
                         <p id="dialog-kicker" class="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 dark:text-slate-500">
                             Supplement Guide
                         </p>
-                        <h3 id="dialog-title" class="text-lg font-black text-slate-900 dark:text-white">Confirm</h3>
+                        <h3 id="dialog-title" class="text-lg font-black text-slate-900 dark:text-white">Potvrdit</h3>
                     </div>
                 </div>
             </div>
@@ -691,14 +690,14 @@
                     type="button"
                     class="flex-1 px-4 py-3 rounded-2xl bg-slate-100 dark:bg-[#1C1C1E] text-slate-700 dark:text-slate-200 font-black text-xs uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-[#2C2C2E] transition-all"
                 >
-                    Cancel
+                    Zrušit
                 </button>
                 <button
                     id="dialog-confirm"
                     type="button"
                     class="flex-1 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-brand-600 text-white font-black text-xs uppercase tracking-widest hover:bg-brand-600 dark:hover:bg-brand-500 transition-all"
                 >
-                    Confirm
+                    Potvrdit
                 </button>
             </div>
         </div>
