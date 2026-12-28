@@ -54,9 +54,9 @@ test('plan import and full overwrite have separate localised confirmation copy',
 test('current release is consistent across the settings, application, offline worker and history', async () => {
   const version=JSON.parse(read('package.json')).version;
   const {changeLogData}=await import('../updates.js');
-  assert.equal(version, '5.0.1');
+  assert.equal(version, '5.0.2');
   assert.equal(changeLogData[0].version,version);
-  assert.equal(changeLogData[1].version,'5.0.0');
+  assert.equal(changeLogData[1].version,'5.0.1');
   for (const [file,needle] of [['index.html',`V${version}</span>`],['js/app-core.js',`VERSION: '${version}'`],['js/features/settings.js',`|| '${version}'`],['service-worker.js',`APP_VERSION = '${version}'`]]) {
     assert.ok(read(file).includes(needle),file);
   }

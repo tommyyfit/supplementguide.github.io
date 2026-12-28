@@ -165,3 +165,44 @@ test('current release number is confined to settings, and display controls use b
     assert.match(read('js/features/settings.js'), /closest\('button\[data-ui-density\]'\)/);
     assert.match(read('js/features/settings.js'), /closest\('button\[data-font-scale\]'\)/);
 });
+
+test('product-first initial state keeps the legacy ingredient plan and ignores old catalogue view preference', () => {
+  const window = { localStorage: makeStorage({supplementGuideStateV43: JSON.stringify({catalogView:'ingredients', stack:[1]})}), supplements:[{id:1}], matchMedia:()=>({matches:false}) };
+  const ctx=vm.createContext({window,console,URL,URLSearchParams,Object,Array,Set,Number,JSON});
+  vm.runInContext(read('js/app-core.js'),ctx);
+  window.SG.hydrateState();
+  window.SG.sanitizeState();
+  assert.equal(window.SG.state.catalogView,'products');
+  assert.equal(window.SG.state.stack.length,1);
+  assert.equal(window.SG.state.stack[0],1);
+  assert.equal(Object.hasOwn(JSON.parse(window.localStorage.getItem('supplementGuideStateV43')),'catalogView'),false);
+});
+
+test('advanced product filters intersect real type, brand, source-conflict state, selected plan and Z–A ordering', () => {
+  const window={};
+  const ctx=vm.createContext({window,console,URL});
+  vm.runInContext(read('brands.js'),ctx);
+  vm.runInContext(read('products.js'),ctx);
+  window.SG={state:{lang:'en',search:'',category:'All',brandFilter:'all',sort:'recommended',productStack:[],productFilters:{}},helpers:{normalizeText:v=>String(v||'').toLowerCase()}};
+  vm.runInContext(read('js/features/products.js'),ctx);
+  const {state,products}=window.SG;
+  const all=products.getFilteredProducts();
+  assert.equal(all.length,60);
+  state.productFilters={type:'food'};
+  assert.ok(products.getFilteredProducts().length>0);
+  assert.ok(products.getFilteredProducts().every(item=>item.productType==='food'));
+  state.productFilters={source:'conflict'};
+  assert.equal(products.getFilteredProducts().length,7);
+  state.brandFilter='gymbeam';
+  assert.ok(products.getFilteredProducts().every(item=>item.brandId==='gymbeam'));
+  state.brandFilter='all';
+  state.productStack=[{productId:all[0].id,servings:1}];
+  state.productFilters={plan:'selected'};
+  assert.equal(products.getFilteredProducts().length,1);
+  assert.equal(products.getFilteredProducts()[0].id,all[0].id);
+  state.productFilters={plan:'unselected'};
+  assert.equal(products.getFilteredProducts().length,59);
+  state.sort='za';
+  const names=products.getFilteredProducts().map(item=>item.name.en);
+  assert.ok(names.every((value,i)=>!i||names[i-1].localeCompare(value,'en')>=0));
+});

@@ -45,6 +45,8 @@ with sync_playwright() as pw:
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.goto(args.url)
     el = page.locator
+    expect(el(".sg-product-card")).to_have_count(60)
+    el("#ui-view-ingredients").click()
     expect(el(".sg-ingredient-card")).to_have_count(57)
     for mode in ("light", "dark"):
         page.emulate_media(color_scheme=mode)

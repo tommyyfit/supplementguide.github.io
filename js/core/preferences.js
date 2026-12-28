@@ -85,7 +85,7 @@
         setText('product-scope', cs ? 'Údaje výrobců a rozsah katalogu' : 'Manufacturer data and catalogue scope');
         document.querySelector('button[data-catalog-layout="grid"]').title = t.gridView;
         document.querySelector('button[data-catalog-layout="list"]').title = t.listView;
-        const labels = {'header-subtitle':['Osobní plán doplňků','Personal supplement planner'],'stack-return-label':['Můj stack','My stack'],'detail-benefits-label':['Přínosy','Benefits'],'detail-usage-label':['Užívání','Usage'],'detail-dose-label':['Dávkování','Dosage'],'detail-timing-label':['Časování','Timing'],'detail-pairings-label':['Kombinace','Pairings'],'detail-conflicts-label':['Interakce','Interactions'],'detail-sources-label':['Zdroje a studie','Sources and studies'],'footer-disclaimer':['Nenahrazuje lékařskou péči.','Not a substitute for medical care.'],'product-catalog-disclaimer':['Nezávislý projekt, bez spojení s výrobci.','Independent project, not affiliated with manufacturers.']};
+        const labels = {'header-subtitle':['Katalog a osobní plán','Catalogue & personal plan'],'stack-return-label':['Můj plán','My plan'],'detail-benefits-label':['Přínosy','Benefits'],'detail-usage-label':['Užívání','Usage'],'detail-dose-label':['Dávkování','Dosage'],'detail-timing-label':['Časování','Timing'],'detail-pairings-label':['Kombinace','Pairings'],'detail-conflicts-label':['Interakce','Interactions'],'detail-sources-label':['Zdroje a studie','Sources and studies'],'footer-disclaimer':['Nenahrazuje lékařskou péči. Ověř aktuální etiketu a poraď se s odborníkem.','Not a substitute for medical care. Check current labels and consult a qualified professional.'],'product-catalog-disclaimer':['Nezávislý projekt, bez spojení s výrobci.','Independent project, not affiliated with manufacturers.']};
         Object.keys(labels).forEach(id => setText(id, labels[id][cs ? 0 : 1]));
         const controls = {'clear-stack':['Vymazat celý stack','Clear stack'],'compare-bar':['Porovnání','Comparison'],'lang-toggle':['Jazyk','Language'],'home-top':['Přejít nahoru','Back to top'],'updates-toggle':['Historie verzí','Release notes'],'mobile-stack-fab':['Otevřít můj stack','Open my stack'],'m-close-btn':['Zavřít detail','Close details'],'stack-return':['Přejít na můj stack','Go to my stack'],'catalog-grid':['Knihovna ingrediencí','Ingredient library'],'product-grid':['Knihovna produktů','Product library'],'sort-select':['Seřadit záznamy','Sort entries']};
         Object.keys(controls).forEach(id => { const el = document.getElementById(id); if (el) { el.setAttribute('aria-label', controls[id][cs ? 0 : 1]); if (el.tagName === 'BUTTON') el.title = controls[id][cs ? 0 : 1]; } });
@@ -107,6 +107,25 @@
         setText('btn-txt-backup', t.backup);
         setText('btn-txt-import', t.import);
         setText('footer-byline', t.byline);
+        const ui502 = {
+            'footer-purpose':['Přehledný katalog. Vlastní plán. Tvoje data zůstávají u tebe.','A clear catalogue. Your own plan. Your data stays with you.'],
+            'footer-nav-title':['Aplikace','App'], 'footer-top-label':['Zpět nahoru','Back to top'],
+            'footer-settings-label':['Nastavení','Settings'], 'footer-updates-label':['Historie verzí','Release notes'],
+            'footer-local-badge':['Místní úložiště','Local-first'], 'footer-trust-title':['Informace a soukromí','Information & privacy'],
+            'product-filter-title':['Další filtry','More filters'], 'product-type-label':['Typ produktu','Product type'],
+            'product-source-label':['Stav údajů','Data status'], 'product-plan-label':['Můj plán','My plan'],
+            'catalog-reset-label':['Vymazat filtry','Clear filters']
+        };
+        for (const [id, pair] of Object.entries(ui502)) setText(id,pair[cs ? 0 : 1]);
+        const advancedOptions = {
+            'product-type-filter':[['Všechny','All'],['Doplňky stravy','Food supplements'],['Potraviny','Foods'],['Neurčeno','Unresolved']],
+            'product-source-filter':[['Všechny','All'],['Varianta doložena','Variant documented'],['Nutno ověřit variantu','Variant pending'],['Rozpor v údajích','Source conflict']],
+            'product-plan-filter':[['Všechny','All'],['V mém plánu','In my plan'],['Mimo můj plán','Not in my plan']]
+        };
+        for (const [id, pairs] of Object.entries(advancedOptions)) {
+            const select = document.getElementById(id);
+            if (select?.options) pairs.forEach((pair,index) => { if (select.options[index]) select.options[index].text = pair[cs ? 0 : 1]; });
+        }
         [['exportStackJSON', t.backupHint], ['triggerImportJSON', t.importHint]].forEach(([action, hint]) => {
             const button = document.querySelector('button[data-action="' + action + '"]');
             if (button) button.title = hint;
@@ -169,6 +188,7 @@
             const options = sortSelect.options;
             if (options[0]) options[0].text = t.sortRecommended;
             if (options[1]) options[1].text = t.sortAZ;
+            if (options[2]) options[2].text = 'Z–A';
             sortSelect.value = SG.state.sort;
         }
 

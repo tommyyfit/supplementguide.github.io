@@ -162,7 +162,17 @@
         const categoryFilter = SG.state.category || 'All';
         const translation = ((window.uiTranslations || {})[lang] || {});
         const categoryLabels = Object.assign({}, translation.cats || {}, translation.productCats || {});
+        const filters = SG.state.productFilters || {};
+        const selected = new Set(normalizeProductStack(SG.state.productStack).map(entry => entry.productId));
         let list = products.filter(function (product) {
+            if (filters.type && filters.type !== 'all') {
+                const type = ['food','food_supplement'].includes(product.productType) ? product.productType : 'unknown';
+                if (type !== filters.type) return false;
+            }
+            const status = hasConflict(product) ? 'conflict' : ['exact_variant_url','page_selected_variant'].includes(product.variantVerificationStatus) ? 'confirmed' : 'pending';
+            if (filters.source && filters.source !== 'all' && filters.source !== status) return false;
+            if (filters.plan === 'selected' && !selected.has(product.id)) return false;
+            if (filters.plan === 'unselected' && selected.has(product.id)) return false;
             if (brandFilter !== 'all' && product.brandId !== brandFilter) return false;
             if (categoryFilter !== 'All' && product.category !== categoryFilter) return false;
             if (!term) return true;
@@ -185,9 +195,9 @@
             ].filter(Boolean).map(SG.helpers.normalizeText).join(' ');
             return haystack.includes(term);
         });
-        if (SG.state.sort === 'az') {
+        if (['az','za'].includes(SG.state.sort)) {
             list = list.slice().sort(function (a, b) {
-                return tx(a.name, lang).localeCompare(tx(b.name, lang), lang);
+                return (SG.state.sort === 'za' ? -1 : 1) * tx(a.name, lang).localeCompare(tx(b.name, lang), lang);
             });
         }
         return list;

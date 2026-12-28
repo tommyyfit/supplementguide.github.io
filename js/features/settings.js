@@ -38,7 +38,7 @@
 
     function setText(id, value) {
         const element = document.getElementById(id);
-        if (element) element.textContent = value;
+        if (element) (element.querySelector('.sg-option-label') || element).textContent = value;
     }
 
     function refresh() {
@@ -63,7 +63,7 @@
         const available = !SG.safeStorage.recoveryNeeded && SG.safeStorage.set('sg-storage-probe', '1');
         if (available) SG.safeStorage.remove('sg-storage-probe');
         setText('settings-data-status', available ? (cs ? 'Místní úložiště dostupné' : 'Local storage available') : (cs ? 'Úložiště nedostupné. Stáhni zálohu.' : 'Storage unavailable. Download a backup.'));
-        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '5.0.1'));
+        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '5.0.2'));
 
         const settingsButton = document.getElementById('settings-toggle');
         if (settingsButton) {
@@ -80,17 +80,17 @@
         if (!backdrop) return;
         backdrop.querySelectorAll('[data-theme-mode]').forEach(function (button) {
             const mode = button.dataset.themeMode;
-            button.textContent = t[mode] || mode;
+            (button.querySelector('.sg-option-label') || button).textContent = t[mode] || mode;
             button.setAttribute('aria-pressed', String(SG.state.themeMode === mode));
         });
         backdrop.querySelectorAll('[data-ui-density]').forEach(function (button) {
             const density = button.dataset.uiDensity;
-            button.textContent = t[density] || density;
+            (button.querySelector('.sg-option-label') || button).textContent = t[density] || density;
             button.setAttribute('aria-pressed', String((SG.state.density || 'comfortable') === density));
         });
         backdrop.querySelectorAll('[data-font-scale]').forEach(function (button) {
             const scale = button.dataset.fontScale;
-            button.textContent = t[scale] || scale;
+            (button.querySelector('.sg-option-label') || button).textContent = t[scale] || scale;
             button.setAttribute('aria-pressed', String((SG.state.fontScale || 'normal') === scale));
         });
         const themeGroup = backdrop.querySelector('[data-theme-mode]')?.parentElement;

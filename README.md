@@ -1,5 +1,11 @@
 # Supplement Guide
 
+## V5.0.2 · Product-first workspace
+
+- Product-first entry, separate ingredient reference, additional type, source-status and plan filters.
+- Modern glass-inspired settings, clearer plan naming, responsive footer navigation and restrained motion.
+- Catalogue data and evidence status unchanged.
+
 ## V5.0.1 · Mobile, motion and evidence clarity
 
 - Improved mobile touch targets, filters and routine controls; refined reduced-motion-aware feedback.

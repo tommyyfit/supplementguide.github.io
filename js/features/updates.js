@@ -58,7 +58,9 @@ export function initUpdatesModal() {
     });
 }
 
+let updatesReturnFocus = null;
 function openUpdates(modal, backdrop, content) {
+    updatesReturnFocus = document.activeElement;
     renderUpdatesContent();
     document.getElementById('updates-body').scrollTop = 0;
     document.querySelector('#updates-toggle > span:last-child')?.setAttribute('hidden', '');
@@ -82,7 +84,8 @@ function closeUpdates(modal, backdrop, content) {
     setTimeout(() => {
         modal.classList.add('hidden');
         document.body.classList.remove('updates-open');
-        document.getElementById('updates-toggle')?.focus({preventScroll:true});
+        (updatesReturnFocus?.isConnected ? updatesReturnFocus : document.getElementById('updates-toggle'))?.focus({preventScroll:true});
+        updatesReturnFocus = null;
     }, 300);
 }
 

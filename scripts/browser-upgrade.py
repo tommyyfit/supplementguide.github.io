@@ -13,7 +13,7 @@ args = parser.parse_args()
 current = Path(__file__).resolve().parents[1]
 assert (args.baseline / "index.html").is_file()
 baseline_version = json.loads((args.baseline / "package.json").read_text())["version"]
-assert baseline_version in {"4.9.0", "5.0.0"}
+assert baseline_version in {"4.9.0", "5.0.0", "5.0.1"}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -24,7 +24,7 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path != "/service-worker.js" or not self.server.test_update:
             return super().do_GET()
         # A distinct test cache lets V5 receive an update without changing files on disk.
-        worker = (current / "service-worker.js").read_text().replace("'5.0.1'", "'5.0.1-test'")
+        worker = (current / "service-worker.js").read_text().replace("'5.0.2'", "'5.0.2-test'")
         data = worker.encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/javascript")
@@ -66,12 +66,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     assert page.evaluate("SG.constants.VERSION") == baseline_version
     with page.expect_navigation():
         page.locator("#app-update-button").press("Enter")  # 4.9 banner can sit below the stack.
-    page.wait_for_function("() => window.SG?.constants?.VERSION === '5.0.1'")
+    page.wait_for_function("() => window.SG?.constants?.VERSION === '5.0.2'")
     assert page.evaluate(snapshot) == before
     expect(page.locator("#stack-count")).to_have_text("2")
     expect(page.locator("#saved-profiles-list")).to_contain_text("Plán A")
     caches = page.evaluate("caches.keys()")
-    assert len(caches) == 1 and caches[0].endswith("5.0.1-ui3"), caches
+    assert len(caches) == 1 and caches[0].endswith("5.0.2-glass"), caches
     cdp = context.new_cdp_session(page)
     cdp.send("Page.enable")
     manifest = cdp.send("Page.getAppManifest")
@@ -91,7 +91,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     assert page.evaluate(snapshot) == before
     expect(page.locator("#app-update-notice")).to_be_hidden()
     caches = page.evaluate("caches.keys()")
-    assert len(caches) == 1 and caches[0].endswith("5.0.1-test-ui3"), caches
+    assert len(caches) == 1 and caches[0].endswith("5.0.2-test-glass"), caches
     print("PASS V5 mobile update notice and click with a synthetic successor worker")
     server.shutdown()
     server.server_close()
@@ -100,5 +100,5 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     assert page.goto(url + "privacy.html").ok
     assert page.locator("body").inner_text().strip()
     assert not errors, errors
-    print(f"PASS {baseline_version} to 5.0.1-ui3, plan, routine, profile, cache cleanup, offline reload and privacy")
+    print(f"PASS {baseline_version} to 5.0.2-glass, plan, routine, profile, cache cleanup, offline reload and privacy")
     context.close()

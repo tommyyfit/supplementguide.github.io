@@ -2,7 +2,7 @@
     const SG = window.SG = window.SG || {};
 
     SG.constants = {
-        VERSION: '5.0.1',
+        VERSION: '5.0.2',
         STATE_KEY: 'supplementGuideStateV43',
         ROUTINE_KEY: 'supplementGuideRoutineV1',
         LEGACY_STATE_KEYS: ['supplementGuideStateV42', 'supplementGuideStateV4', 'supplementGuideStateV41', 'supplementGuideState'],
@@ -71,7 +71,7 @@
     const browserLanguage = window.navigator && window.navigator.language;
     const defaultLanguage = /^cs(?:-|$)/i.test(browserLanguage || '') ? 'cs' : 'en';
 
-    SG.state = { catalogView: 'ingredients', brandFilter: 'all', stack: [], productStack: [],
+    SG.state = { catalogView: 'products', brandFilter: 'all', stack: [], productStack: [],
         search: '',
         category: 'All',
         sort: 'recommended',
@@ -119,7 +119,7 @@
                 const parsed = JSON.parse(raw);
                 if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new TypeError('Invalid state');
                 if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-                    ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','productCompare','catalogView','brandFilter','themeMode','density','fontScale','catalogLayout'].forEach(function (key) {
+                    ['stack','productStack','sort','darkMode','lang','savedStacks','compareList','productCompare','brandFilter','themeMode','density','fontScale','catalogLayout'].forEach(function (key) {
                         if (Object.prototype.hasOwnProperty.call(parsed, key)) SG.state[key] = parsed[key];
                     });
                     // Read an embedded routine as a migration fallback from early 4.6.0 builds.
@@ -207,8 +207,8 @@
         SG.state.catalogLayout = ['grid', 'list'].includes(SG.state.catalogLayout) ? SG.state.catalogLayout : 'grid';
         SG.state.search = '';
         SG.state.category = 'All';
-        SG.state.sort = ['recommended','az'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
-        SG.state.catalogView = SG.state.catalogView === 'products' ? 'products' : 'ingredients';
+        SG.state.sort = ['recommended','az','za'].includes(SG.state.sort) ? SG.state.sort : 'recommended';
+        SG.state.catalogView = SG.state.catalogView === 'ingredients' ? 'ingredients' : 'products';
         SG.state.brandFilter = ['all','gymbeam','vilgain'].includes(SG.state.brandFilter) ? SG.state.brandFilter : 'all';
         SG.saveState();
     };
@@ -217,6 +217,8 @@
         const persisted = Object.assign({}, SG.state);
         delete persisted.search;
         delete persisted.category;
+        delete persisted.catalogView;
+        delete persisted.productFilters;
         delete persisted.routine;
         const entries = [
             [SG.constants.STATE_KEY, JSON.stringify(persisted)],

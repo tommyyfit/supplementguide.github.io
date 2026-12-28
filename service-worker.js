@@ -1,6 +1,6 @@
-const APP_VERSION = '5.0.1';
+const APP_VERSION = '5.0.2';
 const CACHE_PREFIX = 'supplement-guide-shell-' + encodeURIComponent(self.registration.scope) + '-';
-const CACHE_NAME = CACHE_PREFIX + APP_VERSION + '-ui3';
+const CACHE_NAME = CACHE_PREFIX + APP_VERSION + '-glass';
 const APP_SHELL = [
     './index.html',
     './manifest.webmanifest',

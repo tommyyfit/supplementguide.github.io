@@ -6,9 +6,9 @@
     function sortItems(items) {
         const sorted = items.slice();
         const lang = SG.state.lang;
-        if (SG.state.sort === 'az') {
+        if (['az','za'].includes(SG.state.sort)) {
             return sorted.sort(function (a, b) {
-                return ((a.name && (a.name[lang] || a.name.cs)) || '').localeCompare((b.name && (b.name[lang] || b.name.cs)) || '', lang);
+                return (SG.state.sort === 'za' ? -1 : 1) * ((a.name && (a.name[lang] || a.name.cs)) || '').localeCompare((b.name && (b.name[lang] || b.name.cs)) || '', lang);
             });
         }
         return sorted.sort(function (a, b) {
@@ -91,6 +91,27 @@
         }
         if (brandFilters) brandFilters.classList.toggle('hidden', !isProducts);
         if (productNote) productNote.classList.toggle('hidden', !isProducts);
+        const advanced = document.getElementById('product-filters');
+        if (advanced) advanced.hidden = !isProducts;
+        const filters = SG.state.productFilters || {};
+        for (const [key, id] of [['type','product-type-filter'],['source','product-source-filter'],['plan','product-plan-filter']]) {
+            const control = document.getElementById(id);
+            if (control) control.value = filters[key] || 'all';
+        }
+        const filterCount = Object.values(filters).filter(value => value && value !== 'all').length;
+        const badge = document.getElementById('product-filter-count');
+        if (badge) { badge.textContent = String(filterCount); badge.hidden = !filterCount; }
+        const reset = document.getElementById('catalog-reset');
+        if (reset) reset.hidden = !(SG.state.search || SG.state.category !== 'All' || (isProducts && (SG.state.brandFilter !== 'all' || filterCount)));
+        const cs = lang === 'cs';
+        const title = document.getElementById('library-title');
+        const desc = document.getElementById('library-description');
+        if (title) title.textContent = isProducts ? (cs ? 'Katalog produktů' : 'Product catalogue') : (cs ? 'Rejstřík složek' : 'Ingredient reference');
+        if (desc) desc.textContent = isProducts ? (cs ? 'Vyber konkrétní produkty a sestav si vlastní přehled.' : 'Explore real products and build your own plan.') : (cs ? 'Samostatná referenční databáze; původní údaje čekají na odbornou kontrolu.' : 'Separate reference library; legacy evidence awaits scientific review.');
+        for (const [id, hidden] of [['library-ingredient-stat',isProducts],['library-product-stat',!isProducts],['library-brand-stat',!isProducts]]) {
+            const el = document.getElementById(id);
+            if (el) el.hidden = hidden;
+        }
 
         document.querySelectorAll('[data-catalog-view]').forEach(function (button) {
             button.setAttribute('aria-pressed', String(button.dataset.catalogView === SG.state.catalogView));
@@ -121,7 +142,7 @@
         const lang = SG.state.lang;
         const result = document.getElementById('catalog-results-count');
         if (result) {
-            const label = lang === 'cs' ? 'záznamů' : 'records';
+            const label = SG.state.catalogView === 'products' ? (lang === 'cs' ? 'produktů' : 'products') : (lang === 'cs' ? 'složek' : 'ingredients');
             result.textContent = count + ' / ' + total + ' ' + label;
         }
     }

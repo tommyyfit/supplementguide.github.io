@@ -11,7 +11,7 @@ const uiTranslations = {
     langCode:      "CZ",
 
     // Sidebar titles
-    stackTitle:    "Můj stack",
+    stackTitle:    "Můj plán doplňků",
     reset:         "Reset",
     emptyStack:    "Zatím prázdné",
     emptyHint:     "Přidej položky kliknutím na +",
@@ -221,7 +221,7 @@ const uiTranslations = {
     copyOk:             "Kopírováno",
     sortRecommended:    "Výchozí pořadí",
     sortEvidence:       "Síla důkazů",
-    sortAZ:             "A–Z", viewIngredients:"Složky",viewProducts:"Produkty",brandAll:"Všechny značky",productCatalogNote:"Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.",productSourceChecked:"Stránka výrobce zkontrolována",productSourceConflict:"Rozpor v údajích · ověř etiketu",productOfficialPage:"Oficiální stránka",productIngredientDetail:"Detail složky",productManufacturerServing:"Porce uvedená výrobcem",productManufacturerCategory:"Kategorie uvedená výrobcem",reviewPending:"Položka čeká na odbornou a zdrojovou kontrolu.",legacyPendingDescription:"Dávkování a zdravotní účinky nejsou v katalogu ověřeny.",legacyDoseNote:"Původní údaj není ověřen pro konkrétní výrobek. Řiď se aktuální etiketou.",manufacturerDoseNote:"Údaj z etikety nebo stránky výrobce, nikoli osobní doporučení.",legalDisclaimer:"Informativní katalog, ne osobní doporučení. Ověř aktuální etiketu a zdravotní tvrzení.",reviewPendingShort:"Údaje neověřeny",reviewedShort:"Zkontrolováno",legacyBenefitsHidden:"Přínosy čekají na odbornou a právní kontrolu.",legacySourceLabel:"Odkaz z původního katalogu · relevance neověřena",
+    sortAZ:             "A–Z", viewIngredients:"Rejstřík",viewProducts:"Produkty",brandAll:"Všechny značky",productCatalogNote:"Výběr variant z oficiálních produktových stránek; nejde o úplný sortiment ani laboratorní ověření.",productSourceChecked:"Stránka výrobce zkontrolována",productSourceConflict:"Rozpor v údajích · ověř etiketu",productOfficialPage:"Oficiální stránka",productIngredientDetail:"Detail složky",productManufacturerServing:"Porce uvedená výrobcem",productManufacturerCategory:"Kategorie uvedená výrobcem",reviewPending:"Položka čeká na odbornou a zdrojovou kontrolu.",legacyPendingDescription:"Dávkování a zdravotní účinky nejsou v katalogu ověřeny.",legacyDoseNote:"Původní údaj není ověřen pro konkrétní výrobek. Řiď se aktuální etiketou.",manufacturerDoseNote:"Údaj z etikety nebo stránky výrobce, nikoli osobní doporučení.",legalDisclaimer:"Informativní katalog, ne osobní doporučení. Ověř aktuální etiketu a zdravotní tvrzení.",reviewPendingShort:"Údaje neověřeny",reviewedShort:"Zkontrolováno",legacyBenefitsHidden:"Přínosy čekají na odbornou a právní kontrolu.",legacySourceLabel:"Odkaz z původního katalogu · relevance neověřena",
     insightsTitle:      "Přehled stacku",
     insightStrong:      "Silný základ",
     insightBalanced:    "Poznámka",
@@ -255,7 +255,7 @@ const uiTranslations = {
     langCode:      "EN",
 
     // Sidebar titles
-    stackTitle:    "My Stack",
+    stackTitle:    "My supplement plan",
     reset:         "Reset",
     emptyStack:    "Nothing here yet",
     emptyHint:     "Add items by clicking +",
@@ -466,7 +466,7 @@ const uiTranslations = {
     sortRecommended:    "Catalogue order",
     sortEvidence:       "Evidence",
     sortAZ: "A–Z",
-    viewIngredients:"Ingredients", viewProducts:"Products", brandAll:"All brands",
+    viewIngredients:"Reference", viewProducts:"Products", brandAll:"All brands",
     productCatalogNote:"Starter set of exact variants from official product pages; not a full range or batch laboratory verification.",
     productSourceChecked:"Manufacturer page checked", productSourceConflict:"Source conflict · check label",
     productOfficialPage:"Official product page", productIngredientDetail:"Ingredient details",

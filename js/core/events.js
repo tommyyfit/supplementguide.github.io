@@ -95,7 +95,7 @@
         const sortSelect = document.getElementById('sort-select');
         if (sortSelect) {
             sortSelect.addEventListener('change', function (event) {
-                SG.state.sort = ['recommended', 'az'].includes(event.target.value) ? event.target.value : 'recommended';
+                SG.state.sort = ['recommended', 'az', 'za'].includes(event.target.value) ? event.target.value : 'recommended';
                 event.target.value = SG.state.sort;
                 SG.saveState();
                 if (SG.renderCompareBar) SG.renderCompareBar();
@@ -103,6 +103,19 @@
             });
         }
 
+        for (const [key, id, allowed] of [
+            ['type','product-type-filter',['all','food','food_supplement','unknown']],
+            ['source','product-source-filter',['all','confirmed','pending','conflict']],
+            ['plan','product-plan-filter',['all','selected','unselected']]
+        ]) {
+            document.getElementById(id)?.addEventListener('change', function (event) {
+                SG.state.productFilters = Object.assign({}, SG.state.productFilters, { [key]: allowed.includes(event.target.value) ? event.target.value : 'all' });
+                SG.renderCatalog();
+            });
+        }
+        document.getElementById('footer-top')?.addEventListener('click', () => document.getElementById('home-top')?.click());
+        document.getElementById('footer-settings')?.addEventListener('click', () => SG.settings.open());
+        document.getElementById('footer-updates')?.addEventListener('click', () => document.getElementById('updates-toggle')?.click());
         const themeToggle = document.getElementById('theme-toggle');
         if (themeToggle) themeToggle.addEventListener('click', SG.toggleDarkMode);
         document.querySelectorAll('[data-catalog-view]').forEach(function (button) {
@@ -150,6 +163,7 @@
                 SG.state.search = '';
                 SG.state.category = 'All';
                 SG.state.brandFilter = 'all';
+                SG.state.productFilters = {};
                 SG.saveState();
                 if (searchInput) searchInput.value = '';
                 const sortSelect = document.getElementById('sort-select');

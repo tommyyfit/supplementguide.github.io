@@ -1,5 +1,16 @@
 export const changeLogData = [
     {
+        version: '5.0.2', date: '2026-12-28',
+        title: 'Product-first workspace', titleCs: 'Produktový katalog a osobní plán',
+        description: 'A clearer product catalogue, expanded filters and a refreshed settings and footer experience.',
+        descriptionCs: 'Přehledný katalog konkrétních produktů, rozšířené filtry, nové nastavení a patička.',
+        changes: [
+            {type:'new',title:'Product discovery',titleCs:'Orientace v produktech',items:['Products open first; ingredient references are separate.','Filter by type, label-data status and personal plan; sort A–Z or Z–A.'],itemsCs:['Katalog začíná produkty; rejstřík složek je oddělený.','Filtruj podle typu, stavu údajů a vlastního plánu; řaď A–Z nebo Z–A.']},
+            {type:'design',title:'Glass interface',titleCs:'Moderní skleněné rozhraní',items:['Refined personal plan, SVG settings controls, adaptive cards and useful footer navigation.','Short, responsive transitions respect reduced motion.'],itemsCs:['Doladěný osobní plán, SVG ikony v nastavení, adaptivní karty a užitečná navigace v patičce.','Krátké plynulé přechody respektují omezený pohyb.']},
+            {type:'fix',title:'Preservation',titleCs:'Zachování dat',items:['Existing catalogue records, plans and routines are retained; no new scientific review claims.'],itemsCs:['Stávající záznamy, plány a rutina zůstávají zachovány; bez nových tvrzení o vědecké kontrole.']}
+        ]
+    },
+    {
         version: '5.0.1', date: '2026-12-28',
         title: 'Mobile experience, motion and evidence clarity', titleCs: 'Mobilní rozhraní, animace a důvěryhodnost',
         description: 'Refined everyday interactions, consistent bilingual controls and a clear separation of legacy references from reviewed evidence.',
