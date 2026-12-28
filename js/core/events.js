@@ -131,7 +131,18 @@
             });
         });
         const langToggle = document.getElementById('lang-toggle');
-        if (langToggle) langToggle.addEventListener('click', SG.toggleLanguage);
+        langToggle.addEventListener('click', event => {
+            const button = event.target.closest('button[data-language]');
+            if (button) SG.setLanguage(button.dataset.language);
+        });
+        langToggle.addEventListener('keydown', event => {
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+            if (!['Home', 'End', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+            event.preventDefault();
+            const lang = ['Home', 'ArrowLeft'].includes(event.key) ? 'cs' : 'en';
+            langToggle.querySelector('[data-language="' + lang + '"]').focus();
+            SG.setLanguage(lang);
+        });
 
         document.addEventListener('click', function (event) {
             const resetButton = event.target.closest && event.target.closest('[data-reset-library-filters]');

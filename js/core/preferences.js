@@ -6,6 +6,17 @@
         return mode === 'dark' || (mode === 'system' && !!systemPrefersDark);
     }
 
+    function updateThemeLabel(isDark) {
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            const label = SG.state.lang === 'en'
+                ? (isDark ? 'Switch to light mode' : 'Switch to dark mode')
+                : (isDark ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim');
+            themeToggle.setAttribute('aria-label', label);
+            themeToggle.title = label;
+        }
+    }
+
     function applyTheme(animate) {
         const html = document.documentElement;
         const isDark = !!SG.state.darkMode;
@@ -21,14 +32,7 @@
         const moon = document.getElementById('theme-icon-moon');
         if (sun) sun.classList.toggle('hidden', isDark);
         if (moon) moon.classList.toggle('hidden', !isDark);
-        const themeToggle = document.getElementById('theme-toggle');
-        if (themeToggle) {
-            const label = SG.state.lang === 'en'
-                ? (isDark ? 'Switch to light mode' : 'Switch to dark mode')
-                : (isDark ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim');
-            themeToggle.setAttribute('aria-label', label);
-            themeToggle.title = label;
-        }
+        updateThemeLabel(isDark);
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) themeMeta.setAttribute('content', isDark ? '#182726' : '#08735e');
         requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.remove('theme-no-transition'); }); });
@@ -65,6 +69,7 @@
         const t = window.uiTranslations && window.uiTranslations[SG.state.lang];
         if (!t) return;
         document.documentElement.lang = SG.state.lang;
+        updateThemeLabel(SG.state.darkMode);
 
         function setText(id, value) {
             const element = document.getElementById(id);
@@ -82,9 +87,11 @@
         document.querySelector('button[data-catalog-layout="list"]').title = t.listView;
         const labels = {'header-subtitle':['Osobní plán doplňků','Personal supplement planner'],'stack-return-label':['Můj stack','My stack'],'detail-benefits-label':['Přínosy','Benefits'],'detail-usage-label':['Užívání','Usage'],'detail-dose-label':['Dávkování','Dosage'],'detail-timing-label':['Časování','Timing'],'detail-pairings-label':['Kombinace','Pairings'],'detail-conflicts-label':['Interakce','Interactions'],'detail-sources-label':['Zdroje a studie','Sources and studies'],'footer-disclaimer':['Nenahrazuje lékařskou péči.','Not a substitute for medical care.'],'product-catalog-disclaimer':['Nezávislý projekt, bez spojení s výrobci.','Independent project, not affiliated with manufacturers.']};
         Object.keys(labels).forEach(id => setText(id, labels[id][cs ? 0 : 1]));
-        const controls = {'clear-stack':['Vymazat celý stack','Clear stack'],'compare-bar':['Porovnání','Comparison'],'lang-toggle':['CZ · Přepnout na angličtinu','EN · Switch to Czech'],'home-top':['Přejít nahoru','Back to top'],'updates-toggle':['Historie verzí','Release notes'],'mobile-stack-fab':['Otevřít můj stack','Open my stack'],'m-close-btn':['Zavřít detail','Close details'],'stack-return':['Přejít na můj stack','Go to my stack'],'catalog-grid':['Knihovna ingrediencí','Ingredient library'],'product-grid':['Knihovna produktů','Product library'],'sort-select':['Seřadit záznamy','Sort entries']};
+        const controls = {'clear-stack':['Vymazat celý stack','Clear stack'],'compare-bar':['Porovnání','Comparison'],'lang-toggle':['Jazyk','Language'],'home-top':['Přejít nahoru','Back to top'],'updates-toggle':['Historie verzí','Release notes'],'mobile-stack-fab':['Otevřít můj stack','Open my stack'],'m-close-btn':['Zavřít detail','Close details'],'stack-return':['Přejít na můj stack','Go to my stack'],'catalog-grid':['Knihovna ingrediencí','Ingredient library'],'product-grid':['Knihovna produktů','Product library'],'sort-select':['Seřadit záznamy','Sort entries']};
         Object.keys(controls).forEach(id => { const el = document.getElementById(id); if (el) { el.setAttribute('aria-label', controls[id][cs ? 0 : 1]); if (el.tagName === 'BUTTON') el.title = controls[id][cs ? 0 : 1]; } });
-        setText('lang-toggle', t.langCode);
+        document.querySelectorAll('#lang-toggle button').forEach(button => {
+            button.setAttribute('aria-pressed', String(button.dataset.language === SG.state.lang));
+        });
         const home = document.getElementById('home-top');
         home.removeAttribute('aria-label');
         home.title = cs ? 'Přejít nahoru' : 'Back to top';
@@ -181,18 +188,12 @@
         if (SG.refreshMobileLabels) SG.refreshMobileLabels();
     }
 
-    function toggleLanguage() {
-        SG.state.lang = SG.state.lang === 'cs' ? 'en' : 'cs';
-        SG.saveState();
+    function setLanguage(lang) {
+        if (!['cs', 'en'].includes(lang) || lang === SG.state.lang) return;
+        SG.state.lang = lang;
         updateLanguageUI();
-        if (SG.renderCatalog) SG.renderCatalog();
-        if (SG.analyze) SG.analyze();
-        if (SG.renderCompareBar) SG.renderCompareBar();
-        if (SG.renderSavedStacks) SG.renderSavedStacks();
-        if (SG.currentModalId && SG.modal && SG.modal.openModal) SG.modal.openModal(SG.currentModalId);
-        if (SG.applyTheme) SG.applyTheme(false);
-        const main = document.getElementById('main-content');
-        if (main && main.animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) main.animate([{opacity:.85},{opacity:1}], {duration:160,easing:'ease-out'});
+        SG.syncUI();
+        document.dispatchEvent(new CustomEvent('languagechange', { detail: lang }));
     }
 
     SG.resolveTheme = resolveTheme;
@@ -200,5 +201,5 @@
     SG.setThemeMode = setThemeMode;
     SG.toggleDarkMode = toggleDarkMode;
     SG.updateLanguageUI = updateLanguageUI;
-    SG.toggleLanguage = toggleLanguage;
+    SG.setLanguage = setLanguage;
 })();

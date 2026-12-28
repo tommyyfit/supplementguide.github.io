@@ -1,4 +1,5 @@
-"""Upgrade an isolated loopback origin from an unpacked 4.9.0 to this tree."""
+"""Upgrade an isolated loopback origin from a previous release to this tree."""
+import json
 from argparse import ArgumentParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -11,6 +12,8 @@ parser.add_argument("--executable")
 args = parser.parse_args()
 current = Path(__file__).resolve().parents[1]
 assert (args.baseline / "index.html").is_file()
+baseline_version = json.loads((args.baseline / "package.json").read_text())["version"]
+assert baseline_version in {"4.9.0", "5.0.0"}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -46,29 +49,29 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     page.on("console", lambda m: errors.append((m.text,m.location)) if m.type == "error" else None)
     page.goto(url)
     page.wait_for_function("() => !!navigator.serviceWorker.controller")
-    assert page.evaluate("SG.constants.VERSION") == "4.9.0"
+    assert page.evaluate("SG.constants.VERSION") == baseline_version
     page.locator(".sg-ingredient-card .sg-icon-action--primary").first.click()
     page.locator("#ui-view-products").click()
     page.locator(".sg-add-plan-button").first.click()
     page.locator("[data-routine-toggle]").first.click()
     page.locator("#btn-txt-save").click()
-    page.locator("#dialog-input").fill("Plán 4.9")
+    page.locator("#dialog-input").fill("Plán A")
     page.locator("#dialog-confirm").click()
-    expect(page.locator("#saved-profiles-list")).to_contain_text("Plán 4.9")
+    expect(page.locator("#saved-profiles-list")).to_contain_text("Plán A")
     snapshot = "() => [SG.state.stack, SG.state.productStack, SG.state.routine, SG.state.savedStacks, SG.state.lang]"
     before = page.evaluate(snapshot)
     server.root = current
     page.evaluate("async () => { const r = await navigator.serviceWorker.ready; await r.update() }")
     expect(page.locator("#app-update-button")).to_be_visible(timeout=30000)
-    assert page.evaluate("SG.constants.VERSION") == "4.9.0"
+    assert page.evaluate("SG.constants.VERSION") == baseline_version
     with page.expect_navigation():
         page.locator("#app-update-button").press("Enter")  # 4.9 banner can sit below the stack.
     page.wait_for_function("() => window.SG?.constants?.VERSION === '5.0.0'")
     assert page.evaluate(snapshot) == before
     expect(page.locator("#stack-count")).to_have_text("2")
-    expect(page.locator("#saved-profiles-list")).to_contain_text("Plán 4.9")
+    expect(page.locator("#saved-profiles-list")).to_contain_text("Plán A")
     caches = page.evaluate("caches.keys()")
-    assert len(caches) == 1 and caches[0].endswith("5.0.0"), caches
+    assert len(caches) == 1 and caches[0].endswith("5.0.0-ui2"), caches
     cdp = context.new_cdp_session(page)
     cdp.send("Page.enable")
     manifest = cdp.send("Page.getAppManifest")
@@ -88,7 +91,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     assert page.evaluate(snapshot) == before
     expect(page.locator("#app-update-notice")).to_be_hidden()
     caches = page.evaluate("caches.keys()")
-    assert len(caches) == 1 and caches[0].endswith("5.0.0-test"), caches
+    assert len(caches) == 1 and caches[0].endswith("5.0.0-test-ui2"), caches
     print("PASS V5 mobile update notice and click with a synthetic successor worker")
     server.shutdown()
     server.server_close()
@@ -97,5 +100,5 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     assert page.goto(url + "privacy.html").ok
     assert page.locator("body").inner_text().strip()
     assert not errors, errors
-    print("PASS 4.9.0 to 5.0.0, plan, routine, profile, cache cleanup, offline reload and privacy")
+    print(f"PASS {baseline_version} to 5.0.0-ui2, plan, routine, profile, cache cleanup, offline reload and privacy")
     context.close()

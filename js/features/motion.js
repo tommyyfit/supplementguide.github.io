@@ -116,3 +116,63 @@
   }, true);
 
 })();
+
+// Restrict transition work to visible cards. Repeated input replaces an in-flight effect.
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const playing = new Map();
+function animateOnce(element, frames, delay = 0) {
+    if (!element?.animate || reduced.matches || document.hidden) return;
+    playing.get(element)?.cancel();
+    const animation = element.animate(frames, {
+        duration: 230, easing: 'cubic-bezier(.2,.8,.2,1)', delay, fill: 'backwards'
+    });
+    playing.set(element, animation);
+    animation.onfinish = animation.oncancel = () => {
+        if (playing.get(element) === animation) playing.delete(element);
+    };
+}
+reduced.addEventListener('change', () => {
+    if (reduced.matches) playing.forEach(animation => animation.cancel());
+});
+
+const reveal = [{ opacity: .48, translate: '0 6px' }, { opacity: 1, translate: '0 0' }];
+const pulse = [{ scale: '1' }, { scale: '1.14' }, { scale: '1' }];
+let pending = 0;
+function revealCatalogue() {
+    if (reduced.matches || pending) return;
+    pending = requestAnimationFrame(() => {
+        pending = 0;
+        const grid = document.querySelector('.sg-catalog-grid:not(.hidden)');
+        if (!grid) return;
+        let index = 0;
+        for (const card of grid.children) {
+            const box = card.getBoundingClientRect();
+            if (box.top >= innerHeight || index >= 9) break;
+            if (box.bottom > 0) animateOnce(card, reveal, index++ * 18);
+        }
+    });
+}
+
+document.addEventListener('languagechange', () => {
+    animateOnce(document.querySelector('.sg-library-hero h2'), reveal);
+    animateOnce(document.querySelector('#ui-stack-title'), reveal);
+    revealCatalogue();
+});
+document.addEventListener('click', event => {
+    if (event.target.closest('button:is([data-catalog-view],[data-catalog-layout],[data-brand-filter],[data-cat])[aria-pressed=false]')) {
+        revealCatalogue();
+    }
+}, true);
+document.addEventListener('change', event => {
+    if (event.target.matches('#sort-select')) revealCatalogue();
+    if (event.target.matches('[data-routine-toggle]')) {
+        animateOnce(document.querySelector('#routine-progress-percent'), pulse);
+    }
+}, true);
+let previousCount;
+document.addEventListener('planchange', ({detail}) => {
+    if (previousCount !== undefined && detail !== previousCount) {
+        for (const badge of document.querySelectorAll('#stack-count,#fab-count')) animateOnce(badge, pulse);
+    }
+    previousCount = detail;
+});

@@ -19,8 +19,8 @@ button, summary { cursor: pointer; transition: background-color var(--sg-fast), 
 #home-top>div:first-child { background: var(--sg-solid); box-shadow: none; font-size: 1.25rem; display: grid; place-items: center }
 #home-top h1 { font-size: 1.3rem; letter-spacing: -.05em }
 #header-subtitle { font-size: .6rem; letter-spacing: .1em; color: var(--sg-subtle) }
-.glass-header button:not(#home-top) { width: var(--sg-control-size); height: var(--sg-control-size); border-radius: var(--sg-small); border: 1px solid var(--sg-line); background: var(--sg-surface); color: var(--sg-soft); font-weight: 650 }
-.glass-header button:not(#home-top):hover { background: var(--sg-accent-soft); color: var(--sg-accent-strong) }
+.glass-header button:not(#home-top,[data-language]) { width: var(--sg-control-size); height: var(--sg-control-size); border-radius: var(--sg-small); border: 1px solid var(--sg-line); background: var(--sg-surface); color: var(--sg-soft); font-weight: 650 }
+.glass-header button:not(#home-top,[data-language]):hover { background: var(--sg-accent-soft); color: var(--sg-accent-strong) }
 #main-content { padding-block: 1.5rem; gap: 1.5rem }
 #stack-sidebar { min-width: 0 }
 #stack-sidebar>div { padding: 1.15rem!important; max-height: calc(100dvh - 7rem); border: 1px solid var(--sg-line)!important; background: var(--sg-surface)!important; border-radius: var(--sg-radius)!important; box-shadow: var(--sg-shadow)!important }
@@ -92,10 +92,10 @@ body:has(#compare-modal-overlay,#export-modal-overlay) { overflow: hidden }
     #home-top h1 { font-size: .95rem }
     #home-top p { display: none }
     #home-top>div:first-child { font-size: .95rem }
-    .glass-header button:not(#home-top) { width: 2.12rem; height: 2.35rem; font-size: .8rem }
+    .glass-header button:not(#home-top,[data-language]) { width: 2.12rem; height: 2.35rem; font-size: .8rem }
     #network-status { position: absolute; top: 100%; right: 1rem }
 }
-@media (max-width:365px) {
+@media (max-width:385px) {
     .sg-brand { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 }
 html.dark footer .text-brand-600 { color: var(--sg-accent-strong)!important }
@@ -115,3 +115,45 @@ html.dark footer .text-brand-600 { color: var(--sg-accent-strong)!important }
 #app-update-message { color: var(--sg-ink) }
 #app-update-button { color: white; background: #086957; min-height: 44px; }
 #app-update-button:hover { background: #055143; }
+
+/* A fixed track keeps the header stable as the active locale changes. */
+#lang-toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 2.5rem);
+    padding: 3px;
+    background: var(--sg-muted);
+    border: 1px solid var(--sg-line);
+    border-radius: 999px;
+}
+#lang-toggle::before {
+    content: "";
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: calc(50% - 3px);
+    border-radius: inherit;
+    background: var(--sg-solid);
+    box-shadow: var(--sg-shadow);
+}
+html[lang="en"] #lang-toggle::before { transform: translateX(100%) }
+#lang-toggle button {
+    position: relative;
+    border-radius: inherit;
+    color: var(--sg-soft);
+    font-size: .75rem;
+    font-weight: 700;
+    min-height: 2rem;
+}
+#lang-toggle button:hover { color: var(--sg-accent-strong) }
+#lang-toggle button[aria-pressed="true"] { color: white }
+#lang-toggle button:focus-visible { outline: 2px solid var(--sg-accent); outline-offset: 2px }
+@media (max-width: 600px) {
+    #lang-toggle { grid-template-columns: repeat(2, 36px) }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #lang-toggle::before { transition: transform 230ms var(--ease-spring) }
+    #lang-toggle button { transition: color var(--sg-fast), scale var(--sg-fast) }
+    #lang-toggle button:active { scale: .92 }
+    .glass-header button:not(#home-top,[data-language]) { transition: translate var(--sg-fast), background-color var(--sg-fast) }
+    .glass-header button:not(#home-top,[data-language]):active { translate: 0 2px }
+}

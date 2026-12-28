@@ -91,15 +91,10 @@
                 <span id="network-status" hidden class="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200" role="status" aria-live="polite">Offline</span>
 
                 <!-- Language -->
-                <button
-                    id="lang-toggle"
-                    type="button"
-                    class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition dark:bg-[#1C1C1E] dark:hover:bg-[#2C2C2E] dark:text-white active:scale-95 font-bold text-[10px] tracking-wide border border-transparent dark:border-white/5"
-                    title="Přepnout jazyk"
-                    aria-label="Přepnout jazyk"
-                >
-                    CZ
-                </button>
+                <div id="lang-toggle" role="group" aria-label="Jazyk">
+                    <button type="button" data-language="cs" lang="cs" aria-label="Čeština" title="Čeština" aria-pressed="true">CZ</button>
+                    <button type="button" data-language="en" lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
+                </div>
 
                 <!-- Theme -->
                 <button
