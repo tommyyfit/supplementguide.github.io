@@ -361,9 +361,19 @@
                         </select>
                         <span data-icon="down" aria-hidden="true"></span>
                     </label>
+                    <div id="catalog-layout-switch" class="sg-layout-switch" role="group" aria-label="Rozložení knihovny">
+                            <button type="button" data-catalog-layout="grid" aria-pressed="false" title="Mřížka"><span data-icon="grid" aria-hidden="true"></span><span class="sr-only" id="ui-layout-grid">Mřížka</span></button>
+                            <button type="button" data-catalog-layout="list" aria-pressed="true" title="Seznam"><span data-icon="list" aria-hidden="true"></span><span class="sr-only" id="ui-layout-list">Seznam</span></button>
+                        </div>
                 </div>
                 <div class="sg-toolbar-secondary">
                     <div class="sg-index-heading"><span data-icon="box" aria-hidden="true"></span><span id="catalog-index-heading">Rejstřík produktů</span></div>
+                </div>
+                <div class="sg-category-nav">
+                    <div class="sg-category-nav__intro"><strong id="category-nav-title">Vyber kategorii</strong><a id="category-results-jump" class="sg-category-results-jump" href="#product-grid">60 produktů ↓</a><span id="category-nav-note">Počty v katalogu · barvy označují kategorii, nikoli účinnost.</span></div>
+                    <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie"></div>
+                    <div id="active-catalog-filters" class="sg-active-filters" hidden></div>
+                    <div class="sg-status-legend" id="catalog-status-legend"></div>
                 </div>
                 <details id="product-filters" class="sg-more-filters">
                     <summary><span data-icon="settings" aria-hidden="true"></span><span id="product-filter-title">Filtry</span><span id="product-filter-count" class="sg-filter-count" hidden></span><span data-icon="down" aria-hidden="true"></span></summary>
@@ -390,18 +400,7 @@
                 </details>
                 <div class="sg-results-row">
                     <div class="sg-results-meta"><p id="catalog-results-count" aria-live="polite">60 / 60 produktů</p><button id="catalog-reset" type="button" data-reset-library-filters><span data-icon="close" aria-hidden="true"></span><span id="catalog-reset-label">Vymazat filtry</span></button></div>
-                    <div id="catalog-layout-switch" class="sg-layout-switch" role="group" aria-label="Rozložení knihovny">
-                        <button type="button" data-catalog-layout="grid" aria-pressed="false" title="Mřížka"><span data-icon="grid" aria-hidden="true"></span><span class="sr-only" id="ui-layout-grid">Mřížka</span></button>
-                        <button type="button" data-catalog-layout="list" aria-pressed="true" title="Seznam"><span data-icon="list" aria-hidden="true"></span><span class="sr-only" id="ui-layout-list">Seznam</span></button>
-                    </div>
                 </div>
-            </div>
-
-            <div class="sg-category-nav">
-                <div class="sg-category-nav__intro"><strong id="category-nav-title">Procházet podle kategorie</strong><span id="category-nav-note">Zařazení v katalogu, nikoli potvrzení účinku.</span></div>
-                <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie"></div>
-                <div id="active-catalog-filters" class="sg-active-filters" hidden></div>
-                <div class="sg-status-legend" id="catalog-status-legend"></div>
             </div>
 
             <div id="catalog-grid" role="region" class="sg-catalog-grid pb-12" aria-label="Knihovna ingrediencí"><p role="status">Načítání katalogu…</p></div>

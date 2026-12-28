@@ -396,15 +396,15 @@
                 : SG.ui.button('addProduct', productId, 'plus', t.addToPlan + ' · ' + name, { primary: true, text: t.addToPlan });
             return '<article class="sg-product-card" data-category="' + esc(product.category) + '">' +
                 '<div class="sg-product-card__identity">' +
-                '<div class="sg-product-card__top">' +
-                    '<div class="sg-product-card__labels">' +
-                        '<span class="sg-brand-pill">' + SG.helpers.esc(brand ? brand.name : product.brandId) + '</span>' +
-                        '<span class="sg-category-pill">' + SG.helpers.esc(categoryLabel) + '</span>' +
-                    '</div>' +
-                '</div>' +
                     '<h3' + (grouped ? ' aria-level="4"' : '') + '>' + (productId ? '<a class="sg-product-title" href="products/' + productId + (cs ? '.html' : '.html#en') + '">' +
                         esc(name) + SG.ui.icon('right') + '</a>' : esc(name)) + '</h3>' +
-                    '<p class="sg-product-variant">' + esc(tx(product.variant, lang)) + '</p>' +
+                    '<div class="sg-product-card__top">' +
+                        '<div class="sg-product-card__labels">' +
+                            '<span class="sg-brand-pill">' + SG.helpers.esc(brand ? brand.name : product.brandId) + '</span>' +
+                            '<span class="sg-category-pill">' + SG.helpers.esc(categoryLabel) + '</span>' +
+                        '</div>' +
+                        '<p class="sg-product-variant">' + esc(tx(product.variant, lang)) + '</p>' +
+                    '</div>' +
                     (preview ? '<p class="sg-product-preview"><span>' + esc(copy.label) + ':</span> ' + esc(preview) + '</p>' : '') +
                     warning +
                 '</div>' +

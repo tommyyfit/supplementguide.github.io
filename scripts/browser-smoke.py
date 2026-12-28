@@ -68,6 +68,12 @@ with sync_playwright() as p:
         # Category discovery stays visible even when the remaining mobile filters
         # are collapsed. Each group covers exactly its own matching products.
         expect(page.locator('.sg-category-heading')).to_have_count(10)
+        expect(page.locator('#category-filters .sg-category-tile')).to_have_count(11)
+        assert page.evaluate('''() => [...document.querySelectorAll('#category-filters .sg-category-tile')].every(button => {
+            const count = button.dataset.cat === 'All' ? window.supplementProducts.length :
+                window.supplementProducts.filter(p=>p.category === button.dataset.cat).length;
+            return parseInt(button.querySelector('.sg-category-tile__count').textContent, 10) === count;
+        })'''), 'Incorrect catalogue category counts'
         expect(page.locator('#category-filters [data-cat="Síla"]')).to_be_visible()
         assert page.evaluate('''() => {
             const rows = [...document.querySelector('#product-grid').children];
@@ -89,6 +95,8 @@ with sync_playwright() as p:
         expect(page.locator('.sg-category-heading')).to_have_count(1)
         expect(page.locator('.sg-category-heading')).to_have_attribute('data-category','Síla')
         assert page.evaluate("SG.products.getFilteredProducts().every(p => p.category === 'Síla')")
+        expect(page.locator('#category-results-jump')).to_have_text('4 / 60 ↓')
+        expect(page.locator('#category-results-jump')).to_have_attribute('href','#product-grid')
         expect(page.locator('#active-catalog-filters [data-clear-filter="category"]')).to_be_visible()
         page.locator('#active-catalog-filters [data-clear-filter="category"]').click()
         expect(page.locator('#active-catalog-filters')).to_be_hidden()

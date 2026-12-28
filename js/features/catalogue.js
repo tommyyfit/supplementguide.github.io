@@ -57,17 +57,25 @@
         if (SG.state.category !== 'All' && !categories.includes(SG.state.category)) {
             SG.state.category = 'All';
         }
-        const entries = [{ value: 'All', label: (t.cats && t.cats.All) || (lang === 'cs' ? 'Vše' : 'All') }]
+        const records = SG.state.catalogView === 'products' ? (window.supplementProducts || []) : (window.supplements || []);
+        const counts = new Map();
+        for (const record of records) counts.set(record.category, (counts.get(record.category) || 0) + 1);
+        const entries = [{ value: 'All', label: (t.cats && t.cats.All) || (lang === 'cs' ? 'Vše' : 'All'), count: records.length }]
             .concat(categories.map(function (category) {
-                return { value: category, label: labels[category] || category };
+                return { value: category, label: labels[category] || category, count: counts.get(category) || 0 };
             }));
         const signature = JSON.stringify([lang, SG.state.catalogView, entries]);
         if (container.dataset.categorySignature !== signature) {
             container.innerHTML = entries.map(function (entry) {
                 const symbol = entry.value === 'All' ? 'grid' : SG.products?.categoryIcon(entry.value) || 'box';
-                return '<button type="button" class="filter-btn" data-cat="' + SG.helpers.esc(entry.value) +
-                    '" aria-pressed="' + String(SG.state.category === entry.value) + '">' +
-                    SG.ui.icon(symbol,16) + '<span>' + SG.helpers.esc(entry.label) + '</span></button>';
+                const label = SG.helpers.esc(entry.label);
+                const countLabel = lang === 'cs'
+                    ? (entry.count === 1 ? 'položka v katalogu' : entry.count < 5 ? 'položky v katalogu' : 'položek v katalogu')
+                    : (entry.count === 1 ? 'catalogue item' : 'catalogue items');
+                return '<button type="button" class="filter-btn sg-category-tile" data-cat="' + SG.helpers.esc(entry.value) +
+                    '" aria-pressed="' + String(SG.state.category === entry.value) + '" aria-label="' + label + ' · ' + entry.count + ' ' + countLabel + '">' +
+                    '<span class="sg-category-tile__icon">' + SG.ui.icon(symbol,20) + '</span>' +
+                    '<span class="sg-category-tile__name">' + label + '</span><span class="sg-category-tile__count" aria-hidden="true">' + entry.count + '</span></button>';
             }).join('');
             container.dataset.categorySignature = signature;
         }
@@ -138,9 +146,9 @@
         if (reset) reset.hidden = !(SG.state.search || SG.state.category !== 'All' || (isProducts && (SG.state.brandFilter !== 'all' || filterCount)));
         const cs = lang === 'cs';
         const categoryTitle = document.getElementById('category-nav-title');
-        if (categoryTitle) categoryTitle.textContent = cs ? 'Procházet podle kategorie' : 'Browse by category';
+        if (categoryTitle) categoryTitle.textContent = cs ? 'Vyber kategorii' : 'Explore categories';
         const categoryNote = document.getElementById('category-nav-note');
-        if (categoryNote) categoryNote.textContent = cs ? 'Barvy označují kategorie, nikoli účinnost.' : 'Colors identify categories, not effectiveness.';
+        if (categoryNote) categoryNote.textContent = cs ? 'Počty v katalogu · barvy označují kategorii, ne účinnost.' : 'Catalogue counts · colors identify categories, not effectiveness.';
         const legend = document.getElementById('catalog-status-legend');
         if (legend) {
             legend.innerHTML = '<span class="sg-legend-item is-source-conflict">' + SG.ui.icon('alert',16) +
@@ -186,9 +194,13 @@
     function updateCatalogResults(count, total) {
         const lang = SG.state.lang;
         const result = document.getElementById('catalog-results-count');
-        if (result) {
-            const label = SG.state.catalogView === 'products' ? (lang === 'cs' ? 'produktů' : 'products') : (lang === 'cs' ? 'složek' : 'ingredients');
-            result.textContent = count + ' / ' + total + ' ' + label;
+        const label = SG.state.catalogView === 'products' ? (lang === 'cs' ? 'produktů' : 'products') : (lang === 'cs' ? 'složek' : 'ingredients');
+        if (result) result.textContent = count + ' / ' + total + ' ' + label;
+        const jump = document.getElementById('category-results-jump');
+        if (jump) {
+            jump.textContent = count + ' / ' + total + ' ↓';
+            jump.setAttribute('aria-label',(lang === 'cs' ? 'Přejít na výsledky: ' : 'Jump to results: ') + count + ' / ' + total + ' ' + label);
+            jump.setAttribute('href',SG.state.catalogView === 'products' ? '#product-grid' : '#catalog-grid');
         }
     }
 
