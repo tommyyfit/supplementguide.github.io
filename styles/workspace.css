@@ -95,7 +95,7 @@ body:has(#compare-modal-overlay,#export-modal-overlay) { overflow: hidden }
     .glass-header button:not(#home-top,[data-language]) { width: 2.12rem; height: 2.35rem; font-size: .8rem }
     #network-status { position: absolute; top: 100%; right: 1rem }
 }
-@media (max-width:385px) {
+@media (max-width:28rem) {
     .sg-brand { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 }
 html.dark footer .text-brand-600 { color: var(--sg-accent-strong)!important }
