@@ -6,11 +6,11 @@ import { escapeText, button, stepper } from '../js/shared/components.js';
 import { icon } from '../js/shared/icons.js';
 
 function fixtures(lang) {
-    const cards = new Map(), grid = {};
+    const cards = new Map(), headings = new Map(), grid = {};
     const window = { SG: {
-        state: { lang, productStack: [], productCompare: [], stack: [] },
+        state: { lang, sort:'recommended', productStack: [], productCompare: [], stack: [] },
         ui: { icon, button, stepper, escapeText,
-            reconcile(_grid, list, draw) { cards.clear(); list.forEach(p => cards.set(p.id, draw(p))); }
+            reconcile(_grid, list, draw) { cards.clear(); headings.clear(); list.forEach(p => (p.isCategoryHeading ? headings : cards).set(p.id, draw(p))); }
         }
     }};
     const context = vm.createContext({ window, document: { getElementById: name => name === 'product-grid' ? grid : null }, URL });
@@ -19,7 +19,7 @@ function fixtures(lang) {
     }
     const render = () => window.SG.products.renderCatalog();
     render();
-    return { cards, products: window.supplementProducts, render };
+    return { cards, headings, products: window.supplementProducts, render, state:window.SG.state, api:window.SG.products };
 }
 
 test('each product has a distinct navigable title and provenance only in a native disclosure, in both languages', () => {
@@ -82,5 +82,34 @@ test('CFU magnitude labels are localized for display, not altered in source reco
         assert.match(en.cards.get(id), /billion CFU/);
         assert.doesNotMatch(en.cards.get(id), /mld\. CFU/);
         assert.match(cs.cards.get(id), /mld\. CFU/);
+    }
+});
+
+test('category sections have exactly one heading per matching category, accurate counts and preserve sort alternatives', () => {
+    for (const lang of ['cs','en']) {
+        const { cards, headings, products, render, state, api } = fixtures(lang);
+        assert.equal(cards.size,60);
+        assert.equal(headings.size,10);
+        const counts = new Map();
+        for (const p of products) {
+            counts.set(p.category,(counts.get(p.category)||0)+1);
+            assert.ok(cards.get(p.id).includes('data-category="' + escapeText(p.category) + '"'),p.id);
+        }
+        for (const [category, count] of counts) {
+            const heading = headings.get('group:' + category);
+            assert.match(heading, new RegExp('class="sg-category-heading__count">' + count + ' '));
+            assert.ok(heading.includes('data-category="' + escapeText(category) + '"'));
+        }
+        state.category='Síla'; render();
+        assert.equal(headings.size,1);
+        assert.equal(cards.size,counts.get('Síla'));
+        assert.ok(headings.has('group:Síla'));
+        state.category='All'; state.sort='az'; render();
+        assert.equal(headings.size,0);
+        assert.equal(cards.size,60);
+        assert.equal(api.categoryRows(api.getFilteredProducts(),'az').length,60);
+        state.sort='recommended'; state.search='nonexistent-do-not-match'; render();
+        // Empty markup bypasses reconcile, so verify filtered model directly.
+        assert.equal(api.categoryRows(api.getFilteredProducts(),'recommended').length,0);
     }
 });

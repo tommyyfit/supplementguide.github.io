@@ -41,3 +41,18 @@ dd{margin:0;font-weight:650}.notice{padding:.75rem 1rem;background:var(--notice)
 .directory-brand .directory a:hover{background:var(--paper)}
 .directory-brand .directory a:focus-visible{outline-offset:-3px}
 @media(max-width:700px){.directory-groups{grid-template-columns:1fr}}
+
+/* Directory category badges match the interactive catalogue. */
+[data-category="Síla"] { --category-color:#a93242; --category-dark:#ffa4ad; }
+[data-category="Výkon"] { --category-color:#91500b; --category-dark:#ffd195; }
+[data-category="Zdraví"] { --category-color:#146b4e; --category-dark:#8ce5b5; }
+[data-category="Bílkoviny"] { --category-color:#7150ba; --category-dark:#d5c1ff; }
+[data-category="Hydratace"] { --category-color:#176596; --category-dark:#9cd8ff; }
+[data-category="Regenerace"] { --category-color:#9b3e76; --category-dark:#ffc0e5; }
+[data-category="Trávení"] { --category-color:#50701e; --category-dark:#cee99b; }
+[data-category="Soustředění"] { --category-color:#3e51b3; --category-dark:#bcc8ff; }
+[data-category="Spánek"] { --category-color:#555e80; --category-dark:#c8d1fa; }
+[data-category="Výživa"] { --category-color:#825a34; --category-dark:#f3cfaa; }
+.directory-meta { display:flex;align-items:center;gap:.35rem .5rem;flex-wrap:wrap; }
+.directory-category { --category-ink:var(--category-color,var(--accent));display:inline-flex;font-weight:700;color:var(--category-ink);border:1px solid color-mix(in srgb,var(--category-ink) 28%,var(--line));border-radius:.35rem;padding:.1rem .4rem;background:color-mix(in srgb,var(--category-ink) 9%,var(--card)); }
+@media(prefers-color-scheme:dark) { .directory-category { --category-ink:var(--category-dark,var(--accent)); } }

@@ -53,7 +53,7 @@
         const lang = SG.state.lang;
         const t = (window.uiTranslations || {})[lang] || {};
         const labels = Object.assign({}, t.cats || {}, t.productCats || {});
-        const categories = getLibraryCategories();
+        const categories = getLibraryCategories().sort((a,b) => (labels[a] || a).localeCompare(labels[b] || b, lang));
         if (SG.state.category !== 'All' && !categories.includes(SG.state.category)) {
             SG.state.category = 'All';
         }
@@ -61,12 +61,13 @@
             .concat(categories.map(function (category) {
                 return { value: category, label: labels[category] || category };
             }));
-        const signature = JSON.stringify(entries);
+        const signature = JSON.stringify([lang, SG.state.catalogView, entries]);
         if (container.dataset.categorySignature !== signature) {
             container.innerHTML = entries.map(function (entry) {
+                const symbol = entry.value === 'All' ? 'grid' : SG.products?.categoryIcon(entry.value) || 'box';
                 return '<button type="button" class="filter-btn" data-cat="' + SG.helpers.esc(entry.value) +
                     '" aria-pressed="' + String(SG.state.category === entry.value) + '">' +
-                    SG.helpers.esc(entry.label) + '</button>';
+                    SG.ui.icon(symbol,16) + '<span>' + SG.helpers.esc(entry.label) + '</span></button>';
             }).join('');
             container.dataset.categorySignature = signature;
         }
@@ -105,6 +106,10 @@
         const reset = document.getElementById('catalog-reset');
         if (reset) reset.hidden = !(SG.state.search || SG.state.category !== 'All' || (isProducts && (SG.state.brandFilter !== 'all' || filterCount)));
         const cs = lang === 'cs';
+        const categoryTitle = document.getElementById('category-nav-title');
+        if (categoryTitle) categoryTitle.textContent = cs ? 'Procházet podle kategorie' : 'Browse by category';
+        const categoryNote = document.getElementById('category-nav-note');
+        if (categoryNote) categoryNote.textContent = cs ? 'Zařazení v katalogu, nikoli potvrzení účinku.' : 'Catalogue grouping, not a claim of effectiveness.';
         const title = document.getElementById('library-title');
         const desc = document.getElementById('library-description');
         if (title) title.textContent = isProducts ? (cs ? 'Rejstřík produktů' : 'Product index') : (cs ? 'Rejstřík složek' : 'Ingredient reference');

@@ -109,7 +109,7 @@ ${section(p, policy, 'en', held)}</section></main>
 function directory(products, brands) {
     const groups = brands.map(b => {
         const rows = products.filter(p => p.brandId === b.id).sort((a,b) => a.name.cs.localeCompare(b.name.cs, 'cs', {numeric:true}) || a.id.localeCompare(b.id));
-        return `<section class="directory-brand" id="brand-${esc(b.id)}"><header><h2>${esc(b.name)}</h2><span>${rows.length} produktů</span></header><ul class="directory">${rows.map(p => `<li><a href="${esc(p.id)}.html"><span class="directory-name">${esc(p.name.cs)}</span><span class="directory-meta">${esc(p.category)} · ${esc(p.variant.cs)}</span><span class="directory-arrow" aria-hidden="true">›</span></a></li>`).join('\n')}</ul></section>`;
+        return `<section class="directory-brand" id="brand-${esc(b.id)}"><header><h2>${esc(b.name)}</h2><span>${rows.length} produktů</span></header><ul class="directory">${rows.map(p => `<li><a href="${esc(p.id)}.html"><span class="directory-name">${esc(p.name.cs)}</span><span class="directory-meta"><span class="directory-category" data-category="${esc(p.category)}">${esc(p.category)}</span><span>${esc(p.variant.cs)}</span></span><span class="directory-arrow" aria-hidden="true">›</span></a></li>`).join('\n')}</ul></section>`;
     }).join('\n');
     return head('Seznam produktů podle značek | Supplement Guide', 'Statický seznam produktů podle značek. Každý záznam uvádí evidovanou variantu, zdroje a omezení údajů v češtině i angličtině.', 'products/') + `
 <body class="directory-page"><a class="skip" href="#main">Přeskočit na obsah</a><nav aria-label="Navigace"><a href="../">← Supplement Guide</a></nav>

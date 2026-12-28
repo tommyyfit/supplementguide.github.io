@@ -63,7 +63,7 @@
         const available = !SG.safeStorage.recoveryNeeded && SG.safeStorage.set('sg-storage-probe', '1');
         if (available) SG.safeStorage.remove('sg-storage-probe');
         setText('settings-data-status', available ? (cs ? 'Místní úložiště dostupné' : 'Local storage available') : (cs ? 'Úložiště nedostupné. Stáhni zálohu.' : 'Storage unavailable. Download a backup.'));
-        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '5.0.4'));
+        setText('settings-version', 'V' + (SG.constants && SG.constants.VERSION || '5.0.5'));
 
         const settingsButton = document.getElementById('settings-toggle');
         if (settingsButton) {

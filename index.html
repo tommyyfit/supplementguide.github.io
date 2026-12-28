@@ -199,7 +199,7 @@
                             <ul id="warnings-list" class="text-xs text-red-800/80 dark:text-red-200/80 space-y-1.5 list-none pl-1"></ul>
                         </div>
 
-                        <!-- V5.0.4: Personal daily routine -->
+                        <!-- V5.0.5: Personal daily routine -->
                         <section id="routine-panel" class="sg-routine-panel hidden" aria-labelledby="routine-title">
                             <div class="sg-routine-summary">
                                 <div class="sg-routine-summary__top">
@@ -373,7 +373,6 @@
                             <button type="button" data-brand-filter="gymbeam" aria-pressed="false">GymBeam</button>
                             <button type="button" data-brand-filter="vilgain" aria-pressed="false">Vilgain</button>
                         </div>
-                        <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie"></div>
                     </div>
                     <div class="sg-filter-fields">
                         <label><span id="product-form-label">Forma podle záznamu</span><select id="product-form-filter"><option value="all">Všechny</option><option value="capsule">Kapsle</option><option value="tablet">Tablety</option><option value="powder">Prášek</option><option value="spray">Sprej / pumpička</option><option value="liquid">Tekutina / kapky</option><option value="multiple">Více forem</option><option value="unknown">Neurčeno</option></select></label>
@@ -396,6 +395,11 @@
                         <button type="button" data-catalog-layout="list" aria-pressed="true" title="Seznam"><span data-icon="list" aria-hidden="true"></span><span class="sr-only" id="ui-layout-list">Seznam</span></button>
                     </div>
                 </div>
+            </div>
+
+            <div class="sg-category-nav">
+                <div class="sg-category-nav__intro"><strong id="category-nav-title">Procházet podle kategorie</strong><span id="category-nav-note">Zařazení v katalogu, nikoli potvrzení účinku.</span></div>
+                <div id="category-filters" class="sg-category-filters" role="group" aria-label="Filtrovat podle kategorie"></div>
             </div>
 
             <div id="catalog-grid" role="region" class="sg-catalog-grid pb-12" aria-label="Knihovna ingrediencí"><p role="status">Načítání katalogu…</p></div>
@@ -573,7 +577,7 @@
         <section id="settings-dialog" class="sg-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-describedby="settings-description" tabindex="-1">
             <header class="sg-settings-header">
                 <div class="sg-settings-heading">
-                    <div class="sg-settings-kicker"><span class="sg-settings-eyebrow" id="settings-eyebrow">SUPPLEMENT GUIDE</span><span id="settings-version" class="sg-version-pill">V5.0.4</span></div>
+                    <div class="sg-settings-kicker"><span class="sg-settings-eyebrow" id="settings-eyebrow">SUPPLEMENT GUIDE</span><span id="settings-version" class="sg-version-pill">V5.0.5</span></div>
                     <h2 id="settings-title">Nastavení</h2>
                     <p id="settings-description">Vzhled, zobrazení a instalace aplikace.</p>
                 </div>

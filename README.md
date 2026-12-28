@@ -1,5 +1,10 @@
 # Supplement Guide
 
+## V5.0.5 · Category-first catalogue
+
+- Clearly separated category sections, consistent category colors and icons, visible quick category filters on phones and desktop.
+- Stronger product typography and category badges in list, grid and static directory. No change to source records, review holds or personal data.
+
 ## V5.0.4 · Compact catalogue
 
 - Stable footer link to the brand-grouped, alphabetical static directory; offline directory and stylesheet.

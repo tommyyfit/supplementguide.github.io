@@ -1,5 +1,15 @@
 export const changeLogData = [
     {
+        version: '5.0.5', date: '2026-12-28',
+        title: 'Color-coded product catalogue', titleCs: 'Přehledný katalog podle kategorií',
+        description: 'Distinct category sections, faster category navigation and more readable product identities.',
+        descriptionCs: 'Výrazné sekce kategorií, rychlý výběr kategorie a čitelnější přehled produktů.',
+        changes: [
+            {type:'design',title:'Category navigation',titleCs:'Rozlišení kategorií',items:['Ten catalogue categories with distinct colors, icons, headings and counts.','Category controls stay visible on phones and desktop; alternate sorting remains available.'],itemsCs:['Deset kategorií s odlišnými barvami, ikonami, nadpisy a počty produktů.','Výběr kategorie je stále viditelný na mobilu i počítači, ostatní řazení zůstává zachováno.']},
+            {type:'improvement',title:'Product clarity',titleCs:'Čitelnost produktů',items:['Clearer names, neutral brand labels and colored category badges in both catalogue layouts and the static directory.','Source warnings, facts, totals and saved plans unchanged.'],itemsCs:['Výraznější názvy, neutrální značky a barevné štítky kategorií v obou rozloženích i statickém rejstříku.','Varování, zdrojové údaje, součty i uložené plány beze změny.']}
+        ]
+    },
+    {
         version: '5.0.4', date: '2026-12-28',
         title: 'Compact catalogue and reliable footer navigation', titleCs: 'Kompaktní rejstřík a funkční patička',
         description: 'Scan products more quickly and open the product directory directly from the footer, even offline.',

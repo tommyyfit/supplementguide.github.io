@@ -65,6 +65,34 @@ with sync_playwright() as p:
         page.on('requestfailed', lambda req: print('Request failed', req.url, req.failure))
         page.goto(args.url, wait_until='load')
         expect(page.locator('.sg-product-card')).to_have_count(60)
+        # Category discovery stays visible even when the remaining mobile filters
+        # are collapsed. Each group covers exactly its own matching products.
+        expect(page.locator('.sg-category-heading')).to_have_count(10)
+        expect(page.locator('#category-filters [data-cat="Síla"]')).to_be_visible()
+        assert page.evaluate('''() => {
+            const rows = [...document.querySelector('#product-grid').children];
+            let current = null, count = 0, expected = 0;
+            for (const row of rows) {
+                if (row.classList.contains('sg-category-heading')) {
+                    if (current && count !== expected) return false;
+                    current = row.dataset.category;
+                    expected = parseInt(row.querySelector('.sg-category-heading__count').textContent, 10);
+                    count = 0;
+                } else {
+                    if (row.dataset.category !== current) return false;
+                    count++;
+                }
+            }
+            return count === expected;
+        }'''), 'Incorrect category grouping'
+        page.locator('#category-filters [data-cat="Síla"]').click()
+        expect(page.locator('.sg-category-heading')).to_have_count(1)
+        expect(page.locator('.sg-category-heading')).to_have_attribute('data-category','Síla')
+        assert page.evaluate("SG.products.getFilteredProducts().every(p => p.category === 'Síla')")
+        page.locator('#category-filters [data-cat="All"]').click()
+        expect(page.locator('.sg-product-card')).to_have_count(60)
+        expect(page.locator('.sg-category-heading')).to_have_count(10)
+        assert page.evaluate("new Set([...document.querySelectorAll('.sg-category-heading')].map(e=>getComputedStyle(e).color)).size === 10"), 'Categories are not visually differentiated'
         expect(page.locator('#library-ingredient-stat')).to_be_hidden()
         assert page.evaluate("document.querySelector('#catalog-toolbar').getBoundingClientRect().bottom <= document.querySelector('.sg-product-card').getBoundingClientRect().top + 1"), 'Toolbar overlaps products'
         if width < 768:
@@ -81,8 +109,10 @@ with sync_playwright() as p:
         assert page.evaluate("SG.products.getFilteredProducts().length > 0 && SG.products.getFilteredProducts().every(p => p.productType === 'food')")
         page.locator('#catalog-reset').click()
         page.locator('#sort-select').select_option('za')
+        expect(page.locator('.sg-category-heading')).to_have_count(0)
         assert page.evaluate("SG.products.getFilteredProducts().map(p=>p.name[SG.state.lang]).every((v,i,a)=>!i||a[i-1].localeCompare(v,SG.state.lang)>=0)")
         page.locator('#sort-select').select_option('recommended')
+        expect(page.locator('.sg-category-heading')).to_have_count(10)
         if width < 768:
             page.locator('#product-filters summary').click()
         else:
@@ -155,7 +185,7 @@ with sync_playwright() as p:
             page.locator('.stack-close-btn').click()
         page.locator('#settings-toggle').click()
         expect(page.locator('#settings-dialog')).to_be_visible()
-        expect(page.locator('#settings-version')).to_have_text('V5.0.4')
+        expect(page.locator('#settings-version')).to_have_text('V5.0.5')
         assert page.evaluate("document.querySelector('#settings-version').getBoundingClientRect().bottom <= document.querySelector('.sg-settings-header').getBoundingClientRect().bottom"), 'Version is not in the settings heading'
         expect(page.locator('.sg-setting-section .sg-setting-icon svg')).to_have_count(5)
         expect(page.locator('button[data-theme-mode="system"] svg')).to_have_count(1)
@@ -224,6 +254,7 @@ with sync_playwright() as p:
         # Footer opens the dedicated static list, not a fragile relative folder route.
         page.locator('#footer-product-list').click()
         expect(page.locator('.directory-brand .directory a')).to_have_count(60)
+        expect(page.locator('.directory-category')).to_have_count(60)
         expect(page.locator('.directory-brand')).to_have_count(2)
         page.locator('.directory-primary').click()
         expect(page.locator('.sg-product-card')).to_have_count(60)
@@ -250,6 +281,7 @@ with sync_playwright() as p:
         # The exact footer link still opens the dedicated directory offline.
         page.locator('#footer-product-list').click()
         expect(page.locator('.directory-brand .directory a')).to_have_count(60)
+        expect(page.locator('.directory-category')).to_have_count(60)
         expect(page.locator('.directory-brand')).to_have_count(2)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         # Playwright's screenshot helper injects inline styles in WebKit.

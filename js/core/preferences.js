@@ -211,7 +211,7 @@
 
         document.querySelectorAll('.filter-btn').forEach(function (btn) {
             const key = btn.dataset.cat;
-            if (!key || !t.cats[key]) return;
+            if (!key || !t.cats[key] || btn.closest('#category-filters')) return;
             btn.innerText = t.cats[key];
         });
         if (SG.settings && SG.settings.refresh) SG.settings.refresh();

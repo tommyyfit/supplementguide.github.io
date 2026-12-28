@@ -255,6 +255,35 @@
         });
     }
 
+    // Presentation only. These are existing catalogue categories, not efficacy ratings.
+    const categoryIcons = Object.freeze({
+        'Síla':'strength', 'Výkon':'bolt', 'Zdraví':'shield', 'Bílkoviny':'scoop',
+        'Hydratace':'drop', 'Regenerace':'clock', 'Trávení':'leaf',
+        'Soustředění':'brain', 'Spánek':'moon', 'Výživa':'bottle'
+    });
+
+    function categoryIcon(category) {
+        return Object.hasOwn(categoryIcons, category) ? categoryIcons[category] : 'box';
+    }
+
+    function categoryRows(list, sort) {
+        if (sort && sort !== 'recommended') return list;
+        const counts = new Map();
+        for (const product of list) counts.set(product.category, (counts.get(product.category) || 0) + 1);
+        // Keep the existing localized category sort and all alternate sort modes.
+        const rows = [];
+        const seen = new Set();
+        for (const product of list) {
+            if (!seen.has(product.category)) {
+                seen.add(product.category);
+                rows.push({ id: 'group:' + product.category, isCategoryHeading: true,
+                    category: product.category, count: counts.get(product.category) });
+            }
+            rows.push(product);
+        }
+        return rows;
+    }
+
     function renderCatalog() {
         const grid = document.getElementById('product-grid');
         if (!grid) return;
@@ -296,8 +325,18 @@
             page: 'product page', discussion: 'product discussion', document: 'document', other: 'source',
             serving: 'Serving in the source', empty: 'No serving recorded.'
         };
+        const grouped = !SG.state.sort || SG.state.sort === 'recommended';
         const selections = new Map(normalizeProductStack(SG.state.productStack).map(entry => [entry.productId, entry]));
-        SG.ui.reconcile(grid, list, function (product) {
+        SG.ui.reconcile(grid, categoryRows(list, SG.state.sort), function (product) {
+            if (product.isCategoryHeading) {
+                const label = Object.assign({}, t.cats || {}, t.productCats || {})[product.category] || product.category || '';
+                const n = product.count;
+                const countLabel = cs ? (n === 1 ? 'produkt' : n < 5 ? 'produkty' : 'produktů') : (n === 1 ? 'product' : 'products');
+                return '<div class="sg-category-heading" data-category="' + esc(product.category) + '">' +
+                    '<span class="sg-category-heading__icon">' + SG.ui.icon(categoryIcon(product.category)) + '</span>' +
+                    '<h3>' + esc(label) + '</h3><span class="sg-category-heading__count">' +
+                    n + ' ' + countLabel + '</span></div>';
+            }
             const brand = brandMap.get(product.brandId);
             const productId = /^[a-z0-9][a-z0-9-]{0,79}$/.test(String(product.id)) ? String(product.id) : '';
             const selection = selections.get(productId);
@@ -355,7 +394,7 @@
             const action = selection
                 ? SG.ui.stepper(productId, name, selection.servings, lang, t, true)
                 : SG.ui.button('addProduct', productId, 'plus', t.addToPlan + ' · ' + name, { primary: true, text: t.addToPlan });
-            return '<article class="sg-product-card">' +
+            return '<article class="sg-product-card" data-category="' + esc(product.category) + '">' +
                 '<div class="sg-product-card__identity">' +
                 '<div class="sg-product-card__top">' +
                     '<div class="sg-product-card__labels">' +
@@ -363,7 +402,7 @@
                         '<span class="sg-category-pill">' + SG.helpers.esc(categoryLabel) + '</span>' +
                     '</div>' +
                 '</div>' +
-                    '<h3>' + (productId ? '<a class="sg-product-title" href="products/' + productId + (cs ? '.html' : '.html#en') + '">' +
+                    '<h3' + (grouped ? ' aria-level="4"' : '') + '>' + (productId ? '<a class="sg-product-title" href="products/' + productId + (cs ? '.html' : '.html#en') + '">' +
                         esc(name) + SG.ui.icon('right') + '</a>' : esc(name)) + '</h3>' +
                     '<p class="sg-product-variant">' + esc(tx(product.variant, lang)) + '</p>' +
                     (preview ? '<p class="sg-product-preview"><span>' + esc(copy.label) + ':</span> ' + esc(preview) + '</p>' : '') +
@@ -516,7 +555,7 @@
     }
 
     SG.products = {
-        hasConflict, sourceNote, displayUnit,
+        hasConflict, sourceNote, displayUnit, categoryIcon, categoryRows,
         normalizeProductStack: normalizeProductStack,
         getSelection: getSelection,
         getSelectedProducts: getSelectedProducts,
